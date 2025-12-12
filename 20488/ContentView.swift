@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var score: Int = 0
+
     var body: some View {
         VStack(spacing: 0) {
             // Title at top
@@ -29,6 +31,12 @@ struct ContentView: View {
             .padding()
 
             Spacer()
+
+            // Current score
+            Text("\(score)")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+                .padding(.bottom, 8)
 
             // Instructions at bottom
             Text("Tap to play")
