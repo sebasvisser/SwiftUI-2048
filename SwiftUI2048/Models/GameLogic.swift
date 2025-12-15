@@ -29,7 +29,8 @@ final class GameLogic : ObservableObject {
     }
     
     @Published fileprivate(set) var lastGestureDirection: Direction = .up
-    
+    @Published fileprivate(set) var score: Int = 0
+
     fileprivate var _globalID = 0
     fileprivate var newGlobalID: Int {
         _globalID += 1
@@ -42,9 +43,10 @@ final class GameLogic : ObservableObject {
     
     func newGame() {
         _blockMatrix = BlockMatrixType()
+        score = 0
         resetLastGestureDirection()
         generateNewBlocks()
-        
+
         objectWillChange.send(self)
     }
     
@@ -74,7 +76,7 @@ final class GameLogic : ObservableObject {
                 rowSnapshot.append(nil)
             }
             
-            merge(blocks: &compactRow, reverse: direction == .down || direction == .right)
+            score += merge(blocks: &compactRow, reverse: direction == .down || direction == .right)
             
             var newRow = [IdentifiedBlock?]()
             compactRow.forEach { newRow.append($0) }
@@ -101,11 +103,13 @@ final class GameLogic : ObservableObject {
         }
     }
     
-    fileprivate func merge(blocks: inout [IdentifiedBlock], reverse: Bool) {
+    @discardableResult
+    fileprivate func merge(blocks: inout [IdentifiedBlock], reverse: Bool) -> Int {
         if reverse {
             blocks = blocks.reversed()
         }
-        
+
+        var mergeScore = 0
         blocks = blocks
             .map { (false, $0) }
             .reduce([(Bool, IdentifiedBlock)]()) { acc, item in
@@ -113,6 +117,7 @@ final class GameLogic : ObservableObject {
                     var accPrefix = Array(acc.dropLast())
                     var mergedBlock = item.1
                     mergedBlock.number *= 2
+                    mergeScore += mergedBlock.number
                     accPrefix.append((true, mergedBlock))
                     return accPrefix
                 } else {
@@ -122,10 +127,11 @@ final class GameLogic : ObservableObject {
                 }
             }
             .map { $0.1 }
-        
+
         if reverse {
             blocks = blocks.reversed()
         }
+        return mergeScore
     }
     
     @discardableResult fileprivate func generateNewBlocks() -> Bool {

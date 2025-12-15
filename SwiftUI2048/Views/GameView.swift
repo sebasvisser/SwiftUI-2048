@@ -108,9 +108,19 @@ struct GameView : View {
                             .offset(layoutTraits.bannerOffset)
                     }
                     
-                    ZStack(alignment: .center) {
+                    VStack {
+                        Spacer()
+
                         BlockGridView(matrix: self.gameLogic.blockMatrix,
                                       blockEnterEdge: .from(self.gameLogic.lastGestureDirection))
+
+                        Text("\(self.gameLogic.score)")
+                            .font(Font.system(size: 48).weight(.black))
+                            .foregroundColor(.white)
+                            .shadow(color: Color(red:0.61, green:0.15, blue:0.69, opacity:0.5), radius: 10, x: 0, y: 0)
+                            .padding(.top, 24)
+
+                        Spacer()
                     }
                     .frame(width: proxy.size.width, height: proxy.size.height, alignment: .center)
                 }
