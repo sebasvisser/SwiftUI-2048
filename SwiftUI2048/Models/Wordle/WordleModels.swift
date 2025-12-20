@@ -45,7 +45,6 @@ struct WordleLetter: Identifiable, Equatable {
 struct WordleRow: Identifiable {
     let id: UUID
     var letters: [WordleLetter]
-    var isRevealing: Bool = false
 
     init(id: UUID = UUID()) {
         self.id = id

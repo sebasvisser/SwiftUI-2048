@@ -75,7 +75,7 @@ struct WordleTileView: View {
                     .foregroundColor(.white)
             }
         }
-        .scaleEffect(letter.state == .pending ? popScale : 1.0)
+        .scaleEffect(letter.character != nil && letter.state == .pending ? 1.05 : 1.0)
         .animation(.spring(response: 0.15, dampingFraction: 0.6), value: letter.character)
     }
 
@@ -100,9 +100,6 @@ struct WordleTileView: View {
         Color.borderForLetterState(letter.state)
     }
 
-    private var popScale: CGFloat {
-        letter.character != nil ? 1.0 : 1.0
-    }
 }
 
 // MARK: - Simple Tile (No Animation)

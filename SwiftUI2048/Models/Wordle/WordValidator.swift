@@ -86,7 +86,7 @@ struct WordValidator {
                 // Check correct letters stay in position
                 if feedback[i] == .correct {
                     if guessChars[i] != prevChars[i] {
-                        return (false, "\(i + 1)st letter must be \(prevChars[i].uppercased())")
+                        return (false, "\(ordinal(i + 1)) letter must be \(prevChars[i].uppercased())")
                     }
                 }
 
@@ -101,6 +101,16 @@ struct WordValidator {
         }
 
         return (true, nil)
+    }
+
+    /// Returns ordinal string for position (1st, 2nd, 3rd, 4th, 5th)
+    private static func ordinal(_ n: Int) -> String {
+        switch n {
+        case 1: return "1st"
+        case 2: return "2nd"
+        case 3: return "3rd"
+        default: return "\(n)th"
+        }
     }
 
     // MARK: - Daily Word Selection

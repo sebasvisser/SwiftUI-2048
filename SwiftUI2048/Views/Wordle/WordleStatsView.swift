@@ -31,6 +31,8 @@ class WordleStatisticsManager {
 
     private let statsKey = "wordleStatistics"
 
+    private init() {}
+
     func getStatistics() -> WordleStatistics {
         guard let data = UserDefaults.standard.data(forKey: statsKey),
               let stats = try? JSONDecoder().decode(WordleStatistics.self, from: data) else {
