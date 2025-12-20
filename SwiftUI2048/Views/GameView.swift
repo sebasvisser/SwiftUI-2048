@@ -120,6 +120,18 @@ struct GameView : View {
                             .shadow(color: Color(red:0.61, green:0.15, blue:0.69, opacity:0.5), radius: 10, x: 0, y: 0)
                             .padding(.top, 24)
 
+                        Button(action: {
+                            withAnimation(.spring()) {
+                                self.gameLogic.newGame()
+                            }
+                        }) {
+                            Image(systemName: "arrow.counterclockwise")
+                                .font(Font.system(size: 24).weight(.bold))
+                                .foregroundColor(.white)
+                                .shadow(color: Color(red:0.61, green:0.15, blue:0.69, opacity:0.5), radius: 10, x: 0, y: 0)
+                        }
+                        .padding(.top, 16)
+
                         Spacer()
                     }
                     .frame(width: proxy.size.width, height: proxy.size.height, alignment: .center)
