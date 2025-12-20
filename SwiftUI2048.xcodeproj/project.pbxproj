@@ -35,6 +35,14 @@
 		FA8D101122AD0F1F0056756D /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA633E3A22A79B1200DE6288 /* GameView.swift */; };
 		FA8D101222AD0F3E0056756D /* FunctionalUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6F2B2022A81832009C2D3B /* FunctionalUtils.swift */; };
 		FA8D101522AD137D0056756D /* GameMainHostingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8D101322AD13230056756D /* GameMainHostingView.swift */; };
+		CL00000000000000000001 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CL00000000000000000011 /* MainTabView.swift */; };
+		CL00000000000000000002 /* WordleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CL00000000000000000012 /* WordleView.swift */; };
+		CL00000000000000000003 /* FlappyBirdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CL00000000000000000013 /* FlappyBirdView.swift */; };
+		CL00000000000000000004 /* ScoreboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CL00000000000000000014 /* ScoreboardView.swift */; };
+		CL00000000000000000005 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CL00000000000000000011 /* MainTabView.swift */; };
+		CL00000000000000000006 /* WordleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CL00000000000000000012 /* WordleView.swift */; };
+		CL00000000000000000007 /* FlappyBirdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CL00000000000000000013 /* FlappyBirdView.swift */; };
+		CL00000000000000000008 /* ScoreboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CL00000000000000000014 /* ScoreboardView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -79,6 +87,10 @@
 		FA8D100722AD0E950056756D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		FA8D100822AD0E950056756D /* SwiftUI2048_mac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SwiftUI2048_mac.entitlements; sourceTree = "<group>"; };
 		FA8D101322AD13230056756D /* GameMainHostingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameMainHostingView.swift; sourceTree = "<group>"; };
+		CL00000000000000000011 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		CL00000000000000000012 /* WordleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordleView.swift; sourceTree = "<group>"; };
+		CL00000000000000000013 /* FlappyBirdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlappyBirdView.swift; sourceTree = "<group>"; };
+		CL00000000000000000014 /* ScoreboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreboardView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -161,6 +173,10 @@
 				FA633E3322A77D5700DE6288 /* BlockView.swift */,
 				FA633E3C22A79B3C00DE6288 /* BlockGridView.swift */,
 				FA633E3A22A79B1200DE6288 /* GameView.swift */,
+				CL00000000000000000011 /* MainTabView.swift */,
+				CL00000000000000000012 /* WordleView.swift */,
+				CL00000000000000000013 /* FlappyBirdView.swift */,
+				CL00000000000000000014 /* ScoreboardView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -312,6 +328,10 @@
 				FA633E1F22A77D1C00DE6288 /* AppDelegate.swift in Sources */,
 				FA633E3722A7928500DE6288 /* BlockMatrix.swift in Sources */,
 				FA633E3B22A79B1200DE6288 /* GameView.swift in Sources */,
+				CL00000000000000000001 /* MainTabView.swift in Sources */,
+				CL00000000000000000002 /* WordleView.swift in Sources */,
+				CL00000000000000000003 /* FlappyBirdView.swift in Sources */,
+				CL00000000000000000004 /* ScoreboardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -329,6 +349,10 @@
 				FA8D101022AD0F1F0056756D /* BlockGridView.swift in Sources */,
 				FA8D101122AD0F1F0056756D /* GameView.swift in Sources */,
 				FA8D0FFC22AD0E8E0056756D /* AppDelegate.swift in Sources */,
+				CL00000000000000000005 /* MainTabView.swift in Sources */,
+				CL00000000000000000006 /* WordleView.swift in Sources */,
+				CL00000000000000000007 /* FlappyBirdView.swift in Sources */,
+				CL00000000000000000008 /* ScoreboardView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

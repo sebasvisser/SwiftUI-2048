@@ -1,0 +1,50 @@
+//
+//  MainTabView.swift
+//  SwiftUI2048
+//
+//  Created by Claude Code on 2024.
+//
+
+import SwiftUI
+
+struct MainTabView: View {
+    @EnvironmentObject var gameLogic: GameLogic
+
+    var body: some View {
+        TabView {
+            GameView()
+                .tabItem {
+                    Image(systemName: "square.grid.2x2.fill")
+                    Text("2048")
+                }
+
+            WordleView()
+                .tabItem {
+                    Image(systemName: "character.textbox")
+                    Text("Wordle")
+                }
+
+            FlappyBirdView()
+                .tabItem {
+                    Image(systemName: "bird.fill")
+                    Text("Flappy")
+                }
+
+            ScoreboardView()
+                .tabItem {
+                    Image(systemName: "trophy.fill")
+                    Text("Scores")
+                }
+        }
+        .accentColor(.white)
+    }
+}
+
+#if DEBUG
+struct MainTabView_Previews: PreviewProvider {
+    static var previews: some View {
+        MainTabView()
+            .environmentObject(GameLogic())
+    }
+}
+#endif

@@ -21,7 +21,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         
         window = UIWindow(frame: UIScreen.main.bounds)
         window!.rootViewController = UIHostingController(rootView:
-            GameView().environmentObject(gameLogic)
+            MainTabView().environmentObject(gameLogic)
         )
         window!.makeKeyAndVisible()
         
