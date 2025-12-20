@@ -43,6 +43,26 @@
 		CL00000000000000000006 /* WordleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CL00000000000000000012 /* WordleView.swift */; };
 		CL00000000000000000007 /* FlappyBirdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CL00000000000000000013 /* FlappyBirdView.swift */; };
 		CL00000000000000000008 /* ScoreboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CL00000000000000000014 /* ScoreboardView.swift */; };
+		WL00000000000000000001 /* WordleModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000011 /* WordleModels.swift */; };
+		WL00000000000000000002 /* WordList.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000012 /* WordList.swift */; };
+		WL00000000000000000003 /* WordValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000013 /* WordValidator.swift */; };
+		WL00000000000000000004 /* WordleGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000014 /* WordleGameLogic.swift */; };
+		WL00000000000000000005 /* WordleTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000015 /* WordleTileView.swift */; };
+		WL00000000000000000006 /* WordleRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000016 /* WordleRowView.swift */; };
+		WL00000000000000000007 /* WordleBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000017 /* WordleBoardView.swift */; };
+		WL00000000000000000008 /* WordleKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000018 /* WordleKeyboardView.swift */; };
+		WL00000000000000000009 /* WordleToastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000019 /* WordleToastView.swift */; };
+		WL0000000000000000000A /* WordleStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL0000000000000000001A /* WordleStatsView.swift */; };
+		WL00000000000000000021 /* WordleModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000011 /* WordleModels.swift */; };
+		WL00000000000000000022 /* WordList.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000012 /* WordList.swift */; };
+		WL00000000000000000023 /* WordValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000013 /* WordValidator.swift */; };
+		WL00000000000000000024 /* WordleGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000014 /* WordleGameLogic.swift */; };
+		WL00000000000000000025 /* WordleTileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000015 /* WordleTileView.swift */; };
+		WL00000000000000000026 /* WordleRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000016 /* WordleRowView.swift */; };
+		WL00000000000000000027 /* WordleBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000017 /* WordleBoardView.swift */; };
+		WL00000000000000000028 /* WordleKeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000018 /* WordleKeyboardView.swift */; };
+		WL00000000000000000029 /* WordleToastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000019 /* WordleToastView.swift */; };
+		WL0000000000000000002A /* WordleStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL0000000000000000001A /* WordleStatsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -91,6 +111,16 @@
 		CL00000000000000000012 /* WordleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordleView.swift; sourceTree = "<group>"; };
 		CL00000000000000000013 /* FlappyBirdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlappyBirdView.swift; sourceTree = "<group>"; };
 		CL00000000000000000014 /* ScoreboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreboardView.swift; sourceTree = "<group>"; };
+		WL00000000000000000011 /* WordleModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordleModels.swift; sourceTree = "<group>"; };
+		WL00000000000000000012 /* WordList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordList.swift; sourceTree = "<group>"; };
+		WL00000000000000000013 /* WordValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordValidator.swift; sourceTree = "<group>"; };
+		WL00000000000000000014 /* WordleGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordleGameLogic.swift; sourceTree = "<group>"; };
+		WL00000000000000000015 /* WordleTileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordleTileView.swift; sourceTree = "<group>"; };
+		WL00000000000000000016 /* WordleRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordleRowView.swift; sourceTree = "<group>"; };
+		WL00000000000000000017 /* WordleBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordleBoardView.swift; sourceTree = "<group>"; };
+		WL00000000000000000018 /* WordleKeyboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordleKeyboardView.swift; sourceTree = "<group>"; };
+		WL00000000000000000019 /* WordleToastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordleToastView.swift; sourceTree = "<group>"; };
+		WL0000000000000000001A /* WordleStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordleStatsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -177,8 +207,22 @@
 				CL00000000000000000012 /* WordleView.swift */,
 				CL00000000000000000013 /* FlappyBirdView.swift */,
 				CL00000000000000000014 /* ScoreboardView.swift */,
+				WL00000000000000000031 /* Wordle */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		WL00000000000000000031 /* Wordle */ = {
+			isa = PBXGroup;
+			children = (
+				WL00000000000000000015 /* WordleTileView.swift */,
+				WL00000000000000000016 /* WordleRowView.swift */,
+				WL00000000000000000017 /* WordleBoardView.swift */,
+				WL00000000000000000018 /* WordleKeyboardView.swift */,
+				WL00000000000000000019 /* WordleToastView.swift */,
+				WL0000000000000000001A /* WordleStatsView.swift */,
+			);
+			path = Wordle;
 			sourceTree = "<group>";
 		};
 		FA633E3522A7926200DE6288 /* Models */ = {
@@ -187,8 +231,20 @@
 				FA633E3622A7928400DE6288 /* BlockMatrix.swift */,
 				FA633E3822A79AFA00DE6288 /* GameLogic.swift */,
 				FA633E3E22A7BDBB00DE6288 /* IdentifiedBlock.swift */,
+				WL00000000000000000030 /* Wordle */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		WL00000000000000000030 /* Wordle */ = {
+			isa = PBXGroup;
+			children = (
+				WL00000000000000000011 /* WordleModels.swift */,
+				WL00000000000000000012 /* WordList.swift */,
+				WL00000000000000000013 /* WordValidator.swift */,
+				WL00000000000000000014 /* WordleGameLogic.swift */,
+			);
+			path = Wordle;
 			sourceTree = "<group>";
 		};
 		FA8D0FFA22AD0E8E0056756D /* SwiftUI2048-mac */ = {
@@ -332,6 +388,16 @@
 				CL00000000000000000002 /* WordleView.swift in Sources */,
 				CL00000000000000000003 /* FlappyBirdView.swift in Sources */,
 				CL00000000000000000004 /* ScoreboardView.swift in Sources */,
+				WL00000000000000000001 /* WordleModels.swift in Sources */,
+				WL00000000000000000002 /* WordList.swift in Sources */,
+				WL00000000000000000003 /* WordValidator.swift in Sources */,
+				WL00000000000000000004 /* WordleGameLogic.swift in Sources */,
+				WL00000000000000000005 /* WordleTileView.swift in Sources */,
+				WL00000000000000000006 /* WordleRowView.swift in Sources */,
+				WL00000000000000000007 /* WordleBoardView.swift in Sources */,
+				WL00000000000000000008 /* WordleKeyboardView.swift in Sources */,
+				WL00000000000000000009 /* WordleToastView.swift in Sources */,
+				WL0000000000000000000A /* WordleStatsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -353,6 +419,16 @@
 				CL00000000000000000006 /* WordleView.swift in Sources */,
 				CL00000000000000000007 /* FlappyBirdView.swift in Sources */,
 				CL00000000000000000008 /* ScoreboardView.swift in Sources */,
+				WL00000000000000000021 /* WordleModels.swift in Sources */,
+				WL00000000000000000022 /* WordList.swift in Sources */,
+				WL00000000000000000023 /* WordValidator.swift in Sources */,
+				WL00000000000000000024 /* WordleGameLogic.swift in Sources */,
+				WL00000000000000000025 /* WordleTileView.swift in Sources */,
+				WL00000000000000000026 /* WordleRowView.swift in Sources */,
+				WL00000000000000000027 /* WordleBoardView.swift in Sources */,
+				WL00000000000000000028 /* WordleKeyboardView.swift in Sources */,
+				WL00000000000000000029 /* WordleToastView.swift in Sources */,
+				WL0000000000000000002A /* WordleStatsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

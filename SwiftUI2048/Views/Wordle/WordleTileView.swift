@@ -1,0 +1,162 @@
+//
+//  WordleTileView.swift
+//  SwiftUI2048
+//
+//  A single tile in the Wordle game board.
+//
+
+import SwiftUI
+import Combine
+
+struct WordleTileView: View {
+    let letter: WordleLetter
+    let size: CGFloat
+    let isRevealing: Bool
+    let revealDelay: Double
+
+    @State private var isFlipped = false
+    @State private var showBack = false
+    @State private var lastRevealingValue = false
+
+    init(letter: WordleLetter, size: CGFloat = 52, isRevealing: Bool = false, revealDelay: Double = 0) {
+        self.letter = letter
+        self.size = size
+        self.isRevealing = isRevealing
+        self.revealDelay = revealDelay
+    }
+
+    var body: some View {
+        ZStack {
+            // Front side (pending state)
+            tileFront
+                .opacity(showBack ? 0 : 1)
+                .rotation3DEffect(
+                    .degrees(isFlipped ? 90 : 0),
+                    axis: (x: 1, y: 0, z: 0),
+                    perspective: 0.5
+                )
+
+            // Back side (revealed state)
+            tileBack
+                .opacity(showBack ? 1 : 0)
+                .rotation3DEffect(
+                    .degrees(isFlipped ? 0 : -90),
+                    axis: (x: 1, y: 0, z: 0),
+                    perspective: 0.5
+                )
+        }
+        .frame(width: size, height: size)
+        .onReceive(Just(isRevealing)) { revealing in
+            if revealing && !lastRevealingValue && letter.state != .empty && letter.state != .pending {
+                // Start flip animation with delay
+                withAnimation(.easeInOut(duration: 0.25).delay(revealDelay)) {
+                    isFlipped = true
+                }
+                // Switch to back side at midpoint
+                DispatchQueue.main.asyncAfter(deadline: .now() + revealDelay + 0.125) {
+                    showBack = true
+                }
+            }
+            lastRevealingValue = revealing
+        }
+    }
+
+    private var tileFront: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 4)
+                .fill(Color.wordleTileEmpty)
+
+            RoundedRectangle(cornerRadius: 4)
+                .stroke(borderColor, lineWidth: 2)
+
+            if let char = letter.character {
+                Text(String(char))
+                    .font(.system(size: size * 0.55, weight: .bold))
+                    .foregroundColor(.white)
+            }
+        }
+        .scaleEffect(letter.state == .pending ? popScale : 1.0)
+        .animation(.spring(response: 0.15, dampingFraction: 0.6), value: letter.character)
+    }
+
+    private var tileBack: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 4)
+                .fill(backgroundColor)
+
+            if let char = letter.character {
+                Text(String(char))
+                    .font(.system(size: size * 0.55, weight: .bold))
+                    .foregroundColor(.white)
+            }
+        }
+    }
+
+    private var backgroundColor: Color {
+        Color.forLetterState(letter.state)
+    }
+
+    private var borderColor: Color {
+        Color.borderForLetterState(letter.state)
+    }
+
+    private var popScale: CGFloat {
+        letter.character != nil ? 1.0 : 1.0
+    }
+}
+
+// MARK: - Simple Tile (No Animation)
+
+struct SimpleWordleTileView: View {
+    let letter: WordleLetter
+    let size: CGFloat
+
+    init(letter: WordleLetter, size: CGFloat = 52) {
+        self.letter = letter
+        self.size = size
+    }
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: 4)
+                .fill(backgroundColor)
+
+            if letter.state == .empty || letter.state == .pending {
+                RoundedRectangle(cornerRadius: 4)
+                    .stroke(borderColor, lineWidth: 2)
+            }
+
+            if let char = letter.character {
+                Text(String(char))
+                    .font(.system(size: size * 0.55, weight: .bold))
+                    .foregroundColor(.white)
+            }
+        }
+        .frame(width: size, height: size)
+    }
+
+    private var backgroundColor: Color {
+        Color.forLetterState(letter.state)
+    }
+
+    private var borderColor: Color {
+        Color.borderForLetterState(letter.state)
+    }
+}
+
+#if DEBUG
+struct WordleTileView_Previews: PreviewProvider {
+    static var previews: some View {
+        HStack(spacing: 5) {
+            SimpleWordleTileView(letter: WordleLetter())
+            SimpleWordleTileView(letter: WordleLetter(character: "A", state: .pending))
+            SimpleWordleTileView(letter: WordleLetter(character: "B", state: .correct))
+            SimpleWordleTileView(letter: WordleLetter(character: "C", state: .present))
+            SimpleWordleTileView(letter: WordleLetter(character: "D", state: .absent))
+        }
+        .padding()
+        .background(Color.black)
+        .previewLayout(.sizeThatFits)
+    }
+}
+#endif

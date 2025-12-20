@@ -1,0 +1,279 @@
+//
+//  WordleStatsView.swift
+//  SwiftUI2048
+//
+//  Statistics display for Wordle game.
+//
+
+import SwiftUI
+
+struct WordleStatistics: Codable {
+    var gamesPlayed: Int = 0
+    var gamesWon: Int = 0
+    var currentStreak: Int = 0
+    var maxStreak: Int = 0
+    var guessDistribution: [Int] = [0, 0, 0, 0, 0, 0]
+    var lastPlayedDate: Date?
+    var lastCompletedDate: Date?
+
+    var winPercentage: Int {
+        guard gamesPlayed > 0 else { return 0 }
+        return Int(Double(gamesWon) / Double(gamesPlayed) * 100)
+    }
+
+    var maxGuessCount: Int {
+        guessDistribution.max() ?? 1
+    }
+}
+
+class WordleStatisticsManager {
+    static let shared = WordleStatisticsManager()
+
+    private let statsKey = "wordleStatistics"
+
+    func getStatistics() -> WordleStatistics {
+        guard let data = UserDefaults.standard.data(forKey: statsKey),
+              let stats = try? JSONDecoder().decode(WordleStatistics.self, from: data) else {
+            return WordleStatistics()
+        }
+        return stats
+    }
+
+    func saveStatistics(_ stats: WordleStatistics) {
+        if let data = try? JSONEncoder().encode(stats) {
+            UserDefaults.standard.set(data, forKey: statsKey)
+        }
+    }
+
+    func recordGame(won: Bool, attempts: Int?) {
+        var stats = getStatistics()
+        stats.gamesPlayed += 1
+
+        if won, let attempts = attempts {
+            stats.gamesWon += 1
+            stats.currentStreak += 1
+            stats.maxStreak = max(stats.maxStreak, stats.currentStreak)
+
+            if attempts >= 1 && attempts <= 6 {
+                stats.guessDistribution[attempts - 1] += 1
+            }
+        } else {
+            stats.currentStreak = 0
+        }
+
+        stats.lastPlayedDate = Date()
+        if won {
+            stats.lastCompletedDate = Date()
+        }
+
+        saveStatistics(stats)
+    }
+
+    func resetStatistics() {
+        saveStatistics(WordleStatistics())
+    }
+}
+
+struct WordleStatsView: View {
+    @Binding var isPresented: Bool
+    let statistics: WordleStatistics
+    let gameResult: WordleGameStatus?
+    let answer: String?
+    let onPlayAgain: () -> Void
+
+    var body: some View {
+        ZStack {
+            // Background
+            Color.black.opacity(0.8)
+                .edgesIgnoringSafeArea(.all)
+                .onTapGesture {
+                    isPresented = false
+                }
+
+            VStack(spacing: 20) {
+                // Header
+                HStack {
+                    Spacer()
+                    Text("STATISTICS")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundColor(.white)
+                        .tracking(2)
+                    Spacer()
+                    Button(action: { isPresented = false }) {
+                        Image(systemName: "xmark")
+                            .font(.system(size: 20, weight: .bold))
+                            .foregroundColor(.white)
+                    }
+                }
+                .padding(.horizontal)
+
+                // Game result (if game just ended)
+                if let result = gameResult {
+                    gameResultView(result)
+                }
+
+                // Stats grid
+                HStack(spacing: 16) {
+                    StatBox(value: statistics.gamesPlayed, label: "Played")
+                    StatBox(value: statistics.winPercentage, label: "Win %")
+                    StatBox(value: statistics.currentStreak, label: "Current\nStreak")
+                    StatBox(value: statistics.maxStreak, label: "Max\nStreak")
+                }
+
+                // Guess distribution
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("GUESS DISTRIBUTION")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundColor(.white)
+                        .tracking(1)
+
+                    if statistics.gamesPlayed > 0 {
+                        ForEach(0..<6, id: \.self) { index in
+                            GuessDistributionRow(
+                                guessNumber: index + 1,
+                                count: statistics.guessDistribution[index],
+                                maxCount: statistics.maxGuessCount,
+                                isCurrentResult: isCurrentGuess(index + 1)
+                            )
+                        }
+                    } else {
+                        Text("No data")
+                            .font(.system(size: 14))
+                            .foregroundColor(.gray)
+                    }
+                }
+
+                // Play again button
+                if gameResult != nil {
+                    Button(action: {
+                        onPlayAgain()
+                        isPresented = false
+                    }) {
+                        Text("PLAY AGAIN")
+                            .font(.system(size: 16, weight: .bold))
+                            .foregroundColor(.black)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
+                            .background(Color.wordleCorrectDark)
+                            .cornerRadius(4)
+                    }
+                    .padding(.horizontal)
+                }
+
+                Spacer()
+            }
+            .padding(.vertical, 30)
+            .frame(maxWidth: 340)
+            .background(Color(red: 0.12, green: 0.12, blue: 0.14))
+            .cornerRadius(8)
+        }
+    }
+
+    @ViewBuilder
+    private func gameResultView(_ result: WordleGameStatus) -> some View {
+        VStack(spacing: 8) {
+            switch result {
+            case .won(let attempts):
+                Text("YOU WON!")
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundColor(.wordleCorrectDark)
+                Text("Solved in \(attempts) \(attempts == 1 ? "guess" : "guesses")")
+                    .font(.system(size: 14))
+                    .foregroundColor(.gray)
+            case .lost:
+                Text("GAME OVER")
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundColor(.wordlePresentDark)
+                if let answer = answer {
+                    Text("The word was: \(answer)")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundColor(.white)
+                }
+            case .playing:
+                EmptyView()
+            }
+        }
+        .padding()
+    }
+
+    private func isCurrentGuess(_ guess: Int) -> Bool {
+        if case .won(let attempts) = gameResult {
+            return attempts == guess
+        }
+        return false
+    }
+}
+
+struct StatBox: View {
+    let value: Int
+    let label: String
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Text("\(value)")
+                .font(.system(size: 32, weight: .bold))
+                .foregroundColor(.white)
+            Text(label)
+                .font(.system(size: 11))
+                .foregroundColor(.gray)
+                .multilineTextAlignment(.center)
+        }
+        .frame(minWidth: 60)
+    }
+}
+
+struct GuessDistributionRow: View {
+    let guessNumber: Int
+    let count: Int
+    let maxCount: Int
+    let isCurrentResult: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text("\(guessNumber)")
+                .font(.system(size: 14, weight: .bold))
+                .foregroundColor(.white)
+                .frame(width: 16)
+
+            GeometryReader { geometry in
+                let percentage = maxCount > 0 ? CGFloat(count) / CGFloat(maxCount) : 0
+                let minWidth: CGFloat = count > 0 ? 24 : 8
+
+                HStack {
+                    Rectangle()
+                        .fill(isCurrentResult ? Color.wordleCorrectDark : Color.wordleAbsentDark)
+                        .frame(width: max(minWidth, geometry.size.width * percentage))
+                        .overlay(
+                            Text("\(count)")
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundColor(.white)
+                                .padding(.trailing, 6),
+                            alignment: .trailing
+                        )
+                    Spacer()
+                }
+            }
+            .frame(height: 20)
+        }
+    }
+}
+
+#if DEBUG
+struct WordleStatsView_Previews: PreviewProvider {
+    static var previews: some View {
+        WordleStatsView(
+            isPresented: .constant(true),
+            statistics: WordleStatistics(
+                gamesPlayed: 42,
+                gamesWon: 38,
+                currentStreak: 5,
+                maxStreak: 12,
+                guessDistribution: [1, 3, 8, 15, 9, 2]
+            ),
+            gameResult: .won(attempts: 4),
+            answer: nil,
+            onPlayAgain: {}
+        )
+    }
+}
+#endif
