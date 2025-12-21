@@ -55,40 +55,18 @@ struct GameOverOverlayView: View {
                     }
                 }
 
-                // Restart button (matching Wordle/2048 style)
+                // Restart button with Liquid Glass style
                 Button(action: onRestart) {
                     Text("PLAY AGAIN")
                         .font(.system(size: 18, weight: .bold))
                         .foregroundColor(.white)
                         .padding(.horizontal, 32)
                         .padding(.vertical, 16)
-                        .background(
-                            LinearGradient(
-                                gradient: Gradient(colors: [
-                                    Color(red: 0.50, green: 0.98, blue: 0.00),
-                                    Color(red: 0.00, green: 0.80, blue: 0.00)
-                                ]),
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
-                        .cornerRadius(8)
-                        .shadow(color: Color(red: 0.00, green: 0.80, blue: 0.00, opacity: 0.5), radius: 8)
                 }
+                .buttonStyle(.glass)
             }
             .padding(40)
-            .background(
-                LinearGradient(
-                    gradient: Gradient(colors: [
-                        Color(red: 0.15, green: 0.17, blue: 0.22),
-                        Color(red: 0.10, green: 0.12, blue: 0.16)
-                    ]),
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-            )
-            .cornerRadius(16)
-            .shadow(color: Color.black.opacity(0.5), radius: 20)
+            .glassEffect(.regular.tint(.black.opacity(0.3)))
         }
         .transition(.opacity)
     }

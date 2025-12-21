@@ -156,16 +156,8 @@ struct WordleStatsView: View {
                             .foregroundColor(.white)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
-                            .background(
-                                LinearGradient(
-                                    gradient: Gradient(colors: [Color.wordleCorrectStart, Color.wordleCorrectEnd]),
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
-                            .cornerRadius(8)
-                            .shadow(color: Color.wordleCorrectEnd.opacity(0.5), radius: 6, x: 0, y: 0)
                     }
+                    .buttonStyle(.glass)
                     .padding(.horizontal)
                 }
 
@@ -173,8 +165,7 @@ struct WordleStatsView: View {
             }
             .padding(.vertical, 30)
             .frame(maxWidth: 340)
-            .background(Color(red: 0.12, green: 0.12, blue: 0.14))
-            .cornerRadius(8)
+            .glassEffect(.regular.tint(.black.opacity(0.3)))
         }
     }
 

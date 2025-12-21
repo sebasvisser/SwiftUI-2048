@@ -36,7 +36,8 @@ struct MainTabView: View {
                     Text("Scores")
                 }
         }
-        .accentColor(.white)
+        .tabBarMinimizeBehavior(.onScrollDown)
+        .tint(.white)
     }
 }
 

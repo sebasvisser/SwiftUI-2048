@@ -11,6 +11,7 @@ struct WordleView: View {
     @StateObject private var gameLogic = WordleGameLogic()
     @State private var showStats = false
     @State private var inputText: String = ""
+    @FocusState private var isInputFocused: Bool
 
     var body: some View {
         ZStack {
@@ -92,9 +93,9 @@ struct WordleView: View {
                 Image(systemName: "chart.bar.fill")
                     .font(.system(size: 22))
                     .foregroundColor(.white)
-                    .shadow(color: Color(red: 0.61, green: 0.15, blue: 0.69, opacity: 0.5), radius: 10, x: 0, y: 0)
+                    .frame(width: 44, height: 44)
             }
-            .frame(width: 44, height: 44)
+            .buttonStyle(.glass)
 
             Spacer()
 
@@ -111,14 +112,15 @@ struct WordleView: View {
                 withAnimation(.spring()) {
                     gameLogic.newGame()
                     inputText = ""
+                    isInputFocused = false
                 }
             }) {
                 Image(systemName: "arrow.counterclockwise")
                     .font(.system(size: 22))
                     .foregroundColor(.white)
-                    .shadow(color: Color(red: 0.61, green: 0.15, blue: 0.69, opacity: 0.5), radius: 10, x: 0, y: 0)
+                    .frame(width: 44, height: 44)
             }
-            .frame(width: 44, height: 44)
+            .buttonStyle(.glass)
         }
         .padding(.horizontal, 16)
     }
@@ -126,7 +128,7 @@ struct WordleView: View {
     private var inputView: some View {
         VStack(spacing: 16) {
             // Text input field
-            HStack {
+            HStack(spacing: 8) {
                 TextField("Enter 5-letter word", text: $inputText)
                     .font(.system(size: 20, weight: .bold))
                     .foregroundColor(.white)
@@ -140,9 +142,10 @@ struct WordleView: View {
                         RoundedRectangle(cornerRadius: 8)
                             .stroke(Color.white.opacity(0.3), lineWidth: 1)
                     )
-                    .autocapitalization(.allCharacters)
-                    .disableAutocorrection(true)
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
                     .disabled(gameLogic.gameStatus.isGameOver)
+                    .focused($isInputFocused)
                     .onChange(of: inputText) { _, newValue in
                         // Limit to 5 characters and uppercase only letters
                         let filtered = newValue.uppercased().filter { $0.isLetter }
@@ -153,6 +156,17 @@ struct WordleView: View {
                         }
                     }
 
+                // Dismiss keyboard button
+                if isInputFocused {
+                    Button(action: { isInputFocused = false }) {
+                        Image(systemName: "keyboard.chevron.compact.down")
+                            .font(.system(size: 20))
+                            .foregroundColor(.white)
+                            .frame(width: 44, height: 44)
+                            .glassEffect()
+                    }
+                }
+
                 // Submit button
                 Button(action: submitGuess) {
                     Text("GUESS")
@@ -160,19 +174,8 @@ struct WordleView: View {
                         .foregroundColor(.white)
                         .padding(.horizontal, 20)
                         .padding(.vertical, 12)
-                        .background(
-                            LinearGradient(
-                                gradient: Gradient(colors: [
-                                    Color(red: 0.50, green: 0.98, blue: 0.00),
-                                    Color(red: 0.00, green: 0.80, blue: 0.00)
-                                ]),
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
-                        .cornerRadius(8)
-                        .shadow(color: Color(red: 0.00, green: 0.80, blue: 0.00, opacity: 0.5), radius: 6, x: 0, y: 0)
                 }
+                .buttonStyle(.glass)
                 .disabled(gameLogic.gameStatus.isGameOver || inputText.count != 5)
                 .opacity(gameLogic.gameStatus.isGameOver || inputText.count != 5 ? 0.5 : 1.0)
             }
