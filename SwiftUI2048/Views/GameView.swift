@@ -128,8 +128,9 @@ struct GameView : View {
                             Image(systemName: "arrow.counterclockwise")
                                 .font(Font.system(size: 24).weight(.bold))
                                 .foregroundColor(.white)
-                                .shadow(color: Color(red:0.61, green:0.15, blue:0.69, opacity:0.5), radius: 10, x: 0, y: 0)
+                                .frame(width: 50, height: 50)
                         }
+                        .buttonStyle(.glass)
                         .padding(.top, 16)
 
                         Spacer()
@@ -152,11 +153,13 @@ struct GameView : View {
         }
     }
     
-    var body: AnyView {
-        return gestureEnabled ? (
+    var body: some View {
+        if gestureEnabled {
             content
-                .gesture(gesture, including: .all)>*
-        ) : content>*
+                .gesture(gesture, including: .all)
+        } else {
+            content
+        }
     }
     
 }

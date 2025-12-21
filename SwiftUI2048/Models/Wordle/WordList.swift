@@ -204,8 +204,8 @@ struct WordList {
     ])
 
     // MARK: - Combined Set for Validation
+    // Note: validGuesses already includes targetWords, so we just reference it directly
+    // Using a static let ensures the Set is only created once at first access
 
-    static var allValidWords: Set<String> {
-        validGuesses
-    }
+    static let allValidWords: Set<String> = validGuesses
 }
