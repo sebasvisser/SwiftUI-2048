@@ -208,7 +208,7 @@ final class WordleGameLogic: ObservableObject {
             let currentState = keyboardStates[char]
 
             // Only update if new state has higher priority
-            if currentState == nil || newState.priority > currentState!.priority {
+            if newState.priority > (currentState?.priority ?? 0) {
                 keyboardStates[char] = newState
             }
         }

@@ -18,7 +18,7 @@ struct WordleStatistics: Codable {
 
     var winPercentage: Int {
         guard gamesPlayed > 0 else { return 0 }
-        return Int(Double(gamesWon) / Double(gamesPlayed) * 100)
+        return Int((Double(gamesWon) / Double(gamesPlayed) * 100).rounded())
     }
 
     var maxGuessCount: Int {
