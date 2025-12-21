@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct FlappyBirdView: View {
-    @ObservedObject private var gameLogic = FlappyBirdGameLogic()
+    @StateObject private var gameLogic = FlappyBirdGameLogic()
     @State private var gameAreaSize: CGSize = .zero
 
     var body: some View {

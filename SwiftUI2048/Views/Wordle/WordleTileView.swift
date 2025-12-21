@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Combine
 
 struct WordleTileView: View {
     let letter: WordleLetter
@@ -16,7 +15,6 @@ struct WordleTileView: View {
 
     @State private var isFlipped = false
     @State private var showBack = false
-    @State private var lastRevealingValue = false
 
     init(letter: WordleLetter, size: CGFloat = 52, isRevealing: Bool = false, revealDelay: Double = 0) {
         self.letter = letter
@@ -46,8 +44,8 @@ struct WordleTileView: View {
                 )
         }
         .frame(width: size, height: size)
-        .onReceive(Just(isRevealing)) { revealing in
-            if revealing && !lastRevealingValue && letter.state != .empty && letter.state != .pending {
+        .onChange(of: isRevealing) { oldValue, newValue in
+            if newValue && !oldValue && letter.state != .empty && letter.state != .pending {
                 // Start flip animation with delay
                 withAnimation(.easeInOut(duration: 0.25).delay(revealDelay)) {
                     isFlipped = true
@@ -57,7 +55,6 @@ struct WordleTileView: View {
                     showBack = true
                 }
             }
-            lastRevealingValue = revealing
         }
     }
 

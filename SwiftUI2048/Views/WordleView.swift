@@ -6,12 +6,10 @@
 //
 
 import SwiftUI
-import Combine
 
 struct WordleView: View {
-    @ObservedObject private var gameLogic = WordleGameLogic()
+    @StateObject private var gameLogic = WordleGameLogic()
     @State private var showStats = false
-    @State private var lastGameStatus: WordleGameStatus = .playing
     @State private var inputText: String = ""
 
     var body: some View {
@@ -63,10 +61,10 @@ struct WordleView: View {
             }
         }
         .wordleToast($gameLogic.toastMessage)
-        .onReceive(Just(gameLogic.gameStatus)) { status in
-            if status.isGameOver && !lastGameStatus.isGameOver {
+        .onChange(of: gameLogic.gameStatus) { oldStatus, newStatus in
+            if newStatus.isGameOver && !oldStatus.isGameOver {
                 // Record game result
-                switch status {
+                switch newStatus {
                 case .won(let attempts):
                     WordleStatisticsManager.shared.recordGame(won: true, attempts: attempts)
                 case .lost:
@@ -80,9 +78,8 @@ struct WordleView: View {
                     showStats = true
                 }
             }
-            lastGameStatus = status
         }
-        .onReceive(Just(inputText)) { newValue in
+        .onChange(of: inputText) { _, newValue in
             // Sync input text to game logic
             updateGameBoard(with: newValue)
         }
@@ -146,12 +143,12 @@ struct WordleView: View {
                     .autocapitalization(.allCharacters)
                     .disableAutocorrection(true)
                     .disabled(gameLogic.gameStatus.isGameOver)
-                    .onReceive(Just(inputText)) { _ in
+                    .onChange(of: inputText) { _, newValue in
                         // Limit to 5 characters and uppercase only letters
-                        let filtered = inputText.uppercased().filter { $0.isLetter }
+                        let filtered = newValue.uppercased().filter { $0.isLetter }
                         if filtered.count > 5 {
                             inputText = String(filtered.prefix(5))
-                        } else if filtered != inputText {
+                        } else if filtered != newValue {
                             inputText = filtered
                         }
                     }

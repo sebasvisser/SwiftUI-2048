@@ -6,7 +6,6 @@
 //
 
 import SwiftUI
-import Combine
 
 struct WordleRowView: View {
     let row: WordleRow
@@ -15,7 +14,6 @@ struct WordleRowView: View {
     let isRevealing: Bool
 
     @State private var shakeOffset: CGFloat = 0
-    @State private var lastShakeValue: Bool = false
 
     init(row: WordleRow, tileSize: CGFloat = 52, shouldShake: Bool = false, isRevealing: Bool = false) {
         self.row = row
@@ -36,14 +34,10 @@ struct WordleRowView: View {
             }
         }
         .offset(x: shakeOffset)
-        .onAppear {
-            lastShakeValue = shouldShake
-        }
-        .onReceive(Just(shouldShake)) { newValue in
-            if newValue && !lastShakeValue {
+        .onChange(of: shouldShake) { oldValue, newValue in
+            if newValue && !oldValue {
                 performShake()
             }
-            lastShakeValue = newValue
         }
     }
 
