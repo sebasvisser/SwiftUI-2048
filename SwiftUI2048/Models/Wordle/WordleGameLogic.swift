@@ -87,6 +87,26 @@ final class WordleGameLogic: ObservableObject {
         objectWillChange.send(self)
     }
 
+    /// Set a specific letter at a position in the current row (for text field input)
+    func setLetter(at position: Int, character: Character?) {
+        guard gameStatus == .playing else { return }
+        guard position >= 0 && position < maxCols else { return }
+
+        if let char = character {
+            let uppercased = Character(char.uppercased())
+            board[currentRow].letters[position].character = uppercased
+            board[currentRow].letters[position].state = .pending
+        } else {
+            board[currentRow].letters[position].character = nil
+            board[currentRow].letters[position].state = .empty
+        }
+
+        // Update currentCol to match the last filled position + 1
+        currentCol = board[currentRow].letters.lastIndex(where: { $0.character != nil }).map { $0 + 1 } ?? 0
+
+        objectWillChange.send(self)
+    }
+
     func submitGuess() {
         guard gameStatus == .playing else { return }
         guard currentCol == maxCols else {

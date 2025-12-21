@@ -153,11 +153,18 @@ struct WordleStatsView: View {
                     }) {
                         Text("PLAY AGAIN")
                             .font(.system(size: 16, weight: .bold))
-                            .foregroundColor(.black)
+                            .foregroundColor(.white)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
-                            .background(Color.wordleCorrectDark)
-                            .cornerRadius(4)
+                            .background(
+                                LinearGradient(
+                                    gradient: Gradient(colors: [Color.wordleCorrectStart, Color.wordleCorrectEnd]),
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                            )
+                            .cornerRadius(8)
+                            .shadow(color: Color.wordleCorrectEnd.opacity(0.5), radius: 6, x: 0, y: 0)
                     }
                     .padding(.horizontal)
                 }
@@ -178,14 +185,16 @@ struct WordleStatsView: View {
             case .won(let attempts):
                 Text("YOU WON!")
                     .font(.system(size: 24, weight: .bold))
-                    .foregroundColor(.wordleCorrectDark)
+                    .foregroundColor(Color.wordleCorrectStart)
+                    .shadow(color: Color.wordleCorrectEnd.opacity(0.5), radius: 6, x: 0, y: 0)
                 Text("Solved in \(attempts) \(attempts == 1 ? "guess" : "guesses")")
                     .font(.system(size: 14))
                     .foregroundColor(.gray)
             case .lost:
                 Text("GAME OVER")
                     .font(.system(size: 24, weight: .bold))
-                    .foregroundColor(.wordlePresentDark)
+                    .foregroundColor(Color.wordlePresentStart)
+                    .shadow(color: Color.wordlePresentEnd.opacity(0.5), radius: 6, x: 0, y: 0)
                 if let answer = answer {
                     Text("The word was: \(answer)")
                         .font(.system(size: 14, weight: .semibold))
@@ -243,8 +252,18 @@ struct GuessDistributionRow: View {
 
                 HStack {
                     Rectangle()
-                        .fill(isCurrentResult ? Color.wordleCorrectDark : Color.wordleAbsentDark)
+                        .fill(
+                            LinearGradient(
+                                gradient: Gradient(colors: isCurrentResult
+                                    ? [Color.wordleCorrectStart, Color.wordleCorrectEnd]
+                                    : [Color.wordleAbsentStart, Color.wordleAbsentEnd]
+                                ),
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
                         .frame(width: max(minWidth, geometry.size.width * percentage))
+                        .cornerRadius(4)
                         .overlay(
                             Text("\(count)")
                                 .font(.system(size: 12, weight: .bold))

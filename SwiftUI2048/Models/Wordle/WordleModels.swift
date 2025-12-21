@@ -96,37 +96,45 @@ struct ToastMessage: Identifiable, Equatable {
     }
 }
 
-// MARK: - Color Extensions for Wordle
+// MARK: - Color Extensions for Wordle (matching 2048 style)
 
 extension Color {
-    // Light mode colors
-    static let wordleCorrect = Color(red: 0.42, green: 0.67, blue: 0.39)    // #6AAA64
-    static let wordlePresent = Color(red: 0.79, green: 0.71, blue: 0.35)    // #C9B458
-    static let wordleAbsent = Color(red: 0.47, green: 0.49, blue: 0.49)     // #787C7E
+    // Gradient pairs for each state: (startColor, endColor)
+    // Empty/Pending - Subtle gray like 2048 blank tiles
+    static let wordleEmptyStart = Color(red: 0.78, green: 0.73, blue: 0.68)
+    static let wordleEmptyEnd = Color(red: 0.70, green: 0.65, blue: 0.60)
 
-    // Dark mode colors (used in our dark themed app)
-    static let wordleCorrectDark = Color(red: 0.33, green: 0.55, blue: 0.31)  // #538D4E
-    static let wordlePresentDark = Color(red: 0.71, green: 0.62, blue: 0.23)  // #B59F3B
-    static let wordleAbsentDark = Color(red: 0.23, green: 0.23, blue: 0.24)   // #3A3A3C
+    // Correct - Lime to Green Gradient (like 2048's 512)
+    static let wordleCorrectStart = Color(red: 0.50, green: 0.98, blue: 0.00)
+    static let wordleCorrectEnd = Color(red: 0.00, green: 0.80, blue: 0.00)
 
-    // Tile colors
-    static let wordleTileEmpty = Color(red: 0.23, green: 0.23, blue: 0.24)
+    // Present - Bright Yellow to Gold Gradient (like 2048's 128)
+    static let wordlePresentStart = Color(red: 1.00, green: 0.84, blue: 0.00)
+    static let wordlePresentEnd = Color(red: 1.00, green: 0.65, blue: 0.00)
+
+    // Absent - Purple to Pink Gradient (like 2048's 4)
+    static let wordleAbsentStart = Color(red: 0.73, green: 0.33, blue: 0.83)
+    static let wordleAbsentEnd = Color(red: 0.91, green: 0.12, blue: 0.39)
+
+    // Pending (filled but not submitted) - Soft Cyan (like 2048's 2)
+    static let wordlePendingStart = Color(red: 0.53, green: 0.81, blue: 0.92)
+    static let wordlePendingEnd = Color(red: 0.40, green: 0.93, blue: 0.93)
+
+    // Tile border
     static let wordleTileBorder = Color(red: 0.34, green: 0.34, blue: 0.35)
-    static let wordleTileFilled = Color(red: 0.34, green: 0.34, blue: 0.35)
 
-    // Keyboard colors
-    static let wordleKeyDefault = Color(red: 0.51, green: 0.51, blue: 0.52)   // #818384
-
-    static func forLetterState(_ state: LetterState) -> Color {
+    static func gradientForLetterState(_ state: LetterState) -> (Color, Color) {
         switch state {
-        case .empty, .pending:
-            return .wordleTileEmpty
+        case .empty:
+            return (wordleEmptyStart, wordleEmptyEnd)
+        case .pending:
+            return (wordlePendingStart, wordlePendingEnd)
         case .correct:
-            return .wordleCorrectDark
+            return (wordleCorrectStart, wordleCorrectEnd)
         case .present:
-            return .wordlePresentDark
+            return (wordlePresentStart, wordlePresentEnd)
         case .absent:
-            return .wordleAbsentDark
+            return (wordleAbsentStart, wordleAbsentEnd)
         }
     }
 
@@ -134,9 +142,7 @@ extension Color {
         switch state {
         case .empty:
             return .wordleTileBorder
-        case .pending:
-            return .wordleTileFilled
-        case .correct, .present, .absent:
+        case .pending, .correct, .present, .absent:
             return .clear
         }
     }

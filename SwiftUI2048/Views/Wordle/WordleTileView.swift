@@ -62,38 +62,48 @@ struct WordleTileView: View {
     }
 
     private var tileFront: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 4)
-                .fill(Color.wordleTileEmpty)
+        let gradientColors = Color.gradientForLetterState(letter.state == .pending ? .pending : .empty)
+        return ZStack {
+            LinearGradient(
+                gradient: Gradient(colors: [gradientColors.0, gradientColors.1]),
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
 
-            RoundedRectangle(cornerRadius: 4)
-                .stroke(borderColor, lineWidth: 2)
+            if letter.state == .empty {
+                RoundedRectangle(cornerRadius: 6)
+                    .stroke(borderColor, lineWidth: 2)
+            }
 
             if let char = letter.character {
                 Text(String(char))
                     .font(.system(size: size * 0.55, weight: .bold))
                     .foregroundColor(.white)
+                    .shadow(color: Color.black.opacity(0.3), radius: 1, x: 0, y: 1)
             }
         }
+        .cornerRadius(6)
         .scaleEffect(letter.character != nil && letter.state == .pending ? 1.05 : 1.0)
         .animation(.spring(response: 0.15, dampingFraction: 0.6), value: letter.character)
     }
 
     private var tileBack: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 4)
-                .fill(backgroundColor)
+        let gradientColors = Color.gradientForLetterState(letter.state)
+        return ZStack {
+            LinearGradient(
+                gradient: Gradient(colors: [gradientColors.0, gradientColors.1]),
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
 
             if let char = letter.character {
                 Text(String(char))
                     .font(.system(size: size * 0.55, weight: .bold))
                     .foregroundColor(.white)
+                    .shadow(color: Color.black.opacity(0.3), radius: 1, x: 0, y: 1)
             }
         }
-    }
-
-    private var backgroundColor: Color {
-        Color.forLetterState(letter.state)
+        .cornerRadius(6)
     }
 
     private var borderColor: Color {
@@ -114,30 +124,28 @@ struct SimpleWordleTileView: View {
     }
 
     var body: some View {
-        ZStack {
-            RoundedRectangle(cornerRadius: 4)
-                .fill(backgroundColor)
+        let gradientColors = Color.gradientForLetterState(letter.state)
+        return ZStack {
+            LinearGradient(
+                gradient: Gradient(colors: [gradientColors.0, gradientColors.1]),
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
 
-            if letter.state == .empty || letter.state == .pending {
-                RoundedRectangle(cornerRadius: 4)
-                    .stroke(borderColor, lineWidth: 2)
+            if letter.state == .empty {
+                RoundedRectangle(cornerRadius: 6)
+                    .stroke(Color.borderForLetterState(letter.state), lineWidth: 2)
             }
 
             if let char = letter.character {
                 Text(String(char))
                     .font(.system(size: size * 0.55, weight: .bold))
                     .foregroundColor(.white)
+                    .shadow(color: Color.black.opacity(0.3), radius: 1, x: 0, y: 1)
             }
         }
         .frame(width: size, height: size)
-    }
-
-    private var backgroundColor: Color {
-        Color.forLetterState(letter.state)
-    }
-
-    private var borderColor: Color {
-        Color.borderForLetterState(letter.state)
+        .cornerRadius(6)
     }
 }
 
