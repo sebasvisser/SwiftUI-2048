@@ -18,6 +18,7 @@ final class FlappyBirdGameLogic: ObservableObject {
     @Published private(set) var pipes: [Pipe] = []
     @Published private(set) var score: Int = 0
     @Published private(set) var highScore: Int = 0
+    @Published private(set) var scrollOffset: CGFloat = 0
 
     // MARK: - Game Configuration
 
@@ -69,6 +70,7 @@ final class FlappyBirdGameLogic: ObservableObject {
         resetBird()
         pipes = []
         score = 0
+        scrollOffset = 0
     }
 
     // MARK: - Private Methods
@@ -103,6 +105,9 @@ final class FlappyBirdGameLogic: ObservableObject {
         checkCollisions()
         checkScoring()
         spawnPipesIfNeeded()
+
+        // Update parallax scroll offset
+        scrollOffset += pipeSpeed
     }
 
     // MARK: - Physics

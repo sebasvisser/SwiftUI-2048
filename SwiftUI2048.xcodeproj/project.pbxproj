@@ -71,6 +71,8 @@
 		FB00000000000000000023 /* BirdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB00000000000000000013 /* BirdView.swift */; };
 		FB00000000000000000024 /* PipeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB00000000000000000014 /* PipeView.swift */; };
 		FB00000000000000000025 /* GameOverOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB00000000000000000015 /* GameOverOverlayView.swift */; };
+		FB00000000000000000006 /* ParallaxBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB00000000000000000016 /* ParallaxBackgroundView.swift */; };
+		FB00000000000000000026 /* ParallaxBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB00000000000000000016 /* ParallaxBackgroundView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -133,6 +135,7 @@
 		FB00000000000000000013 /* BirdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirdView.swift; sourceTree = "<group>"; };
 		FB00000000000000000014 /* PipeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PipeView.swift; sourceTree = "<group>"; };
 		FB00000000000000000015 /* GameOverOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverOverlayView.swift; sourceTree = "<group>"; };
+		FB00000000000000000016 /* ParallaxBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParallaxBackgroundView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -275,6 +278,7 @@
 				FB00000000000000000013 /* BirdView.swift */,
 				FB00000000000000000014 /* PipeView.swift */,
 				FB00000000000000000015 /* GameOverOverlayView.swift */,
+				FB00000000000000000016 /* ParallaxBackgroundView.swift */,
 			);
 			path = FlappyBird;
 			sourceTree = "<group>";
@@ -434,6 +438,7 @@
 				FB00000000000000000003 /* BirdView.swift in Sources */,
 				FB00000000000000000004 /* PipeView.swift in Sources */,
 				FB00000000000000000005 /* GameOverOverlayView.swift in Sources */,
+				FB00000000000000000006 /* ParallaxBackgroundView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -469,6 +474,7 @@
 				FB00000000000000000023 /* BirdView.swift in Sources */,
 				FB00000000000000000024 /* PipeView.swift in Sources */,
 				FB00000000000000000025 /* GameOverOverlayView.swift in Sources */,
+				FB00000000000000000026 /* ParallaxBackgroundView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

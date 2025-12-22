@@ -117,6 +117,15 @@ struct FlappyBirdView: View {
                 )
                 .cornerRadius(12)
 
+                // Parallax scrolling background layers
+                ParallaxBackgroundView(
+                    scrollOffset: gameLogic.scrollOffset,
+                    gameWidth: geo.size.width,
+                    gameHeight: geo.size.height
+                )
+                .cornerRadius(12)
+                .clipped()
+
                 // Ground indicator
                 VStack {
                     Spacer()
