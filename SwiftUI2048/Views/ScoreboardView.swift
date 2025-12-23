@@ -65,6 +65,9 @@ struct ScoreboardView: View {
                     // Ricochet Robots Card
                     ricochetCard
 
+                    // Labyrinth Card
+                    labyrinthCard
+
                     Spacer(minLength: 40)
                 }
                 .padding(.horizontal, 20)
@@ -314,6 +317,27 @@ struct ScoreboardView: View {
             stats: [
                 ("Puzzles Solved", "\(puzzlesSolved)"),
                 ("Best Score", bestScore > 0 ? "\(bestScore) moves" : "-")
+            ]
+        )
+    }
+
+    // MARK: - Labyrinth Card
+
+    private var labyrinthCard: some View {
+        let playerWins = UserDefaults.standard.integer(forKey: "LabyrinthPlayerWins")
+        let aiWins = UserDefaults.standard.integer(forKey: "LabyrinthAIWins")
+        let gamesPlayed = LabyrinthGameLogic.gamesPlayed
+        let winRate = gamesPlayed > 0 ? Int((Double(playerWins) / Double(gamesPlayed)) * 100) : 0
+
+        return GameScoreCard(
+            title: "Labyrinth",
+            icon: "square.grid.3x3.topleft.filled",
+            accentColor: Color(red: 0.5, green: 0.3, blue: 0.7),
+            stats: [
+                ("Your Wins", "\(playerWins)"),
+                ("AI Wins", "\(aiWins)"),
+                ("Games Played", "\(gamesPlayed)"),
+                ("Win Rate", "\(winRate)%")
             ]
         )
     }

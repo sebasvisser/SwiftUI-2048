@@ -89,6 +89,12 @@ struct MainTabView: View {
                     Image(systemName: "arrow.up.left.and.down.right.and.arrow.up.right.and.down.left")
                     Text("Ricochet")
                 }
+
+            LabyrinthView()
+                .tabItem {
+                    Image(systemName: "square.grid.3x3.topleft.filled")
+                    Text("Labyrinth")
+                }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tint(.white)
