@@ -41,6 +41,12 @@ struct MainTabView: View {
                     Image(systemName: "grid")
                     Text("TicTacToe")
                 }
+
+            DataWarsView()
+                .tabItem {
+                    Image(systemName: "network")
+                    Text("DataWars")
+                }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tint(.white)

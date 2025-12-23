@@ -58,6 +58,16 @@
 		TT00000000000000000002 /* TicTacToeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TT00000000000000000012 /* TicTacToeView.swift */; };
 		TT00000000000000000003 /* TicTacToeGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = TT00000000000000000011 /* TicTacToeGameLogic.swift */; };
 		TT00000000000000000004 /* TicTacToeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TT00000000000000000012 /* TicTacToeView.swift */; };
+		DW00000000000000000001 /* DataWarsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000011 /* DataWarsModels.swift */; };
+		DW00000000000000000002 /* DataWarsGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000012 /* DataWarsGameLogic.swift */; };
+		DW00000000000000000003 /* DataWarsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000013 /* DataWarsView.swift */; };
+		DW00000000000000000004 /* DataWarsMarketView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000014 /* DataWarsMarketView.swift */; };
+		DW00000000000000000005 /* DataWarsSupportViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000015 /* DataWarsSupportViews.swift */; };
+		DW00000000000000000021 /* DataWarsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000011 /* DataWarsModels.swift */; };
+		DW00000000000000000022 /* DataWarsGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000012 /* DataWarsGameLogic.swift */; };
+		DW00000000000000000023 /* DataWarsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000013 /* DataWarsView.swift */; };
+		DW00000000000000000024 /* DataWarsMarketView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000014 /* DataWarsMarketView.swift */; };
+		DW00000000000000000025 /* DataWarsSupportViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000015 /* DataWarsSupportViews.swift */; };
 		WL00000000000000000021 /* WordleModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000011 /* WordleModels.swift */; };
 		WL00000000000000000022 /* WordList.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000012 /* WordList.swift */; };
 		WL00000000000000000023 /* WordValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000013 /* WordValidator.swift */; };
@@ -145,6 +155,11 @@
 		TT00000000000000000011 /* TicTacToeGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeGameLogic.swift; sourceTree = "<group>"; };
 		TT00000000000000000012 /* TicTacToeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicTacToeView.swift; sourceTree = "<group>"; };
 		FB00000000000000000016 /* ParallaxBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParallaxBackgroundView.swift; sourceTree = "<group>"; };
+		DW00000000000000000011 /* DataWarsModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsModels.swift; sourceTree = "<group>"; };
+		DW00000000000000000012 /* DataWarsGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsGameLogic.swift; sourceTree = "<group>"; };
+		DW00000000000000000013 /* DataWarsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsView.swift; sourceTree = "<group>"; };
+		DW00000000000000000014 /* DataWarsMarketView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsMarketView.swift; sourceTree = "<group>"; };
+		DW00000000000000000015 /* DataWarsSupportViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsSupportViews.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -235,6 +250,7 @@
 				WL00000000000000000031 /* Wordle */,
 				FB00000000000000000031 /* FlappyBird */,
 				TT00000000000000000031 /* TicTacToe */,
+				DW00000000000000000031 /* DataWars */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -245,6 +261,16 @@
 				TT00000000000000000012 /* TicTacToeView.swift */,
 			);
 			path = TicTacToe;
+			sourceTree = "<group>";
+		};
+		DW00000000000000000031 /* DataWars */ = {
+			isa = PBXGroup;
+			children = (
+				DW00000000000000000013 /* DataWarsView.swift */,
+				DW00000000000000000014 /* DataWarsMarketView.swift */,
+				DW00000000000000000015 /* DataWarsSupportViews.swift */,
+			);
+			path = DataWars;
 			sourceTree = "<group>";
 		};
 		WL00000000000000000031 /* Wordle */ = {
@@ -268,6 +294,7 @@
 				WL00000000000000000030 /* Wordle */,
 				FB00000000000000000030 /* FlappyBird */,
 				TT00000000000000000030 /* TicTacToe */,
+				DW00000000000000000030 /* DataWars */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -298,6 +325,15 @@
 				FB00000000000000000012 /* FlappyBirdGameLogic.swift */,
 			);
 			path = FlappyBird;
+			sourceTree = "<group>";
+		};
+		DW00000000000000000030 /* DataWars */ = {
+			isa = PBXGroup;
+			children = (
+				DW00000000000000000011 /* DataWarsModels.swift */,
+				DW00000000000000000012 /* DataWarsGameLogic.swift */,
+			);
+			path = DataWars;
 			sourceTree = "<group>";
 		};
 		FB00000000000000000031 /* FlappyBird */ = {
@@ -471,6 +507,11 @@
 				FB00000000000000000006 /* ParallaxBackgroundView.swift in Sources */,
 				TT00000000000000000001 /* TicTacToeGameLogic.swift in Sources */,
 				TT00000000000000000002 /* TicTacToeView.swift in Sources */,
+				DW00000000000000000001 /* DataWarsModels.swift in Sources */,
+				DW00000000000000000002 /* DataWarsGameLogic.swift in Sources */,
+				DW00000000000000000003 /* DataWarsView.swift in Sources */,
+				DW00000000000000000004 /* DataWarsMarketView.swift in Sources */,
+				DW00000000000000000005 /* DataWarsSupportViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -509,6 +550,11 @@
 				FB00000000000000000026 /* ParallaxBackgroundView.swift in Sources */,
 				TT00000000000000000003 /* TicTacToeGameLogic.swift in Sources */,
 				TT00000000000000000004 /* TicTacToeView.swift in Sources */,
+				DW00000000000000000021 /* DataWarsModels.swift in Sources */,
+				DW00000000000000000022 /* DataWarsGameLogic.swift in Sources */,
+				DW00000000000000000023 /* DataWarsView.swift in Sources */,
+				DW00000000000000000024 /* DataWarsMarketView.swift in Sources */,
+				DW00000000000000000025 /* DataWarsSupportViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

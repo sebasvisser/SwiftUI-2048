@@ -41,6 +41,9 @@ struct ScoreboardView: View {
                     // TicTacToe Card
                     ticTacToeCard
 
+                    // DataWars Card
+                    dataWarsCard
+
                     Spacer(minLength: 40)
                 }
                 .padding(.horizontal, 20)
@@ -131,6 +134,31 @@ struct ScoreboardView: View {
                 ("Win Rate", "\(winRate)%")
             ]
         )
+    }
+
+    // MARK: - DataWars Card
+
+    private var dataWarsCard: some View {
+        let highScore = UserDefaults.standard.integer(forKey: "DataWarsHighScore")
+        let gamesPlayed = DataWarsGameLogic.gamesPlayed
+
+        return GameScoreCard(
+            title: "Data Wars",
+            icon: "network",
+            accentColor: Color.dataWarsAccent,
+            stats: [
+                ("High Score", formatCurrency(highScore)),
+                ("Games Played", "\(gamesPlayed)")
+            ]
+        )
+    }
+
+    private func formatCurrency(_ value: Int) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .currency
+        formatter.currencyCode = "USD"
+        formatter.maximumFractionDigits = 0
+        return formatter.string(from: NSNumber(value: value)) ?? "$\(value)"
     }
 }
 
