@@ -7,7 +7,6 @@
 
 import Foundation
 import SwiftUI
-import Combine
 
 final class WordleGameLogic: ObservableObject {
 
@@ -31,7 +30,6 @@ final class WordleGameLogic: ObservableObject {
 
     private var targetWord: String = ""
     private var guessHistory: [(word: String, feedback: [LetterState])] = []
-    let objectWillChange = PassthroughSubject<WordleGameLogic, Never>()
 
     // MARK: - Constants
 
@@ -68,12 +66,11 @@ final class WordleGameLogic: ObservableObject {
         guard char.isLetter else { return }
 
         let uppercased = Character(char.uppercased())
-        board[currentRow].letters[currentCol].character = uppercased
-        board[currentRow].letters[currentCol].state = .pending
+        var updatedBoard = board
+        updatedBoard[currentRow].letters[currentCol].character = uppercased
+        updatedBoard[currentRow].letters[currentCol].state = .pending
+        board = updatedBoard
         currentCol += 1
-
-        // Trigger letter pop animation
-        objectWillChange.send(self)
     }
 
     func deleteLetter() {
@@ -81,10 +78,10 @@ final class WordleGameLogic: ObservableObject {
         guard currentCol > 0 else { return }
 
         currentCol -= 1
-        board[currentRow].letters[currentCol].character = nil
-        board[currentRow].letters[currentCol].state = .empty
-
-        objectWillChange.send(self)
+        var updatedBoard = board
+        updatedBoard[currentRow].letters[currentCol].character = nil
+        updatedBoard[currentRow].letters[currentCol].state = .empty
+        board = updatedBoard
     }
 
     /// Set a specific letter at a position in the current row (for text field input)
@@ -98,19 +95,19 @@ final class WordleGameLogic: ObservableObject {
             return
         }
 
+        var updatedBoard = board
         if let char = character {
             let uppercased = Character(char.uppercased())
-            board[currentRow].letters[position].character = uppercased
-            board[currentRow].letters[position].state = .pending
+            updatedBoard[currentRow].letters[position].character = uppercased
+            updatedBoard[currentRow].letters[position].state = .pending
         } else {
-            board[currentRow].letters[position].character = nil
-            board[currentRow].letters[position].state = .empty
+            updatedBoard[currentRow].letters[position].character = nil
+            updatedBoard[currentRow].letters[position].state = .empty
         }
+        board = updatedBoard
 
         // Update currentCol to match the last filled position + 1
         currentCol = board[currentRow].letters.lastIndex(where: { $0.character != nil }).map { $0 + 1 } ?? 0
-
-        objectWillChange.send(self)
     }
 
     func submitGuess() {
@@ -201,9 +198,12 @@ final class WordleGameLogic: ObservableObject {
     // MARK: - Private Methods
 
     private func applyFeedback(_ feedback: [LetterState], toRow row: Int) {
+        // Create a copy to ensure @Published detects the change
+        var updatedBoard = board
         for (index, state) in feedback.enumerated() {
-            board[row].letters[index].state = state
+            updatedBoard[row].letters[index].state = state
         }
+        board = updatedBoard
     }
 
     private func updateKeyboardStates(guess: String, feedback: [LetterState]) {
