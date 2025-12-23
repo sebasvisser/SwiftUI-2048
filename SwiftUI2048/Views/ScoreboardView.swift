@@ -44,6 +44,15 @@ struct ScoreboardView: View {
                     // DataWars Card
                     dataWarsCard
 
+                    // Connect Four Card
+                    connectFourCard
+
+                    // Reversi Card
+                    reversiCard
+
+                    // Mastermind Card
+                    mastermindCard
+
                     Spacer(minLength: 40)
                 }
                 .padding(.horizontal, 20)
@@ -149,6 +158,70 @@ struct ScoreboardView: View {
             stats: [
                 ("High Score", formatCurrency(highScore)),
                 ("Games Played", "\(gamesPlayed)")
+            ]
+        )
+    }
+
+    // MARK: - Reversi Card
+
+    private var reversiCard: some View {
+        let playerWins = UserDefaults.standard.integer(forKey: "ReversiPlayerWins")
+        let aiWins = UserDefaults.standard.integer(forKey: "ReversiAIWins")
+        let gamesPlayed = ReversiGameLogic.gamesPlayed
+        let winRate = gamesPlayed > 0 ? Int((Double(playerWins) / Double(gamesPlayed)) * 100) : 0
+
+        return GameScoreCard(
+            title: "Reversi",
+            icon: "circle.lefthalf.filled",
+            accentColor: Color(red: 0.0, green: 0.5, blue: 0.3),
+            stats: [
+                ("Your Wins", "\(playerWins)"),
+                ("AI Wins", "\(aiWins)"),
+                ("Games Played", "\(gamesPlayed)"),
+                ("Win Rate", "\(winRate)%")
+            ]
+        )
+    }
+
+    // MARK: - Connect Four Card
+
+    private var connectFourCard: some View {
+        let playerWins = UserDefaults.standard.integer(forKey: "ConnectFourPlayerWins")
+        let aiWins = UserDefaults.standard.integer(forKey: "ConnectFourAIWins")
+        let gamesPlayed = ConnectFourGameLogic.gamesPlayed
+        let winRate = gamesPlayed > 0 ? Int((Double(playerWins) / Double(gamesPlayed)) * 100) : 0
+
+        return GameScoreCard(
+            title: "Connect 4",
+            icon: "circle.grid.3x3.fill",
+            accentColor: Color(red: 0.12, green: 0.35, blue: 0.69),
+            stats: [
+                ("Your Wins", "\(playerWins)"),
+                ("AI Wins", "\(aiWins)"),
+                ("Games Played", "\(gamesPlayed)"),
+                ("Win Rate", "\(winRate)%")
+            ]
+        )
+    }
+
+    // MARK: - Mastermind Card
+
+    private var mastermindCard: some View {
+        let gamesWon = UserDefaults.standard.integer(forKey: "MastermindGamesWon")
+        let gamesPlayed = MastermindGameLogic.gamesPlayed
+        let currentStreak = UserDefaults.standard.integer(forKey: "MastermindCurrentStreak")
+        let bestStreak = UserDefaults.standard.integer(forKey: "MastermindBestStreak")
+        let winRate = gamesPlayed > 0 ? Int((Double(gamesWon) / Double(gamesPlayed)) * 100) : 0
+
+        return GameScoreCard(
+            title: "Mastermind",
+            icon: "lock.fill",
+            accentColor: Color(red: 0.48, green: 0.17, blue: 0.50),
+            stats: [
+                ("Games Won", "\(gamesWon)"),
+                ("Win Rate", "\(winRate)%"),
+                ("Current Streak", "\(currentStreak)"),
+                ("Best Streak", "\(bestStreak)")
             ]
         )
     }

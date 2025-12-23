@@ -1,0 +1,261 @@
+//
+//  MastermindGameLogic.swift
+//  SwiftUI2048
+//
+//  Game logic for Mastermind code-breaking game.
+//
+
+import Foundation
+import SwiftUI
+
+// MARK: - Types
+
+enum MastermindColor: Int, CaseIterable, Identifiable, Codable {
+    case red = 0
+    case orange = 1
+    case yellow = 2
+    case green = 3
+    case blue = 4
+    case purple = 5
+
+    var id: Int { rawValue }
+
+    var color: Color {
+        switch self {
+        case .red: return Color(red: 0.90, green: 0.22, blue: 0.27)
+        case .orange: return Color(red: 0.96, green: 0.63, blue: 0.38)
+        case .yellow: return Color(red: 0.91, green: 0.77, blue: 0.42)
+        case .green: return Color(red: 0.16, green: 0.62, blue: 0.56)
+        case .blue: return Color(red: 0.15, green: 0.27, blue: 0.33)
+        case .purple: return Color(red: 0.48, green: 0.17, blue: 0.50)
+        }
+    }
+
+    var name: String {
+        switch self {
+        case .red: return "Red"
+        case .orange: return "Orange"
+        case .yellow: return "Yellow"
+        case .green: return "Green"
+        case .blue: return "Blue"
+        case .purple: return "Purple"
+        }
+    }
+}
+
+struct MastermindGuess: Identifiable, Codable {
+    let id: UUID
+    let colors: [MastermindColor]
+    let blackPegs: Int  // Correct color and position
+    let whitePegs: Int  // Correct color, wrong position
+
+    init(colors: [MastermindColor], blackPegs: Int, whitePegs: Int) {
+        self.id = UUID()
+        self.colors = colors
+        self.blackPegs = blackPegs
+        self.whitePegs = whitePegs
+    }
+}
+
+enum MastermindResult: Equatable {
+    case playing
+    case won(attempts: Int)
+    case lost
+}
+
+enum MastermindDifficulty: String, CaseIterable {
+    case easy = "Easy"      // No duplicates
+    case classic = "Classic" // Duplicates allowed
+    case hard = "Hard"      // 8 colors instead of 6
+}
+
+// MARK: - Game Logic
+
+final class MastermindGameLogic: ObservableObject {
+
+    // MARK: - Constants
+
+    static let codeLength = 4
+    static let maxGuesses = 10
+
+    // MARK: - Published State
+
+    @Published private(set) var secretCode: [MastermindColor] = []
+    @Published private(set) var guesses: [MastermindGuess] = []
+    @Published private(set) var currentGuess: [MastermindColor?] = [nil, nil, nil, nil]
+    @Published private(set) var gameResult: MastermindResult = .playing
+    @Published private(set) var gamesWon: Int = 0
+    @Published private(set) var currentStreak: Int = 0
+    @Published private(set) var bestStreak: Int = 0
+    @Published var difficulty: MastermindDifficulty = .classic
+
+    // MARK: - Persistence Keys
+
+    private let gamesWonKey = "MastermindGamesWon"
+    private let gamesPlayedKey = "MastermindGamesPlayed"
+    private let currentStreakKey = "MastermindCurrentStreak"
+    private let bestStreakKey = "MastermindBestStreak"
+
+    // MARK: - Initialization
+
+    init() {
+        gamesWon = UserDefaults.standard.integer(forKey: gamesWonKey)
+        currentStreak = UserDefaults.standard.integer(forKey: currentStreakKey)
+        bestStreak = UserDefaults.standard.integer(forKey: bestStreakKey)
+        generateSecretCode()
+    }
+
+    private func generateSecretCode() {
+        var code: [MastermindColor] = []
+        let availableColors = MastermindColor.allCases
+
+        switch difficulty {
+        case .easy:
+            // No duplicates
+            var shuffled = availableColors.shuffled()
+            for _ in 0..<Self.codeLength {
+                if let color = shuffled.popLast() {
+                    code.append(color)
+                }
+            }
+        case .classic:
+            // Duplicates allowed
+            for _ in 0..<Self.codeLength {
+                if let color = availableColors.randomElement() {
+                    code.append(color)
+                }
+            }
+        case .hard:
+            // Same as classic but harder evaluation
+            for _ in 0..<Self.codeLength {
+                if let color = availableColors.randomElement() {
+                    code.append(color)
+                }
+            }
+        }
+
+        secretCode = code
+    }
+
+    // MARK: - Public Methods
+
+    func selectColor(_ color: MastermindColor) {
+        guard gameResult == .playing else { return }
+
+        // Find first empty slot
+        for i in 0..<currentGuess.count {
+            if currentGuess[i] == nil {
+                currentGuess[i] = color
+                return
+            }
+        }
+    }
+
+    func setColor(at index: Int, color: MastermindColor) {
+        guard gameResult == .playing else { return }
+        guard index >= 0 && index < currentGuess.count else { return }
+        currentGuess[index] = color
+    }
+
+    func removeColor(at index: Int) {
+        guard gameResult == .playing else { return }
+        guard index >= 0 && index < currentGuess.count else { return }
+        currentGuess[index] = nil
+    }
+
+    func clearCurrentGuess() {
+        guard gameResult == .playing else { return }
+        currentGuess = [nil, nil, nil, nil]
+    }
+
+    func submitGuess() {
+        guard gameResult == .playing else { return }
+        guard !currentGuess.contains(nil) else { return }
+
+        let guessColors = currentGuess.compactMap { $0 }
+        let feedback = evaluateGuess(guessColors)
+
+        let guess = MastermindGuess(
+            colors: guessColors,
+            blackPegs: feedback.black,
+            whitePegs: feedback.white
+        )
+
+        guesses.insert(guess, at: 0)
+        currentGuess = [nil, nil, nil, nil]
+
+        // Check win
+        if feedback.black == Self.codeLength {
+            gameResult = .won(attempts: guesses.count)
+            gamesWon += 1
+            currentStreak += 1
+            if currentStreak > bestStreak {
+                bestStreak = currentStreak
+            }
+            saveStats()
+        }
+        // Check loss
+        else if guesses.count >= Self.maxGuesses {
+            gameResult = .lost
+            currentStreak = 0
+            saveStats()
+        }
+    }
+
+    private func evaluateGuess(_ guess: [MastermindColor]) -> (black: Int, white: Int) {
+        var black = 0
+        var white = 0
+
+        var secretCopy = secretCode
+        var guessCopy = guess
+
+        // First pass: exact matches (black pegs)
+        for i in (0..<Self.codeLength).reversed() {
+            if guessCopy[i] == secretCopy[i] {
+                black += 1
+                secretCopy.remove(at: i)
+                guessCopy.remove(at: i)
+            }
+        }
+
+        // Second pass: color matches (white pegs)
+        for color in guessCopy {
+            if let index = secretCopy.firstIndex(of: color) {
+                white += 1
+                secretCopy.remove(at: index)
+            }
+        }
+
+        return (black, white)
+    }
+
+    func newGame() {
+        guesses = []
+        currentGuess = [nil, nil, nil, nil]
+        gameResult = .playing
+        generateSecretCode()
+    }
+
+    static var gamesPlayed: Int {
+        UserDefaults.standard.integer(forKey: "MastermindGamesPlayed")
+    }
+
+    var remainingGuesses: Int {
+        Self.maxGuesses - guesses.count
+    }
+
+    var isGuessComplete: Bool {
+        !currentGuess.contains(nil)
+    }
+
+    // MARK: - Persistence
+
+    private func saveStats() {
+        UserDefaults.standard.set(gamesWon, forKey: gamesWonKey)
+        UserDefaults.standard.set(currentStreak, forKey: currentStreakKey)
+        UserDefaults.standard.set(bestStreak, forKey: bestStreakKey)
+
+        let played = UserDefaults.standard.integer(forKey: gamesPlayedKey)
+        UserDefaults.standard.set(played + 1, forKey: gamesPlayedKey)
+    }
+}

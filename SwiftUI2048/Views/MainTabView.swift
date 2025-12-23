@@ -47,6 +47,24 @@ struct MainTabView: View {
                     Image(systemName: "network")
                     Text("DataWars")
                 }
+
+            ConnectFourView()
+                .tabItem {
+                    Image(systemName: "circle.grid.3x3.fill")
+                    Text("Connect4")
+                }
+
+            ReversiView()
+                .tabItem {
+                    Image(systemName: "circle.lefthalf.filled")
+                    Text("Reversi")
+                }
+
+            MastermindView()
+                .tabItem {
+                    Image(systemName: "lock.fill")
+                    Text("Mastermind")
+                }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tint(.white)

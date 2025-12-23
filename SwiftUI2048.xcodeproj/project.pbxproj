@@ -89,6 +89,18 @@
 		FB00000000000000000025 /* GameOverOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB00000000000000000015 /* GameOverOverlayView.swift */; };
 		FB00000000000000000006 /* ParallaxBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB00000000000000000016 /* ParallaxBackgroundView.swift */; };
 		FB00000000000000000026 /* ParallaxBackgroundView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB00000000000000000016 /* ParallaxBackgroundView.swift */; };
+		CF00000000000000000001 /* ConnectFourGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF00000000000000000011 /* ConnectFourGameLogic.swift */; };
+		CF00000000000000000002 /* ConnectFourView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF00000000000000000012 /* ConnectFourView.swift */; };
+		CF00000000000000000021 /* ConnectFourGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF00000000000000000011 /* ConnectFourGameLogic.swift */; };
+		CF00000000000000000022 /* ConnectFourView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF00000000000000000012 /* ConnectFourView.swift */; };
+		RV00000000000000000001 /* ReversiGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = RV00000000000000000011 /* ReversiGameLogic.swift */; };
+		RV00000000000000000002 /* ReversiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RV00000000000000000012 /* ReversiView.swift */; };
+		RV00000000000000000021 /* ReversiGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = RV00000000000000000011 /* ReversiGameLogic.swift */; };
+		RV00000000000000000022 /* ReversiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RV00000000000000000012 /* ReversiView.swift */; };
+		MM00000000000000000001 /* MastermindGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = MM00000000000000000011 /* MastermindGameLogic.swift */; };
+		MM00000000000000000002 /* MastermindView.swift in Sources */ = {isa = PBXBuildFile; fileRef = MM00000000000000000012 /* MastermindView.swift */; };
+		MM00000000000000000021 /* MastermindGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = MM00000000000000000011 /* MastermindGameLogic.swift */; };
+		MM00000000000000000022 /* MastermindView.swift in Sources */ = {isa = PBXBuildFile; fileRef = MM00000000000000000012 /* MastermindView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -160,6 +172,12 @@
 		DW00000000000000000013 /* DataWarsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsView.swift; sourceTree = "<group>"; };
 		DW00000000000000000014 /* DataWarsMarketView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsMarketView.swift; sourceTree = "<group>"; };
 		DW00000000000000000015 /* DataWarsSupportViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsSupportViews.swift; sourceTree = "<group>"; };
+		CF00000000000000000011 /* ConnectFourGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectFourGameLogic.swift; sourceTree = "<group>"; };
+		CF00000000000000000012 /* ConnectFourView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectFourView.swift; sourceTree = "<group>"; };
+		RV00000000000000000011 /* ReversiGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReversiGameLogic.swift; sourceTree = "<group>"; };
+		RV00000000000000000012 /* ReversiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReversiView.swift; sourceTree = "<group>"; };
+		MM00000000000000000011 /* MastermindGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastermindGameLogic.swift; sourceTree = "<group>"; };
+		MM00000000000000000012 /* MastermindView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastermindView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -251,6 +269,9 @@
 				FB00000000000000000031 /* FlappyBird */,
 				TT00000000000000000031 /* TicTacToe */,
 				DW00000000000000000031 /* DataWars */,
+				CF00000000000000000031 /* ConnectFour */,
+				RV00000000000000000031 /* Reversi */,
+				MM00000000000000000031 /* Mastermind */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -295,6 +316,9 @@
 				FB00000000000000000030 /* FlappyBird */,
 				TT00000000000000000030 /* TicTacToe */,
 				DW00000000000000000030 /* DataWars */,
+				CF00000000000000000030 /* ConnectFour */,
+				RV00000000000000000030 /* Reversi */,
+				MM00000000000000000030 /* Mastermind */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -345,6 +369,54 @@
 				FB00000000000000000016 /* ParallaxBackgroundView.swift */,
 			);
 			path = FlappyBird;
+			sourceTree = "<group>";
+		};
+		CF00000000000000000030 /* ConnectFour */ = {
+			isa = PBXGroup;
+			children = (
+				CF00000000000000000011 /* ConnectFourGameLogic.swift */,
+			);
+			path = ConnectFour;
+			sourceTree = "<group>";
+		};
+		CF00000000000000000031 /* ConnectFour */ = {
+			isa = PBXGroup;
+			children = (
+				CF00000000000000000012 /* ConnectFourView.swift */,
+			);
+			path = ConnectFour;
+			sourceTree = "<group>";
+		};
+		RV00000000000000000030 /* Reversi */ = {
+			isa = PBXGroup;
+			children = (
+				RV00000000000000000011 /* ReversiGameLogic.swift */,
+			);
+			path = Reversi;
+			sourceTree = "<group>";
+		};
+		RV00000000000000000031 /* Reversi */ = {
+			isa = PBXGroup;
+			children = (
+				RV00000000000000000012 /* ReversiView.swift */,
+			);
+			path = Reversi;
+			sourceTree = "<group>";
+		};
+		MM00000000000000000030 /* Mastermind */ = {
+			isa = PBXGroup;
+			children = (
+				MM00000000000000000011 /* MastermindGameLogic.swift */,
+			);
+			path = Mastermind;
+			sourceTree = "<group>";
+		};
+		MM00000000000000000031 /* Mastermind */ = {
+			isa = PBXGroup;
+			children = (
+				MM00000000000000000012 /* MastermindView.swift */,
+			);
+			path = Mastermind;
 			sourceTree = "<group>";
 		};
 		FA8D0FFA22AD0E8E0056756D /* SwiftUI2048-mac */ = {
@@ -512,6 +584,12 @@
 				DW00000000000000000003 /* DataWarsView.swift in Sources */,
 				DW00000000000000000004 /* DataWarsMarketView.swift in Sources */,
 				DW00000000000000000005 /* DataWarsSupportViews.swift in Sources */,
+				CF00000000000000000001 /* ConnectFourGameLogic.swift in Sources */,
+				CF00000000000000000002 /* ConnectFourView.swift in Sources */,
+				RV00000000000000000001 /* ReversiGameLogic.swift in Sources */,
+				RV00000000000000000002 /* ReversiView.swift in Sources */,
+				MM00000000000000000001 /* MastermindGameLogic.swift in Sources */,
+				MM00000000000000000002 /* MastermindView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -555,6 +633,12 @@
 				DW00000000000000000023 /* DataWarsView.swift in Sources */,
 				DW00000000000000000024 /* DataWarsMarketView.swift in Sources */,
 				DW00000000000000000025 /* DataWarsSupportViews.swift in Sources */,
+				CF00000000000000000021 /* ConnectFourGameLogic.swift in Sources */,
+				CF00000000000000000022 /* ConnectFourView.swift in Sources */,
+				RV00000000000000000021 /* ReversiGameLogic.swift in Sources */,
+				RV00000000000000000022 /* ReversiView.swift in Sources */,
+				MM00000000000000000021 /* MastermindGameLogic.swift in Sources */,
+				MM00000000000000000022 /* MastermindView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
