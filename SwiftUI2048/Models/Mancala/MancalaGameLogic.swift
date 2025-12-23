@@ -10,7 +10,7 @@ import SwiftUI
 
 // MARK: - Types
 
-enum MancalaPlayer: Int, CaseIterable {
+enum MancalaPlayer: Int, CaseIterable, Sendable {
     case player = 0
     case ai = 1
 
@@ -19,13 +19,13 @@ enum MancalaPlayer: Int, CaseIterable {
     }
 }
 
-enum MancalaResult: Equatable {
+enum MancalaResult: Equatable, Sendable {
     case playing
     case won(MancalaPlayer)
     case draw
 }
 
-enum MancalaDifficulty: String, CaseIterable {
+enum MancalaDifficulty: String, CaseIterable, Sendable {
     case easy = "Easy"
     case medium = "Medium"
     case hard = "Hard"
@@ -33,7 +33,7 @@ enum MancalaDifficulty: String, CaseIterable {
 
 // MARK: - Game Logic
 
-final class MancalaGameLogic: ObservableObject {
+@Observable @MainActor final class MancalaGameLogic {
 
     // MARK: - Constants
 
@@ -47,19 +47,19 @@ final class MancalaGameLogic: ObservableObject {
     static let playerStoreIndex = 6
     static let aiStoreIndex = 13
 
-    // MARK: - Published State
+    // MARK: - State
 
-    @Published private(set) var pits: [Int] = []
-    @Published private(set) var currentPlayer: MancalaPlayer = .player
-    @Published private(set) var gameResult: MancalaResult = .playing
-    @Published private(set) var lastMovePit: Int? = nil
-    @Published private(set) var animatingSeeds: Bool = false
-    @Published var difficulty: MancalaDifficulty = .medium
+    private(set) var pits: [Int] = []
+    private(set) var currentPlayer: MancalaPlayer = .player
+    private(set) var gameResult: MancalaResult = .playing
+    private(set) var lastMovePit: Int? = nil
+    private(set) var animatingSeeds: Bool = false
+    var difficulty: MancalaDifficulty = .medium
 
     // MARK: - Statistics
 
-    @Published private(set) var playerWins: Int = 0
-    @Published private(set) var aiWins: Int = 0
+    private(set) var playerWins: Int = 0
+    private(set) var aiWins: Int = 0
 
     private let playerWinsKey = "MancalaPlayerWins"
     private let aiWinsKey = "MancalaAIWins"
@@ -104,8 +104,9 @@ final class MancalaGameLogic: ObservableObject {
 
             // AI turn
             if currentPlayer == .ai && gameResult == .playing {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
-                    self?.makeAIMove()
+                Task {
+                    try? await Task.sleep(for: .milliseconds(500))
+                    makeAIMove()
                 }
             }
         } else {
@@ -220,10 +221,10 @@ final class MancalaGameLogic: ObservableObject {
         case .hard:
             // Use minimax on background thread to avoid UI blocking
             let currentPits = pits
-            DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-                let bestMove = self?.findBestMinimaxMove(from: validMoves, pits: currentPits) ?? validMoves[0]
-                DispatchQueue.main.async {
-                    self?.makeMove(pitIndex: bestMove)
+            Task.detached {
+                let bestMove = await self.findBestMinimaxMove(from: validMoves, pits: currentPits)
+                await MainActor.run {
+                    self.makeMove(pitIndex: bestMove)
                 }
             }
         }

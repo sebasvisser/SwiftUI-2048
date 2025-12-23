@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct MancalaView: View {
-    @StateObject private var gameLogic = MancalaGameLogic()
+    @State private var gameLogic = MancalaGameLogic()
 
     var body: some View {
         ZStack {
@@ -21,7 +21,7 @@ struct MancalaView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-            .edgesIgnoringSafeArea(.all)
+            .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Header
@@ -354,10 +354,6 @@ struct MancalaView: View {
     }
 }
 
-#if DEBUG
-struct MancalaView_Previews: PreviewProvider {
-    static var previews: some View {
-        MancalaView()
-    }
+#Preview {
+    MancalaView()
 }
-#endif
