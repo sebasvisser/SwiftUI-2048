@@ -53,6 +53,9 @@ struct ScoreboardView: View {
                     // Mastermind Card
                     mastermindCard
 
+                    // Mancala Card
+                    mancalaCard
+
                     Spacer(minLength: 40)
                 }
                 .padding(.horizontal, 20)
@@ -222,6 +225,27 @@ struct ScoreboardView: View {
                 ("Win Rate", "\(winRate)%"),
                 ("Current Streak", "\(currentStreak)"),
                 ("Best Streak", "\(bestStreak)")
+            ]
+        )
+    }
+
+    // MARK: - Mancala Card
+
+    private var mancalaCard: some View {
+        let playerWins = UserDefaults.standard.integer(forKey: "MancalaPlayerWins")
+        let aiWins = UserDefaults.standard.integer(forKey: "MancalaAIWins")
+        let gamesPlayed = MancalaGameLogic.gamesPlayed
+        let winRate = gamesPlayed > 0 ? Int((Double(playerWins) / Double(gamesPlayed)) * 100) : 0
+
+        return GameScoreCard(
+            title: "Mancala",
+            icon: "circle.grid.2x1.fill",
+            accentColor: Color(red: 0.6, green: 0.4, blue: 0.2),
+            stats: [
+                ("Your Wins", "\(playerWins)"),
+                ("AI Wins", "\(aiWins)"),
+                ("Games Played", "\(gamesPlayed)"),
+                ("Win Rate", "\(winRate)%")
             ]
         )
     }

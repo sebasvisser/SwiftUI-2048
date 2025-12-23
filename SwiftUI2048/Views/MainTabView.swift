@@ -65,6 +65,12 @@ struct MainTabView: View {
                     Image(systemName: "lock.fill")
                     Text("Mastermind")
                 }
+
+            MancalaView()
+                .tabItem {
+                    Image(systemName: "circle.grid.2x1.fill")
+                    Text("Mancala")
+                }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tint(.white)

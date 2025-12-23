@@ -101,6 +101,10 @@
 		MM00000000000000000002 /* MastermindView.swift in Sources */ = {isa = PBXBuildFile; fileRef = MM00000000000000000012 /* MastermindView.swift */; };
 		MM00000000000000000021 /* MastermindGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = MM00000000000000000011 /* MastermindGameLogic.swift */; };
 		MM00000000000000000022 /* MastermindView.swift in Sources */ = {isa = PBXBuildFile; fileRef = MM00000000000000000012 /* MastermindView.swift */; };
+		MC00000000000000000001 /* MancalaGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = MC00000000000000000011 /* MancalaGameLogic.swift */; };
+		MC00000000000000000002 /* MancalaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = MC00000000000000000012 /* MancalaView.swift */; };
+		MC00000000000000000021 /* MancalaGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = MC00000000000000000011 /* MancalaGameLogic.swift */; };
+		MC00000000000000000022 /* MancalaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = MC00000000000000000012 /* MancalaView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -178,6 +182,8 @@
 		RV00000000000000000012 /* ReversiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReversiView.swift; sourceTree = "<group>"; };
 		MM00000000000000000011 /* MastermindGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastermindGameLogic.swift; sourceTree = "<group>"; };
 		MM00000000000000000012 /* MastermindView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MastermindView.swift; sourceTree = "<group>"; };
+		MC00000000000000000011 /* MancalaGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MancalaGameLogic.swift; sourceTree = "<group>"; };
+		MC00000000000000000012 /* MancalaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MancalaView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -272,6 +278,7 @@
 				CF00000000000000000031 /* ConnectFour */,
 				RV00000000000000000031 /* Reversi */,
 				MM00000000000000000031 /* Mastermind */,
+				MC00000000000000000031 /* Mancala */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -319,6 +326,7 @@
 				CF00000000000000000030 /* ConnectFour */,
 				RV00000000000000000030 /* Reversi */,
 				MM00000000000000000030 /* Mastermind */,
+				MC00000000000000000030 /* Mancala */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -417,6 +425,22 @@
 				MM00000000000000000012 /* MastermindView.swift */,
 			);
 			path = Mastermind;
+			sourceTree = "<group>";
+		};
+		MC00000000000000000030 /* Mancala */ = {
+			isa = PBXGroup;
+			children = (
+				MC00000000000000000011 /* MancalaGameLogic.swift */,
+			);
+			path = Mancala;
+			sourceTree = "<group>";
+		};
+		MC00000000000000000031 /* Mancala */ = {
+			isa = PBXGroup;
+			children = (
+				MC00000000000000000012 /* MancalaView.swift */,
+			);
+			path = Mancala;
 			sourceTree = "<group>";
 		};
 		FA8D0FFA22AD0E8E0056756D /* SwiftUI2048-mac */ = {
@@ -590,6 +614,8 @@
 				RV00000000000000000002 /* ReversiView.swift in Sources */,
 				MM00000000000000000001 /* MastermindGameLogic.swift in Sources */,
 				MM00000000000000000002 /* MastermindView.swift in Sources */,
+				MC00000000000000000001 /* MancalaGameLogic.swift in Sources */,
+				MC00000000000000000002 /* MancalaView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -639,6 +665,8 @@
 				RV00000000000000000022 /* ReversiView.swift in Sources */,
 				MM00000000000000000021 /* MastermindGameLogic.swift in Sources */,
 				MM00000000000000000022 /* MastermindView.swift in Sources */,
+				MC00000000000000000021 /* MancalaGameLogic.swift in Sources */,
+				MC00000000000000000022 /* MancalaView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
