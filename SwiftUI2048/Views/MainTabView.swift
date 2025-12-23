@@ -83,6 +83,12 @@ struct MainTabView: View {
                     Image(systemName: "rectangle.split.3x3")
                     Text("Quoridor")
                 }
+
+            RicochetRobotsView()
+                .tabItem {
+                    Image(systemName: "arrow.up.left.and.down.right.and.arrow.up.right.and.down.left")
+                    Text("Ricochet")
+                }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tint(.white)

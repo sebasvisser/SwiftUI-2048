@@ -113,6 +113,10 @@
 		QR00000000000000000002 /* QuoridorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = QR00000000000000000012 /* QuoridorView.swift */; };
 		QR00000000000000000021 /* QuoridorGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = QR00000000000000000011 /* QuoridorGameLogic.swift */; };
 		QR00000000000000000022 /* QuoridorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = QR00000000000000000012 /* QuoridorView.swift */; };
+		RR00000000000000000001 /* RicochetRobotsGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = RR00000000000000000011 /* RicochetRobotsGameLogic.swift */; };
+		RR00000000000000000002 /* RicochetRobotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RR00000000000000000012 /* RicochetRobotsView.swift */; };
+		RR00000000000000000021 /* RicochetRobotsGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = RR00000000000000000011 /* RicochetRobotsGameLogic.swift */; };
+		RR00000000000000000022 /* RicochetRobotsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = RR00000000000000000012 /* RicochetRobotsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -196,6 +200,8 @@
 		NM00000000000000000012 /* NineMensMorrisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NineMensMorrisView.swift; sourceTree = "<group>"; };
 		QR00000000000000000011 /* QuoridorGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoridorGameLogic.swift; sourceTree = "<group>"; };
 		QR00000000000000000012 /* QuoridorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuoridorView.swift; sourceTree = "<group>"; };
+		RR00000000000000000011 /* RicochetRobotsGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RicochetRobotsGameLogic.swift; sourceTree = "<group>"; };
+		RR00000000000000000012 /* RicochetRobotsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RicochetRobotsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -293,6 +299,7 @@
 				MC00000000000000000031 /* Mancala */,
 				NM00000000000000000031 /* NineMensMorris */,
 				QR00000000000000000031 /* Quoridor */,
+				RR00000000000000000031 /* RicochetRobots */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -343,6 +350,7 @@
 				MC00000000000000000030 /* Mancala */,
 				NM00000000000000000030 /* NineMensMorris */,
 				QR00000000000000000030 /* Quoridor */,
+				RR00000000000000000030 /* RicochetRobots */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -489,6 +497,22 @@
 				QR00000000000000000012 /* QuoridorView.swift */,
 			);
 			path = Quoridor;
+			sourceTree = "<group>";
+		};
+		RR00000000000000000030 /* RicochetRobots */ = {
+			isa = PBXGroup;
+			children = (
+				RR00000000000000000011 /* RicochetRobotsGameLogic.swift */,
+			);
+			path = RicochetRobots;
+			sourceTree = "<group>";
+		};
+		RR00000000000000000031 /* RicochetRobots */ = {
+			isa = PBXGroup;
+			children = (
+				RR00000000000000000012 /* RicochetRobotsView.swift */,
+			);
+			path = RicochetRobots;
 			sourceTree = "<group>";
 		};
 		FA8D0FFA22AD0E8E0056756D /* SwiftUI2048-mac */ = {
@@ -668,6 +692,8 @@
 				NM00000000000000000002 /* NineMensMorrisView.swift in Sources */,
 				QR00000000000000000001 /* QuoridorGameLogic.swift in Sources */,
 				QR00000000000000000002 /* QuoridorView.swift in Sources */,
+				RR00000000000000000001 /* RicochetRobotsGameLogic.swift in Sources */,
+				RR00000000000000000002 /* RicochetRobotsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -723,6 +749,8 @@
 				NM00000000000000000022 /* NineMensMorrisView.swift in Sources */,
 				QR00000000000000000021 /* QuoridorGameLogic.swift in Sources */,
 				QR00000000000000000022 /* QuoridorView.swift in Sources */,
+				RR00000000000000000021 /* RicochetRobotsGameLogic.swift in Sources */,
+				RR00000000000000000022 /* RicochetRobotsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -62,6 +62,9 @@ struct ScoreboardView: View {
                     // Quoridor Card
                     quoridorCard
 
+                    // Ricochet Robots Card
+                    ricochetCard
+
                     Spacer(minLength: 40)
                 }
                 .padding(.horizontal, 20)
@@ -294,6 +297,23 @@ struct ScoreboardView: View {
                 ("AI Wins", "\(aiWins)"),
                 ("Games Played", "\(gamesPlayed)"),
                 ("Win Rate", "\(winRate)%")
+            ]
+        )
+    }
+
+    // MARK: - Ricochet Robots Card
+
+    private var ricochetCard: some View {
+        let puzzlesSolved = RicochetRobotsGameLogic.puzzlesSolved
+        let bestScore = UserDefaults.standard.integer(forKey: "RicochetRobotsBestScore")
+
+        return GameScoreCard(
+            title: "Ricochet",
+            icon: "arrow.up.left.and.down.right.and.arrow.up.right.and.down.left",
+            accentColor: Color(red: 0.9, green: 0.2, blue: 0.2),
+            stats: [
+                ("Puzzles Solved", "\(puzzlesSolved)"),
+                ("Best Score", bestScore > 0 ? "\(bestScore) moves" : "-")
             ]
         )
     }
