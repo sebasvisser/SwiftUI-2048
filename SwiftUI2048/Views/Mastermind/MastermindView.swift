@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct MastermindView: View {
-    @StateObject private var gameLogic = MastermindGameLogic()
+    @State private var gameLogic = MastermindGameLogic()
     @State private var showingSecretCode = false
 
     var body: some View {
@@ -22,7 +22,7 @@ struct MastermindView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-            .edgesIgnoringSafeArea(.all)
+            .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Header
@@ -440,10 +440,6 @@ struct MastermindView: View {
     }
 }
 
-#if DEBUG
-struct MastermindView_Previews: PreviewProvider {
-    static var previews: some View {
-        MastermindView()
-    }
+#Preview {
+    MastermindView()
 }
-#endif

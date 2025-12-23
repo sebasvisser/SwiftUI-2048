@@ -10,7 +10,7 @@ import SwiftUI
 
 // MARK: - Types
 
-enum MastermindColor: Int, CaseIterable, Identifiable, Codable {
+enum MastermindColor: Int, CaseIterable, Identifiable, Codable, Sendable {
     case red = 0
     case orange = 1
     case yellow = 2
@@ -43,7 +43,7 @@ enum MastermindColor: Int, CaseIterable, Identifiable, Codable {
     }
 }
 
-struct MastermindGuess: Identifiable, Codable {
+struct MastermindGuess: Identifiable, Codable, Sendable {
     let id: UUID
     let colors: [MastermindColor]
     let blackPegs: Int  // Correct color and position
@@ -57,13 +57,13 @@ struct MastermindGuess: Identifiable, Codable {
     }
 }
 
-enum MastermindResult: Equatable {
+enum MastermindResult: Equatable, Sendable {
     case playing
     case won(attempts: Int)
     case lost
 }
 
-enum MastermindDifficulty: String, CaseIterable {
+enum MastermindDifficulty: String, CaseIterable, Sendable {
     case easy = "Easy"      // No duplicates
     case classic = "Classic" // Duplicates allowed
     case hard = "Hard"      // 8 colors instead of 6
@@ -71,23 +71,23 @@ enum MastermindDifficulty: String, CaseIterable {
 
 // MARK: - Game Logic
 
-final class MastermindGameLogic: ObservableObject {
+@Observable @MainActor final class MastermindGameLogic {
 
     // MARK: - Constants
 
     static let codeLength = 4
     static let maxGuesses = 10
 
-    // MARK: - Published State
+    // MARK: - State
 
-    @Published private(set) var secretCode: [MastermindColor] = []
-    @Published private(set) var guesses: [MastermindGuess] = []
-    @Published private(set) var currentGuess: [MastermindColor?] = [nil, nil, nil, nil]
-    @Published private(set) var gameResult: MastermindResult = .playing
-    @Published private(set) var gamesWon: Int = 0
-    @Published private(set) var currentStreak: Int = 0
-    @Published private(set) var bestStreak: Int = 0
-    @Published var difficulty: MastermindDifficulty = .classic
+    private(set) var secretCode: [MastermindColor] = []
+    private(set) var guesses: [MastermindGuess] = []
+    private(set) var currentGuess: [MastermindColor?] = [nil, nil, nil, nil]
+    private(set) var gameResult: MastermindResult = .playing
+    private(set) var gamesWon: Int = 0
+    private(set) var currentStreak: Int = 0
+    private(set) var bestStreak: Int = 0
+    var difficulty: MastermindDifficulty = .classic
 
     // MARK: - Persistence Keys
 
