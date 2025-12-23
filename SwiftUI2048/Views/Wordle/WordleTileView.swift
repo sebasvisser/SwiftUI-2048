@@ -28,20 +28,12 @@ struct WordleTileView: View {
             // Front side (pending state)
             tileFront
                 .opacity(showBack ? 0 : 1)
-                .rotation3DEffect(
-                    .degrees(isFlipped ? 90 : 0),
-                    axis: (x: 1, y: 0, z: 0),
-                    perspective: 0.5
-                )
+                .scaleEffect(y: isFlipped ? 0.01 : 1)
 
             // Back side (revealed state)
             tileBack
                 .opacity(showBack ? 1 : 0)
-                .rotation3DEffect(
-                    .degrees(isFlipped ? 0 : -90),
-                    axis: (x: 1, y: 0, z: 0),
-                    perspective: 0.5
-                )
+                .scaleEffect(y: showBack ? 1 : 0.01)
         }
         .frame(width: size, height: size)
         .onChange(of: isRevealing) { oldValue, newValue in
@@ -52,7 +44,9 @@ struct WordleTileView: View {
                 }
                 // Switch to back side at midpoint
                 DispatchQueue.main.asyncAfter(deadline: .now() + revealDelay + 0.125) {
-                    showBack = true
+                    withAnimation(.easeInOut(duration: 0.125)) {
+                        showBack = true
+                    }
                 }
             }
         }

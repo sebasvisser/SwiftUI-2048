@@ -92,6 +92,12 @@ final class WordleGameLogic: ObservableObject {
         guard gameStatus == .playing else { return }
         guard position >= 0 && position < maxCols else { return }
 
+        // Don't modify tiles that have already been evaluated (submitted)
+        let currentState = board[currentRow].letters[position].state
+        if currentState == .correct || currentState == .present || currentState == .absent {
+            return
+        }
+
         if let char = character {
             let uppercased = Character(char.uppercased())
             board[currentRow].letters[position].character = uppercased
