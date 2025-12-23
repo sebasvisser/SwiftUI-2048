@@ -125,7 +125,7 @@ struct BlockGridView : View {
                 self.createBlock($0.item, at: $0.index)
             }
             .zIndex(1000)
-            .animation(.interactiveSpring(response: 0.4, dampingFraction: 0.8))
+            .animation(.interactiveSpring(response: 0.4, dampingFraction: 0.8), value: matrix.flatten.map { $0.item.id })
         }
         .frame(width: 320, height: 320, alignment: .center)
         .background(

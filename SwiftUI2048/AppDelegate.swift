@@ -14,18 +14,16 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 
     var gameLogic: GameLogic!
     var window: UIWindow?
-    
+
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        
+
         gameLogic = GameLogic()
-        
-        window = UIWindow(frame: UIScreen.main.bounds)
-        window!.rootViewController = UIHostingController(rootView:
-            MainTabView().environmentObject(gameLogic)
-        )
-        window!.makeKeyAndVisible()
-        
+
         return true
+    }
+
+    func application(_ application: UIApplication, configurationForConnecting connectingSceneSession: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+        return UISceneConfiguration(name: "Default Configuration", sessionRole: connectingSceneSession.role)
     }
 
     func applicationWillTerminate(_ application: UIApplication) {
