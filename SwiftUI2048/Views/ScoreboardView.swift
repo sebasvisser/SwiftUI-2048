@@ -59,6 +59,9 @@ struct ScoreboardView: View {
                     // Nine Men's Morris Card
                     morrisCard
 
+                    // Quoridor Card
+                    quoridorCard
+
                     Spacer(minLength: 40)
                 }
                 .padding(.horizontal, 20)
@@ -265,6 +268,27 @@ struct ScoreboardView: View {
             title: "Morris",
             icon: "square.on.square",
             accentColor: Color(red: 0.6, green: 0.5, blue: 0.3),
+            stats: [
+                ("Your Wins", "\(playerWins)"),
+                ("AI Wins", "\(aiWins)"),
+                ("Games Played", "\(gamesPlayed)"),
+                ("Win Rate", "\(winRate)%")
+            ]
+        )
+    }
+
+    // MARK: - Quoridor Card
+
+    private var quoridorCard: some View {
+        let playerWins = UserDefaults.standard.integer(forKey: "QuoridorPlayerWins")
+        let aiWins = UserDefaults.standard.integer(forKey: "QuoridorAIWins")
+        let gamesPlayed = QuoridorGameLogic.gamesPlayed
+        let winRate = gamesPlayed > 0 ? Int((Double(playerWins) / Double(gamesPlayed)) * 100) : 0
+
+        return GameScoreCard(
+            title: "Quoridor",
+            icon: "rectangle.split.3x3",
+            accentColor: Color(red: 0.6, green: 0.4, blue: 0.2),
             stats: [
                 ("Your Wins", "\(playerWins)"),
                 ("AI Wins", "\(aiWins)"),

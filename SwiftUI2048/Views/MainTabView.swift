@@ -77,6 +77,12 @@ struct MainTabView: View {
                     Image(systemName: "square.on.square")
                     Text("Morris")
                 }
+
+            QuoridorView()
+                .tabItem {
+                    Image(systemName: "rectangle.split.3x3")
+                    Text("Quoridor")
+                }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tint(.white)
