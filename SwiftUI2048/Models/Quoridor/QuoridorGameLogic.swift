@@ -138,7 +138,6 @@ final class QuoridorGameLogic: ObservableObject {
     }
 
     private func tryMove(to position: Position) {
-        let currentPos = currentPlayer == .player ? playerPosition : aiPosition
         let validMoves = getValidMoves(for: currentPlayer)
 
         if validMoves.contains(position) {
@@ -541,7 +540,7 @@ final class QuoridorGameLogic: ObservableObject {
         // Simple: try to place a wall in player's path
         let playerMoves = getValidMoves(for: .player)
 
-        for move in playerMoves {
+        for _ in playerMoves {
             // Try horizontal and vertical walls near player
             for orientation in WallOrientation.allCases {
                 for row in max(0, playerPosition.row - 1)...min(Self.gridSize - 2, playerPosition.row) {
