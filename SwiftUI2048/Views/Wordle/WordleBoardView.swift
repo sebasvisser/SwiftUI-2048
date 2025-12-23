@@ -20,7 +20,8 @@ struct WordleBoardView: View {
                         row: row,
                         tileSize: tileSize,
                         shouldShake: gameLogic.shakeCurrentRow && index == gameLogic.currentRow,
-                        isRevealing: gameLogic.revealingRow == index
+                        isRevealing: gameLogic.revealingRow == index,
+                        cursorPosition: index == gameLogic.currentRow && gameLogic.gameStatus == .playing ? gameLogic.currentCol : nil
                     )
                 }
             }

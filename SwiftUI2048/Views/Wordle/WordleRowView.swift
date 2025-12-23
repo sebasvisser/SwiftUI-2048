@@ -12,14 +12,16 @@ struct WordleRowView: View {
     let tileSize: CGFloat
     let shouldShake: Bool
     let isRevealing: Bool
+    let cursorPosition: Int?  // nil if not the active row
 
     @State private var shakeOffset: CGFloat = 0
 
-    init(row: WordleRow, tileSize: CGFloat = 52, shouldShake: Bool = false, isRevealing: Bool = false) {
+    init(row: WordleRow, tileSize: CGFloat = 52, shouldShake: Bool = false, isRevealing: Bool = false, cursorPosition: Int? = nil) {
         self.row = row
         self.tileSize = tileSize
         self.shouldShake = shouldShake
         self.isRevealing = isRevealing
+        self.cursorPosition = cursorPosition
     }
 
     var body: some View {
@@ -29,7 +31,8 @@ struct WordleRowView: View {
                     letter: letter,
                     size: tileSize,
                     isRevealing: isRevealing,
-                    revealDelay: Double(index) * 0.2
+                    revealDelay: Double(index) * 0.2,
+                    isCursor: cursorPosition == index
                 )
             }
         }

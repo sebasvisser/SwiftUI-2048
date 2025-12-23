@@ -12,15 +12,17 @@ struct WordleTileView: View {
     let size: CGFloat
     let isRevealing: Bool
     let revealDelay: Double
+    let isCursor: Bool
 
     @State private var isFlipped = false
     @State private var showBack = false
 
-    init(letter: WordleLetter, size: CGFloat = 52, isRevealing: Bool = false, revealDelay: Double = 0) {
+    init(letter: WordleLetter, size: CGFloat = 52, isRevealing: Bool = false, revealDelay: Double = 0, isCursor: Bool = false) {
         self.letter = letter
         self.size = size
         self.isRevealing = isRevealing
         self.revealDelay = revealDelay
+        self.isCursor = isCursor
     }
 
     var body: some View {
@@ -61,7 +63,11 @@ struct WordleTileView: View {
                 endPoint: .bottomTrailing
             )
 
-            if letter.state == .empty {
+            // Show cursor border for active position, or regular border for empty tiles
+            if isCursor && letter.state == .empty {
+                RoundedRectangle(cornerRadius: 6)
+                    .stroke(Color.wordlePendingStart, lineWidth: 3)
+            } else if letter.state == .empty {
                 RoundedRectangle(cornerRadius: 6)
                     .stroke(borderColor, lineWidth: 2)
             }
