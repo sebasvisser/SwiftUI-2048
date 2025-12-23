@@ -10,7 +10,7 @@ import SwiftUI
 
 // MARK: - Types
 
-enum ReversiPlayer: Int, Codable {
+enum ReversiPlayer: Int, Codable, Sendable {
     case none = 0
     case black = 1  // Human
     case white = 2  // AI
@@ -40,13 +40,13 @@ enum ReversiPlayer: Int, Codable {
     }
 }
 
-enum ReversiResult: Equatable {
+enum ReversiResult: Equatable, Sendable {
     case playing
     case won(ReversiPlayer)
     case draw
 }
 
-enum ReversiDifficulty: String, CaseIterable {
+enum ReversiDifficulty: String, CaseIterable, Sendable {
     case easy = "Easy"
     case medium = "Medium"
     case hard = "Hard"
@@ -59,7 +59,7 @@ struct ReversiMove: Equatable {
 
 // MARK: - Game Logic
 
-final class ReversiGameLogic: ObservableObject {
+@Observable @MainActor final class ReversiGameLogic {
 
     // MARK: - Constants
 
@@ -72,22 +72,22 @@ final class ReversiGameLogic: ObservableObject {
         (1, -1),  (1, 0),  (1, 1)
     ]
 
-    // MARK: - Published State
+    // MARK: - State
 
-    @Published private(set) var board: [[ReversiPlayer]] = Array(
+    private(set) var board: [[ReversiPlayer]] = Array(
         repeating: Array(repeating: .none, count: size),
         count: size
     )
-    @Published private(set) var currentPlayer: ReversiPlayer = .black
-    @Published private(set) var gameResult: ReversiResult = .playing
-    @Published private(set) var blackCount: Int = 2
-    @Published private(set) var whiteCount: Int = 2
-    @Published private(set) var validMoves: [ReversiMove] = []
-    @Published private(set) var lastMove: ReversiMove? = nil
-    @Published private(set) var playerWins: Int = 0
-    @Published private(set) var aiWins: Int = 0
-    @Published var difficulty: ReversiDifficulty = .medium
-    @Published var showValidMoves: Bool = true
+    private(set) var currentPlayer: ReversiPlayer = .black
+    private(set) var gameResult: ReversiResult = .playing
+    private(set) var blackCount: Int = 2
+    private(set) var whiteCount: Int = 2
+    private(set) var validMoves: [ReversiMove] = []
+    private(set) var lastMove: ReversiMove? = nil
+    private(set) var playerWins: Int = 0
+    private(set) var aiWins: Int = 0
+    var difficulty: ReversiDifficulty = .medium
+    var showValidMoves: Bool = true
 
     // MARK: - Persistence Keys
 
@@ -201,8 +201,9 @@ final class ReversiGameLogic: ObservableObject {
 
         // AI's turn
         if currentPlayer == .white && gameResult == .playing {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
-                self?.makeAIMove()
+            Task {
+                try? await Task.sleep(for: .milliseconds(500))
+                makeAIMove()
             }
         }
     }

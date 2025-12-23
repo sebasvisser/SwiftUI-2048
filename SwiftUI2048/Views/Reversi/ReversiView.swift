@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ReversiView: View {
-    @StateObject private var gameLogic = ReversiGameLogic()
+    @State private var gameLogic = ReversiGameLogic()
 
     var body: some View {
         ZStack {
@@ -21,7 +21,7 @@ struct ReversiView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-            .edgesIgnoringSafeArea(.all)
+            .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Header
@@ -300,10 +300,6 @@ struct ReversiView: View {
     }
 }
 
-#if DEBUG
-struct ReversiView_Previews: PreviewProvider {
-    static var previews: some View {
-        ReversiView()
-    }
+#Preview {
+    ReversiView()
 }
-#endif
