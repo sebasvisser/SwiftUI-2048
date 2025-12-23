@@ -114,13 +114,22 @@ struct QuoridorView: View {
     private var statusView: some View {
         Group {
             if gameLogic.gameResult == .playing {
-                HStack(spacing: 8) {
-                    Circle()
-                        .fill(gameLogic.currentPlayer.color)
-                        .frame(width: 12, height: 12)
-                    Text(gameLogic.currentPlayer == .player ? "Your turn" : "AI thinking...")
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(.white.opacity(0.8))
+                VStack(spacing: 4) {
+                    HStack(spacing: 8) {
+                        Circle()
+                            .fill(gameLogic.currentPlayer.color)
+                            .frame(width: 12, height: 12)
+                        Text(gameLogic.currentPlayer == .player ? "Your turn" : "AI thinking...")
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundColor(.white.opacity(0.8))
+                    }
+
+                    // Instruction text for wall placement
+                    if gameLogic.currentPlayer == .player && gameLogic.selectedAction == .wall {
+                        Text("Tap between cells to place a wall")
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundColor(.yellow.opacity(0.8))
+                    }
                 }
             } else {
                 Text(resultText)
@@ -168,6 +177,15 @@ struct QuoridorView: View {
                             ForEach(0..<QuoridorGameLogic.gridSize, id: \.self) { col in
                                 cellView(row: row, col: col, cellSize: cellSize)
                             }
+                        }
+                    }
+                }
+
+                // Wall placement zones (tap targets)
+                if gameLogic.selectedAction == .wall && gameLogic.currentPlayer == .player && gameLogic.gameResult == .playing {
+                    ForEach(0..<(QuoridorGameLogic.gridSize - 1), id: \.self) { row in
+                        ForEach(0..<(QuoridorGameLogic.gridSize - 1), id: \.self) { col in
+                            wallPlacementZone(row: row, col: col, cellSize: cellSize)
                         }
                     }
                 }
@@ -263,6 +281,29 @@ struct QuoridorView: View {
                     gameLogic.handleWallTap(row: wall.row, col: wall.col)
                 }
             }
+    }
+
+    private func wallPlacementZone(row: Int, col: Int, cellSize: CGFloat) -> some View {
+        // Position at the intersection between cells
+        let x = CGFloat(col + 1) * cellSize
+        let y = CGFloat(row + 1) * cellSize
+
+        return Button(action: {
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
+                gameLogic.handleWallTap(row: row, col: col)
+            }
+        }) {
+            Circle()
+                .fill(Color.yellow.opacity(0.3))
+                .frame(width: cellSize * 0.5, height: cellSize * 0.5)
+                .overlay(
+                    Image(systemName: "plus")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundColor(.white.opacity(0.6))
+                )
+        }
+        .buttonStyle(.plain)
+        .position(x: x, y: y)
     }
 
     private func pawnView(position: Position, player: QuoridorPlayer, cellSize: CGFloat) -> some View {

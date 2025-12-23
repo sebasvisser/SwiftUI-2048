@@ -294,24 +294,32 @@ struct MastermindView: View {
         let totalPegs = MastermindGameLogic.codeLength
         let emptyPegs = totalPegs - black - white
 
+        // Colors: Gold for exact match, Silver for color-only match
+        let exactMatchColor = Color(red: 0.85, green: 0.65, blue: 0.13) // Gold
+        let colorMatchColor = Color(red: 0.75, green: 0.75, blue: 0.75) // Silver/Light gray
+
         return LazyVGrid(columns: [
             GridItem(.fixed(14), spacing: 4),
             GridItem(.fixed(14), spacing: 4)
         ], spacing: 4) {
             ForEach(0..<black, id: \.self) { _ in
                 Circle()
-                    .fill(isPlaceholder ? Color.white.opacity(0.1) : Color.black)
+                    .fill(isPlaceholder ? Color.white.opacity(0.1) : exactMatchColor)
+                    .frame(width: 12, height: 12)
+                    .overlay(
+                        Circle()
+                            .stroke(Color.white.opacity(0.4), lineWidth: 0.5)
+                    )
+                    .shadow(color: exactMatchColor.opacity(0.5), radius: 2)
+            }
+            ForEach(0..<white, id: \.self) { _ in
+                Circle()
+                    .fill(isPlaceholder ? Color.white.opacity(0.1) : colorMatchColor)
                     .frame(width: 12, height: 12)
                     .overlay(
                         Circle()
                             .stroke(Color.white.opacity(0.3), lineWidth: 0.5)
                     )
-            }
-            ForEach(0..<white, id: \.self) { _ in
-                Circle()
-                    .fill(isPlaceholder ? Color.white.opacity(0.1) : Color.white)
-                    .frame(width: 12, height: 12)
-                    .shadow(color: Color.black.opacity(0.3), radius: 1)
             }
             ForEach(0..<emptyPegs, id: \.self) { _ in
                 Circle()

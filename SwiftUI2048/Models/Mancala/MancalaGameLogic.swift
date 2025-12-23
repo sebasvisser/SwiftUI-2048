@@ -206,23 +206,27 @@ final class MancalaGameLogic: ObservableObject {
         let validMoves = ((Self.pitsPerSide + 1)..<Self.aiStoreIndex).filter { pits[$0] > 0 }
         guard !validMoves.isEmpty else { return }
 
-        var bestMove = validMoves[0]
-
         switch difficulty {
         case .easy:
-            // Random move
-            bestMove = validMoves.randomElement() ?? validMoves[0]
+            // Random move - instant
+            let bestMove = validMoves.randomElement() ?? validMoves[0]
+            makeMove(pitIndex: bestMove)
 
         case .medium:
-            // Prioritize moves that give extra turn or capture
-            bestMove = findBestSimpleMove(from: validMoves)
+            // Simple heuristics - instant
+            let bestMove = findBestSimpleMove(from: validMoves)
+            makeMove(pitIndex: bestMove)
 
         case .hard:
-            // Use minimax
-            bestMove = findBestMinimaxMove(from: validMoves)
+            // Use minimax on background thread to avoid UI blocking
+            let currentPits = pits
+            DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+                let bestMove = self?.findBestMinimaxMove(from: validMoves, pits: currentPits) ?? validMoves[0]
+                DispatchQueue.main.async {
+                    self?.makeMove(pitIndex: bestMove)
+                }
+            }
         }
-
-        makeMove(pitIndex: bestMove)
     }
 
     private func findBestSimpleMove(from moves: [Int]) -> Int {
@@ -270,12 +274,13 @@ final class MancalaGameLogic: ObservableObject {
         return false
     }
 
-    private func findBestMinimaxMove(from moves: [Int]) -> Int {
+    private func findBestMinimaxMove(from moves: [Int], pits: [Int]) -> Int {
         var bestScore = Int.min
         var bestMove = moves[0]
 
+        // Use depth 3 for faster response (branching factor in Mancala is high)
         for move in moves {
-            let score = minimax(pitIndex: move, depth: 4, isMaximizing: true, alpha: Int.min, beta: Int.max)
+            let score = minimax(pitIndex: move, depth: 3, isMaximizing: true, alpha: Int.min, beta: Int.max, initialPits: pits)
             if score > bestScore {
                 bestScore = score
                 bestMove = move
@@ -285,10 +290,10 @@ final class MancalaGameLogic: ObservableObject {
         return bestMove
     }
 
-    private func minimax(pitIndex: Int, depth: Int, isMaximizing: Bool, alpha: Int, beta: Int) -> Int {
+    private func minimax(pitIndex: Int, depth: Int, isMaximizing: Bool, alpha: Int, beta: Int, initialPits: [Int]) -> Int {
         // Create a copy of the game state
-        var pitsCopy = pits
-        var currentPlayerCopy = currentPlayer
+        var pitsCopy = initialPits
+        var currentPlayerCopy: MancalaPlayer = .ai
 
         // Simulate the move
         let goesAgain = simulateMove(pitIndex: pitIndex, pits: &pitsCopy, currentPlayer: &currentPlayerCopy)
@@ -309,9 +314,9 @@ final class MancalaGameLogic: ObservableObject {
                 var maxEval = Int.min
                 var currentAlpha = alpha
                 for move in validMoves {
-                    let eval = minimaxHelper(pits: pitsCopy, currentPlayer: currentPlayerCopy,
-                                            pitIndex: move, depth: depth - 1, isMaximizing: true,
-                                            alpha: currentAlpha, beta: beta)
+                    let eval = minimaxRecurse(pits: pitsCopy, currentPlayer: currentPlayerCopy,
+                                             pitIndex: move, depth: depth - 1, isMaximizing: true,
+                                             alpha: currentAlpha, beta: beta)
                     maxEval = max(maxEval, eval)
                     currentAlpha = max(currentAlpha, eval)
                     if beta <= currentAlpha { break }
@@ -321,9 +326,9 @@ final class MancalaGameLogic: ObservableObject {
                 var minEval = Int.max
                 var currentBeta = beta
                 for move in validMoves {
-                    let eval = minimaxHelper(pits: pitsCopy, currentPlayer: currentPlayerCopy,
-                                            pitIndex: move, depth: depth - 1, isMaximizing: false,
-                                            alpha: alpha, beta: currentBeta)
+                    let eval = minimaxRecurse(pits: pitsCopy, currentPlayer: currentPlayerCopy,
+                                             pitIndex: move, depth: depth - 1, isMaximizing: false,
+                                             alpha: alpha, beta: currentBeta)
                     minEval = min(minEval, eval)
                     currentBeta = min(currentBeta, eval)
                     if currentBeta <= alpha { break }
@@ -344,9 +349,9 @@ final class MancalaGameLogic: ObservableObject {
                 var maxEval = Int.min
                 var currentAlpha = alpha
                 for move in validMoves {
-                    let eval = minimaxHelper(pits: pitsCopy, currentPlayer: nextPlayer,
-                                            pitIndex: move, depth: depth - 1, isMaximizing: true,
-                                            alpha: currentAlpha, beta: beta)
+                    let eval = minimaxRecurse(pits: pitsCopy, currentPlayer: nextPlayer,
+                                             pitIndex: move, depth: depth - 1, isMaximizing: true,
+                                             alpha: currentAlpha, beta: beta)
                     maxEval = max(maxEval, eval)
                     currentAlpha = max(currentAlpha, eval)
                     if beta <= currentAlpha { break }
@@ -356,9 +361,9 @@ final class MancalaGameLogic: ObservableObject {
                 var minEval = Int.max
                 var currentBeta = beta
                 for move in validMoves {
-                    let eval = minimaxHelper(pits: pitsCopy, currentPlayer: nextPlayer,
-                                            pitIndex: move, depth: depth - 1, isMaximizing: false,
-                                            alpha: alpha, beta: currentBeta)
+                    let eval = minimaxRecurse(pits: pitsCopy, currentPlayer: nextPlayer,
+                                             pitIndex: move, depth: depth - 1, isMaximizing: false,
+                                             alpha: alpha, beta: currentBeta)
                     minEval = min(minEval, eval)
                     currentBeta = min(currentBeta, eval)
                     if currentBeta <= alpha { break }
@@ -368,8 +373,8 @@ final class MancalaGameLogic: ObservableObject {
         }
     }
 
-    private func minimaxHelper(pits: [Int], currentPlayer: MancalaPlayer, pitIndex: Int,
-                               depth: Int, isMaximizing: Bool, alpha: Int, beta: Int) -> Int {
+    private func minimaxRecurse(pits: [Int], currentPlayer: MancalaPlayer, pitIndex: Int,
+                                depth: Int, isMaximizing: Bool, alpha: Int, beta: Int) -> Int {
         var pitsCopy = pits
         var currentPlayerCopy = currentPlayer
 
@@ -389,9 +394,9 @@ final class MancalaGameLogic: ObservableObject {
                 var maxEval = Int.min
                 var currentAlpha = alpha
                 for move in validMoves {
-                    let eval = minimaxHelper(pits: pitsCopy, currentPlayer: currentPlayerCopy,
-                                            pitIndex: move, depth: depth - 1, isMaximizing: true,
-                                            alpha: currentAlpha, beta: beta)
+                    let eval = minimaxRecurse(pits: pitsCopy, currentPlayer: currentPlayerCopy,
+                                             pitIndex: move, depth: depth - 1, isMaximizing: true,
+                                             alpha: currentAlpha, beta: beta)
                     maxEval = max(maxEval, eval)
                     currentAlpha = max(currentAlpha, eval)
                     if beta <= currentAlpha { break }
@@ -401,9 +406,9 @@ final class MancalaGameLogic: ObservableObject {
                 var minEval = Int.max
                 var currentBeta = beta
                 for move in validMoves {
-                    let eval = minimaxHelper(pits: pitsCopy, currentPlayer: currentPlayerCopy,
-                                            pitIndex: move, depth: depth - 1, isMaximizing: false,
-                                            alpha: alpha, beta: currentBeta)
+                    let eval = minimaxRecurse(pits: pitsCopy, currentPlayer: currentPlayerCopy,
+                                             pitIndex: move, depth: depth - 1, isMaximizing: false,
+                                             alpha: alpha, beta: currentBeta)
                     minEval = min(minEval, eval)
                     currentBeta = min(currentBeta, eval)
                     if currentBeta <= alpha { break }
@@ -423,9 +428,9 @@ final class MancalaGameLogic: ObservableObject {
                 var maxEval = Int.min
                 var currentAlpha = alpha
                 for move in validMoves {
-                    let eval = minimaxHelper(pits: pitsCopy, currentPlayer: nextPlayer,
-                                            pitIndex: move, depth: depth - 1, isMaximizing: true,
-                                            alpha: currentAlpha, beta: beta)
+                    let eval = minimaxRecurse(pits: pitsCopy, currentPlayer: nextPlayer,
+                                             pitIndex: move, depth: depth - 1, isMaximizing: true,
+                                             alpha: currentAlpha, beta: beta)
                     maxEval = max(maxEval, eval)
                     currentAlpha = max(currentAlpha, eval)
                     if beta <= currentAlpha { break }
@@ -435,9 +440,9 @@ final class MancalaGameLogic: ObservableObject {
                 var minEval = Int.max
                 var currentBeta = beta
                 for move in validMoves {
-                    let eval = minimaxHelper(pits: pitsCopy, currentPlayer: nextPlayer,
-                                            pitIndex: move, depth: depth - 1, isMaximizing: false,
-                                            alpha: alpha, beta: currentBeta)
+                    let eval = minimaxRecurse(pits: pitsCopy, currentPlayer: nextPlayer,
+                                             pitIndex: move, depth: depth - 1, isMaximizing: false,
+                                             alpha: alpha, beta: currentBeta)
                     minEval = min(minEval, eval)
                     currentBeta = min(currentBeta, eval)
                     if currentBeta <= alpha { break }

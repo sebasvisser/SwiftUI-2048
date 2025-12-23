@@ -142,12 +142,13 @@ struct ConnectFourView: View {
             )
 
             VStack(spacing: 0) {
-                // Drop zone indicators
-                HStack(spacing: 0) {
+                // Drop zone indicators - match grid spacing and padding
+                HStack(spacing: 4) {
                     ForEach(0..<ConnectFourGameLogic.cols, id: \.self) { col in
-                        dropIndicator(column: col, size: cellSize)
+                        dropIndicator(column: col, size: cellSize - 8)
                     }
                 }
+                .padding(.horizontal, 8)
                 .frame(height: 20)
 
                 // Board frame
