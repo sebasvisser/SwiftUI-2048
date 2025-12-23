@@ -9,12 +9,12 @@ import SwiftUI
 
 // MARK: - Models
 
-struct RRPosition: Hashable, Equatable {
+struct RRPosition: Hashable, Equatable, Sendable {
     var row: Int
     var col: Int
 }
 
-enum RRDirection: CaseIterable {
+enum RRDirection: CaseIterable, Sendable {
     case up, down, left, right
 
     var delta: (row: Int, col: Int) {
@@ -36,7 +36,7 @@ enum RRDirection: CaseIterable {
     }
 }
 
-enum RRRobot: Int, CaseIterable {
+enum RRRobot: Int, CaseIterable, Sendable {
     case red = 0
     case blue = 1
     case green = 2
@@ -61,17 +61,17 @@ enum RRRobot: Int, CaseIterable {
     }
 }
 
-struct RRWall: Hashable {
+struct RRWall: Hashable, Sendable {
     let row: Int
     let col: Int
     let side: RRWallSide
 }
 
-enum RRWallSide: Hashable {
+enum RRWallSide: Hashable, Sendable {
     case top, bottom, left, right
 }
 
-struct RRPuzzle {
+struct RRPuzzle: Sendable {
     let walls: Set<RRWall>
     let targetRobot: RRRobot
     let targetPosition: RRPosition
@@ -81,19 +81,19 @@ struct RRPuzzle {
 
 // MARK: - Game Logic
 
-final class RicochetRobotsGameLogic: ObservableObject {
+@Observable @MainActor final class RicochetRobotsGameLogic {
     static let gridSize = 12  // Smaller grid for mobile
 
-    @Published private(set) var robotPositions: [RRRobot: RRPosition] = [:]
-    @Published private(set) var walls: Set<RRWall> = []
-    @Published private(set) var targetRobot: RRRobot = .red
-    @Published private(set) var targetPosition: RRPosition = RRPosition(row: 0, col: 0)
-    @Published private(set) var moveCount: Int = 0
-    @Published private(set) var optimalMoves: Int = 0
-    @Published var selectedRobot: RRRobot? = nil
-    @Published private(set) var isSolved: Bool = false
-    @Published private(set) var puzzleNumber: Int = 1
-    @Published private(set) var bestScore: Int = 0  // Fewest moves to solve
+    private(set) var robotPositions: [RRRobot: RRPosition] = [:]
+    private(set) var walls: Set<RRWall> = []
+    private(set) var targetRobot: RRRobot = .red
+    private(set) var targetPosition: RRPosition = RRPosition(row: 0, col: 0)
+    private(set) var moveCount: Int = 0
+    private(set) var optimalMoves: Int = 0
+    var selectedRobot: RRRobot? = nil
+    private(set) var isSolved: Bool = false
+    private(set) var puzzleNumber: Int = 1
+    private(set) var bestScore: Int = 0  // Fewest moves to solve
 
     private var moveHistory: [(robot: RRRobot, from: RRPosition, to: RRPosition)] = []
 

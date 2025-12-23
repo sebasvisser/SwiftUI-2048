@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct RicochetRobotsView: View {
-    @StateObject private var gameLogic = RicochetRobotsGameLogic()
+    @State private var gameLogic = RicochetRobotsGameLogic()
 
     var body: some View {
         ZStack {
@@ -21,7 +21,7 @@ struct RicochetRobotsView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-            .edgesIgnoringSafeArea(.all)
+            .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Header
@@ -452,10 +452,6 @@ struct RicochetRobotsView: View {
     }
 }
 
-#if DEBUG
-struct RicochetRobotsView_Previews: PreviewProvider {
-    static var previews: some View {
-        RicochetRobotsView()
-    }
+#Preview {
+    RicochetRobotsView()
 }
-#endif
