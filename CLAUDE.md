@@ -1,101 +1,294 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+# CLAUDE.md - Multi-Game SwiftUI App
 
 ## Project Overview
 
-This is a SwiftUI-based iOS/macOS application named "20488" using Swift's modern testing framework (Swift Testing) rather than XCTest.
+A SwiftUI multi-game iOS/macOS app with 6 games: 2048, Wordle, Flappy Bird, TicTacToe, and Data Wars. Tab-based navigation with unified scoreboard.
 
-**Key Architecture:**
-- **App Entry**: `_0488App.swift` - Standard SwiftUI App lifecycle
-- **Main View**: `ContentView.swift` - Root view structure
-- **Testing Framework**: Swift Testing (using `@Test` macro instead of XCTest)
-- **Target Structure**: Single main target (20488) with unit tests (20488Tests) and UI tests (20488UITests)
-
-## Essential Commands
-
-### Building
+**Build Command:**
 ```bash
-# Build the project
-xcodebuild -scheme 20488 -configuration Debug build
-
-# Build for release
-xcodebuild -scheme 20488 -configuration Release build
-
-# Clean build folder
-xcodebuild -scheme 20488 clean
+xcodebuild -project SwiftUI2048.xcodeproj -scheme "2048" -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
 ```
 
-### Running Tests
-```bash
-# Run all tests
-xcodebuild -scheme 20488 test
+## Current Games
 
-# Run only unit tests
-xcodebuild -scheme 20488 -only-testing:20488Tests test
+| Game | Models | Views | State Pattern |
+|------|--------|-------|---------------|
+| 2048 | `GameLogic.swift`, `BlockMatrix.swift` | `GameView.swift`, `BlockGridView.swift` | `ObservableObject` |
+| Wordle | `Models/Wordle/*.swift` | `Views/Wordle/*.swift` | `ObservableObject` |
+| FlappyBird | `Models/FlappyBird/*.swift` | `Views/FlappyBird/*.swift` | `ObservableObject` |
+| TicTacToe | `Models/TicTacToe/*.swift` | `Views/TicTacToe/*.swift` | `ObservableObject` |
+| DataWars | `Models/DataWars/*.swift` | `Views/DataWars/*.swift` | `@Observable` (iOS 17+) |
 
-# Run only UI tests
-xcodebuild -scheme 20488 -only-testing:20488UITests test
+## Adding a New Game - Quick Reference
 
-# Run a specific test function (Swift Testing syntax)
-xcodebuild -scheme 20488 -only-testing:20488Tests/_0488Tests/example test
+### 1. File Structure
+```
+SwiftUI2048/
+├── Models/
+│   └── [GameName]/
+│       └── [GameName]GameLogic.swift    # Game state & logic
+├── Views/
+│   └── [GameName]/
+│       └── [GameName]View.swift         # Main view
 ```
 
-### Simulator Management
-```bash
-# List available simulators
-xcrun simctl list devices
-
-# Boot a specific simulator
-xcrun simctl boot "iPhone 15 Pro"
-
-# Launch the app in simulator (after building)
-xcrun simctl install booted <path-to-app>
-xcrun simctl launch booted com.yourcompany.20488
-```
-
-## Testing Framework Notes
-
-This project uses **Swift Testing** (not XCTest). Key differences:
-
-- Use `@Test` attribute instead of `test` prefix or `XCTestCase` subclass
-- Import `Testing` framework instead of `XCTest`
-- Use `#expect()` macro instead of `XCTAssert*()`
-- Tests are defined as structs with `@Test` methods, not classes
-- Supports async/await natively in test methods
-
-**Example test structure:**
+### 2. Game Logic Template (ObservableObject pattern)
 ```swift
-import Testing
-@testable import _0488
+import Foundation
+import SwiftUI
 
-struct MyFeatureTests {
-    @Test func myTestCase() async throws {
-        #expect(someValue == expectedValue)
+final class [GameName]GameLogic: ObservableObject {
+    // MARK: - Published State
+    @Published private(set) var score: Int = 0
+    @Published private(set) var gameState: GameState = .playing
+
+    // MARK: - Persistence Keys
+    private let highScoreKey = "[GameName]HighScore"
+    private let gamesPlayedKey = "[GameName]GamesPlayed"
+
+    // MARK: - Initialization
+    init() {
+        // Load persisted data
+    }
+
+    // MARK: - Game Actions
+    func newGame() { }
+    func makeMove() { }
+
+    // MARK: - Persistence
+    static var gamesPlayed: Int {
+        UserDefaults.standard.integer(forKey: "[GameName]GamesPlayed")
+    }
+
+    private func saveHighScore(_ score: Int) {
+        let current = UserDefaults.standard.integer(forKey: highScoreKey)
+        if score > current {
+            UserDefaults.standard.set(score, forKey: highScoreKey)
+        }
     }
 }
 ```
 
-## Project Structure
+### 3. Main View Template
+```swift
+import SwiftUI
 
+struct [GameName]View: View {
+    @StateObject private var gameLogic = [GameName]GameLogic()
+
+    var body: some View {
+        ZStack {
+            // Standard dark gradient background
+            LinearGradient(
+                gradient: Gradient(colors: [
+                    Color(red: 0.10, green: 0.12, blue: 0.16),
+                    Color(red: 0.15, green: 0.17, blue: 0.22)
+                ]),
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+            .edgesIgnoringSafeArea(.all)
+
+            VStack(spacing: 0) {
+                headerView
+                    .padding(.top, 8)
+                    .padding(.bottom, 16)
+
+                // Game content here
+
+                bottomView
+                    .padding(.bottom, 32)
+            }
+        }
+    }
+
+    // Standard header: Left stat | Title | Right stat
+    private var headerView: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("SCORE")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundColor(.white.opacity(0.5))
+                Text("\(gameLogic.score)")
+                    .font(Font.system(size: 28).weight(.black))
+                    .foregroundColor(.accentColor)
+            }
+            .frame(width: 70, alignment: .leading)
+
+            Spacer()
+
+            Text("[GameName]")
+                .font(Font.system(size: 32).weight(.black))
+                .foregroundColor(.white)
+                .shadow(color: .accentColor.opacity(0.5), radius: 10)
+
+            Spacer()
+
+            VStack(alignment: .trailing, spacing: 2) {
+                Text("BEST")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundColor(.white.opacity(0.5))
+                Text("\(highScore)")
+                    .font(Font.system(size: 28).weight(.black))
+                    .foregroundColor(.white)
+            }
+            .frame(width: 70, alignment: .trailing)
+        }
+        .padding(.horizontal, 16)
+    }
+
+    // Standard bottom button
+    private var bottomView: some View {
+        Button(action: { gameLogic.newGame() }) {
+            HStack(spacing: 8) {
+                Image(systemName: "arrow.counterclockwise")
+                Text("Restart")
+            }
+            .font(.system(size: 16, weight: .bold))
+            .foregroundColor(.white)
+            .padding(.horizontal, 24)
+            .padding(.vertical, 12)
+        }
+        .buttonStyle(.glass)
+    }
+}
 ```
-20488/                          # Main application target
-├── _0488App.swift             # App entry point
-├── ContentView.swift          # Root view
-└── Assets.xcassets/           # Asset catalog
 
-20488Tests/                     # Unit tests (Swift Testing)
-├── _0488Tests.swift           # Test suite
+### 4. Game Over Modal Template
+```swift
+struct [GameName]GameOverView: View {
+    let score: Int
+    let highScore: Int
+    let onRestart: () -> Void
 
-20488UITests/                   # UI tests (Swift Testing)
-├── _0488UITests.swift         # UI test suite
-└── _0488UITestsLaunchTests.swift  # Launch tests
+    var body: some View {
+        ZStack {
+            Color.black.opacity(0.6)
+                .edgesIgnoringSafeArea(.all)
+
+            VStack(spacing: 20) {
+                Text("Game Over")
+                    .font(Font.system(size: 36).weight(.black))
+                    .foregroundColor(.white)
+
+                // Score display
+                VStack(spacing: 6) {
+                    Text("SCORE")
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundColor(.white.opacity(0.6))
+                    Text("\(score)")
+                        .font(Font.system(size: 56).weight(.black))
+                        .foregroundColor(.white)
+                }
+
+                // High score indicator
+                if score >= highScore && score > 0 {
+                    Text("NEW HIGH SCORE!")
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundColor(.yellow)
+                }
+
+                Button(action: onRestart) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "arrow.counterclockwise")
+                        Text("PLAY AGAIN")
+                    }
+                    .font(.system(size: 16, weight: .bold))
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 14)
+                }
+                .buttonStyle(.glass)
+            }
+            .padding(.horizontal, 32)
+            .padding(.vertical, 28)
+            .frame(width: 280)
+            .background(
+                RoundedRectangle(cornerRadius: 16)
+                    .fill(LinearGradient(
+                        colors: [Color(red: 0.15, green: 0.17, blue: 0.22),
+                                 Color(red: 0.12, green: 0.14, blue: 0.18)],
+                        startPoint: .topLeading, endPoint: .bottomTrailing))
+            )
+            .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.white.opacity(0.1), lineWidth: 1))
+            .shadow(color: .black.opacity(0.4), radius: 20, x: 0, y: 10)
+        }
+    }
+}
 ```
 
-## Development Notes
+### 5. Integration Checklist
 
-**Module Naming**: The main module is named `_0488` (note the underscore prefix) due to Swift's requirement that module names cannot start with digits.
+**MainTabView.swift** - Add tab:
+```swift
+[GameName]View()
+    .tabItem {
+        Image(systemName: "icon.name")
+        Text("[GameName]")
+    }
+```
 
-**Swift Version**: This project uses modern Swift features including Swift Testing framework (introduced in Swift 5.9+).
+**ScoreboardView.swift** - Add score card:
+```swift
+private var [gameName]Card: some View {
+    let highScore = UserDefaults.standard.integer(forKey: "[GameName]HighScore")
+    let gamesPlayed = [GameName]GameLogic.gamesPlayed
 
-**Deployment Target**: Verify deployment target in Xcode project settings before building for specific iOS/macOS versions.
+    return GameScoreCard(
+        title: "[GameName]",
+        icon: "icon.name",
+        accentColor: Color.[gameName]Accent,
+        stats: [
+            ("High Score", "\(highScore)"),
+            ("Games Played", "\(gamesPlayed)")
+        ]
+    )
+}
+```
+
+**project.pbxproj** - Add file references (use unique IDs like `XX00000000000000000001`):
+1. PBXBuildFile section - iOS and macOS entries
+2. PBXFileReference section - file paths
+3. PBXGroup section - folder structure
+4. PBXSourcesBuildPhase - both iOS and macOS
+
+### 6. Design System
+
+**Colors:**
+- Background gradient: `(0.10, 0.12, 0.16)` to `(0.15, 0.17, 0.22)`
+- Card/surface: `Color.white.opacity(0.05)`
+- Border: `Color.white.opacity(0.1)`
+- Text primary: `.white`
+- Text secondary: `.white.opacity(0.5)` or `.white.opacity(0.6)`
+
+**Typography:**
+- Title: `.system(size: 32).weight(.black)`
+- Score large: `.system(size: 28).weight(.black)` or `.system(size: 56).weight(.black)`
+- Label: `.system(size: 10-12, weight: .bold)`
+- Button: `.system(size: 16, weight: .bold)`
+
+**Components:**
+- Buttons: `.buttonStyle(.glass)`
+- Cards: RoundedRectangle with 12-20pt corner radius
+- Shadows: `.shadow(color: .black.opacity(0.4), radius: 20, x: 0, y: 10)`
+
+### 7. Persistence Keys Convention
+- High score: `[GameName]HighScore`
+- Games played: `[GameName]GamesPlayed`
+- Other stats: `[GameName][StatName]`
+
+### 8. project.pbxproj ID Prefixes (used)
+- `CL` - Core/Main views
+- `WL` - Wordle
+- `FB` - FlappyBird
+- `TT` - TicTacToe
+- `DW` - DataWars
+- Available: `AA`-`CK`, `CM`-`DV`, `DX`-`FA`, `FC`-`TS`, `TU`-`WK`, `WM`-`ZZ`
+
+## Notes
+
+- iOS 26.0+ deployment target
+- Tab bar shows "More" with 6+ tabs
+- Use `@StateObject` for view-owned game logic
+- Use `@ObservedObject` for passed-in game logic
+- For iOS 17+ only features, can use `@Observable` macro (like DataWars)
