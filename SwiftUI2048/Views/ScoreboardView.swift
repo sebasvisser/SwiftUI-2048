@@ -38,6 +38,9 @@ struct ScoreboardView: View {
                     // Flappy Bird Card
                     flappyCard
 
+                    // TicTacToe Card
+                    ticTacToeCard
+
                     Spacer(minLength: 40)
                 }
                 .padding(.horizontal, 20)
@@ -105,6 +108,27 @@ struct ScoreboardView: View {
             stats: [
                 ("High Score", "\(highScore)"),
                 ("Best Run", highScore > 10 ? "Expert!" : highScore > 5 ? "Good!" : "Keep trying!")
+            ]
+        )
+    }
+
+    // MARK: - TicTacToe Card
+
+    private var ticTacToeCard: some View {
+        let playerWins = UserDefaults.standard.integer(forKey: "TicTacToePlayerScore")
+        let aiWins = UserDefaults.standard.integer(forKey: "TicTacToeAIScore")
+        let gamesPlayed = TicTacToeGameLogic.gamesPlayed
+        let winRate = gamesPlayed > 0 ? Int((Double(playerWins) / Double(gamesPlayed)) * 100) : 0
+
+        return GameScoreCard(
+            title: "TicTacToe",
+            icon: "grid",
+            accentColor: Color(red: 0.53, green: 0.81, blue: 0.92), // Cyan
+            stats: [
+                ("Your Wins", "\(playerWins)"),
+                ("AI Wins", "\(aiWins)"),
+                ("Games Played", "\(gamesPlayed)"),
+                ("Win Rate", "\(winRate)%")
             ]
         )
     }

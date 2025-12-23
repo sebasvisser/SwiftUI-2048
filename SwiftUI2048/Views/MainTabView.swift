@@ -12,6 +12,12 @@ struct MainTabView: View {
 
     var body: some View {
         TabView {
+            ScoreboardView()
+                .tabItem {
+                    Image(systemName: "trophy.fill")
+                    Text("Scores")
+                }
+
             GameView()
                 .tabItem {
                     Image(systemName: "square.grid.2x2.fill")
@@ -30,10 +36,10 @@ struct MainTabView: View {
                     Text("Flappy")
                 }
 
-            ScoreboardView()
+            TicTacToeView()
                 .tabItem {
-                    Image(systemName: "trophy.fill")
-                    Text("Scores")
+                    Image(systemName: "grid")
+                    Text("TicTacToe")
                 }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
