@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct QuoridorView: View {
-    @StateObject private var gameLogic = QuoridorGameLogic()
+    @State private var gameLogic = QuoridorGameLogic()
 
     var body: some View {
         ZStack {
@@ -21,7 +21,7 @@ struct QuoridorView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-            .edgesIgnoringSafeArea(.all)
+            .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Header
@@ -453,10 +453,6 @@ struct QuoridorView: View {
     }
 }
 
-#if DEBUG
-struct QuoridorView_Previews: PreviewProvider {
-    static var previews: some View {
-        QuoridorView()
-    }
+#Preview {
+    QuoridorView()
 }
-#endif

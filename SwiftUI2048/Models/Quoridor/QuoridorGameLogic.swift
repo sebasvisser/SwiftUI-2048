@@ -10,7 +10,7 @@ import SwiftUI
 
 // MARK: - Types
 
-enum QuoridorPlayer: Int, CaseIterable {
+enum QuoridorPlayer: Int, CaseIterable, Sendable {
     case player = 0
     case ai = 1
 
@@ -26,33 +26,33 @@ enum QuoridorPlayer: Int, CaseIterable {
     }
 }
 
-enum WallOrientation: CaseIterable {
+enum WallOrientation: CaseIterable, Sendable {
     case horizontal
     case vertical
 }
 
-struct Wall: Hashable {
+struct Wall: Hashable, Sendable {
     let row: Int
     let col: Int
     let orientation: WallOrientation
 }
 
-struct Position: Hashable {
+struct Position: Hashable, Sendable {
     let row: Int
     let col: Int
 }
 
-enum QuoridorAction {
+enum QuoridorAction: Sendable {
     case move
     case wall
 }
 
-enum QuoridorResult: Equatable {
+enum QuoridorResult: Equatable, Sendable {
     case playing
     case won(QuoridorPlayer)
 }
 
-enum QuoridorDifficulty: String, CaseIterable {
+enum QuoridorDifficulty: String, CaseIterable, Sendable {
     case easy = "Easy"
     case medium = "Medium"
     case hard = "Hard"
@@ -60,30 +60,30 @@ enum QuoridorDifficulty: String, CaseIterable {
 
 // MARK: - Game Logic
 
-final class QuoridorGameLogic: ObservableObject {
+@Observable @MainActor final class QuoridorGameLogic {
 
     // MARK: - Constants
 
     static let gridSize = 9  // 9x9 grid
 
-    // MARK: - Published State
+    // MARK: - State
 
-    @Published private(set) var playerPosition: Position = Position(row: 8, col: 4)
-    @Published private(set) var aiPosition: Position = Position(row: 0, col: 4)
-    @Published private(set) var walls: Set<Wall> = []
-    @Published private(set) var playerWallsRemaining: Int = 10
-    @Published private(set) var aiWallsRemaining: Int = 10
-    @Published private(set) var currentPlayer: QuoridorPlayer = .player
-    @Published private(set) var gameResult: QuoridorResult = .playing
-    @Published private(set) var selectedAction: QuoridorAction = .move
-    @Published private(set) var wallOrientation: WallOrientation = .horizontal
-    @Published private(set) var previewWall: Wall? = nil
-    @Published var difficulty: QuoridorDifficulty = .medium
+    private(set) var playerPosition: Position = Position(row: 8, col: 4)
+    private(set) var aiPosition: Position = Position(row: 0, col: 4)
+    private(set) var walls: Set<Wall> = []
+    private(set) var playerWallsRemaining: Int = 10
+    private(set) var aiWallsRemaining: Int = 10
+    private(set) var currentPlayer: QuoridorPlayer = .player
+    private(set) var gameResult: QuoridorResult = .playing
+    private(set) var selectedAction: QuoridorAction = .move
+    private(set) var wallOrientation: WallOrientation = .horizontal
+    private(set) var previewWall: Wall? = nil
+    var difficulty: QuoridorDifficulty = .medium
 
     // MARK: - Statistics
 
-    @Published private(set) var playerWins: Int = 0
-    @Published private(set) var aiWins: Int = 0
+    private(set) var playerWins: Int = 0
+    private(set) var aiWins: Int = 0
 
     private let playerWinsKey = "QuoridorPlayerWins"
     private let aiWinsKey = "QuoridorAIWins"
@@ -401,8 +401,9 @@ final class QuoridorGameLogic: ObservableObject {
         previewWall = nil
 
         if currentPlayer == .ai && gameResult == .playing {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
-                self?.makeAIMove()
+            Task {
+                try? await Task.sleep(for: .milliseconds(500))
+                makeAIMove()
             }
         }
     }
