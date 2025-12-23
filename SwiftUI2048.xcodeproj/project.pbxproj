@@ -122,6 +122,12 @@
 		LB00000000000000000002 /* LabyrinthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = LB00000000000000000012 /* LabyrinthView.swift */; };
 		LB00000000000000000021 /* LabyrinthGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = LB00000000000000000011 /* LabyrinthGameLogic.swift */; };
 		LB00000000000000000022 /* LabyrinthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = LB00000000000000000012 /* LabyrinthView.swift */; };
+		SH00000000000000000001 /* GameProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000011 /* GameProtocols.swift */; };
+		SH00000000000000000002 /* GameStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000012 /* GameStatistics.swift */; };
+		SH00000000000000000003 /* StandardGameComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000013 /* StandardGameComponents.swift */; };
+		SH00000000000000000021 /* GameProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000011 /* GameProtocols.swift */; };
+		SH00000000000000000022 /* GameStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000012 /* GameStatistics.swift */; };
+		SH00000000000000000023 /* StandardGameComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000013 /* StandardGameComponents.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -210,6 +216,9 @@
 		RR00000000000000000012 /* RicochetRobotsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RicochetRobotsView.swift; sourceTree = "<group>"; };
 		LB00000000000000000011 /* LabyrinthGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabyrinthGameLogic.swift; sourceTree = "<group>"; };
 		LB00000000000000000012 /* LabyrinthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabyrinthView.swift; sourceTree = "<group>"; };
+		SH00000000000000000011 /* GameProtocols.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameProtocols.swift; sourceTree = "<group>"; };
+		SH00000000000000000012 /* GameStatistics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameStatistics.swift; sourceTree = "<group>"; };
+		SH00000000000000000013 /* StandardGameComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandardGameComponents.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -291,6 +300,7 @@
 		FA633E3222A77D3400DE6288 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				SH00000000000000000031 /* Shared */,
 				FA633E3322A77D5700DE6288 /* BlockView.swift */,
 				FA633E3C22A79B3C00DE6288 /* BlockGridView.swift */,
 				FA633E3A22A79B1200DE6288 /* GameView.swift */,
@@ -347,6 +357,7 @@
 		FA633E3522A7926200DE6288 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				SH00000000000000000030 /* Shared */,
 				FA633E3622A7928400DE6288 /* BlockMatrix.swift */,
 				FA633E3822A79AFA00DE6288 /* GameLogic.swift */,
 				FA633E3E22A7BDBB00DE6288 /* IdentifiedBlock.swift */,
@@ -542,6 +553,23 @@
 			path = Labyrinth;
 			sourceTree = "<group>";
 		};
+		SH00000000000000000030 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				SH00000000000000000011 /* GameProtocols.swift */,
+				SH00000000000000000012 /* GameStatistics.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		SH00000000000000000031 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				SH00000000000000000013 /* StandardGameComponents.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
 		FA8D0FFA22AD0E8E0056756D /* SwiftUI2048-mac */ = {
 			isa = PBXGroup;
 			children = (
@@ -724,6 +752,9 @@
 				RR00000000000000000002 /* RicochetRobotsView.swift in Sources */,
 				LB00000000000000000001 /* LabyrinthGameLogic.swift in Sources */,
 				LB00000000000000000002 /* LabyrinthView.swift in Sources */,
+				SH00000000000000000001 /* GameProtocols.swift in Sources */,
+				SH00000000000000000002 /* GameStatistics.swift in Sources */,
+				SH00000000000000000003 /* StandardGameComponents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -783,6 +814,9 @@
 				RR00000000000000000022 /* RicochetRobotsView.swift in Sources */,
 				LB00000000000000000021 /* LabyrinthGameLogic.swift in Sources */,
 				LB00000000000000000022 /* LabyrinthView.swift in Sources */,
+				SH00000000000000000021 /* GameProtocols.swift in Sources */,
+				SH00000000000000000022 /* GameStatistics.swift in Sources */,
+				SH00000000000000000023 /* StandardGameComponents.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
