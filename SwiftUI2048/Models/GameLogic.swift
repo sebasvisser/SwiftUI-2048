@@ -30,17 +30,21 @@ final class GameLogic : ObservableObject {
     
     @Published fileprivate(set) var lastGestureDirection: Direction = .up
     @Published fileprivate(set) var score: Int = 0
+    @Published fileprivate(set) var highScore: Int = 0
 
     fileprivate var _globalID = 0
+
+    private let highScoreKey = "2048HighScore"
     fileprivate var newGlobalID: Int {
         _globalID += 1
         return _globalID
     }
     
     init() {
+        highScore = UserDefaults.standard.integer(forKey: highScoreKey)
         newGame()
     }
-    
+
     func newGame() {
         _blockMatrix = BlockMatrixType()
         score = 0
@@ -48,6 +52,13 @@ final class GameLogic : ObservableObject {
         generateNewBlocks()
 
         objectWillChange.send(self)
+    }
+
+    private func updateHighScore() {
+        if score > highScore {
+            highScore = score
+            UserDefaults.standard.set(highScore, forKey: highScoreKey)
+        }
     }
     
     func resetLastGestureDirection() {
@@ -76,8 +87,12 @@ final class GameLogic : ObservableObject {
                 rowSnapshot.append(nil)
             }
             
-            score += merge(blocks: &compactRow, reverse: direction == .down || direction == .right)
-            
+            let mergeScore = merge(blocks: &compactRow, reverse: direction == .down || direction == .right)
+            score += mergeScore
+            if mergeScore > 0 {
+                updateHighScore()
+            }
+
             var newRow = [IdentifiedBlock?]()
             compactRow.forEach { newRow.append($0) }
             if compactRow.count < 4 {

@@ -11,9 +11,9 @@ import Foundation
 struct WordList {
 
     // MARK: - Target Words (Common 5-letter words used as answers)
+    // Curated list of ~500 common, guessable words
 
     static let targetWords: [String] = [
-        // Common words - curated list of ~500 common 5-letter words
         "about", "above", "abuse", "actor", "acute", "admit", "adopt", "adult", "after", "again",
         "agent", "agree", "ahead", "alarm", "album", "alert", "alike", "alive", "allow", "alone",
         "along", "alter", "among", "anger", "angle", "angry", "apart", "apple", "apply", "arena",
@@ -137,75 +137,31 @@ struct WordList {
         "yield", "young", "yours", "youth", "zebra", "zesty", "zippy", "zonal", "zones"
     ]
 
-    // MARK: - Valid Guesses (Extended list including less common words)
+    // MARK: - Valid Guesses (Extended list loaded from bundled file)
+    // Contains 14,855 valid 5-letter words
 
-    static let validGuesses: Set<String> = Set(targetWords + [
-        // Additional valid 5-letter words that can be guessed but aren't answers
-        "aahed", "aalii", "abaca", "abaci", "aback", "abaft", "abamp", "abase", "abash", "abate",
-        "abaya", "abbas", "abbes", "abbey", "abbot", "abeam", "abele", "abets", "abhor", "abide",
-        "abled", "abler", "ables", "abode", "abohm", "abort", "abuts", "abuse", "abuzz", "abyes",
-        "abysm", "abyss", "acari", "acerb", "acers", "ached", "aches", "achoo", "acids", "acidy",
-        "acing", "acini", "ackee", "acmes", "acned", "acnes", "acock", "acorn", "acred", "acres",
-        "acrid", "acted", "actin", "actor", "acute", "adage", "adapt", "addax", "added", "adder",
-        "addle", "adeem", "adept", "adieu", "adios", "adits", "adman", "admen", "admin", "admit",
-        "admix", "adobe", "adobo", "adopt", "adore", "adorn", "adult", "adust", "adzes", "aegis",
-        "aeons", "aerie", "affix", "afire", "afoot", "afore", "afoul", "after", "again", "agama",
-        "agape", "agate", "agave", "agaze", "aging", "agene", "agent", "agers", "agger", "aggie",
-        "aggro", "aghas", "agile", "aging", "agios", "agism", "agist", "agita", "aglee", "aglet",
-        "agley", "aglow", "agone", "agons", "agora", "agree", "agues", "ahead", "ahold", "aided",
-        "aider", "aides", "ailed", "aimed", "aimer", "aioli", "aired", "airer", "airns", "airth",
-        "aisle", "aiver", "ajiva", "ajuga", "akela", "akene", "alack", "alamo", "aland", "alane",
-        "alang", "alans", "alarm", "alary", "alate", "album", "alcid", "alder", "aldol", "alecs",
-        "alefs", "aleph", "alert", "alfas", "algae", "algal", "algas", "algid", "algin", "algor",
-        "algum", "alias", "alibi", "alien", "alifs", "align", "alike", "aline", "alist", "alive",
-        "allay", "alley", "allot", "allow", "alloy", "allyl", "almas", "almeh", "almes", "almos",
-        "alods", "aloes", "aloft", "aloha", "alone", "along", "aloof", "aloud", "alpha", "altar",
-        "alter", "altho", "altos", "alula", "alums", "alway", "amahs", "amain", "amass", "amaze",
-        "amber", "ambit", "amble", "ameba", "amend", "amens", "ament", "amias", "amice", "amici",
-        "amide", "amids", "amies", "amigo", "amine", "amino", "amins", "amirs", "amiss", "amity",
-        "ammos", "amnia", "amnic", "amnio", "amoks", "amole", "among", "amort", "amour", "amped",
-        "ample", "amply", "ampul", "amuck", "amuse", "amyls", "ancho", "anger", "angle", "angry",
-        "angst", "anile", "anils", "anima", "anime", "animi", "anion", "anise", "ankle", "anlas",
-        "annal", "annas", "annex", "annoy", "annul", "anoas", "anode", "anole", "antic", "antis",
-        "antra", "antsy", "anvil", "aorta", "apart", "apeak", "apeek", "apers", "apery", "aphid",
-        "aphis", "apian", "aping", "apish", "apnea", "apods", "aport", "appal", "appay", "appel",
-        "apple", "apply", "apron", "apses", "apsis", "aptly", "aquae", "aquas", "araba", "araks",
-        "arbor", "arced", "arcus", "ardeb", "ardor", "areae", "areal", "areas", "areca", "arena",
-        "argue", "argus", "arias", "ariel", "arils", "arise", "arles", "armed", "armer", "armor",
-        "aroid", "aroma", "arose", "arpen", "array", "arrow", "arses", "arsis", "arson", "artsy",
-        "ascot", "asdic", "ashed", "ashen", "ashes", "aside", "asked", "asker", "askew", "aspen",
-        "asper", "aspic", "aspis", "assai", "assay", "asses", "asset", "aster", "astir", "atilt",
-        "atlas", "atman", "atmas", "atoms", "atomy", "atone", "atony", "atopy", "atria", "atrip",
-        "attic", "audad", "audio", "audit", "auger", "aught", "augur", "aulic", "aunts", "aunty",
-        "aurae", "aural", "aurar", "auras", "aurei", "aures", "auric", "auris", "aurum", "autos",
-        "auxin", "avail", "avant", "avast", "avens", "avers", "avert", "avgas", "avian", "avion",
-        "avoid", "avows", "await", "awake", "award", "aware", "awash", "awful", "awing", "awned",
-        "awoke", "axels", "axial", "axile", "axils", "axing", "axiom", "axion", "axite", "axled",
-        "axles", "axman", "axmen", "axone", "axons", "ayahs", "azide", "azido", "azine", "azlon",
-        "azoic", "azole", "azons", "azote", "azoth", "azure", "babel", "babes", "babka", "baboo",
-        "babul", "babus", "bacca", "bacon", "baddy", "badge", "badly", "bagel", "baggy", "bahts",
-        "bails", "bairn", "baith", "baits", "baize", "baked", "baker", "bakes", "balas", "baldy",
-        "baled", "baler", "bales", "balks", "balky", "balls", "bally", "balms", "balmy", "balsa",
-        "banal", "banco", "bands", "bandy", "baned", "banes", "bangs", "banjo", "banks", "barbs",
-        "barde", "bards", "bared", "barer", "bares", "barfs", "barge", "baric", "barks", "barky",
-        "barms", "barmy", "barns", "barny", "baron", "barre", "barry", "basal", "based", "baser",
-        "bases", "basic", "basil", "basin", "basis", "basks", "basso", "bassy", "baste", "basts",
-        "batch", "bated", "bates", "bathe", "baths", "batik", "baton", "batts", "batty", "bauds",
-        "baulk", "bawds", "bawdy", "bawls", "bawty", "bayed", "bayou", "beach", "beads", "beady",
-        "beaks", "beaky", "beams", "beamy", "beano", "beans", "beard", "bears", "beast", "beats",
-        "beaus", "beaut", "beaux", "bebop", "becks", "bedel", "bedew", "bedim", "beech", "beefs",
-        "beefy", "beeps", "beers", "beery", "beets", "befit", "befog", "began", "begat", "beget",
-        "begin", "begot", "begum", "begun", "beige", "beigy", "being", "belay", "belch", "belga",
-        "belie", "belle", "bells", "belly", "below", "belts", "bemas", "bench", "bends", "bendy",
-        "benes", "benne", "benni", "benny", "bento", "bents", "beret", "bergs", "berme", "berms",
-        "berry", "berth", "beryl", "beset", "besom", "besot", "bests", "betas", "betel", "beths",
-        "betta", "bevel", "bevor", "bevvy", "bewig", "bezil", "bhaji", "bhang", "bhoot", "bhuts",
-        "bialy", "biome", "bible", "bicep", "bided", "bider", "bides", "bidet", "bidis", "bield"
-    ])
+    private static func loadWordsFromBundle() -> Set<String> {
+        guard let url = Bundle.main.url(forResource: "wordle_words", withExtension: "txt"),
+              let content = try? String(contentsOf: url, encoding: .utf8) else {
+            // Fallback to target words if file not found
+            return Set(targetWords)
+        }
+
+        let words = content.components(separatedBy: .newlines)
+            .map { $0.trimmingCharacters(in: .whitespaces).lowercased() }
+            .filter { $0.count == 5 }
+
+        return Set(words)
+    }
+
+    static let validGuesses: Set<String> = {
+        var words = loadWordsFromBundle()
+        // Ensure target words are included
+        words.formUnion(targetWords)
+        return words
+    }()
 
     // MARK: - Combined Set for Validation
-    // Note: validGuesses already includes targetWords, so we just reference it directly
-    // Using a static let ensures the Set is only created once at first access
 
     static let allValidWords: Set<String> = validGuesses
 }

@@ -88,39 +88,41 @@ struct WordleView: View {
 
     private var headerView: some View {
         HStack {
-            // Stats button
-            Button(action: { showStats = true }) {
-                Image(systemName: "chart.bar.fill")
-                    .font(.system(size: 22))
+            // Current streak / stats
+            VStack(alignment: .leading, spacing: 2) {
+                Text("STREAK")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundColor(.white.opacity(0.5))
+                Text("\(WordleStatisticsManager.shared.getStatistics().currentStreak)")
+                    .font(Font.system(size: 28).weight(.black))
                     .foregroundColor(.white)
-                    .frame(width: 44, height: 44)
+                    .shadow(color: Color(red: 0.61, green: 0.15, blue: 0.69, opacity: 0.5), radius: 8, x: 0, y: 0)
             }
-            .buttonStyle(.glass)
+            .frame(width: 70, alignment: .leading)
+            .onTapGesture { showStats = true }
 
             Spacer()
 
-            // Title (matching 2048 style)
-            Text("WordGuess")
-                .font(Font.system(size: 48).weight(.black))
+            // Title (matching Flappy Bird style)
+            Text("Wordle")
+                .font(Font.system(size: 36).weight(.black))
                 .foregroundColor(.white)
                 .shadow(color: Color(red: 0.61, green: 0.15, blue: 0.69, opacity: 0.5), radius: 10, x: 0, y: 0)
 
             Spacer()
 
-            // New game button
-            Button(action: {
-                withAnimation(.spring()) {
-                    gameLogic.newGame()
-                    inputText = ""
-                    isInputFocused = false
-                }
-            }) {
-                Image(systemName: "arrow.counterclockwise")
-                    .font(.system(size: 22))
+            // Best streak
+            VStack(alignment: .trailing, spacing: 2) {
+                Text("BEST")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundColor(.white.opacity(0.5))
+                Text("\(WordleStatisticsManager.shared.getStatistics().maxStreak)")
+                    .font(Font.system(size: 28).weight(.black))
                     .foregroundColor(.white)
-                    .frame(width: 44, height: 44)
+                    .shadow(color: Color(red: 0.61, green: 0.15, blue: 0.69, opacity: 0.5), radius: 8, x: 0, y: 0)
             }
-            .buttonStyle(.glass)
+            .frame(width: 70, alignment: .trailing)
+            .onTapGesture { showStats = true }
         }
         .padding(.horizontal, 16)
     }

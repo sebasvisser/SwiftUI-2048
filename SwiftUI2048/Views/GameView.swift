@@ -98,59 +98,89 @@ struct GameView : View {
     
     var content: some View {
         GeometryReader { proxy in
-            bind(self.layoutTraits(for: proxy)) { layoutTraits in
-                ZStack(alignment: layoutTraits.containerAlignment) {
-                    if layoutTraits.showsBanner {
-                        Text("2048")
-                            .font(Font.system(size: 48).weight(.black))
-                            .foregroundColor(.white)
-                            .shadow(color: Color(red:0.61, green:0.15, blue:0.69, opacity:0.5), radius: 10, x: 0, y: 0)
-                            .offset(layoutTraits.bannerOffset)
-                    }
-                    
-                    VStack {
-                        Spacer()
+            ZStack {
+                // Background
+                LinearGradient(
+                    gradient: Gradient(colors: [
+                        Color(red: 0.10, green: 0.12, blue: 0.16),
+                        Color(red: 0.15, green: 0.17, blue: 0.22)
+                    ]),
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+                .edgesIgnoringSafeArea(.all)
 
-                        BlockGridView(matrix: self.gameLogic.blockMatrix,
-                                      blockEnterEdge: .from(self.gameLogic.lastGestureDirection))
+                VStack(spacing: 0) {
+                    // Header (matching Flappy Bird style)
+                    headerView
+                        .padding(.top, 8)
+                        .padding(.bottom, 8)
 
-                        Text("\(self.gameLogic.score)")
-                            .font(Font.system(size: 48).weight(.black))
-                            .foregroundColor(.white)
-                            .shadow(color: Color(red:0.61, green:0.15, blue:0.69, opacity:0.5), radius: 10, x: 0, y: 0)
-                            .padding(.top, 24)
+                    Spacer()
 
-                        Button(action: {
-                            withAnimation(.spring()) {
-                                self.gameLogic.newGame()
-                            }
-                        }) {
-                            Image(systemName: "arrow.counterclockwise")
-                                .font(Font.system(size: 24).weight(.bold))
-                                .foregroundColor(.white)
-                                .frame(width: 50, height: 50)
+                    BlockGridView(matrix: self.gameLogic.blockMatrix,
+                                  blockEnterEdge: .from(self.gameLogic.lastGestureDirection))
+
+                    Spacer()
+
+                    // Reset button
+                    Button(action: {
+                        withAnimation(.spring()) {
+                            self.gameLogic.newGame()
                         }
-                        .buttonStyle(.glass)
-                        .padding(.top, 16)
-
-                        Spacer()
+                    }) {
+                        Image(systemName: "arrow.counterclockwise")
+                            .font(Font.system(size: 24).weight(.bold))
+                            .foregroundColor(.white)
+                            .frame(width: 50, height: 50)
                     }
-                    .frame(width: proxy.size.width, height: proxy.size.height, alignment: .center)
+                    .buttonStyle(.glass)
+                    .padding(.bottom, 24)
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height, alignment: .center)
-                .background(
-                    LinearGradient(
-                        gradient: Gradient(colors: [
-                            Color(red:0.10, green:0.12, blue:0.16, opacity:1.00),
-                            Color(red:0.15, green:0.17, blue:0.22, opacity:1.00)
-                        ]),
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    )
-                    .edgesIgnoringSafeArea(.all)
-                )
             }
         }
+    }
+
+    // MARK: - Header View (Score - Title - High Score)
+
+    private var headerView: some View {
+        HStack {
+            // Current Score
+            VStack(alignment: .leading, spacing: 2) {
+                Text("SCORE")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundColor(.white.opacity(0.5))
+                Text("\(gameLogic.score)")
+                    .font(Font.system(size: 28).weight(.black))
+                    .foregroundColor(.white)
+                    .shadow(color: Color(red: 0.61, green: 0.15, blue: 0.69, opacity: 0.5), radius: 8, x: 0, y: 0)
+            }
+            .frame(width: 70, alignment: .leading)
+
+            Spacer()
+
+            // Title
+            Text("2048")
+                .font(Font.system(size: 48).weight(.black))
+                .foregroundColor(.white)
+                .shadow(color: Color(red: 0.61, green: 0.15, blue: 0.69, opacity: 0.5), radius: 10, x: 0, y: 0)
+
+            Spacer()
+
+            // Best Score
+            VStack(alignment: .trailing, spacing: 2) {
+                Text("BEST")
+                    .font(.system(size: 10, weight: .bold))
+                    .foregroundColor(.white.opacity(0.5))
+                Text("\(gameLogic.highScore)")
+                    .font(Font.system(size: 28).weight(.black))
+                    .foregroundColor(.white)
+                    .shadow(color: Color(red: 0.61, green: 0.15, blue: 0.69, opacity: 0.5), radius: 8, x: 0, y: 0)
+            }
+            .frame(width: 70, alignment: .trailing)
+        }
+        .padding(.horizontal, 16)
     }
     
     var body: some View {

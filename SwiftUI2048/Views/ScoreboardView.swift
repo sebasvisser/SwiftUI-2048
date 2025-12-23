@@ -2,14 +2,17 @@
 //  ScoreboardView.swift
 //  SwiftUI2048
 //
-//  Created by Claude Code on 2024.
+//  Unified scoreboard showing stats from all games.
 //
 
 import SwiftUI
 
 struct ScoreboardView: View {
+    @EnvironmentObject var gameLogic: GameLogic
+
     var body: some View {
         ZStack {
+            // Background
             LinearGradient(
                 gradient: Gradient(colors: [
                     Color(red: 0.10, green: 0.12, blue: 0.16),
@@ -20,17 +23,162 @@ struct ScoreboardView: View {
             )
             .edgesIgnoringSafeArea(.all)
 
-            VStack(spacing: 24) {
-                Text("Scoreboards")
-                    .font(Font.system(size: 48).weight(.black))
-                    .foregroundColor(.white)
-                    .shadow(color: Color(red: 0.83, green: 0.69, blue: 0.22, opacity: 0.5), radius: 10, x: 0, y: 0)
+            ScrollView {
+                VStack(spacing: 24) {
+                    // Header
+                    headerView
+                        .padding(.top, 16)
 
-                Text("Coming Soon")
-                    .font(.title)
-                    .foregroundColor(.white.opacity(0.6))
+                    // 2048 Card
+                    game2048Card
+
+                    // Wordle Card
+                    wordleCard
+
+                    // Flappy Bird Card
+                    flappyCard
+
+                    Spacer(minLength: 40)
+                }
+                .padding(.horizontal, 20)
             }
         }
+    }
+
+    // MARK: - Header
+
+    private var headerView: some View {
+        VStack(spacing: 4) {
+            Text("Scoreboard")
+                .font(Font.system(size: 36).weight(.black))
+                .foregroundColor(.white)
+                .shadow(color: Color(red: 0.83, green: 0.69, blue: 0.22, opacity: 0.5), radius: 10, x: 0, y: 0)
+
+            Text("Your personal bests")
+                .font(.system(size: 14, weight: .medium))
+                .foregroundColor(.white.opacity(0.6))
+        }
+    }
+
+    // MARK: - 2048 Card
+
+    private var game2048Card: some View {
+        GameScoreCard(
+            title: "2048",
+            icon: "square.grid.2x2.fill",
+            accentColor: Color(red: 0.95, green: 0.69, blue: 0.38),
+            stats: [
+                ("High Score", "\(gameLogic.highScore)"),
+                ("Games Played", "\(UserDefaults.standard.integer(forKey: "2048GamesPlayed"))")
+            ]
+        )
+    }
+
+    // MARK: - Wordle Card
+
+    private var wordleCard: some View {
+        let stats = WordleStatisticsManager.shared.getStatistics()
+        let winRate = stats.gamesPlayed > 0 ? Int((Double(stats.gamesWon) / Double(stats.gamesPlayed)) * 100) : 0
+
+        return GameScoreCard(
+            title: "Wordle",
+            icon: "character.textbox",
+            accentColor: Color(red: 0.42, green: 0.67, blue: 0.35),
+            stats: [
+                ("Games Won", "\(stats.gamesWon)"),
+                ("Win Rate", "\(winRate)%"),
+                ("Current Streak", "\(stats.currentStreak)"),
+                ("Max Streak", "\(stats.maxStreak)")
+            ]
+        )
+    }
+
+    // MARK: - Flappy Card
+
+    private var flappyCard: some View {
+        let highScore = UserDefaults.standard.integer(forKey: "FlappyBirdHighScore")
+
+        return GameScoreCard(
+            title: "Flappy",
+            icon: "bird.fill",
+            accentColor: Color.chibiMain,
+            stats: [
+                ("High Score", "\(highScore)"),
+                ("Best Run", highScore > 10 ? "Expert!" : highScore > 5 ? "Good!" : "Keep trying!")
+            ]
+        )
+    }
+}
+
+// MARK: - Game Score Card Component
+
+struct GameScoreCard: View {
+    let title: String
+    let icon: String
+    let accentColor: Color
+    let stats: [(label: String, value: String)]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            // Header
+            HStack(spacing: 12) {
+                Image(systemName: icon)
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundColor(accentColor)
+
+                Text(title)
+                    .font(.system(size: 24, weight: .bold))
+                    .foregroundColor(.white)
+
+                Spacer()
+            }
+
+            // Stats grid
+            LazyVGrid(columns: [
+                GridItem(.flexible()),
+                GridItem(.flexible())
+            ], spacing: 12) {
+                ForEach(Array(stats.enumerated()), id: \.offset) { _, stat in
+                    StatItem(label: stat.label, value: stat.value, accentColor: accentColor)
+                }
+            }
+        }
+        .padding(20)
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(Color.white.opacity(0.05))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 16)
+                .stroke(accentColor.opacity(0.3), lineWidth: 1)
+        )
+    }
+}
+
+// MARK: - Stat Item
+
+struct StatItem: View {
+    let label: String
+    let value: String
+    let accentColor: Color
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(label)
+                .font(.system(size: 11, weight: .medium))
+                .foregroundColor(.white.opacity(0.5))
+                .textCase(.uppercase)
+
+            Text(value)
+                .font(.system(size: 22, weight: .bold))
+                .foregroundColor(.white)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(
+            RoundedRectangle(cornerRadius: 10)
+                .fill(accentColor.opacity(0.1))
+        )
     }
 }
 
@@ -38,6 +186,7 @@ struct ScoreboardView: View {
 struct ScoreboardView_Previews: PreviewProvider {
     static var previews: some View {
         ScoreboardView()
+            .environmentObject(GameLogic())
     }
 }
 #endif

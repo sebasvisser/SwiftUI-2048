@@ -22,6 +22,8 @@
 		FA633E3F22A7BDBB00DE6288 /* IdentifiedBlock.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA633E3E22A7BDBB00DE6288 /* IdentifiedBlock.swift */; };
 		FA633E4622A800AB00DE6288 /* Screenshot.png in Resources */ = {isa = PBXBuildFile; fileRef = FA633E4522A800AB00DE6288 /* Screenshot.png */; };
 		FA633E4822A8019D00DE6288 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = FA633E4722A8019D00DE6288 /* LICENSE */; };
+		WL00000000000000000100 /* wordle_words.txt in Resources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000110 /* wordle_words.txt */; };
+		WL00000000000000000101 /* wordle_words.txt in Resources */ = {isa = PBXBuildFile; fileRef = WL00000000000000000110 /* wordle_words.txt */; };
 		FA6F2B2122A81832009C2D3B /* FunctionalUtils.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA6F2B2022A81832009C2D3B /* FunctionalUtils.swift */; };
 		FA8D0FFC22AD0E8E0056756D /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA8D0FFB22AD0E8E0056756D /* AppDelegate.swift */; };
 		FA8D100022AD0E950056756D /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FA8D0FFF22AD0E950056756D /* Assets.xcassets */; };
@@ -108,6 +110,7 @@
 		FA633E4222A7FFD000DE6288 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		FA633E4522A800AB00DE6288 /* Screenshot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Screenshot.png; sourceTree = "<group>"; };
 		FA633E4722A8019D00DE6288 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
+		WL00000000000000000110 /* wordle_words.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = wordle_words.txt; sourceTree = "<group>"; };
 		FA6F2B2022A81832009C2D3B /* FunctionalUtils.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FunctionalUtils.swift; sourceTree = "<group>"; };
 		FA8D0FF922AD0E8E0056756D /* 2048(macOS).app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "2048(macOS).app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA8D0FFB22AD0E8E0056756D /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -192,6 +195,7 @@
 				FA132EF822A90EFD00BD9743 /* SwiftUI2048.entitlements */,
 				FA6F2B2022A81832009C2D3B /* FunctionalUtils.swift */,
 				FA3EC97522AE3F9000D43738 /* SwiftUIExtensions.swift */,
+				WL00000000000000000110 /* wordle_words.txt */,
 				FA633E3522A7926200DE6288 /* Models */,
 				FA633E3222A77D3400DE6288 /* Views */,
 				FA633E1E22A77D1C00DE6288 /* AppDelegate.swift */,
@@ -385,6 +389,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				WL00000000000000000100 /* wordle_words.txt in Resources */,
 				FA633E2B22A77D1D00DE6288 /* LaunchScreen.storyboard in Resources */,
 				FA633E2822A77D1D00DE6288 /* Preview Assets.xcassets in Resources */,
 				FA633E2522A77D1D00DE6288 /* Assets.xcassets in Resources */,
@@ -398,6 +403,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				WL00000000000000000101 /* wordle_words.txt in Resources */,
 				FA8D100622AD0E950056756D /* Main.storyboard in Resources */,
 				FA8D100322AD0E950056756D /* Preview Assets.xcassets in Resources */,
 				FA8D100022AD0E950056756D /* Assets.xcassets in Resources */,
