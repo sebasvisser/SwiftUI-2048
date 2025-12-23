@@ -85,15 +85,16 @@ struct WordleStatsView: View {
 
     var body: some View {
         ZStack {
-            // Background
-            Color.black.opacity(0.8)
+            // Semi-transparent background
+            Color.black.opacity(0.6)
                 .edgesIgnoringSafeArea(.all)
                 .onTapGesture {
                     isPresented = false
                 }
 
+            // Modal card with rounded corners (matching FlappyBird style)
             VStack(spacing: 20) {
-                // Header
+                // Header with close button
                 HStack {
                     Spacer()
                     Text("STATISTICS")
@@ -102,12 +103,11 @@ struct WordleStatsView: View {
                         .tracking(2)
                     Spacer()
                     Button(action: { isPresented = false }) {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 20, weight: .bold))
-                            .foregroundColor(.white)
+                        Image(systemName: "xmark.circle.fill")
+                            .font(.system(size: 24))
+                            .foregroundColor(.white.opacity(0.4))
                     }
                 }
-                .padding(.horizontal)
 
                 // Game result (if game just ended)
                 if let result = gameResult {
@@ -115,7 +115,7 @@ struct WordleStatsView: View {
                 }
 
                 // Stats grid
-                HStack(spacing: 16) {
+                HStack(spacing: 12) {
                     StatBox(value: statistics.gamesPlayed, label: "Played")
                     StatBox(value: statistics.winPercentage, label: "Win %")
                     StatBox(value: statistics.currentStreak, label: "Current\nStreak")
@@ -126,7 +126,7 @@ struct WordleStatsView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("GUESS DISTRIBUTION")
                         .font(.system(size: 12, weight: .bold))
-                        .foregroundColor(.white)
+                        .foregroundColor(.white.opacity(0.6))
                         .tracking(1)
 
                     if statistics.gamesPlayed > 0 {
@@ -151,22 +151,42 @@ struct WordleStatsView: View {
                         onPlayAgain()
                         isPresented = false
                     }) {
-                        Text("PLAY AGAIN")
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 14)
+                        HStack(spacing: 8) {
+                            Image(systemName: "arrow.counterclockwise")
+                                .font(.system(size: 16, weight: .bold))
+                            Text("PLAY AGAIN")
+                                .font(.system(size: 16, weight: .bold))
+                        }
+                        .foregroundColor(.white)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
                     }
                     .buttonStyle(.glass)
-                    .padding(.horizontal)
                 }
-
-                Spacer()
             }
-            .padding(.vertical, 30)
-            .frame(maxWidth: 340)
-            .glassEffect(.regular.tint(.black.opacity(0.3)))
+            .padding(.horizontal, 24)
+            .padding(.vertical, 28)
+            .frame(width: 320)
+            .background(
+                RoundedRectangle(cornerRadius: 20)
+                    .fill(
+                        LinearGradient(
+                            gradient: Gradient(colors: [
+                                Color(red: 0.15, green: 0.17, blue: 0.22),
+                                Color(red: 0.12, green: 0.14, blue: 0.18)
+                            ]),
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 20)
+                    .stroke(Color.white.opacity(0.1), lineWidth: 1)
+            )
+            .shadow(color: Color.black.opacity(0.4), radius: 20, x: 0, y: 10)
         }
+        .transition(.opacity)
     }
 
     @ViewBuilder
