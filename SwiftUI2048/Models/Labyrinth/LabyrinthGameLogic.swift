@@ -9,7 +9,7 @@ import SwiftUI
 
 // MARK: - Models
 
-struct LabyrinthTile: Identifiable, Equatable {
+struct LabyrinthTile: Identifiable, Equatable, Sendable {
     let id = UUID()
     var paths: Set<LabyrinthDirection>  // Which directions are open
     var treasure: LabyrinthTreasure?
@@ -46,7 +46,7 @@ struct LabyrinthTile: Identifiable, Equatable {
     }
 }
 
-enum LabyrinthDirection: CaseIterable, Hashable {
+enum LabyrinthDirection: CaseIterable, Hashable, Sendable {
     case up, right, down, left
 
     var opposite: LabyrinthDirection {
@@ -77,7 +77,7 @@ enum LabyrinthDirection: CaseIterable, Hashable {
     }
 }
 
-enum LabyrinthTreasure: Int, CaseIterable {
+enum LabyrinthTreasure: Int, CaseIterable, Sendable {
     case gem = 0
     case crown = 1
     case ring = 2
@@ -114,33 +114,33 @@ enum LabyrinthTreasure: Int, CaseIterable {
     }
 }
 
-struct LabyrinthPosition: Hashable, Equatable {
+struct LabyrinthPosition: Hashable, Equatable, Sendable {
     var row: Int
     var col: Int
 }
 
-enum LabyrinthResult: Equatable {
+enum LabyrinthResult: Equatable, Sendable {
     case playing
     case won(isPlayer: Bool)
 }
 
 // MARK: - Game Logic
 
-final class LabyrinthGameLogic: ObservableObject {
+@Observable @MainActor final class LabyrinthGameLogic {
     static let gridSize = 7
 
-    @Published private(set) var board: [[LabyrinthTile]] = []
-    @Published private(set) var spareTile: LabyrinthTile = .corner()
-    @Published private(set) var playerPosition: LabyrinthPosition = LabyrinthPosition(row: 0, col: 0)
-    @Published private(set) var aiPosition: LabyrinthPosition = LabyrinthPosition(row: 6, col: 6)
-    @Published private(set) var playerTreasures: [LabyrinthTreasure] = []
-    @Published private(set) var aiTreasures: [LabyrinthTreasure] = []
-    @Published private(set) var playerTarget: LabyrinthTreasure?
-    @Published private(set) var aiTarget: LabyrinthTreasure?
-    @Published private(set) var isPlayerTurn: Bool = true
-    @Published private(set) var gameResult: LabyrinthResult = .playing
-    @Published private(set) var hasShiftedThisTurn: Bool = false
-    @Published private(set) var reachablePositions: Set<LabyrinthPosition> = []
+    private(set) var board: [[LabyrinthTile]] = []
+    private(set) var spareTile: LabyrinthTile = .corner()
+    private(set) var playerPosition: LabyrinthPosition = LabyrinthPosition(row: 0, col: 0)
+    private(set) var aiPosition: LabyrinthPosition = LabyrinthPosition(row: 6, col: 6)
+    private(set) var playerTreasures: [LabyrinthTreasure] = []
+    private(set) var aiTreasures: [LabyrinthTreasure] = []
+    private(set) var playerTarget: LabyrinthTreasure?
+    private(set) var aiTarget: LabyrinthTreasure?
+    private(set) var isPlayerTurn: Bool = true
+    private(set) var gameResult: LabyrinthResult = .playing
+    private(set) var hasShiftedThisTurn: Bool = false
+    private(set) var reachablePositions: Set<LabyrinthPosition> = []
 
     private var treasureDeck: [LabyrinthTreasure] = []
     private let treasuresPerPlayer = 4
@@ -457,8 +457,9 @@ final class LabyrinthGameLogic: ObservableObject {
 
         if !isPlayerTurn {
             // AI turn
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
-                self?.performAITurn()
+            Task {
+                try? await Task.sleep(for: .milliseconds(500))
+                performAITurn()
             }
         } else {
             updateReachablePositions()
@@ -580,8 +581,9 @@ final class LabyrinthGameLogic: ObservableObject {
         }
 
         // Move AI
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
-            self?.performAIMove()
+        Task {
+            try? await Task.sleep(for: .milliseconds(300))
+            performAIMove()
         }
     }
 

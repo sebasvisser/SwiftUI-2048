@@ -10,7 +10,7 @@ import SwiftUI
 
 // MARK: - Types
 
-enum MorrisPlayer: Int, CaseIterable {
+enum MorrisPlayer: Int, CaseIterable, Sendable {
     case player = 0
     case ai = 1
 
@@ -26,18 +26,18 @@ enum MorrisPlayer: Int, CaseIterable {
     }
 }
 
-enum MorrisPhase: Equatable {
+enum MorrisPhase: Equatable, Sendable {
     case placement
     case movement
     case flying(MorrisPlayer)  // When player has only 3 pieces
 }
 
-enum MorrisResult: Equatable {
+enum MorrisResult: Equatable, Sendable {
     case playing
     case won(MorrisPlayer)
 }
 
-enum MorrisDifficulty: String, CaseIterable {
+enum MorrisDifficulty: String, CaseIterable, Sendable {
     case easy = "Easy"
     case medium = "Medium"
     case hard = "Hard"
@@ -45,7 +45,7 @@ enum MorrisDifficulty: String, CaseIterable {
 
 // MARK: - Board Structure
 
-struct MorrisPosition: Hashable, Identifiable {
+struct MorrisPosition: Hashable, Identifiable, Sendable {
     let id: Int
     let ring: Int  // 0 = outer, 1 = middle, 2 = inner
     let position: Int  // 0-7 going clockwise from top-left
@@ -63,7 +63,7 @@ struct MorrisPosition: Hashable, Identifiable {
 
 // MARK: - Game Logic
 
-final class NineMensMorrisGameLogic: ObservableObject {
+@Observable @MainActor final class NineMensMorrisGameLogic {
 
     // MARK: - Constants
 
@@ -115,22 +115,22 @@ final class NineMensMorrisGameLogic: ObservableObject {
         [1, 9, 17], [3, 11, 19], [5, 13, 21], [7, 15, 23]
     ]
 
-    // MARK: - Published State
+    // MARK: - State
 
-    @Published private(set) var board: [MorrisPlayer?] = Array(repeating: nil, count: 24)
-    @Published private(set) var currentPlayer: MorrisPlayer = .player
-    @Published private(set) var gamePhase: MorrisPhase = .placement
-    @Published private(set) var gameResult: MorrisResult = .playing
-    @Published private(set) var piecesToPlace: [MorrisPlayer: Int] = [.player: 9, .ai: 9]
-    @Published private(set) var selectedPosition: Int? = nil
-    @Published private(set) var mustRemovePiece: Bool = false
-    @Published private(set) var lastMill: [Int]? = nil
-    @Published var difficulty: MorrisDifficulty = .medium
+    private(set) var board: [MorrisPlayer?] = Array(repeating: nil, count: 24)
+    private(set) var currentPlayer: MorrisPlayer = .player
+    private(set) var gamePhase: MorrisPhase = .placement
+    private(set) var gameResult: MorrisResult = .playing
+    private(set) var piecesToPlace: [MorrisPlayer: Int] = [.player: 9, .ai: 9]
+    private(set) var selectedPosition: Int? = nil
+    private(set) var mustRemovePiece: Bool = false
+    private(set) var lastMill: [Int]? = nil
+    var difficulty: MorrisDifficulty = .medium
 
     // MARK: - Statistics
 
-    @Published private(set) var playerWins: Int = 0
-    @Published private(set) var aiWins: Int = 0
+    private(set) var playerWins: Int = 0
+    private(set) var aiWins: Int = 0
 
     private let playerWinsKey = "MorrisPlayerWins"
     private let aiWinsKey = "MorrisAIWins"
@@ -251,8 +251,9 @@ final class NineMensMorrisGameLogic: ObservableObject {
 
         // AI turn
         if currentPlayer == .ai && gameResult == .playing {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
-                self?.makeAIMove()
+            Task {
+                try? await Task.sleep(for: .milliseconds(500))
+                makeAIMove()
             }
         }
     }
@@ -392,8 +393,9 @@ final class NineMensMorrisGameLogic: ObservableObject {
         if checkForMill(at: bestMove, for: .ai) {
             mustRemovePiece = true
             lastMill = findMill(containing: bestMove, for: .ai)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
-                self?.makeAIRemoval()
+            Task {
+                try? await Task.sleep(for: .milliseconds(300))
+                makeAIRemoval()
             }
         } else {
             endTurn()
@@ -449,8 +451,9 @@ final class NineMensMorrisGameLogic: ObservableObject {
             if checkForMill(at: bestTo, for: .ai) {
                 mustRemovePiece = true
                 lastMill = findMill(containing: bestTo, for: .ai)
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in
-                    self?.makeAIRemoval()
+                Task {
+                    try? await Task.sleep(for: .milliseconds(300))
+                    makeAIRemoval()
                 }
             } else {
                 endTurn()

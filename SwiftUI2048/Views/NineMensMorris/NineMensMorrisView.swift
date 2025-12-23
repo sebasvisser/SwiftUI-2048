@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct NineMensMorrisView: View {
-    @StateObject private var gameLogic = NineMensMorrisGameLogic()
+    @State private var gameLogic = NineMensMorrisGameLogic()
 
     var body: some View {
         ZStack {
@@ -21,7 +21,7 @@ struct NineMensMorrisView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-            .edgesIgnoringSafeArea(.all)
+            .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Header
@@ -416,10 +416,6 @@ struct NineMensMorrisView: View {
     }
 }
 
-#if DEBUG
-struct NineMensMorrisView_Previews: PreviewProvider {
-    static var previews: some View {
-        NineMensMorrisView()
-    }
+#Preview {
+    NineMensMorrisView()
 }
-#endif

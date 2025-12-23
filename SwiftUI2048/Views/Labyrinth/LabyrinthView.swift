@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct LabyrinthView: View {
-    @StateObject private var gameLogic = LabyrinthGameLogic()
+    @State private var gameLogic = LabyrinthGameLogic()
 
     var body: some View {
         ZStack {
@@ -21,7 +21,7 @@ struct LabyrinthView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-            .edgesIgnoringSafeArea(.all)
+            .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Header
@@ -458,10 +458,6 @@ struct TileView: View {
     }
 }
 
-#if DEBUG
-struct LabyrinthView_Previews: PreviewProvider {
-    static var previews: some View {
-        LabyrinthView()
-    }
+#Preview {
+    LabyrinthView()
 }
-#endif
