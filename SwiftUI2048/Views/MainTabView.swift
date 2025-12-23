@@ -71,6 +71,12 @@ struct MainTabView: View {
                     Image(systemName: "circle.grid.2x1.fill")
                     Text("Mancala")
                 }
+
+            NineMensMorrisView()
+                .tabItem {
+                    Image(systemName: "square.on.square")
+                    Text("Morris")
+                }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         .tint(.white)

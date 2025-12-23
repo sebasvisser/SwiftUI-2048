@@ -56,6 +56,9 @@ struct ScoreboardView: View {
                     // Mancala Card
                     mancalaCard
 
+                    // Nine Men's Morris Card
+                    morrisCard
+
                     Spacer(minLength: 40)
                 }
                 .padding(.horizontal, 20)
@@ -241,6 +244,27 @@ struct ScoreboardView: View {
             title: "Mancala",
             icon: "circle.grid.2x1.fill",
             accentColor: Color(red: 0.6, green: 0.4, blue: 0.2),
+            stats: [
+                ("Your Wins", "\(playerWins)"),
+                ("AI Wins", "\(aiWins)"),
+                ("Games Played", "\(gamesPlayed)"),
+                ("Win Rate", "\(winRate)%")
+            ]
+        )
+    }
+
+    // MARK: - Nine Men's Morris Card
+
+    private var morrisCard: some View {
+        let playerWins = UserDefaults.standard.integer(forKey: "MorrisPlayerWins")
+        let aiWins = UserDefaults.standard.integer(forKey: "MorrisAIWins")
+        let gamesPlayed = NineMensMorrisGameLogic.gamesPlayed
+        let winRate = gamesPlayed > 0 ? Int((Double(playerWins) / Double(gamesPlayed)) * 100) : 0
+
+        return GameScoreCard(
+            title: "Morris",
+            icon: "square.on.square",
+            accentColor: Color(red: 0.6, green: 0.5, blue: 0.3),
             stats: [
                 ("Your Wins", "\(playerWins)"),
                 ("AI Wins", "\(aiWins)"),
