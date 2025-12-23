@@ -10,7 +10,7 @@ import SwiftUI
 
 // MARK: - Types
 
-enum ConnectFourPlayer: Int, Codable {
+enum ConnectFourPlayer: Int, Codable, Sendable {
     case none = 0
     case red = 1    // Human
     case yellow = 2 // AI
@@ -40,13 +40,13 @@ enum ConnectFourPlayer: Int, Codable {
     }
 }
 
-enum ConnectFourResult: Equatable {
+enum ConnectFourResult: Equatable, Sendable {
     case playing
     case won(ConnectFourPlayer)
     case draw
 }
 
-enum ConnectFourDifficulty: String, CaseIterable {
+enum ConnectFourDifficulty: String, CaseIterable, Sendable {
     case easy = "Easy"
     case medium = "Medium"
     case hard = "Hard"
@@ -54,26 +54,26 @@ enum ConnectFourDifficulty: String, CaseIterable {
 
 // MARK: - Game Logic
 
-final class ConnectFourGameLogic: ObservableObject {
+@Observable @MainActor final class ConnectFourGameLogic {
 
     // MARK: - Constants
 
     static let rows = 6
     static let cols = 7
 
-    // MARK: - Published State
+    // MARK: - State
 
-    @Published private(set) var board: [[ConnectFourPlayer]] = Array(
+    private(set) var board: [[ConnectFourPlayer]] = Array(
         repeating: Array(repeating: .none, count: cols),
         count: rows
     )
-    @Published private(set) var currentPlayer: ConnectFourPlayer = .red
-    @Published private(set) var gameResult: ConnectFourResult = .playing
-    @Published private(set) var winningCells: [(row: Int, col: Int)] = []
-    @Published private(set) var lastDropColumn: Int? = nil
-    @Published private(set) var playerWins: Int = 0
-    @Published private(set) var aiWins: Int = 0
-    @Published var difficulty: ConnectFourDifficulty = .medium
+    private(set) var currentPlayer: ConnectFourPlayer = .red
+    private(set) var gameResult: ConnectFourResult = .playing
+    private(set) var winningCells: [(row: Int, col: Int)] = []
+    private(set) var lastDropColumn: Int? = nil
+    private(set) var playerWins: Int = 0
+    private(set) var aiWins: Int = 0
+    var difficulty: ConnectFourDifficulty = .medium
 
     // MARK: - Persistence Keys
 
@@ -111,8 +111,9 @@ final class ConnectFourGameLogic: ObservableObject {
         currentPlayer = .yellow
 
         // AI move after delay
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self] in
-            self?.makeAIMove()
+        Task {
+            try? await Task.sleep(for: .milliseconds(500))
+            makeAIMove()
         }
     }
 

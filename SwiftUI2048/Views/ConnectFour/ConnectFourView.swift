@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ConnectFourView: View {
-    @StateObject private var gameLogic = ConnectFourGameLogic()
+    @State private var gameLogic = ConnectFourGameLogic()
     @State private var hoverColumn: Int? = nil
 
     var body: some View {
@@ -22,7 +22,7 @@ struct ConnectFourView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
-            .edgesIgnoringSafeArea(.all)
+            .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Header
@@ -316,10 +316,6 @@ struct ConnectFourView: View {
     }
 }
 
-#if DEBUG
-struct ConnectFourView_Previews: PreviewProvider {
-    static var previews: some View {
-        ConnectFourView()
-    }
+#Preview {
+    ConnectFourView()
 }
-#endif
