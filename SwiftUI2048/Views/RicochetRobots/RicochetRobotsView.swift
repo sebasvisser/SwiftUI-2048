@@ -39,13 +39,9 @@ struct RicochetRobotsView: View {
 
                 Spacer()
 
-                // Robot selector
-                robotSelector
-                    .padding(.bottom, 12)
-
-                // Direction controls
+                // Direction controls with integrated robot selectors
                 if !gameLogic.isSolved {
-                    directionControls
+                    controlGrid
                         .padding(.bottom, 12)
                 }
 
@@ -115,24 +111,33 @@ struct RicochetRobotsView: View {
                     }
                 }
             } else {
-                HStack(spacing: 8) {
-                    Text("Get")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundColor(.white.opacity(0.7))
-
+                HStack(spacing: 12) {
+                    // Robot indicator
                     Circle()
                         .fill(gameLogic.targetRobot.color)
-                        .frame(width: 20, height: 20)
+                        .frame(width: 24, height: 24)
                         .overlay(
                             Circle()
                                 .stroke(Color.white, lineWidth: 2)
                         )
+                        .shadow(color: gameLogic.targetRobot.color.opacity(0.5), radius: 4)
 
-                    Text("to the target")
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundColor(.white.opacity(0.7))
+                    Image(systemName: "arrow.right")
+                        .font(.system(size: 14, weight: .bold))
+                        .foregroundColor(.white.opacity(0.5))
 
-                    Text("(par: \(gameLogic.optimalMoves))")
+                    // Target indicator
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 4)
+                            .fill(gameLogic.targetRobot.color.opacity(0.3))
+                            .frame(width: 28, height: 28)
+                        Image(systemName: "star.fill")
+                            .font(.system(size: 14))
+                            .foregroundColor(gameLogic.targetRobot.color)
+                    }
+                    .shadow(color: gameLogic.targetRobot.color.opacity(0.5), radius: 4)
+
+                    Text("par: \(gameLogic.optimalMoves)")
                         .font(.system(size: 14, weight: .medium))
                         .foregroundColor(.white.opacity(0.4))
                 }
@@ -291,73 +296,76 @@ struct RicochetRobotsView: View {
         }
     }
 
-    // MARK: - Robot Selector
+    // MARK: - Control Grid (Robot selectors + Direction controls)
 
-    private var robotSelector: some View {
-        HStack(spacing: 16) {
-            ForEach(RRRobot.allCases, id: \.rawValue) { robot in
-                Button(action: {
-                    gameLogic.selectedRobot = robot
-                }) {
-                    VStack(spacing: 4) {
-                        ZStack {
-                            Circle()
-                                .fill(robot.color)
-                                .frame(width: 36, height: 36)
-                                .shadow(color: robot.color.opacity(0.5), radius: 4)
+    private var controlGrid: some View {
+        let buttonSize: CGFloat = 50
 
-                            if robot == gameLogic.targetRobot {
-                                Image(systemName: "star.fill")
-                                    .font(.system(size: 12))
-                                    .foregroundColor(.white)
-                            }
-                        }
+        return VStack(spacing: 8) {
+            // Row 1: Red, Up, Blue
+            HStack(spacing: 8) {
+                robotButton(.red, size: buttonSize)
+                directionButton(.up, size: buttonSize)
+                robotButton(.blue, size: buttonSize)
+            }
 
-                        if gameLogic.selectedRobot == robot {
-                            Rectangle()
-                                .fill(robot.color)
-                                .frame(width: 20, height: 3)
-                                .cornerRadius(1.5)
-                        } else {
-                            Rectangle()
-                                .fill(Color.clear)
-                                .frame(width: 20, height: 3)
-                        }
-                    }
-                }
-                .buttonStyle(.plain)
+            // Row 2: Left, Empty, Right
+            HStack(spacing: 8) {
+                directionButton(.left, size: buttonSize)
+                Color.clear.frame(width: buttonSize, height: buttonSize)
+                directionButton(.right, size: buttonSize)
+            }
+
+            // Row 3: Green, Down, Yellow
+            HStack(spacing: 8) {
+                robotButton(.green, size: buttonSize)
+                directionButton(.down, size: buttonSize)
+                robotButton(.yellow, size: buttonSize)
             }
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 12)
+        .padding(12)
         .background(
             RoundedRectangle(cornerRadius: 12)
                 .fill(Color.white.opacity(0.05))
         )
     }
 
-    // MARK: - Direction Controls
+    private func robotButton(_ robot: RRRobot, size: CGFloat) -> some View {
+        let isSelected = gameLogic.selectedRobot == robot
+        let isTarget = robot == gameLogic.targetRobot
 
-    private var directionControls: some View {
-        VStack(spacing: 8) {
-            // Up
-            directionButton(.up)
+        return Button(action: {
+            gameLogic.selectedRobot = robot
+        }) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(isSelected ? robot.color.opacity(0.4) : Color.white.opacity(0.05))
 
-            HStack(spacing: 40) {
-                // Left
-                directionButton(.left)
+                Circle()
+                    .fill(robot.color)
+                    .frame(width: size * 0.6, height: size * 0.6)
+                    .shadow(color: robot.color.opacity(0.5), radius: isSelected ? 6 : 3)
 
-                // Right
-                directionButton(.right)
+                if isTarget {
+                    Image(systemName: "star.fill")
+                        .font(.system(size: 10))
+                        .foregroundColor(.white)
+                }
+
+                if isSelected {
+                    RoundedRectangle(cornerRadius: 10)
+                        .stroke(robot.color, lineWidth: 2)
+                }
             }
-
-            // Down
-            directionButton(.down)
+            .frame(width: size, height: size)
         }
+        .buttonStyle(.plain)
     }
 
-    private func directionButton(_ direction: RRDirection) -> some View {
-        Button(action: {
+    private func directionButton(_ direction: RRDirection, size: CGFloat) -> some View {
+        let canMove = canMoveSelected(direction)
+
+        return Button(action: {
             if let robot = gameLogic.selectedRobot {
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
                     gameLogic.moveRobot(robot, direction: direction)
@@ -366,16 +374,16 @@ struct RicochetRobotsView: View {
         }) {
             Image(systemName: direction.icon)
                 .font(.system(size: 20, weight: .bold))
-                .foregroundColor(canMoveSelected(direction) ? .white : .white.opacity(0.3))
-                .frame(width: 50, height: 50)
+                .foregroundColor(canMove ? .white : .white.opacity(0.3))
+                .frame(width: size, height: size)
                 .background(
                     RoundedRectangle(cornerRadius: 10)
-                        .fill(canMoveSelected(direction)
+                        .fill(canMove
                             ? (gameLogic.selectedRobot?.color ?? Color.gray).opacity(0.4)
                             : Color.white.opacity(0.05))
                 )
         }
-        .disabled(!canMoveSelected(direction))
+        .disabled(!canMove)
     }
 
     private func canMoveSelected(_ direction: RRDirection) -> Bool {
@@ -386,7 +394,7 @@ struct RicochetRobotsView: View {
     // MARK: - Bottom Controls
 
     private var bottomControls: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: 12) {
             // Undo
             Button(action: {
                 withAnimation(.spring()) {
@@ -399,7 +407,7 @@ struct RicochetRobotsView: View {
                     Text("Undo")
                         .font(.system(size: 14, weight: .bold))
                 }
-                .foregroundColor(.white)
+                .foregroundColor(gameLogic.moveCount == 0 ? .white.opacity(0.3) : .white)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
                 .background(
@@ -421,7 +429,7 @@ struct RicochetRobotsView: View {
                     Text("Reset")
                         .font(.system(size: 14, weight: .bold))
                 }
-                .foregroundColor(.white)
+                .foregroundColor(gameLogic.moveCount == 0 ? .white.opacity(0.3) : .white)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
                 .background(
@@ -437,17 +445,20 @@ struct RicochetRobotsView: View {
                     gameLogic.newPuzzle()
                 }
             }) {
-                HStack(spacing: 8) {
+                HStack(spacing: 6) {
                     Image(systemName: "shuffle")
-                        .font(.system(size: 16, weight: .bold))
+                        .font(.system(size: 14, weight: .bold))
                     Text("New")
-                        .font(.system(size: 16, weight: .bold))
+                        .font(.system(size: 14, weight: .bold))
                 }
                 .foregroundColor(.white)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 10)
+                .background(
+                    RoundedRectangle(cornerRadius: 10)
+                        .fill(Color.white.opacity(0.1))
+                )
             }
-            .buttonStyle(.glass)
         }
     }
 }
