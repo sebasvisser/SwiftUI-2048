@@ -33,21 +33,19 @@ struct LabyrinthView: View {
                 statusView
                     .padding(.bottom, 8)
 
-                // Game area
-                HStack(spacing: 12) {
-                    // Spare tile
+                // Main board - full width
+                gameBoard
+                    .padding(.horizontal, 12)
+
+                // Spare tile and treasure progress
+                HStack(spacing: 20) {
                     spareTileView
 
-                    // Main board
-                    gameBoard
+                    treasureProgress
                 }
-                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
 
-                Spacer()
-
-                // Treasure progress
-                treasureProgress
-                    .padding(.vertical, 8)
+                Spacer(minLength: 0)
 
                 // Controls
                 bottomControls
