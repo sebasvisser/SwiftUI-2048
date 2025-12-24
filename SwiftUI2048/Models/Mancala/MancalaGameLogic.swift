@@ -102,16 +102,24 @@ enum MancalaDifficulty: String, CaseIterable, Sendable {
         } else if !goesAgain {
             currentPlayer = currentPlayer.opposite
 
-            // AI turn
+            // AI turn - initial move after player's turn
             if currentPlayer == .ai && gameResult == .playing {
                 Task {
-                    try? await Task.sleep(for: .milliseconds(500))
+                    try? await Task.sleep(for: .milliseconds(400))
                     makeAIMove()
                 }
             }
         } else {
-            // Player gets another turn
+            // Current player gets another turn (landed in store)
             animatingSeeds = false
+
+            // If AI gets another turn, schedule next move with shorter delay
+            if currentPlayer == .ai && gameResult == .playing {
+                Task {
+                    try? await Task.sleep(for: .milliseconds(250))
+                    makeAIMove()
+                }
+            }
         }
     }
 
