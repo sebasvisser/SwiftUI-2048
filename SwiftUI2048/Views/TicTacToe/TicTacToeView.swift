@@ -5,15 +5,6 @@
 //  Main view for the Tic-Tac-Toe game.
 //
 
-// TODO: [Compass] Replace all hardcoded colors with Color.Compass.* tokens
-// TODO: [Compass] Replace system fonts with Font.Compass.* (Playfair Display headlines, Montserrat labels, Lato body)
-// TODO: [Compass] Replace hardcoded spacing with CGFloat.Compass.* (xxs/xs/sm/md/base/lg/xl)
-// TODO: [Compass] Replace hardcoded corner radii with CGFloat.CompassRadius.* (xs/sm/md/lg/xl)
-// TODO: [Compass] Replace shadows with .compassShadow(.sm/.md/.lg/.xl) navy-based
-// TODO: [Compass] Replace .spring() animations with Animation.Compass.* (standard/snappy/expressive/smooth/micro)
-// TODO: [Compass] Make dark-only background adaptive for light/dark mode
-// TODO: [Compass] Add .sensoryFeedback haptics on player moves, wins, draws, and game restart
-
 import SwiftUI
 
 struct TicTacToeView: View {
@@ -21,40 +12,35 @@ struct TicTacToeView: View {
 
     var body: some View {
         ZStack {
-            // Background (matching other games)
-            LinearGradient( // TODO: [Compass] -> Color.Compass.surfacePrimary (adaptive light/dark)
-                gradient: Gradient(colors: [
-                    Color(red: 0.10, green: 0.12, blue: 0.16), // TODO: [Compass] hardcoded dark color
-                    Color(red: 0.15, green: 0.17, blue: 0.22)  // TODO: [Compass] hardcoded dark color
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .edgesIgnoringSafeArea(.all)
+            Color.Compass.surfacePrimary
+                .edgesIgnoringSafeArea(.all)
 
             VStack(spacing: 0) {
                 // Header
                 headerView
-                    .padding(.top, 8) // TODO: [Compass] -> .padding(.top, .Compass.sm)
-                    .padding(.bottom, 16) // TODO: [Compass] -> .padding(.bottom, .Compass.base)
+                    .padding(.top, .Compass.sm)
+                    .padding(.bottom, .Compass.base)
 
                 Spacer()
 
                 // Turn indicator
                 turnIndicator
-                    .padding(.bottom, 20)
+                    .padding(.bottom, .Compass.lg)
 
                 // Game Board
                 gameBoard
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal, .Compass.lg)
 
                 Spacer()
 
                 // Game result or reset button
                 bottomView
-                    .padding(.bottom, 32)
+                    .padding(.bottom, .Compass.xxl)
             }
         }
+        .sensoryFeedback(.impact, trigger: gameLogic.currentPlayer)
+        .sensoryFeedback(.success, trigger: gameLogic.gameResult == .won(.x))
+        .sensoryFeedback(.error, trigger: gameLogic.gameResult == .won(.o))
     }
 
     // MARK: - Header View
@@ -62,14 +48,13 @@ struct TicTacToeView: View {
     private var headerView: some View {
         HStack {
             // Player Score (You)
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: .Compass.xxs) {
                 Text("YOU")
-                    .font(.system(size: 10, weight: .bold)) // TODO: [Compass] -> Font.Compass.eyebrow (11pt Montserrat)
-                    .foregroundColor(.white.opacity(0.5)) // TODO: [Compass] -> Color.Compass.textSecondary
+                    .font(.Compass.eyebrow)
+                    .foregroundStyle(Color.Compass.textSecondary)
                 Text("\(gameLogic.playerScore)")
-                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] -> Font.Compass.sectionTitle (28pt Playfair Display)
-                    .foregroundColor(Player.x.color) // TODO: [Compass] -> Color.Compass.terracotta
-                    .shadow(color: Player.x.color.opacity(0.5), radius: 8, x: 0, y: 0)
+                    .font(.Compass.sectionTitle)
+                    .foregroundStyle(Player.x.color)
             }
             .frame(width: 70, alignment: .leading)
 
@@ -77,25 +62,24 @@ struct TicTacToeView: View {
 
             // Title
             Text("TicTacToe")
-                .font(Font.system(size: 32).weight(.black)) // TODO: [Compass] -> Font.Compass.sectionTitle (28pt Playfair Display) or custom 32pt
-                .foregroundColor(.white) // TODO: [Compass] -> Color.Compass.textPrimary
-                .shadow(color: Color(red: 0.61, green: 0.15, blue: 0.69, opacity: 0.5), radius: 10, x: 0, y: 0) // TODO: [Compass] -> .compassShadow(.md)
+                .font(.Compass.sectionTitle)
+                .foregroundStyle(Color.Compass.textPrimary)
+                .compassShadow(.md)
 
             Spacer()
 
             // AI Score
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: .Compass.xxs) {
                 Text("AI")
-                    .font(.system(size: 10, weight: .bold)) // TODO: [Compass] -> Font.Compass.eyebrow
-                    .foregroundColor(.white.opacity(0.5)) // TODO: [Compass] -> Color.Compass.textSecondary
+                    .font(.Compass.eyebrow)
+                    .foregroundStyle(Color.Compass.textSecondary)
                 Text("\(gameLogic.aiScore)")
-                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] -> Font.Compass.sectionTitle
-                    .foregroundColor(Player.o.color) // TODO: [Compass] -> Color.Compass.coral
-                    .shadow(color: Player.o.color.opacity(0.5), radius: 8, x: 0, y: 0)
+                    .font(.Compass.sectionTitle)
+                    .foregroundStyle(Player.o.color)
             }
             .frame(width: 70, alignment: .trailing)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, .Compass.base)
     }
 
     // MARK: - Turn Indicator
@@ -103,21 +87,21 @@ struct TicTacToeView: View {
     private var turnIndicator: some View {
         Group {
             if gameLogic.gameResult == .playing {
-                HStack(spacing: 8) {
+                HStack(spacing: .Compass.sm) {
                     Circle()
                         .fill(gameLogic.currentPlayer.color)
                         .frame(width: 12, height: 12)
                         .shadow(color: gameLogic.currentPlayer.color.opacity(0.8), radius: 4)
 
                     Text(gameLogic.currentPlayer == .x ? "Your turn" : "AI thinking...")
-                        .font(.system(size: 16, weight: .semibold)) // TODO: [Compass] -> Font.Compass.body (17pt Lato)
-                        .foregroundColor(.white.opacity(0.8)) // TODO: [Compass] -> Color.Compass.textPrimary
+                        .font(.Compass.body)
+                        .foregroundStyle(Color.Compass.textPrimary)
                 }
             } else {
                 Text(resultText)
-                    .font(.system(size: 20, weight: .bold)) // TODO: [Compass] -> Font.Compass.cardTitle (22pt Playfair Display)
-                    .foregroundColor(resultColor) // TODO: [Compass] -> Color.Compass.statusSuccess / statusError based on result
-                    .shadow(color: resultColor.opacity(0.5), radius: 8)
+                    .font(.Compass.cardTitle)
+                    .foregroundStyle(resultColor)
+                    .compassShadow(.md)
             }
         }
     }
@@ -136,20 +120,20 @@ struct TicTacToeView: View {
     private var resultColor: Color {
         switch gameLogic.gameResult {
         case .won(let player):
-            return player.color
+            return player == .x ? Color.Compass.statusSuccess : Color.Compass.statusError
         case .draw:
-            return .white
+            return Color.Compass.textPrimary
         case .playing:
-            return .white
+            return Color.Compass.textPrimary
         }
     }
 
     // MARK: - Game Board
 
     private var gameBoard: some View {
-        VStack(spacing: 8) { // TODO: [Compass] -> CGFloat.Compass.sm
+        VStack(spacing: .Compass.sm) {
             ForEach(0..<3, id: \.self) { row in
-                HStack(spacing: 8) { // TODO: [Compass] -> CGFloat.Compass.sm
+                HStack(spacing: .Compass.sm) {
                     ForEach(0..<3, id: \.self) { col in
                         TicTacToeCellView(
                             player: gameLogic.board[row][col],
@@ -164,15 +148,16 @@ struct TicTacToeView: View {
                 }
             }
         }
-        .padding(16) // TODO: [Compass] -> CGFloat.Compass.base
+        .padding(.Compass.base)
         .background(
-            RoundedRectangle(cornerRadius: 16) // TODO: [Compass] -> CGFloat.CompassRadius.lg (20)
-                .fill(Color.white.opacity(0.05)) // TODO: [Compass] -> Color.Compass.surfaceElevated
+            RoundedRectangle(cornerRadius: .CompassRadius.lg)
+                .fill(Color.Compass.surfaceElevated)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 16) // TODO: [Compass] -> CGFloat.CompassRadius.lg
-                .stroke(Color.white.opacity(0.1), lineWidth: 1) // TODO: [Compass] -> Color.Compass.borderSubtle
+            RoundedRectangle(cornerRadius: .CompassRadius.lg)
+                .stroke(Color.Compass.borderSubtle, lineWidth: 1)
         )
+        .compassShadow(.md)
     }
 
     private func isWinningCell(row: Int, col: Int) -> Bool {
@@ -184,21 +169,22 @@ struct TicTacToeView: View {
 
     private var bottomView: some View {
         Button(action: {
-            withAnimation(.spring()) { // TODO: [Compass] -> Animation.Compass.snappy
+            withAnimation(.Compass.snappy) {
                 gameLogic.newGame()
             }
         }) {
-            HStack(spacing: 8) { // TODO: [Compass] -> CGFloat.Compass.sm
+            HStack(spacing: .Compass.sm) {
                 Image(systemName: "arrow.counterclockwise")
-                    .font(.system(size: 18, weight: .bold)) // TODO: [Compass] -> Font.Compass.body
+                    .font(.Compass.body)
                 Text(gameLogic.gameResult == .playing ? "Restart" : "Play Again")
-                    .font(.system(size: 16, weight: .bold)) // TODO: [Compass] -> Font.Compass.body (17pt Lato)
+                    .font(.Compass.body)
             }
-            .foregroundColor(.white) // TODO: [Compass] -> Color.Compass.textPrimary
-            .padding(.horizontal, 24) // TODO: [Compass] -> CGFloat.Compass.xl
-            .padding(.vertical, 12) // TODO: [Compass] -> CGFloat.Compass.md
+            .foregroundStyle(Color.Compass.textPrimary)
+            .padding(.horizontal, .Compass.xl)
+            .padding(.vertical, .Compass.md)
         }
         .buttonStyle(.glass)
+        .sensoryFeedback(.impact(flexibility: .soft), trigger: gameLogic.board)
     }
 }
 
@@ -214,21 +200,21 @@ struct TicTacToeCellView: View {
         Button(action: action) {
             ZStack {
                 // Background
-                RoundedRectangle(cornerRadius: 12) // TODO: [Compass] -> CGFloat.CompassRadius.md
+                RoundedRectangle(cornerRadius: .CompassRadius.md)
                     .fill(cellBackground)
                     .frame(width: 90, height: 90)
 
                 // Border
-                RoundedRectangle(cornerRadius: 12) // TODO: [Compass] -> CGFloat.CompassRadius.md
-                    .stroke(borderColor, lineWidth: isWinningCell ? 3 : 1) // TODO: [Compass] borderColor -> Color.Compass.borderDefault / borderSubtle
+                RoundedRectangle(cornerRadius: .CompassRadius.md)
+                    .stroke(borderColor, lineWidth: isWinningCell ? 3 : 1)
                     .frame(width: 90, height: 90)
 
                 // Player symbol
                 if player != .none {
                     Text(player.rawValue)
-                        .font(.system(size: 48, weight: .black)) // TODO: [Compass] -> custom Playfair Display at 48pt
-                        .foregroundColor(player.color) // TODO: [Compass] -> Color.Compass.terracotta / .coral per player
-                        .shadow(color: player.color.opacity(0.5), radius: isWinningCell ? 10 : 4) // TODO: [Compass] -> .compassShadow(.md/.lg)
+                        .font(.system(size: 48, weight: .black, design: .serif))
+                        .foregroundStyle(player.color)
+                        .compassShadow(isWinningCell ? .lg : .md)
                         .scaleEffect(isWinningCell ? 1.1 : 1.0)
                 }
             }
@@ -248,7 +234,7 @@ struct TicTacToeCellView: View {
                 )
             )
         } else {
-            return AnyShapeStyle(Color.white.opacity(0.05)) // TODO: [Compass] -> Color.Compass.surfaceElevated
+            return AnyShapeStyle(Color.Compass.surfaceElevated)
         }
     }
 
@@ -256,9 +242,9 @@ struct TicTacToeCellView: View {
         if isWinningCell {
             return player.color
         } else if isPlayable {
-            return Color.white.opacity(0.3) // TODO: [Compass] -> Color.Compass.borderDefault
+            return Color.Compass.borderDefault
         } else {
-            return Color.white.opacity(0.1) // TODO: [Compass] -> Color.Compass.borderSubtle
+            return Color.Compass.borderSubtle
         }
     }
 }

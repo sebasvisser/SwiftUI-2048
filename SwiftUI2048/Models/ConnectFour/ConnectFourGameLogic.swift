@@ -18,8 +18,8 @@ enum ConnectFourPlayer: Int, Codable, Sendable {
     var color: Color {
         switch self {
         case .none: return .clear
-        case .red: return Color(red: 0.90, green: 0.22, blue: 0.27)    // #E63946
-        case .yellow: return Color(red: 1.0, green: 0.82, blue: 0.40)  // #FFD166
+        case .red: return Color.Compass.coral
+        case .yellow: return Color.Compass.gold
         }
     }
 
