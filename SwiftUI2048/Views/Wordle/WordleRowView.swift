@@ -5,12 +5,6 @@
 //  A row of 5 tiles in the Wordle game board.
 //
 
-// TODO: [Compass Design System] Migration needed:
-// - Tile spacing 5pt → CGFloat.Compass.xs (4pt) or CGFloat.Compass.sm (8pt)
-// - Shake animation .linear → Animation.Compass.snappy for error feedback
-// - Add haptic feedback (UIImpactFeedbackGenerator .medium) on shake
-// - Preview background Color.black → Color.Compass.surfacePrimary
-
 import SwiftUI
 
 struct WordleRowView: View {
@@ -31,7 +25,7 @@ struct WordleRowView: View {
     }
 
     var body: some View {
-        HStack(spacing: 5) { // TODO: [Compass] → CGFloat.Compass.xs (4pt) or .sm (8pt)
+        HStack(spacing: .Compass.sm) {
             ForEach(Array(row.letters.enumerated()), id: \.element.id) { index, letter in
                 WordleTileView(
                     letter: letter,
@@ -50,35 +44,37 @@ struct WordleRowView: View {
         }
     }
 
-    // TODO: [Compass] Replace .linear animations below → Animation.Compass.snappy; add haptic feedback
     private func performShake() {
         let shakeDuration = 0.08
         let shakeDistance: CGFloat = 10
 
-        withAnimation(.linear(duration: shakeDuration)) {
+        let haptic = UIImpactFeedbackGenerator(style: .medium)
+        haptic.impactOccurred()
+
+        withAnimation(.Compass.snappy) {
             shakeOffset = shakeDistance
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + shakeDuration) {
-            withAnimation(.linear(duration: shakeDuration)) {
+            withAnimation(.Compass.snappy) {
                 shakeOffset = -shakeDistance
             }
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + shakeDuration * 2) {
-            withAnimation(.linear(duration: shakeDuration)) {
+            withAnimation(.Compass.snappy) {
                 shakeOffset = shakeDistance * 0.7
             }
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + shakeDuration * 3) {
-            withAnimation(.linear(duration: shakeDuration)) {
+            withAnimation(.Compass.snappy) {
                 shakeOffset = -shakeDistance * 0.7
             }
         }
 
         DispatchQueue.main.asyncAfter(deadline: .now() + shakeDuration * 4) {
-            withAnimation(.linear(duration: shakeDuration)) {
+            withAnimation(.Compass.snappy) {
                 shakeOffset = 0
             }
         }
@@ -88,7 +84,7 @@ struct WordleRowView: View {
 #if DEBUG
 struct WordleRowView_Previews: PreviewProvider {
     static var previews: some View {
-        VStack(spacing: 5) {
+        VStack(spacing: .Compass.sm) {
             WordleRowView(row: WordleRow())
             WordleRowView(row: {
                 var row = WordleRow()
@@ -101,7 +97,7 @@ struct WordleRowView_Previews: PreviewProvider {
             }())
         }
         .padding()
-        .background(Color.black)
+        .background(Color.Compass.surfacePrimary)
         .previewLayout(.sizeThatFits)
     }
 }

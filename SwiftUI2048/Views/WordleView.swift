@@ -5,23 +5,6 @@
 //  Main view for the Wordle game.
 //
 
-// TODO: [Compass Design System] Migration needed:
-// - Background gradient → Color.Compass.surfacePrimary (adaptive light/dark, replaces hardcoded dark gradient)
-// - Header fonts → Font.Compass.heroTitle (34pt Playfair Display) for title, Font.Compass.eyebrow (11pt Montserrat) for labels
-// - Score fonts → Font.Compass.sectionTitle (28pt Playfair Display) for streak/best values
-// - Input field font → Font.Compass.body (17pt Lato)
-// - Button font → Font.Compass.bodySmall (15pt Lato) or Font.Compass.body
-// - All .foregroundColor(.white) → Color.Compass.textPrimary
-// - All .foregroundColor(.white.opacity(0.5)) → Color.Compass.textTertiary
-// - Input background Color.white.opacity(0.1) → Color.Compass.surfaceElevated
-// - Input border Color.white.opacity(0.3) → Color.Compass.borderDefault
-// - Hardcoded spacing values → CGFloat.Compass.* tokens (8→sm, 16→base, 20→lg, 32→xxl)
-// - cornerRadius(8) → CGFloat.CompassRadius.sm
-// - Purple shadow Color(red:0.61...) → .compassShadow(.md) navy-based
-// - .easeInOut animation → Animation.Compass.standard or .smooth
-// - Add haptic feedback on guess submission and game over
-// - Support light/dark adaptive theming (remove dark-only assumption)
-
 import SwiftUI
 
 struct WordleView: View {
@@ -32,34 +15,26 @@ struct WordleView: View {
 
     var body: some View {
         ZStack {
-            // TODO: [Compass] Replace hardcoded gradient → Color.Compass.surfacePrimary (adaptive)
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    Color(red: 0.10, green: 0.12, blue: 0.16), // TODO: [Compass] → Color.Compass.surfacePrimary
-                    Color(red: 0.15, green: 0.17, blue: 0.22)  // TODO: [Compass] → Color.Compass.surfacePrimary
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .edgesIgnoringSafeArea(.all)
+            Color.Compass.surfacePrimary
+                .edgesIgnoringSafeArea(.all)
 
             VStack(spacing: 0) {
                 // Header
                 headerView
-                    .padding(.top, 8)   // TODO: [Compass] → CGFloat.Compass.sm
-                    .padding(.bottom, 16) // TODO: [Compass] → CGFloat.Compass.base
+                    .padding(.top, .Compass.sm)
+                    .padding(.bottom, .Compass.base)
 
                 // Game Board
                 WordleBoardView(gameLogic: gameLogic)
                     .frame(maxHeight: 400)
-                    .padding(.horizontal, 20) // TODO: [Compass] → CGFloat.Compass.lg
+                    .padding(.horizontal, .Compass.lg)
 
-                Spacer(minLength: 20) // TODO: [Compass] → CGFloat.Compass.lg
+                Spacer(minLength: .Compass.lg)
 
                 // Input area
                 inputView
-                    .padding(.horizontal, 20) // TODO: [Compass] → CGFloat.Compass.lg
-                    .padding(.bottom, 32)   // TODO: [Compass] → CGFloat.Compass.xxl
+                    .padding(.horizontal, .Compass.lg)
+                    .padding(.bottom, .Compass.xxl)
             }
 
             // Stats overlay
@@ -75,7 +50,7 @@ struct WordleView: View {
                     }
                 )
                 .transition(.opacity)
-                .animation(.easeInOut(duration: 0.2), value: showStats) // TODO: [Compass] → Animation.Compass.standard
+                .animation(.Compass.standard, value: showStats)
             }
         }
         .wordleToast($gameLogic.toastMessage)
@@ -106,60 +81,60 @@ struct WordleView: View {
     private var headerView: some View {
         HStack {
             // Current streak / stats
-            VStack(alignment: .leading, spacing: 2) { // TODO: [Compass] spacing → CGFloat.Compass.xxs
+            VStack(alignment: .leading, spacing: .Compass.xxs) {
                 Text("STREAK")
-                    .font(.system(size: 10, weight: .bold)) // TODO: [Compass] → Font.Compass.eyebrow (11pt Montserrat)
-                    .foregroundColor(.white.opacity(0.5))   // TODO: [Compass] → Color.Compass.textTertiary
+                    .font(.Compass.eyebrow)
+                    .foregroundStyle(Color.Compass.textTertiary)
                 Text("\(WordleStatisticsManager.shared.getStatistics().currentStreak)")
-                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] → Font.Compass.sectionTitle (28pt Playfair Display)
-                    .foregroundColor(.white)                     // TODO: [Compass] → Color.Compass.textPrimary
-                    .shadow(color: Color(red: 0.61, green: 0.15, blue: 0.69, opacity: 0.5), radius: 8, x: 0, y: 0) // TODO: [Compass] → .compassShadow(.md) navy-based
+                    .font(.Compass.sectionTitle)
+                    .foregroundStyle(Color.Compass.textPrimary)
+                    .compassShadow(.md)
             }
             .frame(width: 70, alignment: .leading)
             .onTapGesture { showStats = true }
 
             Spacer()
 
-            // Title (matching Flappy Bird style)
+            // Title
             Text("Wordle")
-                .font(Font.system(size: 36).weight(.black)) // TODO: [Compass] → Font.Compass.heroTitle (34pt Playfair Display)
-                .foregroundColor(.white)                     // TODO: [Compass] → Color.Compass.textPrimary
-                .shadow(color: Color(red: 0.61, green: 0.15, blue: 0.69, opacity: 0.5), radius: 10, x: 0, y: 0) // TODO: [Compass] → .compassShadow(.lg) navy-based
+                .font(.Compass.heroTitle)
+                .foregroundStyle(Color.Compass.textPrimary)
+                .compassShadow(.lg)
 
             Spacer()
 
             // Best streak
-            VStack(alignment: .trailing, spacing: 2) { // TODO: [Compass] spacing → CGFloat.Compass.xxs
+            VStack(alignment: .trailing, spacing: .Compass.xxs) {
                 Text("BEST")
-                    .font(.system(size: 10, weight: .bold)) // TODO: [Compass] → Font.Compass.eyebrow (11pt Montserrat)
-                    .foregroundColor(.white.opacity(0.5))   // TODO: [Compass] → Color.Compass.textTertiary
+                    .font(.Compass.eyebrow)
+                    .foregroundStyle(Color.Compass.textTertiary)
                 Text("\(WordleStatisticsManager.shared.getStatistics().maxStreak)")
-                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] → Font.Compass.sectionTitle (28pt Playfair Display)
-                    .foregroundColor(.white)                     // TODO: [Compass] → Color.Compass.textPrimary
-                    .shadow(color: Color(red: 0.61, green: 0.15, blue: 0.69, opacity: 0.5), radius: 8, x: 0, y: 0) // TODO: [Compass] → .compassShadow(.md) navy-based
+                    .font(.Compass.sectionTitle)
+                    .foregroundStyle(Color.Compass.textPrimary)
+                    .compassShadow(.md)
             }
             .frame(width: 70, alignment: .trailing)
             .onTapGesture { showStats = true }
         }
-        .padding(.horizontal, 16) // TODO: [Compass] → CGFloat.Compass.base
+        .padding(.horizontal, .Compass.base)
     }
 
     private var inputView: some View {
-        VStack(spacing: 16) { // TODO: [Compass] → CGFloat.Compass.base
+        VStack(spacing: .Compass.base) {
             // Text input field
-            HStack(spacing: 8) { // TODO: [Compass] → CGFloat.Compass.sm
+            HStack(spacing: .Compass.sm) {
                 TextField("Enter 5-letter word", text: $inputText)
-                    .font(.system(size: 20, weight: .bold))   // TODO: [Compass] → Font.Compass.body (17pt Lato)
-                    .foregroundColor(.white)                    // TODO: [Compass] → Color.Compass.textPrimary
-                    .padding(.horizontal, 16)                  // TODO: [Compass] → CGFloat.Compass.base
-                    .padding(.vertical, 12)                    // TODO: [Compass] → CGFloat.Compass.md
+                    .font(.Compass.body)
+                    .foregroundStyle(Color.Compass.textPrimary)
+                    .padding(.horizontal, .Compass.base)
+                    .padding(.vertical, .Compass.md)
                     .background(
-                        RoundedRectangle(cornerRadius: 8)      // TODO: [Compass] → CGFloat.CompassRadius.sm
-                            .fill(Color.white.opacity(0.1))    // TODO: [Compass] → Color.Compass.surfaceElevated
+                        RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                            .fill(Color.Compass.surfaceElevated)
                     )
                     .overlay(
-                        RoundedRectangle(cornerRadius: 8)      // TODO: [Compass] → CGFloat.CompassRadius.sm
-                            .stroke(Color.white.opacity(0.3), lineWidth: 1) // TODO: [Compass] → Color.Compass.borderDefault
+                        RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                            .stroke(Color.Compass.borderDefault, lineWidth: 1)
                     )
                     .textInputAutocapitalization(.characters)
                     .autocorrectionDisabled()
@@ -179,8 +154,8 @@ struct WordleView: View {
                 if isInputFocused {
                     Button(action: { isInputFocused = false }) {
                         Image(systemName: "keyboard.chevron.compact.down")
-                            .font(.system(size: 20))   // TODO: [Compass] → Font.Compass.body (17pt Lato)
-                            .foregroundColor(.white)    // TODO: [Compass] → Color.Compass.textPrimary
+                            .font(.Compass.body)
+                            .foregroundStyle(Color.Compass.textPrimary)
                             .frame(width: 44, height: 44)
                             .glassEffect()
                     }
@@ -189,10 +164,10 @@ struct WordleView: View {
                 // Submit button
                 Button(action: submitGuess) {
                     Text("GUESS")
-                        .font(.system(size: 16, weight: .bold)) // TODO: [Compass] → Font.Compass.bodySmall (15pt Lato)
-                        .foregroundColor(.white)                 // TODO: [Compass] → Color.Compass.textPrimary
-                        .padding(.horizontal, 20)                // TODO: [Compass] → CGFloat.Compass.lg
-                        .padding(.vertical, 12)                  // TODO: [Compass] → CGFloat.Compass.md
+                        .font(.Compass.bodySmall)
+                        .foregroundStyle(Color.Compass.textPrimary)
+                        .padding(.horizontal, .Compass.lg)
+                        .padding(.vertical, .Compass.md)
                 }
                 .buttonStyle(.glass)
                 .disabled(gameLogic.gameStatus.isGameOver || inputText.count != 5)

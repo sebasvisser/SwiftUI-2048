@@ -5,18 +5,6 @@
 //  Core data models for the Wordle game.
 //
 
-// TODO: [Compass Design System] Migration needed for Color extensions below:
-// - wordleEmptyStart/End → Color.Compass.surfaceWarm (Mediterranean sand/stone tone, adaptive)
-// - wordleCorrectStart/End → Color.Compass.statusSuccess (single adaptive color, no gradient needed)
-// - wordlePresentStart/End → Color.Compass.gold or Color.Compass.terracotta (Mediterranean warm tone)
-// - wordleAbsentStart/End → Color.Compass.textTertiary or Color.Compass.surfaceAccent (muted, not purple/pink)
-// - wordlePendingStart/End → Color.Compass.interactivePrimary (interactive highlight)
-// - wordleTileBorder → Color.Compass.borderSubtle
-// - gradientForLetterState() → return single Compass color tokens instead of gradient pairs
-// - borderForLetterState() → use Color.Compass.borderSubtle for empty, .clear for others
-// - Consider removing gradient pairs entirely in favor of flat Compass tokens with .compassShadow for depth
-// - All colors must be light/dark adaptive
-
 import SwiftUI
 
 // MARK: - Letter State
@@ -108,56 +96,30 @@ struct ToastMessage: Identifiable, Equatable {
     }
 }
 
-// MARK: - Color Extensions for Wordle (matching 2048 style)
+// MARK: - Color Extensions for Wordle (Compass Design System)
 
 extension Color {
-    // Gradient pairs for each state: (startColor, endColor)
-    // TODO: [Compass] Consider replacing all gradient pairs with flat Color.Compass tokens + .compassShadow for depth
-
-    // Empty/Pending - Subtle gray like 2048 blank tiles
-    static let wordleEmptyStart = Color(red: 0.78, green: 0.73, blue: 0.68) // TODO: [Compass] → Color.Compass.surfaceWarm
-    static let wordleEmptyEnd = Color(red: 0.70, green: 0.65, blue: 0.60)   // TODO: [Compass] → Color.Compass.surfaceWarm
-
-    // Correct - Lime to Green Gradient (like 2048's 512)
-    static let wordleCorrectStart = Color(red: 0.50, green: 0.98, blue: 0.00) // TODO: [Compass] → Color.Compass.statusSuccess
-    static let wordleCorrectEnd = Color(red: 0.00, green: 0.80, blue: 0.00)   // TODO: [Compass] → Color.Compass.statusSuccess
-
-    // Present - Bright Yellow to Gold Gradient (like 2048's 128)
-    static let wordlePresentStart = Color(red: 1.00, green: 0.84, blue: 0.00) // TODO: [Compass] → Color.Compass.gold or .terracotta
-    static let wordlePresentEnd = Color(red: 1.00, green: 0.65, blue: 0.00)   // TODO: [Compass] → Color.Compass.gold or .terracotta
-
-    // Absent - Purple to Pink Gradient (like 2048's 4)
-    static let wordleAbsentStart = Color(red: 0.73, green: 0.33, blue: 0.83) // TODO: [Compass] → Color.Compass.textTertiary or .surfaceAccent (muted, not purple)
-    static let wordleAbsentEnd = Color(red: 0.91, green: 0.12, blue: 0.39)   // TODO: [Compass] → Color.Compass.textTertiary or .surfaceAccent
-
-    // Pending (filled but not submitted) - Soft Cyan (like 2048's 2)
-    static let wordlePendingStart = Color(red: 0.53, green: 0.81, blue: 0.92) // TODO: [Compass] → Color.Compass.interactivePrimary
-    static let wordlePendingEnd = Color(red: 0.40, green: 0.93, blue: 0.93)   // TODO: [Compass] → Color.Compass.interactivePrimary
-
-    // Tile border
-    static let wordleTileBorder = Color(red: 0.34, green: 0.34, blue: 0.35) // TODO: [Compass] → Color.Compass.borderSubtle
-
-    // TODO: [Compass] Refactor to return single Color.Compass token instead of gradient pair
-    static func gradientForLetterState(_ state: LetterState) -> (Color, Color) {
+    /// Returns the flat Compass color for the given letter state.
+    static func compassColorForLetterState(_ state: LetterState) -> Color {
         switch state {
         case .empty:
-            return (wordleEmptyStart, wordleEmptyEnd)
+            return Color.Compass.surfaceSecondary
         case .pending:
-            return (wordlePendingStart, wordlePendingEnd)
+            return Color.Compass.interactivePrimary
         case .correct:
-            return (wordleCorrectStart, wordleCorrectEnd)
+            return Color.Compass.olive
         case .present:
-            return (wordlePresentStart, wordlePresentEnd)
+            return Color.Compass.gold
         case .absent:
-            return (wordleAbsentStart, wordleAbsentEnd)
+            return Color.Compass.coral
         }
     }
 
-    // TODO: [Compass] Use Color.Compass.borderSubtle for empty state
+    /// Returns the border color for the given letter state.
     static func borderForLetterState(_ state: LetterState) -> Color {
         switch state {
         case .empty:
-            return .wordleTileBorder // TODO: [Compass] → Color.Compass.borderSubtle
+            return Color.Compass.borderSubtle
         case .pending, .correct, .present, .absent:
             return .clear
         }

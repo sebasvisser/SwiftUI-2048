@@ -5,19 +5,6 @@
 //  A single tile in the Wordle game board.
 //
 
-// TODO: [Compass Design System] Migration needed:
-// - Tile gradients → Color.Compass.* tokens (see WordleModels.swift for color mapping)
-// - cornerRadius(6) → CGFloat.CompassRadius.xs (4pt) or .sm (8pt)
-// - Letter font .system(size: size*0.55, weight: .bold) → Font.Compass.cardTitle (22pt Playfair Display) or scaled
-// - .foregroundColor(.white) → Color.Compass.textPrimary
-// - Text shadow Color.black.opacity(0.3) → .compassShadow(.sm) navy-based
-// - Cursor border Color.wordlePendingStart → Color.Compass.interactivePrimary
-// - Border color .wordleTileBorder → Color.Compass.borderSubtle
-// - Flip animation .easeInOut → Animation.Compass.expressive
-// - Pop animation .spring(response:0.15) → Animation.Compass.micro
-// - Add haptic feedback (UIImpactFeedbackGenerator .light) on tile flip reveal
-// - Preview background Color.black → Color.Compass.surfacePrimary
-
 import SwiftUI
 
 struct WordleTileView: View {
@@ -54,12 +41,14 @@ struct WordleTileView: View {
         .onChange(of: isRevealing) { oldValue, newValue in
             if newValue && !oldValue && letter.state != .empty && letter.state != .pending {
                 // Start flip animation with delay
-                withAnimation(.easeInOut(duration: 0.25).delay(revealDelay)) { // TODO: [Compass] → Animation.Compass.expressive
+                withAnimation(.Compass.expressive.delay(revealDelay)) {
                     isFlipped = true
                 }
-                // Switch to back side at midpoint
+                // Switch to back side at midpoint; add haptic
                 DispatchQueue.main.asyncAfter(deadline: .now() + revealDelay + 0.125) {
-                    withAnimation(.easeInOut(duration: 0.125)) { // TODO: [Compass] → Animation.Compass.expressive
+                    let haptic = UIImpactFeedbackGenerator(style: .light)
+                    haptic.impactOccurred()
+                    withAnimation(.Compass.expressive) {
                         showBack = true
                     }
                 }
@@ -68,58 +57,47 @@ struct WordleTileView: View {
     }
 
     private var tileFront: some View {
-        let gradientColors = Color.gradientForLetterState(letter.state == .pending ? .pending : .empty)
+        let tileColor = Color.compassColorForLetterState(letter.state == .pending ? .pending : .empty)
         return ZStack {
-            LinearGradient(
-                gradient: Gradient(colors: [gradientColors.0, gradientColors.1]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                .fill(tileColor)
 
             // Show cursor border for active position, or regular border for empty tiles
             if isCursor && letter.state == .empty {
-                RoundedRectangle(cornerRadius: 6) // TODO: [Compass] → CGFloat.CompassRadius.xs or .sm
-                    .stroke(Color.wordlePendingStart, lineWidth: 3) // TODO: [Compass] → Color.Compass.interactivePrimary
+                RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                    .stroke(Color.Compass.interactivePrimary, lineWidth: 3)
             } else if letter.state == .empty {
-                RoundedRectangle(cornerRadius: 6) // TODO: [Compass] → CGFloat.CompassRadius.xs or .sm
-                    .stroke(borderColor, lineWidth: 2) // TODO: [Compass] borderColor → Color.Compass.borderSubtle
+                RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                    .stroke(Color.borderForLetterState(letter.state), lineWidth: 2)
             }
 
             if let char = letter.character {
                 Text(String(char))
-                    .font(.system(size: size * 0.55, weight: .bold)) // TODO: [Compass] → Font.Compass.cardTitle (22pt Playfair Display) or proportional
-                    .foregroundColor(.white)                          // TODO: [Compass] → Color.Compass.textPrimary
-                    .shadow(color: Color.black.opacity(0.3), radius: 1, x: 0, y: 1) // TODO: [Compass] → .compassShadow(.sm) navy-based
+                    .font(.Compass.cardTitle)
+                    .foregroundStyle(Color.Compass.textOnAccent)
+                    .compassShadow(.sm)
             }
         }
-        .cornerRadius(6) // TODO: [Compass] → CGFloat.CompassRadius.xs or .sm
+        .clipShape(RoundedRectangle(cornerRadius: .CompassRadius.sm))
         .scaleEffect(letter.character != nil && letter.state == .pending ? 1.05 : 1.0)
-        .animation(.spring(response: 0.15, dampingFraction: 0.6), value: letter.character) // TODO: [Compass] → Animation.Compass.micro
+        .animation(.Compass.micro, value: letter.character)
     }
 
     private var tileBack: some View {
-        let gradientColors = Color.gradientForLetterState(letter.state)
+        let tileColor = Color.compassColorForLetterState(letter.state)
         return ZStack {
-            LinearGradient(
-                gradient: Gradient(colors: [gradientColors.0, gradientColors.1]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                .fill(tileColor)
 
             if let char = letter.character {
                 Text(String(char))
-                    .font(.system(size: size * 0.55, weight: .bold)) // TODO: [Compass] → Font.Compass.cardTitle or proportional
-                    .foregroundColor(.white)                          // TODO: [Compass] → Color.Compass.textPrimary
-                    .shadow(color: Color.black.opacity(0.3), radius: 1, x: 0, y: 1) // TODO: [Compass] → .compassShadow(.sm)
+                    .font(.Compass.cardTitle)
+                    .foregroundStyle(Color.Compass.textOnAccent)
+                    .compassShadow(.sm)
             }
         }
-        .cornerRadius(6) // TODO: [Compass] → CGFloat.CompassRadius.xs or .sm
+        .clipShape(RoundedRectangle(cornerRadius: .CompassRadius.sm))
     }
-
-    private var borderColor: Color {
-        Color.borderForLetterState(letter.state)
-    }
-
 }
 
 // MARK: - Simple Tile (No Animation)
@@ -134,35 +112,32 @@ struct SimpleWordleTileView: View {
     }
 
     var body: some View {
-        let gradientColors = Color.gradientForLetterState(letter.state)
+        let tileColor = Color.compassColorForLetterState(letter.state)
         return ZStack {
-            LinearGradient(
-                gradient: Gradient(colors: [gradientColors.0, gradientColors.1]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                .fill(tileColor)
 
             if letter.state == .empty {
-                RoundedRectangle(cornerRadius: 6) // TODO: [Compass] → CGFloat.CompassRadius.xs or .sm
-                    .stroke(Color.borderForLetterState(letter.state), lineWidth: 2) // TODO: [Compass] → Color.Compass.borderSubtle
+                RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                    .stroke(Color.borderForLetterState(letter.state), lineWidth: 2)
             }
 
             if let char = letter.character {
                 Text(String(char))
-                    .font(.system(size: size * 0.55, weight: .bold)) // TODO: [Compass] → Font.Compass.cardTitle or proportional
-                    .foregroundColor(.white)                          // TODO: [Compass] → Color.Compass.textPrimary
-                    .shadow(color: Color.black.opacity(0.3), radius: 1, x: 0, y: 1) // TODO: [Compass] → .compassShadow(.sm)
+                    .font(.Compass.cardTitle)
+                    .foregroundStyle(Color.Compass.textOnAccent)
+                    .compassShadow(.sm)
             }
         }
         .frame(width: size, height: size)
-        .cornerRadius(6) // TODO: [Compass] → CGFloat.CompassRadius.xs or .sm
+        .clipShape(RoundedRectangle(cornerRadius: .CompassRadius.sm))
     }
 }
 
 #if DEBUG
 struct WordleTileView_Previews: PreviewProvider {
     static var previews: some View {
-        HStack(spacing: 5) {
+        HStack(spacing: .Compass.sm) {
             SimpleWordleTileView(letter: WordleLetter())
             SimpleWordleTileView(letter: WordleLetter(character: "A", state: .pending))
             SimpleWordleTileView(letter: WordleLetter(character: "B", state: .correct))
@@ -170,7 +145,7 @@ struct WordleTileView_Previews: PreviewProvider {
             SimpleWordleTileView(letter: WordleLetter(character: "D", state: .absent))
         }
         .padding()
-        .background(Color.black)
+        .background(Color.Compass.surfacePrimary)
         .previewLayout(.sizeThatFits)
     }
 }
