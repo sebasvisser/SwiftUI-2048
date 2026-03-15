@@ -5,6 +5,19 @@
 //  A single tile in the Wordle game board.
 //
 
+// TODO: [Compass Design System] Migration needed:
+// - Tile gradients → Color.Compass.* tokens (see WordleModels.swift for color mapping)
+// - cornerRadius(6) → CGFloat.CompassRadius.xs (4pt) or .sm (8pt)
+// - Letter font .system(size: size*0.55, weight: .bold) → Font.Compass.cardTitle (22pt Playfair Display) or scaled
+// - .foregroundColor(.white) → Color.Compass.textPrimary
+// - Text shadow Color.black.opacity(0.3) → .compassShadow(.sm) navy-based
+// - Cursor border Color.wordlePendingStart → Color.Compass.interactivePrimary
+// - Border color .wordleTileBorder → Color.Compass.borderSubtle
+// - Flip animation .easeInOut → Animation.Compass.expressive
+// - Pop animation .spring(response:0.15) → Animation.Compass.micro
+// - Add haptic feedback (UIImpactFeedbackGenerator .light) on tile flip reveal
+// - Preview background Color.black → Color.Compass.surfacePrimary
+
 import SwiftUI
 
 struct WordleTileView: View {
@@ -41,12 +54,12 @@ struct WordleTileView: View {
         .onChange(of: isRevealing) { oldValue, newValue in
             if newValue && !oldValue && letter.state != .empty && letter.state != .pending {
                 // Start flip animation with delay
-                withAnimation(.easeInOut(duration: 0.25).delay(revealDelay)) {
+                withAnimation(.easeInOut(duration: 0.25).delay(revealDelay)) { // TODO: [Compass] → Animation.Compass.expressive
                     isFlipped = true
                 }
                 // Switch to back side at midpoint
                 DispatchQueue.main.asyncAfter(deadline: .now() + revealDelay + 0.125) {
-                    withAnimation(.easeInOut(duration: 0.125)) {
+                    withAnimation(.easeInOut(duration: 0.125)) { // TODO: [Compass] → Animation.Compass.expressive
                         showBack = true
                     }
                 }
@@ -65,23 +78,23 @@ struct WordleTileView: View {
 
             // Show cursor border for active position, or regular border for empty tiles
             if isCursor && letter.state == .empty {
-                RoundedRectangle(cornerRadius: 6)
-                    .stroke(Color.wordlePendingStart, lineWidth: 3)
+                RoundedRectangle(cornerRadius: 6) // TODO: [Compass] → CGFloat.CompassRadius.xs or .sm
+                    .stroke(Color.wordlePendingStart, lineWidth: 3) // TODO: [Compass] → Color.Compass.interactivePrimary
             } else if letter.state == .empty {
-                RoundedRectangle(cornerRadius: 6)
-                    .stroke(borderColor, lineWidth: 2)
+                RoundedRectangle(cornerRadius: 6) // TODO: [Compass] → CGFloat.CompassRadius.xs or .sm
+                    .stroke(borderColor, lineWidth: 2) // TODO: [Compass] borderColor → Color.Compass.borderSubtle
             }
 
             if let char = letter.character {
                 Text(String(char))
-                    .font(.system(size: size * 0.55, weight: .bold))
-                    .foregroundColor(.white)
-                    .shadow(color: Color.black.opacity(0.3), radius: 1, x: 0, y: 1)
+                    .font(.system(size: size * 0.55, weight: .bold)) // TODO: [Compass] → Font.Compass.cardTitle (22pt Playfair Display) or proportional
+                    .foregroundColor(.white)                          // TODO: [Compass] → Color.Compass.textPrimary
+                    .shadow(color: Color.black.opacity(0.3), radius: 1, x: 0, y: 1) // TODO: [Compass] → .compassShadow(.sm) navy-based
             }
         }
-        .cornerRadius(6)
+        .cornerRadius(6) // TODO: [Compass] → CGFloat.CompassRadius.xs or .sm
         .scaleEffect(letter.character != nil && letter.state == .pending ? 1.05 : 1.0)
-        .animation(.spring(response: 0.15, dampingFraction: 0.6), value: letter.character)
+        .animation(.spring(response: 0.15, dampingFraction: 0.6), value: letter.character) // TODO: [Compass] → Animation.Compass.micro
     }
 
     private var tileBack: some View {
@@ -95,12 +108,12 @@ struct WordleTileView: View {
 
             if let char = letter.character {
                 Text(String(char))
-                    .font(.system(size: size * 0.55, weight: .bold))
-                    .foregroundColor(.white)
-                    .shadow(color: Color.black.opacity(0.3), radius: 1, x: 0, y: 1)
+                    .font(.system(size: size * 0.55, weight: .bold)) // TODO: [Compass] → Font.Compass.cardTitle or proportional
+                    .foregroundColor(.white)                          // TODO: [Compass] → Color.Compass.textPrimary
+                    .shadow(color: Color.black.opacity(0.3), radius: 1, x: 0, y: 1) // TODO: [Compass] → .compassShadow(.sm)
             }
         }
-        .cornerRadius(6)
+        .cornerRadius(6) // TODO: [Compass] → CGFloat.CompassRadius.xs or .sm
     }
 
     private var borderColor: Color {
@@ -130,19 +143,19 @@ struct SimpleWordleTileView: View {
             )
 
             if letter.state == .empty {
-                RoundedRectangle(cornerRadius: 6)
-                    .stroke(Color.borderForLetterState(letter.state), lineWidth: 2)
+                RoundedRectangle(cornerRadius: 6) // TODO: [Compass] → CGFloat.CompassRadius.xs or .sm
+                    .stroke(Color.borderForLetterState(letter.state), lineWidth: 2) // TODO: [Compass] → Color.Compass.borderSubtle
             }
 
             if let char = letter.character {
                 Text(String(char))
-                    .font(.system(size: size * 0.55, weight: .bold))
-                    .foregroundColor(.white)
-                    .shadow(color: Color.black.opacity(0.3), radius: 1, x: 0, y: 1)
+                    .font(.system(size: size * 0.55, weight: .bold)) // TODO: [Compass] → Font.Compass.cardTitle or proportional
+                    .foregroundColor(.white)                          // TODO: [Compass] → Color.Compass.textPrimary
+                    .shadow(color: Color.black.opacity(0.3), radius: 1, x: 0, y: 1) // TODO: [Compass] → .compassShadow(.sm)
             }
         }
         .frame(width: size, height: size)
-        .cornerRadius(6)
+        .cornerRadius(6) // TODO: [Compass] → CGFloat.CompassRadius.xs or .sm
     }
 }
 

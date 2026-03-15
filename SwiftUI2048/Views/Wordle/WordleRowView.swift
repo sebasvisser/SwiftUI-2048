@@ -5,6 +5,12 @@
 //  A row of 5 tiles in the Wordle game board.
 //
 
+// TODO: [Compass Design System] Migration needed:
+// - Tile spacing 5pt → CGFloat.Compass.xs (4pt) or CGFloat.Compass.sm (8pt)
+// - Shake animation .linear → Animation.Compass.snappy for error feedback
+// - Add haptic feedback (UIImpactFeedbackGenerator .medium) on shake
+// - Preview background Color.black → Color.Compass.surfacePrimary
+
 import SwiftUI
 
 struct WordleRowView: View {
@@ -25,7 +31,7 @@ struct WordleRowView: View {
     }
 
     var body: some View {
-        HStack(spacing: 5) {
+        HStack(spacing: 5) { // TODO: [Compass] → CGFloat.Compass.xs (4pt) or .sm (8pt)
             ForEach(Array(row.letters.enumerated()), id: \.element.id) { index, letter in
                 WordleTileView(
                     letter: letter,
@@ -44,6 +50,7 @@ struct WordleRowView: View {
         }
     }
 
+    // TODO: [Compass] Replace .linear animations below → Animation.Compass.snappy; add haptic feedback
     private func performShake() {
         let shakeDuration = 0.08
         let shakeDistance: CGFloat = 10

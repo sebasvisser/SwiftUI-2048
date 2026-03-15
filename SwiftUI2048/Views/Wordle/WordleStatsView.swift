@@ -5,6 +5,34 @@
 //  Statistics display for Wordle game.
 //
 
+// TODO: [Compass Design System] Migration needed:
+// - Modal background gradient → Color.Compass.surfaceElevated (adaptive)
+// - Modal overlay border Color.white.opacity(0.1) → Color.Compass.borderSubtle
+// - Modal shadow → .compassShadow(.xl) navy-based
+// - Modal cornerRadius(20) → CGFloat.CompassRadius.xl (28pt)
+// - Backdrop Color.black.opacity(0.6) → Color.Compass.surfacePrimary.opacity(0.6)
+// - "STATISTICS" header font → Font.Compass.eyebrow (11pt Montserrat) with tracking
+// - Close button color .white.opacity(0.4) → Color.Compass.textTertiary
+// - Stat value font .system(size:32) → Font.Compass.sectionTitle (28pt Playfair Display)
+// - Stat label font .system(size:11) → Font.Compass.eyebrow (11pt Montserrat)
+// - Stat label color .gray → Color.Compass.textTertiary
+// - "GUESS DISTRIBUTION" label → Font.Compass.eyebrow, Color.Compass.textSecondary
+// - Distribution bar colors → Color.Compass.statusSuccess (correct), Color.Compass.textTertiary (absent)
+// - Distribution number font → Font.Compass.caption (13pt Lato)
+// - Game result "YOU WON!" color → Color.Compass.statusSuccess
+// - Game result "GAME OVER" color → Color.Compass.statusWarning or .coral
+// - Result detail font .system(size:14) → Font.Compass.bodySmall (15pt Lato)
+// - Result detail color .gray → Color.Compass.textSecondary
+// - "No data" text → Font.Compass.bodySmall, Color.Compass.textTertiary
+// - Button font → Font.Compass.bodySmall (15pt Lato)
+// - All .foregroundColor(.white) → Color.Compass.textPrimary
+// - Spacing 20 → CGFloat.Compass.lg, 12 → CGFloat.Compass.md, 8 → CGFloat.Compass.sm
+// - Padding 24 → CGFloat.Compass.xl, 28 → CGFloat.Compass.xxl
+// - Width 320 → responsive or Compass layout token
+// - .transition(.opacity) animation → Animation.Compass.standard
+// - Add haptic feedback on play again button tap
+// - Support light/dark adaptive theming
+
 import SwiftUI
 
 struct WordleStatistics: Codable {
@@ -85,7 +113,7 @@ struct WordleStatsView: View {
 
     var body: some View {
         ZStack {
-            // Semi-transparent background
+            // TODO: [Compass] → Color.Compass.surfacePrimary.opacity(0.6)
             Color.black.opacity(0.6)
                 .edgesIgnoringSafeArea(.all)
                 .onTapGesture {
@@ -93,19 +121,19 @@ struct WordleStatsView: View {
                 }
 
             // Modal card with rounded corners (matching FlappyBird style)
-            VStack(spacing: 20) {
+            VStack(spacing: 20) { // TODO: [Compass] → CGFloat.Compass.lg
                 // Header with close button
                 HStack {
                     Spacer()
                     Text("STATISTICS")
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(.white)
+                        .font(.system(size: 16, weight: .bold)) // TODO: [Compass] → Font.Compass.eyebrow (11pt Montserrat)
+                        .foregroundColor(.white)                 // TODO: [Compass] → Color.Compass.textPrimary
                         .tracking(2)
                     Spacer()
                     Button(action: { isPresented = false }) {
                         Image(systemName: "xmark.circle.fill")
                             .font(.system(size: 24))
-                            .foregroundColor(.white.opacity(0.4))
+                            .foregroundColor(.white.opacity(0.4)) // TODO: [Compass] → Color.Compass.textTertiary
                     }
                 }
 
@@ -115,7 +143,7 @@ struct WordleStatsView: View {
                 }
 
                 // Stats grid
-                HStack(spacing: 12) {
+                HStack(spacing: 12) { // TODO: [Compass] → CGFloat.Compass.md
                     StatBox(value: statistics.gamesPlayed, label: "Played")
                     StatBox(value: statistics.winPercentage, label: "Win %")
                     StatBox(value: statistics.currentStreak, label: "Current\nStreak")
@@ -123,10 +151,10 @@ struct WordleStatsView: View {
                 }
 
                 // Guess distribution
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: 8) { // TODO: [Compass] → CGFloat.Compass.sm
                     Text("GUESS DISTRIBUTION")
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundColor(.white.opacity(0.6))
+                        .font(.system(size: 12, weight: .bold))   // TODO: [Compass] → Font.Compass.eyebrow (11pt Montserrat)
+                        .foregroundColor(.white.opacity(0.6))     // TODO: [Compass] → Color.Compass.textSecondary
                         .tracking(1)
 
                     if statistics.gamesPlayed > 0 {
@@ -140,8 +168,8 @@ struct WordleStatsView: View {
                         }
                     } else {
                         Text("No data")
-                            .font(.system(size: 14))
-                            .foregroundColor(.gray)
+                            .font(.system(size: 14))    // TODO: [Compass] → Font.Compass.bodySmall (15pt Lato)
+                            .foregroundColor(.gray)      // TODO: [Compass] → Color.Compass.textTertiary
                     }
                 }
 
@@ -153,27 +181,27 @@ struct WordleStatsView: View {
                     }) {
                         HStack(spacing: 8) {
                             Image(systemName: "arrow.counterclockwise")
-                                .font(.system(size: 16, weight: .bold))
+                                .font(.system(size: 16, weight: .bold)) // TODO: [Compass] → Font.Compass.bodySmall (15pt Lato)
                             Text("PLAY AGAIN")
-                                .font(.system(size: 16, weight: .bold))
+                                .font(.system(size: 16, weight: .bold)) // TODO: [Compass] → Font.Compass.bodySmall (15pt Lato)
                         }
-                        .foregroundColor(.white)
+                        .foregroundColor(.white) // TODO: [Compass] → Color.Compass.textPrimary
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 14)
+                        .padding(.vertical, 14) // TODO: [Compass] → CGFloat.Compass.base (16pt) or .md (12pt)
                     }
                     .buttonStyle(.glass)
                 }
             }
-            .padding(.horizontal, 24)
-            .padding(.vertical, 28)
+            .padding(.horizontal, 24) // TODO: [Compass] → CGFloat.Compass.xl
+            .padding(.vertical, 28)   // TODO: [Compass] → CGFloat.Compass.xxl (32pt)
             .frame(width: 320)
             .background(
-                RoundedRectangle(cornerRadius: 20)
+                RoundedRectangle(cornerRadius: 20) // TODO: [Compass] → CGFloat.CompassRadius.xl (28pt)
                     .fill(
                         LinearGradient(
                             gradient: Gradient(colors: [
-                                Color(red: 0.15, green: 0.17, blue: 0.22),
-                                Color(red: 0.12, green: 0.14, blue: 0.18)
+                                Color(red: 0.15, green: 0.17, blue: 0.22), // TODO: [Compass] → Color.Compass.surfaceElevated
+                                Color(red: 0.12, green: 0.14, blue: 0.18)  // TODO: [Compass] → Color.Compass.surfaceElevated
                             ]),
                             startPoint: .topLeading,
                             endPoint: .bottomTrailing
@@ -181,35 +209,35 @@ struct WordleStatsView: View {
                     )
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 20)
-                    .stroke(Color.white.opacity(0.1), lineWidth: 1)
+                RoundedRectangle(cornerRadius: 20) // TODO: [Compass] → CGFloat.CompassRadius.xl (28pt)
+                    .stroke(Color.white.opacity(0.1), lineWidth: 1) // TODO: [Compass] → Color.Compass.borderSubtle
             )
-            .shadow(color: Color.black.opacity(0.4), radius: 20, x: 0, y: 10)
+            .shadow(color: Color.black.opacity(0.4), radius: 20, x: 0, y: 10) // TODO: [Compass] → .compassShadow(.xl) navy-based
         }
         .transition(.opacity)
     }
 
     @ViewBuilder
     private func gameResultView(_ result: WordleGameStatus) -> some View {
-        VStack(spacing: 8) {
+        VStack(spacing: 8) { // TODO: [Compass] → CGFloat.Compass.sm
             switch result {
             case .won(let attempts):
                 Text("YOU WON!")
-                    .font(.system(size: 24, weight: .bold))
-                    .foregroundColor(Color.wordleCorrectStart)
-                    .shadow(color: Color.wordleCorrectEnd.opacity(0.5), radius: 6, x: 0, y: 0)
+                    .font(.system(size: 24, weight: .bold))      // TODO: [Compass] → Font.Compass.sectionTitle (28pt Playfair Display)
+                    .foregroundColor(Color.wordleCorrectStart)    // TODO: [Compass] → Color.Compass.statusSuccess
+                    .shadow(color: Color.wordleCorrectEnd.opacity(0.5), radius: 6, x: 0, y: 0) // TODO: [Compass] → .compassShadow(.md)
                 Text("Solved in \(attempts) \(attempts == 1 ? "guess" : "guesses")")
-                    .font(.system(size: 14))
-                    .foregroundColor(.gray)
+                    .font(.system(size: 14))     // TODO: [Compass] → Font.Compass.bodySmall (15pt Lato)
+                    .foregroundColor(.gray)       // TODO: [Compass] → Color.Compass.textSecondary
             case .lost:
                 Text("GAME OVER")
-                    .font(.system(size: 24, weight: .bold))
-                    .foregroundColor(Color.wordlePresentStart)
-                    .shadow(color: Color.wordlePresentEnd.opacity(0.5), radius: 6, x: 0, y: 0)
+                    .font(.system(size: 24, weight: .bold))    // TODO: [Compass] → Font.Compass.sectionTitle (28pt Playfair Display)
+                    .foregroundColor(Color.wordlePresentStart)  // TODO: [Compass] → Color.Compass.statusWarning or .coral
+                    .shadow(color: Color.wordlePresentEnd.opacity(0.5), radius: 6, x: 0, y: 0) // TODO: [Compass] → .compassShadow(.md)
                 if let answer = answer {
                     Text("The word was: \(answer)")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundColor(.white)
+                        .font(.system(size: 14, weight: .semibold)) // TODO: [Compass] → Font.Compass.bodySmall (15pt Lato)
+                        .foregroundColor(.white)                     // TODO: [Compass] → Color.Compass.textPrimary
                 }
             case .playing:
                 EmptyView()
@@ -231,13 +259,13 @@ struct StatBox: View {
     let label: String
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: 4) { // TODO: [Compass] → CGFloat.Compass.xs
             Text("\(value)")
-                .font(.system(size: 32, weight: .bold))
-                .foregroundColor(.white)
+                .font(.system(size: 32, weight: .bold)) // TODO: [Compass] → Font.Compass.sectionTitle (28pt Playfair Display)
+                .foregroundColor(.white)                 // TODO: [Compass] → Color.Compass.textPrimary
             Text(label)
-                .font(.system(size: 11))
-                .foregroundColor(.gray)
+                .font(.system(size: 11))    // TODO: [Compass] → Font.Compass.eyebrow (11pt Montserrat)
+                .foregroundColor(.gray)      // TODO: [Compass] → Color.Compass.textTertiary
                 .multilineTextAlignment(.center)
         }
         .frame(minWidth: 60)
@@ -251,10 +279,10 @@ struct GuessDistributionRow: View {
     let isCurrentResult: Bool
 
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: 8) { // TODO: [Compass] → CGFloat.Compass.sm
             Text("\(guessNumber)")
-                .font(.system(size: 14, weight: .bold))
-                .foregroundColor(.white)
+                .font(.system(size: 14, weight: .bold)) // TODO: [Compass] → Font.Compass.bodySmall (15pt Lato)
+                .foregroundColor(.white)                  // TODO: [Compass] → Color.Compass.textPrimary
                 .frame(width: 16)
 
             GeometryReader { geometry in
@@ -264,6 +292,7 @@ struct GuessDistributionRow: View {
                 HStack {
                     Rectangle()
                         .fill(
+                            // TODO: [Compass] correct → Color.Compass.statusSuccess, absent → Color.Compass.textTertiary
                             LinearGradient(
                                 gradient: Gradient(colors: isCurrentResult
                                     ? [Color.wordleCorrectStart, Color.wordleCorrectEnd]
@@ -274,11 +303,11 @@ struct GuessDistributionRow: View {
                             )
                         )
                         .frame(width: max(minWidth, geometry.size.width * percentage))
-                        .cornerRadius(4)
+                        .cornerRadius(4) // TODO: [Compass] → CGFloat.CompassRadius.xs
                         .overlay(
                             Text("\(count)")
-                                .font(.system(size: 12, weight: .bold))
-                                .foregroundColor(.white)
+                                .font(.system(size: 12, weight: .bold)) // TODO: [Compass] → Font.Compass.caption (13pt Lato)
+                                .foregroundColor(.white)                 // TODO: [Compass] → Color.Compass.textPrimary
                                 .padding(.trailing, 6),
                             alignment: .trailing
                         )
