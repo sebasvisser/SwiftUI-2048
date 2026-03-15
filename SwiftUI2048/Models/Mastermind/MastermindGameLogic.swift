@@ -5,6 +5,22 @@
 //  Game logic for Mastermind code-breaking game.
 //
 
+// MARK: - Compass Design System Migration TODOs
+//
+// TODO: [Compass] Replace hardcoded peg colors in MastermindColor.color with Color.Compass.* tokens:
+//   - .red → Color.Compass.coral (Mediterranean sun-baked clay)
+//   - .orange → Color.Compass.terracotta (warm Aegean terracotta)
+//   - .yellow → Color.Compass.gold (golden Mediterranean sunlight)
+//   - .green → Color.Compass.olive (Tuscan olive grove)
+//   - .blue → Aegean blue variant (deep sea blue from Compass palette)
+//   - .purple → Mediterranean twilight variant (lavender/Santorini dusk)
+//
+// TODO: [Compass/Theme] Consider renaming MastermindColor cases to match Mediterranean palette:
+//   e.g., .coral, .terracotta, .gold, .olive, .aegean, .lavender
+//   This aligns the game theme with warm sands, Aegean blues, and terracotta tones
+//   instead of generic primary colors.
+//
+
 import Foundation
 import SwiftUI
 
@@ -20,14 +36,16 @@ enum MastermindColor: Int, CaseIterable, Identifiable, Codable, Sendable {
 
     var id: Int { rawValue }
 
+    // TODO: [Compass] Replace all hardcoded Color() values with Color.Compass.* tokens
+    // Mediterranean palette: coral, terracotta, gold, olive, Aegean blue, lavender
     var color: Color {
         switch self {
-        case .red: return Color(red: 0.90, green: 0.22, blue: 0.27)
-        case .orange: return Color(red: 0.96, green: 0.63, blue: 0.38)
-        case .yellow: return Color(red: 0.91, green: 0.77, blue: 0.42)
-        case .green: return Color(red: 0.16, green: 0.62, blue: 0.56)
-        case .blue: return Color(red: 0.15, green: 0.27, blue: 0.33)
-        case .purple: return Color(red: 0.48, green: 0.17, blue: 0.50)
+        case .red: return Color(red: 0.90, green: 0.22, blue: 0.27) // TODO: [Compass] → Color.Compass.coral
+        case .orange: return Color(red: 0.96, green: 0.63, blue: 0.38) // TODO: [Compass] → Color.Compass.terracotta
+        case .yellow: return Color(red: 0.91, green: 0.77, blue: 0.42) // TODO: [Compass] → Color.Compass.gold
+        case .green: return Color(red: 0.16, green: 0.62, blue: 0.56) // TODO: [Compass] → Color.Compass.olive
+        case .blue: return Color(red: 0.15, green: 0.27, blue: 0.33) // TODO: [Compass] → Aegean blue from Compass palette
+        case .purple: return Color(red: 0.48, green: 0.17, blue: 0.50) // TODO: [Compass] → Mediterranean twilight/lavender variant
         }
     }
 
@@ -46,14 +64,14 @@ enum MastermindColor: Int, CaseIterable, Identifiable, Codable, Sendable {
 struct MastermindGuess: Identifiable, Codable, Sendable {
     let id: UUID
     let colors: [MastermindColor]
-    let blackPegs: Int  // Correct color and position
-    let whitePegs: Int  // Correct color, wrong position
+    let perfectPegs: Int  // Correct color and position
+    let almostPerfectPegs: Int  // Correct color, wrong position
 
-    init(colors: [MastermindColor], blackPegs: Int, whitePegs: Int) {
+    init(colors: [MastermindColor], perfectPegs: Int, almostPerfectPegs: Int) {
         self.id = UUID()
         self.colors = colors
-        self.blackPegs = blackPegs
-        self.whitePegs = whitePegs
+        self.perfectPegs = perfectPegs
+        self.almostPerfectPegs = almostPerfectPegs
     }
 }
 
@@ -177,15 +195,15 @@ enum MastermindDifficulty: String, CaseIterable, Sendable {
 
         let guess = MastermindGuess(
             colors: guessColors,
-            blackPegs: feedback.black,
-            whitePegs: feedback.white
+            perfectPegs: feedback.perfect,
+            almostPerfectPegs: feedback.almostPerfect
         )
 
         guesses.insert(guess, at: 0)
         currentGuess = [nil, nil, nil, nil]
 
         // Check win
-        if feedback.black == Self.codeLength {
+        if feedback.perfect == Self.codeLength {
             gameResult = .won(attempts: guesses.count)
             gamesWon += 1
             currentStreak += 1
@@ -202,31 +220,31 @@ enum MastermindDifficulty: String, CaseIterable, Sendable {
         }
     }
 
-    private func evaluateGuess(_ guess: [MastermindColor]) -> (black: Int, white: Int) {
-        var black = 0
-        var white = 0
+    private func evaluateGuess(_ guess: [MastermindColor]) -> (perfect: Int, almostPerfect: Int) {
+        var perfect = 0
+        var almostPerfect = 0
 
         var secretCopy = secretCode
         var guessCopy = guess
 
-        // First pass: exact matches (black pegs)
+        // First pass: exact matches (perfect pegs)
         for i in (0..<Self.codeLength).reversed() {
             if guessCopy[i] == secretCopy[i] {
-                black += 1
+                perfect += 1
                 secretCopy.remove(at: i)
                 guessCopy.remove(at: i)
             }
         }
 
-        // Second pass: color matches (white pegs)
+        // Second pass: color matches (almost perfect pegs)
         for color in guessCopy {
             if let index = secretCopy.firstIndex(of: color) {
-                white += 1
+                almostPerfect += 1
                 secretCopy.remove(at: index)
             }
         }
 
-        return (black, white)
+        return (perfect, almostPerfect)
     }
 
     func newGame() {
