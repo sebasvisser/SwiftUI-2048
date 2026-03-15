@@ -5,71 +5,6 @@
 //  Main view for the Data Wars trading simulation game.
 //
 
-// TODO: [Compass] Migrate to Compass Design System (Mediterranean-inspired)
-// ─── Colors ───
-// - Background gradient (0.10/0.12/0.16 → 0.15/0.17/0.22) → Color.Compass.surfacePrimary
-// - .dataWarsAccent (teal) → Color.Compass.interactivePrimary (Mediterranean blue)
-// - .dataWarsProfit (green) → Color.Compass.olive (olive grove success)
-// - .dataWarsLoss (pink/red) → Color.Compass.coral (warm coral loss)
-// - .dataWarsWarning (orange) → Color.Compass.gold (golden warning)
-// - .white.opacity(0.5/.6) labels → Color.Compass.textSecondary
-// - .white text → Color.Compass.textPrimary
-// - .white.opacity(0.05) card fills → Color.Compass.surfaceElevated
-// - .white.opacity(0.1) borders → Color.Compass.borderDefault
-// - .white.opacity(0.3) divider → Color.Compass.borderDefault
-// - .white.opacity(0.4) instructions → Color.Compass.textSecondary
-// - Score breakdown panel Color.white.opacity(0.05) → Color.Compass.surfaceElevated
-// - Location header border .dataWarsAccent.opacity(0.3) → Color.Compass.borderDefault
-// ─── Typography ───
-// - .system(size: 48).weight(.black) menu title → custom large, or 2x Font.Compass.sectionTitle
-// - .system(size: 28).weight(.black) header title → Font.Compass.sectionTitle
-// - .system(size: 22).weight(.black) net worth → Font.Compass.cardTitle
-// - .system(size: 20, weight: .bold) location name → Font.Compass.cardTitle
-// - .system(size: 18, weight: .bold) button text → Font.Compass.body
-// - .system(size: 16, weight: .bold/.medium/.semibold) → Font.Compass.body
-// - .system(size: 14, weight: .bold/.medium) → Font.Compass.caption
-// - .system(size: 12, weight: .bold/.medium) → Font.Compass.caption
-// - .system(size: 11, weight: .medium) → Font.Compass.eyebrow
-// - .system(size: 10, weight: .bold) labels → Font.Compass.eyebrow
-// ─── Spacing ───
-// - padding(.top, 8) → .padding(.top, CGFloat.Compass.sm)
-// - padding(.bottom, 8) → .padding(.bottom, CGFloat.Compass.sm)
-// - padding(.bottom, 12) → .padding(.bottom, CGFloat.Compass.md)
-// - padding(.bottom, 16) → .padding(.bottom, CGFloat.Compass.base)
-// - padding(.horizontal, 16) → .padding(.horizontal, CGFloat.Compass.base)
-// - padding(.horizontal, 24) → .padding(.horizontal, CGFloat.Compass.xl)
-// - padding(.horizontal, 40) → custom
-// - padding(.top, 12) → .padding(.top, CGFloat.Compass.md)
-// - padding(.vertical, 12) → .padding(.vertical, CGFloat.Compass.md)
-// - padding(.vertical, 14) → CGFloat.Compass.md + CGFloat.Compass.xxs
-// - padding(.vertical, 16) → .padding(.vertical, CGFloat.Compass.base)
-// - padding(20) → CGFloat.Compass.lg
-// - VStack spacing: 32 → CGFloat.Compass.xl + CGFloat.Compass.sm
-// - VStack spacing: 24 → CGFloat.Compass.xl
-// - VStack spacing: 16 → CGFloat.Compass.base
-// - VStack spacing: 12 → CGFloat.Compass.md
-// - VStack spacing: 8 → CGFloat.Compass.sm
-// - HStack spacing: 12 → CGFloat.Compass.md
-// - HStack spacing: 8 → CGFloat.Compass.sm
-// - HStack spacing: 6 → CGFloat.Compass.xs + CGFloat.Compass.xxs
-// ─── Radii ───
-// - cornerRadius: 8 → CGFloat.CompassRadius.sm
-// - cornerRadius: 12 → CGFloat.CompassRadius.md
-// - cornerRadius: 16 → CGFloat.CompassRadius.lg
-// ─── Shadows ───
-// - .shadow(color: .dataWarsAccent.opacity(0.6), radius: 15) → .compassShadow(.xl) with interactivePrimary
-// - .shadow(color: .dataWarsAccent.opacity(0.5), radius: 10) → .compassShadow(.lg)
-// - .shadow(color: .dataWarsProfit.opacity(0.5), radius: 8) → .compassShadow(.md) with olive
-// - .shadow(color: .dataWarsLoss.opacity(0.5), radius: 15) → .compassShadow(.xl) with coral
-// ─── Animations ───
-// - .spring() → Animation.Compass.standard
-// ─── Haptics ───
-// - Add .sensoryFeedback(.success, trigger:) on successful trade
-// - Add .sensoryFeedback(.error, trigger:) on game over (lost)
-// - Add .sensoryFeedback(.success, trigger:) on game over (won)
-// - Add .sensoryFeedback(.impact(.medium), trigger:) on travel
-// - Add .sensoryFeedback(.warning, trigger:) on auditor encounter
-
 import SwiftUI
 
 struct DataWarsView: View {
@@ -77,17 +12,8 @@ struct DataWarsView: View {
 
     var body: some View {
         ZStack {
-            // Background (matching other games)
-            // TODO: [Compass] → Color.Compass.surfacePrimary gradient
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    Color(red: 0.10, green: 0.12, blue: 0.16),
-                    Color(red: 0.15, green: 0.17, blue: 0.22)
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .edgesIgnoringSafeArea(.all)
+            Color.Compass.surfacePrimary
+                .edgesIgnoringSafeArea(.all)
 
             VStack(spacing: 0) {
                 switch game.gameState {
@@ -115,76 +41,76 @@ struct DataWarsView: View {
     // MARK: - Menu View
 
     private var menuView: some View {
-        VStack(spacing: 32) {
+        VStack(spacing: .Compass.xxl) {
             Spacer()
 
             // Title
-            VStack(spacing: 8) {
+            VStack(spacing: .Compass.sm) {
                 Text("DATA WARS")
-                    .font(Font.system(size: 48).weight(.black)) // TODO: [Compass] → large display font (2x Font.Compass.sectionTitle)
-                    .foregroundColor(.white) // TODO: [Compass] → Color.Compass.textPrimary
-                    .shadow(color: Color.dataWarsAccent.opacity(0.6), radius: 15) // TODO: [Compass] → Color.Compass.interactivePrimary, .compassShadow(.xl)
+                    .font(.system(size: 48, weight: .black, design: .serif))
+                    .foregroundStyle(Color.Compass.textPrimary)
+                    .compassShadow(.xl)
 
                 Text("Trade Data. Evade Auditors. Get Rich.")
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundColor(.white.opacity(0.6))
+                    .font(.Compass.body)
+                    .foregroundStyle(Color.Compass.textSecondary)
             }
 
             Spacer()
 
             // Stats
-            VStack(spacing: 12) {
+            VStack(spacing: .Compass.md) {
                 HStack {
                     Text("High Score:")
-                        .foregroundColor(.white.opacity(0.5))
+                        .foregroundStyle(Color.Compass.textSecondary)
                     Text(formatCurrency(game.highScore))
-                        .foregroundColor(.dataWarsProfit)
+                        .foregroundStyle(Color.Compass.olive)
                         .fontWeight(.bold)
                 }
                 HStack {
                     Text("Games Played:")
-                        .foregroundColor(.white.opacity(0.5))
+                        .foregroundStyle(Color.Compass.textSecondary)
                     Text("\(DataWarsGameLogic.gamesPlayed)")
-                        .foregroundColor(.white)
+                        .foregroundStyle(Color.Compass.textPrimary)
                         .fontWeight(.bold)
                 }
             }
-            .font(.system(size: 16))
+            .font(.Compass.body)
 
             Spacer()
 
             // New Game Button
             Button(action: {
-                withAnimation(.spring()) {
+                withAnimation(.Compass.standard) {
                     game.newGame()
                 }
             }) {
-                HStack(spacing: 8) {
+                HStack(spacing: .Compass.sm) {
                     Image(systemName: "play.fill")
-                        .font(.system(size: 20, weight: .bold))
+                        .font(.Compass.cardTitle)
                     Text("New Game")
-                        .font(.system(size: 18, weight: .bold))
+                        .font(.Compass.body)
                 }
-                .foregroundColor(.white)
-                .padding(.horizontal, 40)
-                .padding(.vertical, 16)
+                .foregroundStyle(Color.Compass.textPrimary)
+                .padding(.horizontal, .Compass.xxxl)
+                .padding(.vertical, .Compass.base)
             }
             .buttonStyle(.glass)
 
             Spacer()
 
             // Instructions
-            VStack(spacing: 8) {
+            VStack(spacing: .Compass.sm) {
                 Text("Buy low, sell high across 6 industries")
                 Text("Survive 30 days and maximize net worth")
                 Text("Watch out for Data Auditors!")
             }
-            .font(.system(size: 12))
-            .foregroundColor(.white.opacity(0.4))
+            .font(.Compass.label)
+            .foregroundStyle(Color.Compass.textTertiary)
 
             Spacer()
         }
-        .padding(.horizontal, 24)
+        .padding(.horizontal, .Compass.xl)
     }
 
     // MARK: - Game Playing View
@@ -193,26 +119,26 @@ struct DataWarsView: View {
         VStack(spacing: 0) {
             // Header
             headerView
-                .padding(.top, 8)
-                .padding(.bottom, 8)
+                .padding(.top, .Compass.sm)
+                .padding(.bottom, .Compass.sm)
 
             // Status bar
             statusBar
-                .padding(.horizontal, 16)
-                .padding(.bottom, 12)
+                .padding(.horizontal, .Compass.base)
+                .padding(.bottom, .Compass.md)
 
             // Location header
             locationHeader
-                .padding(.horizontal, 16)
-                .padding(.bottom, 16)
+                .padding(.horizontal, .Compass.base)
+                .padding(.bottom, .Compass.base)
 
             // Main content
             DataWarsMarketView(game: game)
 
             // Bottom action bar
             bottomActionBar
-                .padding(.top, 12)
-                .padding(.bottom, 16)
+                .padding(.top, .Compass.md)
+                .padding(.bottom, .Compass.base)
         }
     }
 
@@ -221,13 +147,13 @@ struct DataWarsView: View {
     private var headerView: some View {
         HStack {
             // Day counter
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: CGFloat.Compass.xxs) {
                 Text("DAY")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.white.opacity(0.5))
+                    .font(.Compass.eyebrow)
+                    .foregroundStyle(Color.Compass.textSecondary)
                 Text("\(game.day)/\(DataWarsGameLogic.maxDays)")
-                    .font(Font.system(size: 28).weight(.black))
-                    .foregroundColor(.white)
+                    .font(.Compass.sectionTitle)
+                    .foregroundStyle(Color.Compass.textPrimary)
             }
             .frame(width: 70, alignment: .leading)
 
@@ -235,37 +161,37 @@ struct DataWarsView: View {
 
             // Title
             Text("Data Wars")
-                .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] → Font.Compass.sectionTitle
-                .foregroundColor(.white) // TODO: [Compass] → Color.Compass.textPrimary
-                .shadow(color: Color.dataWarsAccent.opacity(0.5), radius: 10) // TODO: [Compass] → Color.Compass.interactivePrimary, .compassShadow(.lg)
+                .font(.Compass.sectionTitle)
+                .foregroundStyle(Color.Compass.textPrimary)
+                .compassShadow(.lg)
 
             Spacer()
 
             // Net worth
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: CGFloat.Compass.xxs) {
                 Text("NET")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.white.opacity(0.5))
+                    .font(.Compass.eyebrow)
+                    .foregroundStyle(Color.Compass.textSecondary)
                 Text(formatCurrency(game.netWorth))
-                    .font(Font.system(size: 22).weight(.black))
-                    .foregroundColor(game.netWorth >= 0 ? .dataWarsProfit : .dataWarsLoss)
-                    .shadow(color: (game.netWorth >= 0 ? Color.dataWarsProfit : Color.dataWarsLoss).opacity(0.5), radius: 8)
+                    .font(.Compass.cardTitle)
+                    .foregroundStyle(game.netWorth >= 0 ? Color.Compass.olive : Color.Compass.coral)
+                    .compassShadow(.md)
             }
             .frame(width: 90, alignment: .trailing)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, .Compass.base)
     }
 
     // MARK: - Status Bar
 
     private var statusBar: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: .Compass.md) {
             // Cash
             StatusItem(
                 icon: "dollarsign.circle.fill",
                 label: "Cash",
                 value: formatCurrency(game.cash),
-                color: .dataWarsAccent
+                color: Color.Compass.interactivePrimary
             )
 
             // Debt
@@ -273,7 +199,7 @@ struct DataWarsView: View {
                 icon: "exclamationmark.triangle.fill",
                 label: "Debt",
                 value: formatCurrency(game.debt),
-                color: game.debt > DataWarsGameLogic.startingDebt * 5 ? .dataWarsLoss : .dataWarsWarning
+                color: game.debt > DataWarsGameLogic.startingDebt * 5 ? Color.Compass.coral : Color.Compass.gold
             )
 
             // Health
@@ -281,7 +207,7 @@ struct DataWarsView: View {
                 icon: "heart.fill",
                 label: "HP",
                 value: "\(game.health)",
-                color: game.health > 50 ? .dataWarsProfit : (game.health > 25 ? .dataWarsWarning : .dataWarsLoss)
+                color: game.health > 50 ? Color.Compass.olive : (game.health > 25 ? Color.Compass.gold : Color.Compass.coral)
             )
 
             // Storage
@@ -289,7 +215,7 @@ struct DataWarsView: View {
                 icon: "externaldrive.fill",
                 label: "Storage",
                 value: "\(game.inventoryCount)/\(game.storageCapacity)",
-                color: .white.opacity(0.7)
+                color: Color.Compass.textSecondary
             )
         }
     }
@@ -297,41 +223,41 @@ struct DataWarsView: View {
     // MARK: - Location Header
 
     private var locationHeader: some View {
-        VStack(spacing: 8) {
+        VStack(spacing: .Compass.sm) {
             HStack {
                 Text(game.currentLocation.emoji)
                     .font(.system(size: 24))
                 Text(game.currentLocation.rawValue)
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundColor(.white)
+                    .font(.Compass.cardTitle)
+                    .foregroundStyle(Color.Compass.textPrimary)
             }
 
             if let service = game.currentLocation.specialService {
-                HStack(spacing: 6) {
+                HStack(spacing: CGFloat.Compass.xs + CGFloat.Compass.xxs) {
                     Image(systemName: service.icon)
-                        .font(.system(size: 12))
+                        .font(.Compass.label)
                     Text(service.rawValue)
-                        .font(.system(size: 12, weight: .medium))
+                        .font(.Compass.label)
                 }
-                .foregroundColor(.dataWarsAccent)
+                .foregroundStyle(Color.Compass.interactivePrimary)
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 12)
+        .padding(.vertical, .Compass.md)
         .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color.white.opacity(0.05))
+            RoundedRectangle(cornerRadius: .CompassRadius.md)
+                .fill(Color.Compass.surfaceElevated)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(Color.dataWarsAccent.opacity(0.3), lineWidth: 1)
+            RoundedRectangle(cornerRadius: .CompassRadius.md)
+                .stroke(Color.Compass.borderDefault, lineWidth: 1)
         )
     }
 
     // MARK: - Bottom Action Bar
 
     private var bottomActionBar: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: .Compass.md) {
             // Travel button
             NavigationButton(
                 icon: "airplane",
@@ -364,98 +290,98 @@ struct DataWarsView: View {
                 DataWarsInventorySheet(game: game)
             )
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, .Compass.base)
     }
 
     // MARK: - Game Over View
 
     private func gameOverView(won: Bool, finalScore: Int) -> some View {
-        VStack(spacing: 24) {
+        VStack(spacing: .Compass.xl) {
             Spacer()
 
             // Result
             Text(won ? "SUCCESS!" : "GAME OVER")
-                .font(Font.system(size: 42).weight(.black)) // TODO: [Compass] → large display font
-                .foregroundColor(won ? .dataWarsProfit : .dataWarsLoss) // TODO: [Compass] → Color.Compass.olive / Color.Compass.coral
-                .shadow(color: (won ? Color.dataWarsProfit : Color.dataWarsLoss).opacity(0.5), radius: 15) // TODO: [Compass] → .compassShadow(.xl)
+                .font(.system(size: 42, weight: .black, design: .serif))
+                .foregroundStyle(won ? Color.Compass.olive : Color.Compass.coral)
+                .compassShadow(.xl)
 
             // Message
             Text(won ? "You survived 30 days!" : game.health <= 0 ? "Your health reached zero!" : "Debt exceeded limits!")
-                .font(.system(size: 16, weight: .medium))
-                .foregroundColor(.white.opacity(0.7))
+                .font(.Compass.body)
+                .foregroundStyle(Color.Compass.textSecondary)
 
             Spacer()
 
             // Score breakdown
-            VStack(spacing: 16) {
+            VStack(spacing: .Compass.base) {
                 ScoreRow(label: "Final Cash", value: formatCurrency(game.cash))
                 ScoreRow(label: "Bank Balance", value: formatCurrency(game.bank))
                 ScoreRow(label: "Inventory Value", value: formatCurrency(game.inventoryValue))
                 ScoreRow(label: "Debt", value: "-\(formatCurrency(game.debt))", isNegative: true)
 
                 Divider()
-                    .background(Color.white.opacity(0.3))
+                    .background(Color.Compass.borderDefault)
 
                 HStack {
                     Text("Net Worth")
-                        .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(.white)
+                        .font(.Compass.body)
+                        .foregroundStyle(Color.Compass.textPrimary)
                     Spacer()
                     Text(formatCurrency(finalScore))
-                        .font(.system(size: 24, weight: .black))
-                        .foregroundColor(finalScore >= 0 ? .dataWarsProfit : .dataWarsLoss)
+                        .font(.Compass.cardTitle)
+                        .foregroundStyle(finalScore >= 0 ? Color.Compass.olive : Color.Compass.coral)
                 }
 
                 if finalScore >= game.highScore && finalScore > 0 {
                     Text("NEW HIGH SCORE!")
-                        .font(.system(size: 14, weight: .bold))
-                        .foregroundColor(.dataWarsAccent)
-                        .padding(.top, 8)
+                        .font(.Compass.captionStrong)
+                        .foregroundStyle(Color.Compass.interactivePrimary)
+                        .padding(.top, .Compass.sm)
                 }
             }
-            .padding(20) // TODO: [Compass] → CGFloat.Compass.lg
+            .padding(.Compass.lg)
             .background(
-                RoundedRectangle(cornerRadius: 16) // TODO: [Compass] → CGFloat.CompassRadius.lg
-                    .fill(Color.white.opacity(0.05)) // TODO: [Compass] → Color.Compass.surfaceElevated
+                RoundedRectangle(cornerRadius: .CompassRadius.lg)
+                    .fill(Color.Compass.surfaceElevated)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 16) // TODO: [Compass] → CGFloat.CompassRadius.lg
-                    .stroke(Color.white.opacity(0.1), lineWidth: 1) // TODO: [Compass] → Color.Compass.borderDefault
+                RoundedRectangle(cornerRadius: .CompassRadius.lg)
+                    .stroke(Color.Compass.borderDefault, lineWidth: 1)
             )
-            .padding(.horizontal, 24) // TODO: [Compass] → CGFloat.Compass.xl
+            .padding(.horizontal, .Compass.xl)
 
             Spacer()
 
             // Buttons
-            VStack(spacing: 12) {
+            VStack(spacing: .Compass.md) {
                 Button(action: {
-                    withAnimation(.spring()) {
+                    withAnimation(.Compass.standard) {
                         game.newGame()
                     }
                 }) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: .Compass.sm) {
                         Image(systemName: "arrow.counterclockwise")
-                            .font(.system(size: 18, weight: .bold))
+                            .font(.Compass.body)
                         Text("Play Again")
-                            .font(.system(size: 16, weight: .bold))
+                            .font(.Compass.body)
                     }
-                    .foregroundColor(.white)
+                    .foregroundStyle(Color.Compass.textPrimary)
                     .frame(maxWidth: .infinity)
-                    .padding(.vertical, 14)
+                    .padding(.vertical, .Compass.md + .Compass.xxs)
                 }
                 .buttonStyle(.glass)
 
                 Button(action: {
-                    withAnimation(.spring()) {
+                    withAnimation(.Compass.standard) {
                         game.showMenu()
                     }
                 }) {
                     Text("Main Menu")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundColor(.white.opacity(0.6))
+                        .font(.Compass.caption)
+                        .foregroundStyle(Color.Compass.textSecondary)
                 }
             }
-            .padding(.horizontal, 40)
+            .padding(.horizontal, .Compass.xxxl)
 
             Spacer()
         }
@@ -481,18 +407,18 @@ struct StatusItem: View {
     let color: Color
 
     var body: some View {
-        VStack(spacing: 4) {
+        VStack(spacing: .Compass.xs) {
             Image(systemName: icon)
-                .font(.system(size: 14))
-                .foregroundColor(color)
+                .font(.Compass.caption)
+                .foregroundStyle(color)
             Text(value)
-                .font(.system(size: 12, weight: .bold).monospacedDigit())
-                .foregroundColor(.white)
+                .font(.Compass.label.monospacedDigit())
+                .foregroundStyle(Color.Compass.textPrimary)
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        .padding(.vertical, .Compass.sm)
         .background(
-            RoundedRectangle(cornerRadius: 8)
+            RoundedRectangle(cornerRadius: .CompassRadius.sm)
                 .fill(color.opacity(0.1))
         )
     }
@@ -505,15 +431,15 @@ struct NavigationButton: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 4) {
+            VStack(spacing: .Compass.xs) {
                 Image(systemName: icon)
-                    .font(.system(size: 20, weight: .semibold))
+                    .font(.Compass.cardTitle)
                 Text(label)
-                    .font(.system(size: 11, weight: .medium))
+                    .font(.Compass.eyebrow)
             }
-            .foregroundColor(.white)
+            .foregroundStyle(Color.Compass.textPrimary)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
+            .padding(.vertical, .Compass.md)
         }
         .buttonStyle(.glass)
     }
@@ -527,12 +453,12 @@ struct ScoreRow: View {
     var body: some View {
         HStack {
             Text(label)
-                .font(.system(size: 14))
-                .foregroundColor(.white.opacity(0.6))
+                .font(.Compass.caption)
+                .foregroundStyle(Color.Compass.textSecondary)
             Spacer()
             Text(value)
-                .font(.system(size: 16, weight: .semibold).monospacedDigit())
-                .foregroundColor(isNegative ? .dataWarsLoss : .white)
+                .font(.Compass.body.monospacedDigit())
+                .foregroundStyle(isNegative ? Color.Compass.coral : Color.Compass.textPrimary)
         }
     }
 }

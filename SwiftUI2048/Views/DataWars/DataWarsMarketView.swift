@@ -5,69 +5,6 @@
 //  Market view for buying and selling data assets.
 //
 
-// TODO: [Compass] Migrate to Compass Design System (Mediterranean-inspired)
-// ─── Colors ───
-// - .dataWarsAccent → Color.Compass.interactivePrimary
-// - .dataWarsProfit → Color.Compass.olive
-// - .dataWarsLoss → Color.Compass.coral
-// - asset.accentColor (per-asset hardcoded) → Compass Mediterranean palette per asset:
-//   - rawLogs gray → Color.Compass.textSecondary
-//   - csvDumps green → Color.Compass.olive
-//   - apiFeeds blue → Color.Compass.interactivePrimary
-//   - mlDatasets purple → Color.Compass.interactivePrimary variant
-//   - etlPipelines orange → Color.Compass.gold
-//   - trainedModels pink → Color.Compass.coral
-// - Card fill Color.white.opacity(0.05) → Color.Compass.surfaceElevated
-// - Card border Color.white.opacity(0.1) → Color.Compass.borderDefault
-// - Capsule fill .dataWarsAccent.opacity(0.2) → Color.Compass.interactivePrimary.opacity(0.2)
-// - Trade panel Color(red: 0.12, green: 0.14, blue: 0.18) → Color.Compass.surfacePrimary
-// - Trade panel border asset.accentColor.opacity(0.3) → Color.Compass.borderDefault
-// - Buy button .dataWarsAccent → Color.Compass.interactivePrimary
-// - Sell button .dataWarsProfit → Color.Compass.olive
-// - .white text → Color.Compass.textPrimary
-// - .white.opacity(0.4/.5) → Color.Compass.textSecondary
-// - .white.opacity(0.3) disabled → Color.Compass.textSecondary
-// ─── Typography ───
-// - .system(size: 28) emoji → keep (emoji sizing)
-// - .system(size: 14, weight: .semibold) asset name → Font.Compass.caption
-// - .system(size: 10) price range / indicator → Font.Compass.eyebrow
-// - .system(size: 12, weight: .medium/.bold) owned count → Font.Compass.caption
-// - .system(size: 16, weight: .bold) price / trade button → Font.Compass.body
-// - .system(size: 32, weight: .bold) quantity → Font.Compass.sectionTitle
-// - .system(size: 24, weight: .black) total cost → Font.Compass.cardTitle
-// - .system(size: 24) emoji in trade panel → keep
-// - .system(size: 11) "of N max" → Font.Compass.eyebrow
-// ─── Spacing ───
-// - padding(.horizontal, 16) → CGFloat.Compass.base
-// - padding(.bottom, 12) → CGFloat.Compass.md
-// - LazyVStack spacing: 8 → CGFloat.Compass.sm
-// - HStack spacing: 12 → CGFloat.Compass.md
-// - HStack spacing: 16 → CGFloat.Compass.base
-// - HStack spacing: 6 → CGFloat.Compass.xs + CGFloat.Compass.xxs
-// - HStack spacing: 4 → CGFloat.Compass.xs
-// - padding(.horizontal, 16) on rows → CGFloat.Compass.base
-// - padding(.vertical, 12) → CGFloat.Compass.md
-// - padding(.horizontal, 8) capsule → CGFloat.Compass.sm
-// - padding(.vertical, 4) capsule → CGFloat.Compass.xs
-// - padding(.horizontal, 12) MAX button → CGFloat.Compass.md
-// - padding(.vertical, 6) MAX button → CGFloat.Compass.xs + CGFloat.Compass.xxs
-// - padding(.horizontal, 24) buy/sell → CGFloat.Compass.xl
-// - padding(.vertical, 12) buy/sell → CGFloat.Compass.md
-// - padding(20) trade panel → CGFloat.Compass.lg
-// - padding(.bottom, 8) → CGFloat.Compass.sm
-// ─── Radii ───
-// - cornerRadius: 12 → CGFloat.CompassRadius.md
-// - cornerRadius: 20 → CGFloat.CompassRadius.xl
-// - Capsule → keep (pill shape)
-// ─── Shadows ───
-// - No explicit shadows, but consider adding .compassShadow(.sm) to trade panel
-// ─── Animations ───
-// - .easeInOut(duration: 0.15) → Animation.Compass.snappy
-// ─── Haptics ───
-// - Add .sensoryFeedback(.impact(.light), trigger:) on quantity change
-// - Add .sensoryFeedback(.success, trigger:) on successful buy/sell
-// - Add .sensoryFeedback(.selection, trigger:) on asset row selection
-
 import SwiftUI
 
 struct DataWarsMarketView: View {
@@ -84,8 +21,8 @@ struct DataWarsMarketView: View {
                 Text("Sell").tag(false)
             }
             .pickerStyle(.segmented)
-            .padding(.horizontal, 16)
-            .padding(.bottom, 12)
+            .padding(.horizontal, .Compass.base)
+            .padding(.bottom, .Compass.md)
             .onChange(of: isBuying) { _, _ in
                 selectedAsset = nil
                 quantity = 1
@@ -93,7 +30,7 @@ struct DataWarsMarketView: View {
 
             // Asset List
             ScrollView {
-                LazyVStack(spacing: 8) {
+                LazyVStack(spacing: .Compass.sm) {
                     ForEach(DataAsset.allCases) { asset in
                         AssetRow(
                             asset: asset,
@@ -102,7 +39,7 @@ struct DataWarsMarketView: View {
                             isSelected: selectedAsset == asset,
                             isBuying: isBuying,
                             onTap: {
-                                withAnimation(.easeInOut(duration: 0.15)) {
+                                withAnimation(.Compass.snappy) {
                                     if selectedAsset == asset {
                                         selectedAsset = nil
                                     } else {
@@ -114,7 +51,7 @@ struct DataWarsMarketView: View {
                         )
                     }
                 }
-                .padding(.horizontal, 16)
+                .padding(.horizontal, .Compass.base)
             }
 
             // Trade Panel
@@ -168,25 +105,25 @@ struct AssetRow: View {
 
     var body: some View {
         Button(action: onTap) {
-            HStack(spacing: 12) {
+            HStack(spacing: .Compass.md) {
                 // Emoji
                 Text(asset.emoji)
                     .font(.system(size: 28))
                     .frame(width: 40)
 
                 // Name and price indicator
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: CGFloat.Compass.xxs) {
                     Text(asset.rawValue)
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundColor(.white)
+                        .font(.Compass.captionStrong)
+                        .foregroundStyle(Color.Compass.textPrimary)
 
-                    HStack(spacing: 4) {
+                    HStack(spacing: .Compass.xs) {
                         Text(indicator.symbol)
-                            .font(.system(size: 10))
-                            .foregroundColor(indicator.color)
+                            .font(.Compass.eyebrow)
+                            .foregroundStyle(indicator.color)
                         Text(priceRange)
-                            .font(.system(size: 10))
-                            .foregroundColor(.white.opacity(0.4))
+                            .font(.Compass.eyebrow)
+                            .foregroundStyle(Color.Compass.textTertiary)
                     }
                 }
 
@@ -195,30 +132,30 @@ struct AssetRow: View {
                 // Owned count
                 if owned > 0 {
                     Text("×\(owned)")
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(.dataWarsAccent)
-                        .padding(.horizontal, 8)
-                        .padding(.vertical, 4)
+                        .font(.Compass.label)
+                        .foregroundStyle(Color.Compass.interactivePrimary)
+                        .padding(.horizontal, .Compass.sm)
+                        .padding(.vertical, .Compass.xs)
                         .background(
                             Capsule()
-                                .fill(Color.dataWarsAccent.opacity(0.2))
+                                .fill(Color.Compass.interactivePrimary.opacity(0.2))
                         )
                 }
 
                 // Price
                 Text(formatCurrency(price))
-                    .font(.system(size: 16, weight: .bold).monospacedDigit())
-                    .foregroundColor(isBuying ? (indicator == .low ? .dataWarsProfit : .white) : (indicator == .high ? .dataWarsProfit : .white))
+                    .font(.Compass.body.monospacedDigit())
+                    .foregroundStyle(isBuying ? (indicator == .low ? Color.Compass.olive : Color.Compass.textPrimary) : (indicator == .high ? Color.Compass.olive : Color.Compass.textPrimary))
             }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 12)
+            .padding(.horizontal, .Compass.base)
+            .padding(.vertical, .Compass.md)
             .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(isSelected ? asset.accentColor.opacity(0.15) : Color.white.opacity(0.05)) // TODO: [Compass] → Color.Compass.surfaceElevated
+                RoundedRectangle(cornerRadius: .CompassRadius.md)
+                    .fill(isSelected ? asset.accentColor.opacity(0.15) : Color.Compass.surfaceElevated)
             )
             .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(isSelected ? asset.accentColor.opacity(0.5) : Color.white.opacity(0.1), lineWidth: isSelected ? 2 : 1)
+                RoundedRectangle(cornerRadius: .CompassRadius.md)
+                    .stroke(isSelected ? asset.accentColor.opacity(0.5) : Color.Compass.borderDefault, lineWidth: isSelected ? 2 : 1)
             )
         }
         .buttonStyle(.plain)
@@ -253,45 +190,45 @@ struct TradePanel: View {
     }
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: .Compass.base) {
             // Asset info
             HStack {
                 Text(asset.emoji)
                     .font(.system(size: 24))
                 Text(asset.rawValue)
-                    .font(.system(size: 16, weight: .bold))
-                    .foregroundColor(.white)
+                    .font(.Compass.body)
+                    .foregroundStyle(Color.Compass.textPrimary)
                 Spacer()
                 Button(action: onCancel) {
                     Image(systemName: "xmark.circle.fill")
                         .font(.system(size: 24))
-                        .foregroundColor(.white.opacity(0.4))
+                        .foregroundStyle(Color.Compass.textTertiary)
                 }
             }
 
             // Quantity selector
-            HStack(spacing: 16) {
+            HStack(spacing: .Compass.base) {
                 Button(action: { if quantity > 1 { quantity -= 1 } }) {
                     Image(systemName: "minus.circle.fill")
                         .font(.system(size: 32))
-                        .foregroundColor(quantity > 1 ? .white : .white.opacity(0.3))
+                        .foregroundStyle(quantity > 1 ? Color.Compass.textPrimary : Color.Compass.textTertiary)
                 }
                 .disabled(quantity <= 1)
 
-                VStack(spacing: 2) {
+                VStack(spacing: CGFloat.Compass.xxs) {
                     Text("\(quantity)")
-                        .font(.system(size: 32, weight: .bold).monospacedDigit())
-                        .foregroundColor(.white)
+                        .font(.Compass.sectionTitle.monospacedDigit())
+                        .foregroundStyle(Color.Compass.textPrimary)
                     Text("of \(maxQuantity) max")
-                        .font(.system(size: 11))
-                        .foregroundColor(.white.opacity(0.5))
+                        .font(.Compass.eyebrow)
+                        .foregroundStyle(Color.Compass.textSecondary)
                 }
                 .frame(width: 100)
 
                 Button(action: { if quantity < maxQuantity { quantity += 1 } }) {
                     Image(systemName: "plus.circle.fill")
                         .font(.system(size: 32))
-                        .foregroundColor(quantity < maxQuantity ? .white : .white.opacity(0.3))
+                        .foregroundStyle(quantity < maxQuantity ? Color.Compass.textPrimary : Color.Compass.textTertiary)
                 }
                 .disabled(quantity >= maxQuantity)
 
@@ -300,13 +237,13 @@ struct TradePanel: View {
                 // Max button
                 Button(action: { quantity = maxQuantity }) {
                     Text("MAX")
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundColor(.dataWarsAccent)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
+                        .font(.Compass.captionStrong)
+                        .foregroundStyle(Color.Compass.interactivePrimary)
+                        .padding(.horizontal, .Compass.md)
+                        .padding(.vertical, CGFloat.Compass.xs + CGFloat.Compass.xxs)
                         .background(
                             Capsule()
-                                .stroke(Color.dataWarsAccent, lineWidth: 1)
+                                .stroke(Color.Compass.interactivePrimary, lineWidth: 1)
                         )
                 }
                 .disabled(maxQuantity == 0)
@@ -314,45 +251,46 @@ struct TradePanel: View {
 
             // Total and Trade button
             HStack {
-                VStack(alignment: .leading, spacing: 2) {
+                VStack(alignment: .leading, spacing: CGFloat.Compass.xxs) {
                     Text("Total")
-                        .font(.system(size: 11))
-                        .foregroundColor(.white.opacity(0.5))
+                        .font(.Compass.eyebrow)
+                        .foregroundStyle(Color.Compass.textSecondary)
                     Text("$\(totalCost)")
-                        .font(.system(size: 24, weight: .black).monospacedDigit())
-                        .foregroundColor(isBuying ? .dataWarsLoss : .dataWarsProfit)
+                        .font(.Compass.cardTitle.monospacedDigit())
+                        .foregroundStyle(isBuying ? Color.Compass.coral : Color.Compass.olive)
                 }
 
                 Spacer()
 
                 Button(action: onTrade) {
-                    HStack(spacing: 6) {
+                    HStack(spacing: CGFloat.Compass.xs + CGFloat.Compass.xxs) {
                         Image(systemName: isBuying ? "cart.badge.plus" : "banknote")
-                            .font(.system(size: 16, weight: .semibold))
+                            .font(.Compass.body)
                         Text(isBuying ? "Buy" : "Sell")
-                            .font(.system(size: 16, weight: .bold))
+                            .font(.Compass.body)
                     }
-                    .foregroundColor(.white)
-                    .padding(.horizontal, 24)
-                    .padding(.vertical, 12)
+                    .foregroundStyle(Color.Compass.textOnAccent)
+                    .padding(.horizontal, .Compass.xl)
+                    .padding(.vertical, .Compass.md)
                     .background(
                         Capsule()
-                            .fill(canTrade ? (isBuying ? Color.dataWarsAccent : Color.dataWarsProfit) : Color.gray) // TODO: [Compass] → Color.Compass.interactivePrimary / Color.Compass.olive
+                            .fill(canTrade ? (isBuying ? Color.Compass.interactivePrimary : Color.Compass.olive) : Color.Compass.interactiveDisabled)
                     )
                 }
                 .disabled(!canTrade)
             }
         }
-        .padding(20)
+        .padding(.Compass.lg)
         .background(
-            RoundedRectangle(cornerRadius: 20)
-                .fill(Color(red: 0.12, green: 0.14, blue: 0.18)) // TODO: [Compass] → Color.Compass.surfacePrimary
+            RoundedRectangle(cornerRadius: .CompassRadius.xl)
+                .fill(Color.Compass.surfaceElevated)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 20)
-                .stroke(asset.accentColor.opacity(0.3), lineWidth: 1)
+            RoundedRectangle(cornerRadius: .CompassRadius.xl)
+                .stroke(Color.Compass.borderDefault, lineWidth: 1)
         )
-        .padding(.horizontal, 16)
-        .padding(.bottom, 8)
+        .compassShadow(.sm)
+        .padding(.horizontal, .Compass.base)
+        .padding(.bottom, .Compass.sm)
     }
 }
