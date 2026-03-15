@@ -2,21 +2,8 @@
 //  BirdView.swift
 //  SwiftUI2048
 //
-//  A super cute chibi character sprite!
+//  A cute chibi character sprite with Mediterranean palette.
 //
-
-// TODO: [Compass Design System] Migrate this file to Compass tokens:
-// - Replace all chibi color constants with Color.Compass.* Mediterranean palette alternatives:
-//   - chibiMain (mint/teal) → Aegean blue (Color.Compass.interactivePrimary) or warm gold (Color.Compass.gold)
-//   - chibiHighlight → lighter Aegean tint or sun-kissed gold highlight
-//   - chibiShadow → deeper navy/Aegean shadow
-//   - chibiGlow → warm Mediterranean glow (Color.Compass.gold with opacity)
-//   - chibiBlush → terracotta blush (Color.Compass.terracotta)
-//   - chibiEyeDark/Light → deep navy eyes (Color.Compass.surfacePrimary tones)
-//   - chibiWing/WingLight → olive or coral wing accents (Color.Compass.olive / Color.Compass.coral)
-// - Replace hardcoded sizes with CGFloat.Compass.* spacing tokens where applicable
-// - Replace .shadow() calls with .compassShadow(.md) navy-based shadows
-// - Add Animation.Compass.snappy for wing flap transitions
 
 import SwiftUI
 
@@ -36,7 +23,7 @@ struct BirdView: View {
         }
         .frame(width: Bird.size, height: Bird.size)
         .rotationEffect(bird.rotation * 0.5) // Reduced rotation for cuter feel
-        .shadow(color: Color.chibiGlow.opacity(0.6), radius: 12, x: 0, y: 4) // TODO: [Compass] → .compassShadow(.lg) navy-based
+        .compassShadow(.lg)
         .position(x: Bird.xPosition, y: bird.y)
     }
 }
@@ -46,7 +33,7 @@ struct BirdView: View {
 struct ChibiBody: View {
     var body: some View {
         ZStack {
-            // Soft gradient body
+            // Soft gradient body — Aegean blue tones
             Ellipse()
                 .fill(
                     RadialGradient(
@@ -90,7 +77,7 @@ struct ChibiFace: View {
             ChibiEye()
                 .offset(x: 7, y: -2)
 
-            // Rosy blush cheeks
+            // Rosy blush cheeks — terracotta blush
             Circle()
                 .fill(Color.chibiBlush.opacity(0.6))
                 .frame(width: 8, height: 8)
@@ -118,7 +105,7 @@ struct ChibiEye: View {
                 .fill(Color.white)
                 .frame(width: 12, height: 14)
 
-            // Eye color (big pupil)
+            // Eye color (big pupil) — deep navy tones
             Ellipse()
                 .fill(
                     RadialGradient(
@@ -191,6 +178,7 @@ struct ChibiWings: View {
                 .rotationEffect(.degrees(-flapAngle), anchor: .leading)
                 .offset(x: 18, y: 2)
         }
+        .animation(.Compass.snappy, value: velocity < 0)
     }
 }
 
@@ -208,34 +196,33 @@ struct ChibiWing: View {
     }
 }
 
-// MARK: - Chibi Color Palette
+// MARK: - Chibi Color Palette (Mediterranean / Aegean)
 
 extension Color {
-    // Main body colors - Soft mint/teal
-    // TODO: [Compass] Replace with Mediterranean palette — consider warm gold (Color.Compass.gold) or Aegean blue (Color.Compass.interactivePrimary)
-    static let chibiMain = Color(red: 0.6, green: 0.9, blue: 0.85)       // TODO: [Compass] → Aegean blue or warm gold base
-    static let chibiHighlight = Color(red: 0.75, green: 0.98, blue: 0.95) // TODO: [Compass] → lighter Aegean/sun-kissed highlight
-    static let chibiShadow = Color(red: 0.4, green: 0.75, blue: 0.7)     // TODO: [Compass] → deep navy shadow tone
-    static let chibiGlow = Color(red: 0.5, green: 0.9, blue: 0.85)       // TODO: [Compass] → Color.Compass.gold glow
+    // Main body colors — Aegean blue tones
+    static let chibiMain = Color.Compass.interactivePrimary
+    static let chibiHighlight = Color(hex: "#6AD8F0") // lighter Aegean tint
+    static let chibiShadow = Color(hex: "#0D2D42") // deep navy shadow
+    static let chibiGlow = Color.Compass.gold
 
-    // Face features
-    static let chibiBlush = Color(red: 1.0, green: 0.6, blue: 0.65)  // TODO: [Compass] → Color.Compass.terracotta blush
-    static let chibiMouth = Color(red: 0.4, green: 0.35, blue: 0.35) // TODO: [Compass] → Color.Compass.textPrimary muted
+    // Face features — terracotta blush
+    static let chibiBlush = Color.Compass.terracotta
+    static let chibiMouth = Color.Compass.textSecondary
 
-    // Eye colors - Deep purple/blue
-    static let chibiEyeDark = Color(red: 0.2, green: 0.15, blue: 0.4)  // TODO: [Compass] → deep navy (Color.Compass.surfacePrimary)
-    static let chibiEyeLight = Color(red: 0.4, green: 0.3, blue: 0.6)  // TODO: [Compass] → Aegean blue tint
+    // Eye colors — deep navy
+    static let chibiEyeDark = Color(hex: "#0D2D42") // navy900
+    static let chibiEyeLight = Color(hex: "#2D6A8F") // navy500 / Aegean tint
 
-    // Wing colors
-    static let chibiWing = Color(red: 0.5, green: 0.8, blue: 0.75)       // TODO: [Compass] → Color.Compass.olive or Color.Compass.coral
-    static let chibiWingLight = Color(red: 0.65, green: 0.92, blue: 0.88) // TODO: [Compass] → lighter olive/coral accent
+    // Wing colors — olive accents
+    static let chibiWing = Color.Compass.olive
+    static let chibiWingLight = Color(hex: "#92B85A") // olive300 lighter
 }
 
 #if DEBUG
 struct BirdView_Previews: PreviewProvider {
     static var previews: some View {
         ZStack {
-            Color(red: 0.1, green: 0.12, blue: 0.16) // TODO: [Compass] → Color.Compass.surfacePrimary
+            Color.Compass.surfacePrimary
             VStack(spacing: 40) {
                 BirdView(bird: Bird(y: 100, velocity: -5, rotation: .degrees(-15)))
                 BirdView(bird: Bird(y: 100, velocity: 0, rotation: .zero))

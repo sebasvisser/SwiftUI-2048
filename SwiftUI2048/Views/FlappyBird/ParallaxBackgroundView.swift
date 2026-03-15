@@ -2,21 +2,8 @@
 //  ParallaxBackgroundView.swift
 //  SwiftUI2048
 //
-//  Kawaii parallax scrolling background for depth effect.
+//  Mediterranean parallax scrolling background with Aegean sky and olive hillsides.
 //
-
-// TODO: [Compass Design System] Migrate this file to Compass tokens:
-// - Replace cloud colors with Mediterranean sky tones (warm white clouds over Aegean blue)
-// - Replace mountain colors (purple-ish) with Mediterranean landscape:
-//   - mountainFar → distant Aegean blue-grey hills
-//   - mountainMid → olive-green Mediterranean hillsides (Color.Compass.olive)
-//   - snowCap → sun-bleached white stone peaks or golden-hour highlights (Color.Compass.gold)
-// - Replace star colors with warm Mediterranean twilight palette
-// - Replace cloudBase/cloudHighlight with warm-toned clouds (sunset pinks, Color.Compass.coral tints)
-// - Consider Mediterranean scene: whitewashed village silhouettes, olive groves, Aegean sea horizon
-// - Replace hardcoded opacity values with Compass opacity tokens if available
-// - Replace shadows with .compassShadow() navy-based variants
-// - Replace animations with Animation.Compass.* for parallax scroll smoothness
 
 import SwiftUI
 
@@ -68,10 +55,10 @@ struct StarfieldLayer: View {
                     let adjustedX = xPos < 0 ? xPos + totalWidth : xPos
 
                     Circle()
-                        .fill(Color.white.opacity(star.twinkle ? 0.8 : 0.5)) // TODO: [Compass] → Color.Compass.gold for warm Mediterranean starlight
+                        .fill(Color.Compass.gold.opacity(star.twinkle ? 0.8 : 0.5))
                         .frame(width: star.size, height: star.size)
                         .position(x: adjustedX, y: star.y * geo.size.height)
-                        .shadow(color: .white.opacity(0.5), radius: star.twinkle ? 3 : 1)
+                        .shadow(color: Color.Compass.gold.opacity(0.5), radius: star.twinkle ? 3 : 1)
                 }
             }
         }
@@ -112,7 +99,7 @@ struct CloudLayer: View {
     }
 }
 
-// MARK: - Kawaii Cloud
+// MARK: - Mediterranean Cloud
 
 struct KawaiiCloud: View {
     let width: CGFloat
@@ -136,9 +123,9 @@ struct KawaiiCloud: View {
                     .frame(width: width * 0.5, height: height * 0.8)
             }
 
-            // Highlight
+            // Warm sunset-tinted highlight
             Ellipse()
-                .fill(Color.cloudHighlight) // TODO: [Compass] → warm sunset-tinted cloud highlight
+                .fill(Color.cloudHighlight)
                 .frame(width: width * 0.4, height: height * 0.3)
                 .offset(x: -width * 0.1, y: -height * 0.2)
         }
@@ -178,7 +165,7 @@ struct MountainLayer: View {
     }
 }
 
-// MARK: - Kawaii Mountain
+// MARK: - Mediterranean Mountain
 
 struct KawaiiMountain: View {
     let width: CGFloat
@@ -198,8 +185,7 @@ struct KawaiiMountain: View {
                 )
                 .frame(width: width, height: height)
 
-            // Snow cap (kawaii touch!)
-            // TODO: [Compass] Replace snow cap with sun-bleached stone or golden-hour highlight (Color.Compass.gold)
+            // Sun-bleached stone / golden-hour peak highlight
             Triangle()
                 .fill(Color.snowCap)
                 .frame(width: width * 0.3, height: height * 0.2)
@@ -221,19 +207,17 @@ struct Triangle: Shape {
     }
 }
 
-// MARK: - Parallax Colors
+// MARK: - Parallax Colors (Compass Design System)
 
 extension Color {
-    // Cloud colors
-    // TODO: [Compass] Replace with warm Mediterranean cloud tones (sunset pinks, Color.Compass.coral tints)
-    static let cloudBase = Color(red: 0.85, green: 0.88, blue: 0.95)      // TODO: [Compass] → warm white with coral tint
-    static let cloudHighlight = Color(red: 0.95, green: 0.97, blue: 1.0)  // TODO: [Compass] → golden-hour cloud highlight
+    // Cloud colors — warm Mediterranean tones
+    static let cloudBase = Color(hex: "#E8F8FD") // sky100 — warm white with Aegean tint
+    static let cloudHighlight = Color(hex: "#FAD87A") // gold300 — golden-hour highlight
 
-    // Mountain colors (purple-ish for kawaii feel)
-    // TODO: [Compass] Replace with Mediterranean landscape — Aegean blue-grey hills, olive-green hillsides
-    static let mountainFar = Color(red: 0.35, green: 0.3, blue: 0.5)  // TODO: [Compass] → distant Aegean blue-grey
-    static let mountainMid = Color(red: 0.45, green: 0.38, blue: 0.55) // TODO: [Compass] → Color.Compass.olive (Mediterranean hillside)
-    static let snowCap = Color(red: 0.95, green: 0.95, blue: 1.0)      // TODO: [Compass] → Color.Compass.gold (sun-bleached stone)
+    // Mountain colors — Mediterranean landscape
+    static let mountainFar = Color(hex: "#1B4965") // navy700 — distant Aegean blue-grey hills
+    static let mountainMid = Color.Compass.olive // olive-green Mediterranean hillside
+    static let snowCap = Color.Compass.gold // sun-bleached golden stone peak
 }
 
 #if DEBUG
@@ -242,8 +226,8 @@ struct ParallaxBackgroundView_Previews: PreviewProvider {
         ZStack {
             LinearGradient(
                 gradient: Gradient(colors: [
-                    Color(red: 0.12, green: 0.14, blue: 0.22), // TODO: [Compass] → Color.Compass.surfacePrimary
-                    Color(red: 0.18, green: 0.2, blue: 0.28)  // TODO: [Compass] → Color.Compass.surfaceSecondary
+                    Color.Compass.surfacePrimary,
+                    Color.Compass.surfaceSecondary
                 ]),
                 startPoint: .top,
                 endPoint: .bottom

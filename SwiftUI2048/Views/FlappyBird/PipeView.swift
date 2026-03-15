@@ -2,23 +2,12 @@
 //  PipeView.swift
 //  SwiftUI2048
 //
-//  Kawaii candy-style pipe obstacles!
+//  Mediterranean terracotta column pipe obstacles.
 //
-
-// TODO: [Compass Design System] Migrate this file to Compass tokens:
-// - Replace candy pink pipe colors with Mediterranean palette alternatives:
-//   - pipeCandy1/2 → terracotta columns (Color.Compass.terracotta) or Aegean blue pillars
-//   - pipeCap colors → sun-bleached stone caps (warm sandstone / Color.Compass.gold)
-//   - pipeFace → navy or olive face details
-//   - pipeShadow → navy-based shadow (Color.Compass.surfacePrimary)
-// - Replace hardcoded corner radii (8) with CGFloat.CompassRadius.sm
-// - Replace .shadow() calls with .compassShadow(.md) navy-based
-// - Replace hardcoded spacing (16, 14, etc.) with CGFloat.Compass.* tokens
-// - Consider Mediterranean column/pillar aesthetic for pipe shape
 
 import SwiftUI
 
-// MARK: - Single Pipe (Candy Style)
+// MARK: - Single Pipe (Terracotta Column Style)
 
 struct PipeView: View {
     let height: CGFloat
@@ -26,7 +15,7 @@ struct PipeView: View {
 
     var body: some View {
         ZStack(alignment: isTop ? .bottom : .top) {
-            // Main pipe body - candy gradient
+            // Main pipe body — terracotta column gradient
             ZStack {
                 // Base gradient
                 LinearGradient(
@@ -52,20 +41,20 @@ struct PipeView: View {
                 .frame(width: 12)
                 .offset(x: -15)
 
-                // Candy stripes
+                // Column stripes
                 CandyStripes(isTop: isTop, height: height)
             }
             .frame(width: Pipe.width, height: height)
-            .clipShape(RoundedRectangle(cornerRadius: 8)) // TODO: [Compass] → CGFloat.CompassRadius.sm
+            .clipShape(RoundedRectangle(cornerRadius: .CompassRadius.sm))
 
             // Pipe cap with face!
             PipeCap(isTop: isTop)
         }
-        .shadow(color: Color.pipeShadow.opacity(0.4), radius: 8, x: 2, y: 4) // TODO: [Compass] → .compassShadow(.md) navy-based
+        .compassShadow(.md)
     }
 }
 
-// MARK: - Candy Stripes
+// MARK: - Column Stripes
 
 struct CandyStripes: View {
     let isTop: Bool
@@ -98,8 +87,8 @@ struct PipeCap: View {
 
     var body: some View {
         ZStack {
-            // Cap background
-            RoundedRectangle(cornerRadius: 8) // TODO: [Compass] → CGFloat.CompassRadius.sm
+            // Cap background — sun-bleached stone / gold cap
+            RoundedRectangle(cornerRadius: .CompassRadius.sm)
                 .fill(
                     LinearGradient(
                         colors: [Color.pipeCapLight, Color.pipeCap, Color.pipeCapDark],
@@ -110,7 +99,7 @@ struct PipeCap: View {
                 .frame(width: Pipe.width + 14, height: 32)
 
             // Shine
-            RoundedRectangle(cornerRadius: 6) // TODO: [Compass] → CGFloat.CompassRadius.sm
+            RoundedRectangle(cornerRadius: .CompassRadius.sm)
                 .fill(
                     LinearGradient(
                         colors: [Color.white.opacity(0.4), Color.clear],
@@ -130,11 +119,11 @@ struct PipeCap: View {
     }
 }
 
-// MARK: - Pipe Cap Face (kawaii!)
+// MARK: - Pipe Cap Face
 
 struct PipeCapFace: View {
     var body: some View {
-        HStack(spacing: 16) { // TODO: [Compass] spacing → CGFloat.Compass.base
+        HStack(spacing: .Compass.base) {
             // Left eye (closed/happy)
             CapEye()
 
@@ -226,34 +215,32 @@ struct Sparkle: View {
     var body: some View {
         Image(systemName: "sparkle")
             .font(.system(size: size))
-            .foregroundColor(.white)
+            .foregroundStyle(Color.Compass.gold)
     }
 }
 
-// MARK: - Candy Pipe Colors
+// MARK: - Terracotta Column Colors (Compass Design System)
 
 extension Color {
-    // Candy pink/magenta pipes
-    // TODO: [Compass] Replace with Mediterranean column colors — terracotta (Color.Compass.terracotta) or Aegean stone
-    static let pipeCandy1 = Color(red: 0.95, green: 0.45, blue: 0.65) // TODO: [Compass] → Color.Compass.terracotta or warm sandstone
-    static let pipeCandy2 = Color(red: 0.85, green: 0.35, blue: 0.55) // TODO: [Compass] → darker terracotta shade
-    static let pipeShadow = Color(red: 0.6, green: 0.2, blue: 0.4)    // TODO: [Compass] → navy-based shadow
+    // Terracotta column pipes
+    static let pipeCandy1 = Color.Compass.terracotta
+    static let pipeCandy2 = Color(hex: "#A04820") // darker terracotta shade
+    static let pipeShadow = Color(hex: "#0D2D42") // navy-based shadow
 
-    // Cap colors (slightly different shade)
-    // TODO: [Compass] Consider sun-bleached stone cap aesthetic
-    static let pipeCap = Color(red: 0.9, green: 0.4, blue: 0.6)       // TODO: [Compass] → Color.Compass.gold or sandstone
-    static let pipeCapLight = Color(red: 1.0, green: 0.6, blue: 0.75) // TODO: [Compass] → warm gold highlight
-    static let pipeCapDark = Color(red: 0.75, green: 0.3, blue: 0.5)  // TODO: [Compass] → deep terracotta/stone shadow
+    // Cap colors — warm gold / sandstone
+    static let pipeCap = Color.Compass.gold
+    static let pipeCapLight = Color(hex: "#FAD87A") // warm gold highlight
+    static let pipeCapDark = Color(hex: "#C45B28") // deep terracotta shadow
 
-    // Face color
-    static let pipeFace = Color(red: 0.5, green: 0.2, blue: 0.35) // TODO: [Compass] → Color.Compass.olive or navy
+    // Face color — olive
+    static let pipeFace = Color.Compass.olive
 }
 
 #if DEBUG
 struct PipeView_Previews: PreviewProvider {
     static var previews: some View {
         ZStack {
-            Color(red: 0.1, green: 0.12, blue: 0.16) // TODO: [Compass] → Color.Compass.surfacePrimary
+            Color.Compass.surfacePrimary
             PipePairView(
                 pipe: Pipe(x: 100, gapCenterY: 200),
                 gameHeight: 400
