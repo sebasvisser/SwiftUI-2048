@@ -2,25 +2,8 @@
 //  StandardGameComponents.swift
 //  SwiftUI2048
 //
-//  Standardized UI components for all games.
+//  Standardized UI components for all games, using Compass Design System tokens.
 //
-
-// TODO: [Compass Design System] This file is the HIGHEST PRIORITY for migration.
-// All shared components here feed every game view in the app.
-//
-// PREREQUISITE: Create new file CompassDesignTokens.swift with:
-//   - Color.Compass namespace (surfacePrimary, textPrimary, interactivePrimary, etc.)
-//   - Font.Compass namespace (display, sectionTitle, cardTitle, eyebrow, body, etc.)
-//   - CGFloat.Compass spacing scale (xxs=2, xs=4, sm=8, md=12, base=16, lg=20, xl=24, xxl=32, section=48)
-//   - CGFloat.CompassRadius scale (xs=4, sm=8, md=12, lg=20, xl=28)
-//   - CompassShadowLevel modifier (.sm, .md, .lg, .xl) with navy-based shadows
-//   - Animation.Compass presets (standard, snappy, expressive, smooth, micro)
-//   - LinearGradient extensions (.heroOverlay, .aegeanSea, .sunset)
-//   - EyebrowStyle & TagStyle ViewModifiers
-//   - CompassScrollReveal ViewModifier
-//   - CompassIconContainer view
-//   - AdaptiveHStack layout helper
-//   See: /Users/sebasvisser/WebstormProjects/xcode/MediterraneanDesignSystem.md
 
 import SwiftUI
 
@@ -37,19 +20,9 @@ enum GameDifficulty: String, CaseIterable, Sendable {
 // MARK: - Standard Background
 
 struct GameBackground: View {
-    // TODO: [Compass] Replace hardcoded dark gradient with Color.Compass.surfacePrimary
-    // Light mode: #FAFBFC, Dark mode: #0F1923 (from surface.primary token)
-    // Consider supporting both light and dark mode instead of dark-only
     var body: some View {
-        LinearGradient(
-            gradient: Gradient(colors: [
-                Color(red: 0.10, green: 0.12, blue: 0.16),
-                Color(red: 0.15, green: 0.17, blue: 0.22)
-            ]),
-            startPoint: .topLeading,
-            endPoint: .bottomTrailing
-        )
-        .ignoresSafeArea()
+        Color.Compass.surfacePrimary
+            .ignoresSafeArea()
     }
 }
 
@@ -63,7 +36,7 @@ struct GameHeader<LeftContent: View, RightContent: View>: View {
 
     init(
         title: String,
-        titleColor: Color = .white,
+        titleColor: Color = .Compass.interactivePrimary,
         @ViewBuilder leftContent: () -> LeftContent,
         @ViewBuilder rightContent: () -> RightContent
     ) {
@@ -73,10 +46,6 @@ struct GameHeader<LeftContent: View, RightContent: View>: View {
         self.rightContent = rightContent()
     }
 
-    // TODO: [Compass] Replace font with Font.Compass.sectionTitle (Playfair Display Bold 28pt)
-    // TODO: [Compass] Replace .foregroundColor(.white) → Color.Compass.textPrimary
-    // TODO: [Compass] Replace shadow with .compassShadow(.md) navy-based shadow
-    // TODO: [Compass] Replace .padding(.horizontal, 16) → .padding(.horizontal, .Compass.base)
     var body: some View {
         HStack {
             leftContent
@@ -85,16 +54,16 @@ struct GameHeader<LeftContent: View, RightContent: View>: View {
             Spacer()
 
             Text(title)
-                .font(Font.system(size: 28).weight(.black))
-                .foregroundColor(.white)
-                .shadow(color: titleColor.opacity(0.5), radius: 10)
+                .font(.Compass.sectionTitle)
+                .foregroundStyle(Color.Compass.textPrimary)
+                .compassShadow(.md)
 
             Spacer()
 
             rightContent
                 .frame(width: 70, alignment: .trailing)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, .Compass.base)
     }
 }
 
@@ -106,28 +75,21 @@ struct ScoreDisplay: View {
     let color: Color
     let alignment: HorizontalAlignment
 
-    init(label: String, value: Int, color: Color = .white, alignment: HorizontalAlignment = .leading) {
+    init(label: String, value: Int, color: Color = .Compass.textPrimary, alignment: HorizontalAlignment = .leading) {
         self.label = label
         self.value = value
         self.color = color
         self.alignment = alignment
     }
 
-    // TODO: [Compass] Label → .compassEyebrow() modifier (Montserrat SemiBold 11pt, uppercase, tracking +1.5)
-    // TODO: [Compass] Label color → Color.Compass.textTertiary instead of .white.opacity(0.5)
-    // TODO: [Compass] Value font → Font.Compass.overviewValue (Playfair Display SemiBold 20pt)
-    // TODO: [Compass] Value color → Color.Compass.textPrimary (default), keep accent override option
-    // TODO: [Compass] Replace shadow with .compassShadow(.sm)
-    // TODO: [Compass] Spacing 2 → .Compass.xxs
     var body: some View {
-        VStack(alignment: alignment, spacing: 2) {
+        VStack(alignment: alignment, spacing: .Compass.xxs) {
             Text(label)
-                .font(.system(size: 10, weight: .bold))
-                .foregroundColor(.white.opacity(0.5))
+                .compassEyebrow()
             Text("\(value)")
-                .font(Font.system(size: 24).weight(.black))
-                .foregroundColor(color)
-                .shadow(color: color.opacity(0.5), radius: 8)
+                .font(.Compass.overviewValue)
+                .foregroundStyle(color)
+                .compassShadow(.sm)
         }
     }
 }
@@ -145,22 +107,18 @@ struct TurnIndicator: View {
         self.showCircle = showCircle
     }
 
-    // TODO: [Compass] Spacing 8 → .Compass.sm
-    // TODO: [Compass] Circle shadow → .compassShadow(.sm)
-    // TODO: [Compass] Text font → Font.Compass.bodySmall (Lato Regular 15pt)
-    // TODO: [Compass] Text color → Color.Compass.textSecondary instead of .white.opacity(0.8)
     var body: some View {
-        HStack(spacing: 8) {
+        HStack(spacing: .Compass.sm) {
             if showCircle {
                 Circle()
                     .fill(color)
                     .frame(width: 14, height: 14)
-                    .shadow(color: color.opacity(0.8), radius: 4)
+                    .compassShadow(.sm)
             }
 
             Text(text)
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundColor(.white.opacity(0.8))
+                .font(.Compass.bodySmall)
+                .foregroundStyle(Color.Compass.textSecondary)
         }
     }
 }
@@ -171,14 +129,11 @@ struct GameResultView: View {
     let text: String
     let color: Color
 
-    // TODO: [Compass] Font → Font.Compass.cardTitle (Playfair Display SemiBold 22pt)
-    // TODO: [Compass] Replace color shadow with .compassShadow(.md)
-    // TODO: [Compass] Win/Loss colors → Color.Compass.statusSuccess / .statusError
     var body: some View {
         Text(text)
-            .font(.system(size: 20, weight: .bold))
-            .foregroundColor(color)
-            .shadow(color: color.opacity(0.5), radius: 8)
+            .font(.Compass.cardTitle)
+            .foregroundStyle(color)
+            .compassShadow(.md)
     }
 }
 
@@ -202,18 +157,8 @@ struct GameBottomControls: View {
         self.newGameText = newGameText
     }
 
-    // TODO: [Compass] Spacing 16 → .Compass.base
-    // TODO: [Compass] Menu label font → Font.Compass.captionStrong (Lato Bold 13pt)
-    // TODO: [Compass] .foregroundColor(.white) → Color.Compass.textPrimary
-    // TODO: [Compass] Menu padding → .Compass.base horizontal, .Compass.sm vertical
-    // TODO: [Compass] Menu cornerRadius 10 → .CompassRadius.md (12)
-    // TODO: [Compass] Menu background → Color.Compass.surfaceSecondary or .ultraThinMaterial
-    // TODO: [Compass] Button font → Font.Compass.captionStrong
-    // TODO: [Compass] Button padding → .Compass.lg horizontal, .Compass.md vertical
-    // TODO: [Compass] Replace .glass button style with Compass button style (cornerRadius .CompassRadius.md)
-    // TODO: [Compass] Add .sensoryFeedback(.impact(weight: .medium)) on button tap
     var body: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: .Compass.base) {
             // Difficulty picker
             Menu {
                 ForEach(GameDifficulty.allCases, id: \.self) { diff in
@@ -227,58 +172,58 @@ struct GameBottomControls: View {
                     }
                 }
             } label: {
-                HStack(spacing: 6) {
+                HStack(spacing: .Compass.xs) {
                     Image(systemName: "brain")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.captionStrong)
                     Text(difficulty.rawValue)
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.captionStrong)
                 }
-                .foregroundColor(.white)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
+                .foregroundStyle(Color.Compass.textPrimary)
+                .padding(.horizontal, .Compass.base)
+                .padding(.vertical, .Compass.sm)
                 .background(
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.white.opacity(0.1))
+                    RoundedRectangle(cornerRadius: .CompassRadius.md)
+                        .fill(Color.Compass.surfaceSecondary)
                 )
+                .compassShadow(.sm)
             }
 
             // New Game button
             Button(action: onNewGame) {
-                HStack(spacing: 8) {
+                HStack(spacing: .Compass.sm) {
                     Image(systemName: "arrow.counterclockwise")
-                        .font(.system(size: 16, weight: .bold))
+                        .font(.Compass.captionStrong)
                     Text(newGameText)
-                        .font(.system(size: 16, weight: .bold))
+                        .font(.Compass.captionStrong)
                 }
-                .foregroundColor(.white)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
+                .foregroundStyle(Color.Compass.textOnAccent)
+                .padding(.horizontal, .Compass.lg)
+                .padding(.vertical, .Compass.md)
+                .background(
+                    RoundedRectangle(cornerRadius: .CompassRadius.md)
+                        .fill(Color.Compass.interactivePrimary)
+                )
+                .compassShadow(.sm)
             }
-            .buttonStyle(.glass)
+            .sensoryFeedback(.impact(weight: .medium), trigger: newGameText)
         }
     }
 }
 
 // MARK: - Menu Button Style
 
-// TODO: [Compass] Replace MenuButtonStyle with Compass-themed button modifier:
-//   - Font → Font.Compass.captionStrong (Lato Bold 13pt)
-//   - Color → Color.Compass.textPrimary
-//   - Padding → .Compass.base / .Compass.sm
-//   - CornerRadius → .CompassRadius.md (12)
-//   - Background → Color.Compass.surfaceSecondary or .ultraThinMaterial
-//   - Add .compassShadow(.sm) for subtle depth
 struct MenuButtonStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 14, weight: .bold))
-            .foregroundColor(.white)
-            .padding(.horizontal, 16)
-            .padding(.vertical, 10)
+            .font(.Compass.captionStrong)
+            .foregroundStyle(Color.Compass.textPrimary)
+            .padding(.horizontal, .Compass.base)
+            .padding(.vertical, .Compass.sm)
             .background(
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(Color.white.opacity(0.1))
+                RoundedRectangle(cornerRadius: .CompassRadius.md)
+                    .fill(Color.Compass.surfaceSecondary)
             )
+            .compassShadow(.sm)
     }
 }
 
@@ -290,14 +235,10 @@ extension View {
 
 // MARK: - Standard Colors
 
-// TODO: [Compass] Replace with Compass status tokens:
-//   gameWin → Color.Compass.statusSuccess (#6B8F3C light / #92B85A dark)
-//   gameLoss → Color.Compass.statusError (#D95B43)
-//   gameDraw → Color.Compass.textPrimary
 extension Color {
-    static let gameWin = Color(red: 0.2, green: 0.8, blue: 0.4)
-    static let gameLoss = Color(red: 0.9, green: 0.3, blue: 0.3)
-    static let gameDraw = Color.white
+    static let gameWin = Color.Compass.statusSuccess
+    static let gameLoss = Color.Compass.statusError
+    static let gameDraw = Color.Compass.textPrimary
 }
 
 // MARK: - Preview
@@ -306,17 +247,17 @@ extension Color {
     ZStack {
         GameBackground()
 
-        VStack(spacing: 20) {
+        VStack(spacing: .Compass.lg) {
             GameHeader(
                 title: "Sample Game",
-                titleColor: .blue
+                titleColor: .Compass.interactivePrimary
             ) {
-                ScoreDisplay(label: "YOU", value: 5, color: .red)
+                ScoreDisplay(label: "YOU", value: 5, color: .Compass.interactivePrimary)
             } rightContent: {
-                ScoreDisplay(label: "AI", value: 3, color: .yellow, alignment: .trailing)
+                ScoreDisplay(label: "AI", value: 3, alignment: .trailing)
             }
 
-            TurnIndicator("Your turn", color: .red)
+            TurnIndicator("Your turn", color: .Compass.interactivePrimary)
 
             GameResultView(text: "You Won!", color: .gameWin)
 
@@ -327,8 +268,8 @@ extension Color {
                 onDifficultyChange: { _ in },
                 onNewGame: { }
             )
-            .padding(.bottom, 32)
+            .padding(.bottom, .Compass.xxl)
         }
-        .padding(.top, 8)
+        .padding(.top, .Compass.sm)
     }
 }

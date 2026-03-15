@@ -5,16 +5,6 @@
 //  Created by Claude Code on 2024.
 //
 
-// TODO: [Compass Design System] Tab navigation overhaul:
-//   - Replace .tint(.white) → .tint(Color.Compass.interactivePrimary) (Aegean blue)
-//   - Consider using .thinMaterial for tab bar background
-//   - Tab bar icons: use outline variant SF Symbols (line-style, 1.5-2pt stroke)
-//   - Consider grouping 14 tabs into a custom navigation (bottom tab + sidebar)
-//     since iOS shows "More" with 6+ tabs — this is a poor UX for 14 games
-//   - Alternative: Use a grid-based home screen (CompassSectionHeader per category)
-//     with cards that navigate to each game, replacing the tab paradigm entirely
-//   - If keeping tabs: use Compass icon containers for selected state
-
 import SwiftUI
 
 struct MainTabView: View {
@@ -107,7 +97,7 @@ struct MainTabView: View {
                 }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
-        .tint(.white)
+        .tint(Color.Compass.interactivePrimary)
     }
 }
 
