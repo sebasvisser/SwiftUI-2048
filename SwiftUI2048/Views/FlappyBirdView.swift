@@ -5,6 +5,15 @@
 //  Main view for the Flappy Bird game.
 //
 
+// TODO: [Compass Design System] Migrate this file to Compass tokens:
+// - Replace hardcoded colors with Color.Compass.* (surfacePrimary, textPrimary, etc.)
+// - Replace system fonts with Font.Compass.* (Playfair Display headlines, Montserrat labels)
+// - Replace hardcoded spacing with CGFloat.Compass.* (sm=8, base=16, etc.)
+// - Replace hardcoded corner radii with CGFloat.CompassRadius.*
+// - Replace shadows with .compassShadow(.md/.lg) navy-based
+// - Replace animations with Animation.Compass.* (standard, snappy, expressive)
+// - Add haptic feedback on flap, score, and game over events
+
 import SwiftUI
 
 struct FlappyBirdView: View {
@@ -14,11 +23,12 @@ struct FlappyBirdView: View {
     var body: some View {
         GeometryReader { geometry in
             ZStack {
+                // TODO: [Compass] Replace with Color.Compass.surfacePrimary gradient
                 // Background (matching 2048/Wordle)
                 LinearGradient(
                     gradient: Gradient(colors: [
-                        Color(red: 0.10, green: 0.12, blue: 0.16),
-                        Color(red: 0.15, green: 0.17, blue: 0.22)
+                        Color(red: 0.10, green: 0.12, blue: 0.16), // TODO: [Compass] → Color.Compass.surfacePrimary
+                        Color(red: 0.15, green: 0.17, blue: 0.22)  // TODO: [Compass] → Color.Compass.surfaceSecondary
                     ]),
                     startPoint: .topLeading,
                     endPoint: .bottomTrailing
@@ -28,13 +38,13 @@ struct FlappyBirdView: View {
                 VStack(spacing: 0) {
                     // Header
                     headerView
-                        .padding(.top, 8)
-                        .padding(.bottom, 8)
+                        .padding(.top, 8)   // TODO: [Compass] → CGFloat.Compass.sm
+                        .padding(.bottom, 8) // TODO: [Compass] → CGFloat.Compass.sm
 
                     // Game Area
                     gameAreaView
-                        .padding(.horizontal, 8)
-                        .padding(.bottom, 16)
+                        .padding(.horizontal, 8)  // TODO: [Compass] → CGFloat.Compass.sm
+                        .padding(.bottom, 16)      // TODO: [Compass] → CGFloat.Compass.base
                 }
 
                 // Game Over Overlay
@@ -43,6 +53,7 @@ struct FlappyBirdView: View {
                         score: score,
                         highScore: highScore,
                         onRestart: {
+                            // TODO: [Compass] Replace with Animation.Compass.standard
                             withAnimation(.easeInOut(duration: 0.3)) {
                                 gameLogic.restartGame()
                             }
@@ -65,14 +76,14 @@ struct FlappyBirdView: View {
     private var headerView: some View {
         HStack {
             // Current Score
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 2) { // TODO: [Compass] spacing → CGFloat.Compass.xxs
                 Text("SCORE")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.white.opacity(0.5))
+                    .font(.system(size: 10, weight: .bold)) // TODO: [Compass] → Font.Compass.labelSmall (Montserrat)
+                    .foregroundColor(.white.opacity(0.5))    // TODO: [Compass] → Color.Compass.textSecondary
                 Text("\(gameLogic.score)")
-                    .font(Font.system(size: 28).weight(.black))
-                    .foregroundColor(.white)
-                    .shadow(color: Color.flappyScoreGlow, radius: 8, x: 0, y: 0)
+                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] → Font.Compass.headlineLarge (Playfair Display)
+                    .foregroundColor(.white)                     // TODO: [Compass] → Color.Compass.textPrimary
+                    .shadow(color: Color.flappyScoreGlow, radius: 8, x: 0, y: 0) // TODO: [Compass] → .compassShadow(.md)
             }
             .frame(width: 70, alignment: .leading)
 
@@ -80,25 +91,25 @@ struct FlappyBirdView: View {
 
             // Title
             Text("Flappy")
-                .font(Font.system(size: 36).weight(.black))
-                .foregroundColor(.white)
-                .shadow(color: Color.flappyScoreGlow, radius: 10, x: 0, y: 0)
+                .font(Font.system(size: 36).weight(.black)) // TODO: [Compass] → Font.Compass.displayMedium (Playfair Display)
+                .foregroundColor(.white)                     // TODO: [Compass] → Color.Compass.textPrimary
+                .shadow(color: Color.flappyScoreGlow, radius: 10, x: 0, y: 0) // TODO: [Compass] → .compassShadow(.lg)
 
             Spacer()
 
             // Best Score
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: 2) { // TODO: [Compass] spacing → CGFloat.Compass.xxs
                 Text("BEST")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.white.opacity(0.5))
+                    .font(.system(size: 10, weight: .bold)) // TODO: [Compass] → Font.Compass.labelSmall (Montserrat)
+                    .foregroundColor(.white.opacity(0.5))    // TODO: [Compass] → Color.Compass.textSecondary
                 Text("\(gameLogic.highScore)")
-                    .font(Font.system(size: 28).weight(.black))
-                    .foregroundColor(.white)
-                    .shadow(color: Color.flappyScoreGlow, radius: 8, x: 0, y: 0)
+                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] → Font.Compass.headlineLarge (Playfair Display)
+                    .foregroundColor(.white)                     // TODO: [Compass] → Color.Compass.textPrimary
+                    .shadow(color: Color.flappyScoreGlow, radius: 8, x: 0, y: 0) // TODO: [Compass] → .compassShadow(.md)
             }
             .frame(width: 70, alignment: .trailing)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 16) // TODO: [Compass] → CGFloat.Compass.base
     }
 
     // MARK: - Game Area View
@@ -115,7 +126,7 @@ struct FlappyBirdView: View {
                     startPoint: .top,
                     endPoint: .bottom
                 )
-                .cornerRadius(12)
+                .cornerRadius(12) // TODO: [Compass] → CGFloat.CompassRadius.md
 
                 // Parallax scrolling background layers
                 ParallaxBackgroundView(
@@ -123,7 +134,7 @@ struct FlappyBirdView: View {
                     gameWidth: geo.size.width,
                     gameHeight: geo.size.height
                 )
-                .cornerRadius(12)
+                .cornerRadius(12) // TODO: [Compass] → CGFloat.CompassRadius.md
                 .clipped()
 
                 // Ground indicator
@@ -138,9 +149,9 @@ struct FlappyBirdView: View {
                         endPoint: .bottom
                     )
                     .frame(height: 4)
-                    .cornerRadius(2)
-                    .padding(.horizontal, 8)
-                    .padding(.bottom, 8)
+                    .cornerRadius(2)              // TODO: [Compass] → CGFloat.CompassRadius.xs
+                    .padding(.horizontal, 8)      // TODO: [Compass] → CGFloat.Compass.sm
+                    .padding(.bottom, 8)           // TODO: [Compass] → CGFloat.Compass.sm
                 }
 
                 // Pipes
@@ -153,21 +164,22 @@ struct FlappyBirdView: View {
 
                 // Ready state instruction
                 if gameLogic.gameState == .ready {
-                    VStack(spacing: 16) {
+                    VStack(spacing: 16) { // TODO: [Compass] spacing → CGFloat.Compass.base
                         Text("Tap to Start")
-                            .font(.system(size: 24, weight: .bold))
-                            .foregroundColor(.white)
-                            .shadow(color: Color.flappyScoreGlow, radius: 6)
+                            .font(.system(size: 24, weight: .bold)) // TODO: [Compass] → Font.Compass.headlineMedium (Playfair Display)
+                            .foregroundColor(.white)                 // TODO: [Compass] → Color.Compass.textPrimary
+                            .shadow(color: Color.flappyScoreGlow, radius: 6) // TODO: [Compass] → .compassShadow(.md)
 
                         Image(systemName: "hand.tap.fill")
-                            .font(.system(size: 36))
-                            .foregroundColor(.white.opacity(0.7))
-                            .shadow(color: Color.flappyScoreGlow, radius: 6)
+                            .font(.system(size: 36))                // TODO: [Compass] → Font.Compass.iconLarge
+                            .foregroundColor(.white.opacity(0.7))   // TODO: [Compass] → Color.Compass.textTertiary
+                            .shadow(color: Color.flappyScoreGlow, radius: 6) // TODO: [Compass] → .compassShadow(.md)
                     }
                 }
             }
             .contentShape(Rectangle())
             .onTapGesture {
+                // TODO: [Compass] Add haptic feedback on flap (UIImpactFeedbackGenerator .light)
                 gameLogic.flap()
             }
             .onAppear {

@@ -5,6 +5,19 @@
 //  Kawaii parallax scrolling background for depth effect.
 //
 
+// TODO: [Compass Design System] Migrate this file to Compass tokens:
+// - Replace cloud colors with Mediterranean sky tones (warm white clouds over Aegean blue)
+// - Replace mountain colors (purple-ish) with Mediterranean landscape:
+//   - mountainFar → distant Aegean blue-grey hills
+//   - mountainMid → olive-green Mediterranean hillsides (Color.Compass.olive)
+//   - snowCap → sun-bleached white stone peaks or golden-hour highlights (Color.Compass.gold)
+// - Replace star colors with warm Mediterranean twilight palette
+// - Replace cloudBase/cloudHighlight with warm-toned clouds (sunset pinks, Color.Compass.coral tints)
+// - Consider Mediterranean scene: whitewashed village silhouettes, olive groves, Aegean sea horizon
+// - Replace hardcoded opacity values with Compass opacity tokens if available
+// - Replace shadows with .compassShadow() navy-based variants
+// - Replace animations with Animation.Compass.* for parallax scroll smoothness
+
 import SwiftUI
 
 struct ParallaxBackgroundView: View {
@@ -55,7 +68,7 @@ struct StarfieldLayer: View {
                     let adjustedX = xPos < 0 ? xPos + totalWidth : xPos
 
                     Circle()
-                        .fill(Color.white.opacity(star.twinkle ? 0.8 : 0.5))
+                        .fill(Color.white.opacity(star.twinkle ? 0.8 : 0.5)) // TODO: [Compass] → Color.Compass.gold for warm Mediterranean starlight
                         .frame(width: star.size, height: star.size)
                         .position(x: adjustedX, y: star.y * geo.size.height)
                         .shadow(color: .white.opacity(0.5), radius: star.twinkle ? 3 : 1)
@@ -125,7 +138,7 @@ struct KawaiiCloud: View {
 
             // Highlight
             Ellipse()
-                .fill(Color.cloudHighlight)
+                .fill(Color.cloudHighlight) // TODO: [Compass] → warm sunset-tinted cloud highlight
                 .frame(width: width * 0.4, height: height * 0.3)
                 .offset(x: -width * 0.1, y: -height * 0.2)
         }
@@ -186,6 +199,7 @@ struct KawaiiMountain: View {
                 .frame(width: width, height: height)
 
             // Snow cap (kawaii touch!)
+            // TODO: [Compass] Replace snow cap with sun-bleached stone or golden-hour highlight (Color.Compass.gold)
             Triangle()
                 .fill(Color.snowCap)
                 .frame(width: width * 0.3, height: height * 0.2)
@@ -211,13 +225,15 @@ struct Triangle: Shape {
 
 extension Color {
     // Cloud colors
-    static let cloudBase = Color(red: 0.85, green: 0.88, blue: 0.95)
-    static let cloudHighlight = Color(red: 0.95, green: 0.97, blue: 1.0)
+    // TODO: [Compass] Replace with warm Mediterranean cloud tones (sunset pinks, Color.Compass.coral tints)
+    static let cloudBase = Color(red: 0.85, green: 0.88, blue: 0.95)      // TODO: [Compass] → warm white with coral tint
+    static let cloudHighlight = Color(red: 0.95, green: 0.97, blue: 1.0)  // TODO: [Compass] → golden-hour cloud highlight
 
     // Mountain colors (purple-ish for kawaii feel)
-    static let mountainFar = Color(red: 0.35, green: 0.3, blue: 0.5)
-    static let mountainMid = Color(red: 0.45, green: 0.38, blue: 0.55)
-    static let snowCap = Color(red: 0.95, green: 0.95, blue: 1.0)
+    // TODO: [Compass] Replace with Mediterranean landscape — Aegean blue-grey hills, olive-green hillsides
+    static let mountainFar = Color(red: 0.35, green: 0.3, blue: 0.5)  // TODO: [Compass] → distant Aegean blue-grey
+    static let mountainMid = Color(red: 0.45, green: 0.38, blue: 0.55) // TODO: [Compass] → Color.Compass.olive (Mediterranean hillside)
+    static let snowCap = Color(red: 0.95, green: 0.95, blue: 1.0)      // TODO: [Compass] → Color.Compass.gold (sun-bleached stone)
 }
 
 #if DEBUG
@@ -226,8 +242,8 @@ struct ParallaxBackgroundView_Previews: PreviewProvider {
         ZStack {
             LinearGradient(
                 gradient: Gradient(colors: [
-                    Color(red: 0.12, green: 0.14, blue: 0.22),
-                    Color(red: 0.18, green: 0.2, blue: 0.28)
+                    Color(red: 0.12, green: 0.14, blue: 0.22), // TODO: [Compass] → Color.Compass.surfacePrimary
+                    Color(red: 0.18, green: 0.2, blue: 0.28)  // TODO: [Compass] → Color.Compass.surfaceSecondary
                 ]),
                 startPoint: .top,
                 endPoint: .bottom

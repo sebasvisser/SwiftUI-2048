@@ -5,6 +5,19 @@
 //  A super cute chibi character sprite!
 //
 
+// TODO: [Compass Design System] Migrate this file to Compass tokens:
+// - Replace all chibi color constants with Color.Compass.* Mediterranean palette alternatives:
+//   - chibiMain (mint/teal) → Aegean blue (Color.Compass.interactivePrimary) or warm gold (Color.Compass.gold)
+//   - chibiHighlight → lighter Aegean tint or sun-kissed gold highlight
+//   - chibiShadow → deeper navy/Aegean shadow
+//   - chibiGlow → warm Mediterranean glow (Color.Compass.gold with opacity)
+//   - chibiBlush → terracotta blush (Color.Compass.terracotta)
+//   - chibiEyeDark/Light → deep navy eyes (Color.Compass.surfacePrimary tones)
+//   - chibiWing/WingLight → olive or coral wing accents (Color.Compass.olive / Color.Compass.coral)
+// - Replace hardcoded sizes with CGFloat.Compass.* spacing tokens where applicable
+// - Replace .shadow() calls with .compassShadow(.md) navy-based shadows
+// - Add Animation.Compass.snappy for wing flap transitions
+
 import SwiftUI
 
 struct BirdView: View {
@@ -23,7 +36,7 @@ struct BirdView: View {
         }
         .frame(width: Bird.size, height: Bird.size)
         .rotationEffect(bird.rotation * 0.5) // Reduced rotation for cuter feel
-        .shadow(color: Color.chibiGlow.opacity(0.6), radius: 12, x: 0, y: 4)
+        .shadow(color: Color.chibiGlow.opacity(0.6), radius: 12, x: 0, y: 4) // TODO: [Compass] → .compassShadow(.lg) navy-based
         .position(x: Bird.xPosition, y: bird.y)
     }
 }
@@ -199,29 +212,30 @@ struct ChibiWing: View {
 
 extension Color {
     // Main body colors - Soft mint/teal
-    static let chibiMain = Color(red: 0.6, green: 0.9, blue: 0.85)
-    static let chibiHighlight = Color(red: 0.75, green: 0.98, blue: 0.95)
-    static let chibiShadow = Color(red: 0.4, green: 0.75, blue: 0.7)
-    static let chibiGlow = Color(red: 0.5, green: 0.9, blue: 0.85)
+    // TODO: [Compass] Replace with Mediterranean palette — consider warm gold (Color.Compass.gold) or Aegean blue (Color.Compass.interactivePrimary)
+    static let chibiMain = Color(red: 0.6, green: 0.9, blue: 0.85)       // TODO: [Compass] → Aegean blue or warm gold base
+    static let chibiHighlight = Color(red: 0.75, green: 0.98, blue: 0.95) // TODO: [Compass] → lighter Aegean/sun-kissed highlight
+    static let chibiShadow = Color(red: 0.4, green: 0.75, blue: 0.7)     // TODO: [Compass] → deep navy shadow tone
+    static let chibiGlow = Color(red: 0.5, green: 0.9, blue: 0.85)       // TODO: [Compass] → Color.Compass.gold glow
 
     // Face features
-    static let chibiBlush = Color(red: 1.0, green: 0.6, blue: 0.65)
-    static let chibiMouth = Color(red: 0.4, green: 0.35, blue: 0.35)
+    static let chibiBlush = Color(red: 1.0, green: 0.6, blue: 0.65)  // TODO: [Compass] → Color.Compass.terracotta blush
+    static let chibiMouth = Color(red: 0.4, green: 0.35, blue: 0.35) // TODO: [Compass] → Color.Compass.textPrimary muted
 
     // Eye colors - Deep purple/blue
-    static let chibiEyeDark = Color(red: 0.2, green: 0.15, blue: 0.4)
-    static let chibiEyeLight = Color(red: 0.4, green: 0.3, blue: 0.6)
+    static let chibiEyeDark = Color(red: 0.2, green: 0.15, blue: 0.4)  // TODO: [Compass] → deep navy (Color.Compass.surfacePrimary)
+    static let chibiEyeLight = Color(red: 0.4, green: 0.3, blue: 0.6)  // TODO: [Compass] → Aegean blue tint
 
     // Wing colors
-    static let chibiWing = Color(red: 0.5, green: 0.8, blue: 0.75)
-    static let chibiWingLight = Color(red: 0.65, green: 0.92, blue: 0.88)
+    static let chibiWing = Color(red: 0.5, green: 0.8, blue: 0.75)       // TODO: [Compass] → Color.Compass.olive or Color.Compass.coral
+    static let chibiWingLight = Color(red: 0.65, green: 0.92, blue: 0.88) // TODO: [Compass] → lighter olive/coral accent
 }
 
 #if DEBUG
 struct BirdView_Previews: PreviewProvider {
     static var previews: some View {
         ZStack {
-            Color(red: 0.1, green: 0.12, blue: 0.16)
+            Color(red: 0.1, green: 0.12, blue: 0.16) // TODO: [Compass] → Color.Compass.surfacePrimary
             VStack(spacing: 40) {
                 BirdView(bird: Bird(y: 100, velocity: -5, rotation: .degrees(-15)))
                 BirdView(bird: Bird(y: 100, velocity: 0, rotation: .zero))
