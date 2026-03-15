@@ -5,16 +5,38 @@
 //  Core data models for the Data Wars trading simulation game.
 //
 
+// TODO: [Compass] Migrate color definitions to Compass Design System (Mediterranean-inspired)
+// ─── Color Replacements ───
+// - dataWarsAccent (teal 0.0/0.8/0.6) → Color.Compass.interactivePrimary (Aegean blue)
+// - dataWarsProfit (green 0.30/0.85/0.40) → Color.Compass.olive (olive grove green)
+// - dataWarsLoss (pink/red 0.91/0.12/0.39) → Color.Compass.coral (Mediterranean coral)
+// - dataWarsWarning (orange 0.96/0.65/0.14) → Color.Compass.gold (sunlit gold)
+// ─── Asset Accent Colors (Mediterranean palette alternatives) ───
+// - rawLogs gray (0.6/0.6/0.6) → Color.Compass.textSecondary (weathered stone)
+// - csvDumps green (0.4/0.7/0.4) → Color.Compass.olive (olive leaf)
+// - apiFeeds blue (0.4/0.6/0.9) → Color.Compass.interactivePrimary (Aegean sea)
+// - mlDatasets purple (0.7/0.4/0.8) → mix of interactivePrimary + coral (Santorini sunset)
+// - etlPipelines orange (0.9/0.6/0.2) → Color.Compass.gold (Moroccan spice / terracotta)
+// - trainedModels pink (0.9/0.3/0.5) → Color.Compass.coral (bougainvillea)
+// ─── PriceIndicator Colors ───
+// - .high → .dataWarsLoss → Color.Compass.coral
+// - .normal → .white.opacity(0.5) → Color.Compass.textSecondary
+// - .low → .dataWarsProfit → Color.Compass.olive
+//
+// NOTE: Once Compass tokens are available, remove these static Color extensions
+// and reference Compass tokens directly throughout DataWars views.
+
 import Foundation
 import SwiftUI
 
 // MARK: - Color Extensions
 
+// TODO: [Compass] Replace all four colors below with Color.Compass.* tokens
 extension Color {
-    static let dataWarsAccent = Color(red: 0.0, green: 0.8, blue: 0.6)      // Teal/cyan
-    static let dataWarsProfit = Color(red: 0.30, green: 0.85, blue: 0.40)   // Green
-    static let dataWarsLoss = Color(red: 0.91, green: 0.12, blue: 0.39)     // Pink/red
-    static let dataWarsWarning = Color(red: 0.96, green: 0.65, blue: 0.14)  // Orange
+    static let dataWarsAccent = Color(red: 0.0, green: 0.8, blue: 0.6)      // Teal/cyan → Color.Compass.interactivePrimary
+    static let dataWarsProfit = Color(red: 0.30, green: 0.85, blue: 0.40)   // Green → Color.Compass.olive
+    static let dataWarsLoss = Color(red: 0.91, green: 0.12, blue: 0.39)     // Pink/red → Color.Compass.coral
+    static let dataWarsWarning = Color(red: 0.96, green: 0.65, blue: 0.14)  // Orange → Color.Compass.gold
 }
 
 // MARK: - Data Assets
@@ -64,14 +86,15 @@ enum DataAsset: String, CaseIterable, Identifiable, Codable {
         }
     }
 
+    // TODO: [Compass] Replace hardcoded asset colors with Compass Mediterranean palette
     var accentColor: Color {
         switch self {
-        case .rawLogs: return Color(red: 0.6, green: 0.6, blue: 0.6)
-        case .csvDumps: return Color(red: 0.4, green: 0.7, blue: 0.4)
-        case .apiFeeds: return Color(red: 0.4, green: 0.6, blue: 0.9)
-        case .mlDatasets: return Color(red: 0.7, green: 0.4, blue: 0.8)
-        case .etlPipelines: return Color(red: 0.9, green: 0.6, blue: 0.2)
-        case .trainedModels: return Color(red: 0.9, green: 0.3, blue: 0.5)
+        case .rawLogs: return Color(red: 0.6, green: 0.6, blue: 0.6)         // TODO: [Compass] → Color.Compass.textSecondary (weathered stone)
+        case .csvDumps: return Color(red: 0.4, green: 0.7, blue: 0.4)        // TODO: [Compass] → Color.Compass.olive (olive leaf)
+        case .apiFeeds: return Color(red: 0.4, green: 0.6, blue: 0.9)        // TODO: [Compass] → Color.Compass.interactivePrimary (Aegean sea)
+        case .mlDatasets: return Color(red: 0.7, green: 0.4, blue: 0.8)      // TODO: [Compass] → Santorini sunset blend
+        case .etlPipelines: return Color(red: 0.9, green: 0.6, blue: 0.2)    // TODO: [Compass] → Color.Compass.gold (Moroccan spice)
+        case .trainedModels: return Color(red: 0.9, green: 0.3, blue: 0.5)   // TODO: [Compass] → Color.Compass.coral (bougainvillea)
         }
     }
 }
@@ -385,11 +408,12 @@ enum PriceIndicator {
         }
     }
 
+    // TODO: [Compass] Replace with Compass tokens
     var color: Color {
         switch self {
-        case .high: return .dataWarsLoss
-        case .normal: return .white.opacity(0.5)
-        case .low: return .dataWarsProfit
+        case .high: return .dataWarsLoss      // TODO: [Compass] → Color.Compass.coral
+        case .normal: return .white.opacity(0.5)  // TODO: [Compass] → Color.Compass.textSecondary
+        case .low: return .dataWarsProfit      // TODO: [Compass] → Color.Compass.olive
         }
     }
 

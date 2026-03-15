@@ -5,6 +5,54 @@
 //  Main view for Quoridor board game.
 //
 
+// TODO: [Compass] Migrate to Compass Design System (Mediterranean-inspired)
+// ─── Colors ───
+// - Background gradient → Color.Compass.surfacePrimary (replace hardcoded RGB 0.10/0.12/0.16 → 0.15/0.17/0.22)
+// - Board background Color(red: 0.8, green: 0.7, blue: 0.6) → Color.Compass.terracotta (warm sandstone board)
+// - Cell color Color(red: 0.75, green: 0.65, blue: 0.55) → Color.Compass.surfaceElevated (natural tile)
+// - Wall color Color(red: 0.4, green: 0.25, blue: 0.15) → Color.Compass.terracotta.opacity(0.9) (dark terracotta walls)
+// - Wall preview Color.yellow.opacity(0.5) → Color.Compass.gold.opacity(0.5) (Mediterranean gold)
+// - Valid move green → Color.Compass.olive (olive grove green)
+// - Win color Color(red: 0.2, green: 0.8, blue: 0.4) → Color.Compass.olive
+// - Loss color Color(red: 0.9, green: 0.3, blue: 0.3) → Color.Compass.coral
+// - Title shadow Color(red: 0.6, green: 0.4, blue: 0.2) → Color.Compass.terracotta
+// - .white.opacity(0.5) labels → Color.Compass.textSecondary
+// - .white text → Color.Compass.textPrimary
+// - Color.white.opacity(0.1) surfaces → Color.Compass.borderDefault
+// - Color.yellow instruction text → Color.Compass.gold
+// - Color.green.opacity(0.3) valid moves → Color.Compass.olive.opacity(0.3)
+// ─── Typography ───
+// - .system(size: 28).weight(.black) title → Font.Compass.sectionTitle
+// - .system(size: 20).weight(.black) score → Font.Compass.cardTitle (22pt)
+// - .system(size: 10, weight: .bold) labels → Font.Compass.eyebrow
+// - .system(size: 16, weight: .semibold) status → Font.Compass.body
+// - .system(size: 14, weight: .bold) buttons → Font.Compass.body (17pt)
+// - .system(size: 12, weight: .medium) instruction → Font.Compass.caption
+// ─── Spacing ───
+// - padding(.top, 8) → .padding(.top, CGFloat.Compass.sm)
+// - padding(.bottom, 12) → .padding(.bottom, CGFloat.Compass.md)
+// - padding(.horizontal, 16) → .padding(.horizontal, CGFloat.Compass.base)
+// - padding(.bottom, 32) → .padding(.bottom, CGFloat.Compass.xl + CGFloat.Compass.sm)
+// - HStack spacing: 16 → CGFloat.Compass.base
+// - HStack spacing: 6 → CGFloat.Compass.xs + CGFloat.Compass.xxs
+// - HStack spacing: 4 → CGFloat.Compass.xs
+// - HStack spacing: 8 → CGFloat.Compass.sm
+// ─── Radii ───
+// - cornerRadius: 8 → CGFloat.CompassRadius.sm
+// - cornerRadius: 10 → CGFloat.CompassRadius.md
+// ─── Shadows ───
+// - .shadow(color: .black.opacity(0.4), radius: 10) → .compassShadow(.lg)
+// - .shadow(color: .black.opacity(0.3), radius: 2) → .compassShadow(.sm)
+// - .shadow(color: .black.opacity(0.4), radius: 4) → .compassShadow(.md)
+// ─── Animations ───
+// - .spring(response: 0.3, dampingFraction: 0.6) → Animation.Compass.snappy
+// - .spring() → Animation.Compass.standard
+// ─── Haptics ───
+// - Add .sensoryFeedback(.impact, trigger:) on pawn moves
+// - Add .sensoryFeedback(.success, trigger:) on win
+// - Add .sensoryFeedback(.error, trigger:) on invalid wall placement
+// - Add .sensoryFeedback(.selection, trigger:) on action toggle (move/wall)
+
 import SwiftUI
 
 struct QuoridorView: View {
@@ -13,6 +61,7 @@ struct QuoridorView: View {
     var body: some View {
         ZStack {
             // Background
+            // TODO: [Compass] → Color.Compass.surfacePrimary gradient
             LinearGradient(
                 gradient: Gradient(colors: [
                     Color(red: 0.10, green: 0.12, blue: 0.16),
@@ -61,8 +110,8 @@ struct QuoridorView: View {
                         .fill(QuoridorPlayer.player.color)
                         .frame(width: 12, height: 12)
                     Text("YOU")
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundColor(.white.opacity(0.5))
+                        .font(.system(size: 10, weight: .bold)) // TODO: [Compass] → Font.Compass.eyebrow
+                        .foregroundColor(.white.opacity(0.5)) // TODO: [Compass] → Color.Compass.textSecondary
                 }
                 HStack(spacing: 4) {
                     Image(systemName: "rectangle.portrait")
@@ -79,9 +128,9 @@ struct QuoridorView: View {
             // Title
             VStack(spacing: 2) {
                 Text("Quoridor")
-                    .font(Font.system(size: 28).weight(.black))
-                    .foregroundColor(.white)
-                    .shadow(color: Color(red: 0.6, green: 0.4, blue: 0.2, opacity: 0.5), radius: 10)
+                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] → Font.Compass.sectionTitle
+                    .foregroundColor(.white) // TODO: [Compass] → Color.Compass.textPrimary
+                    .shadow(color: Color(red: 0.6, green: 0.4, blue: 0.2, opacity: 0.5), radius: 10) // TODO: [Compass] → Color.Compass.terracotta shadow, .compassShadow(.lg)
             }
 
             Spacer()
@@ -150,8 +199,8 @@ struct QuoridorView: View {
     private var resultColor: Color {
         if case .won(let player) = gameLogic.gameResult {
             return player == .player
-                ? Color(red: 0.2, green: 0.8, blue: 0.4)
-                : Color(red: 0.9, green: 0.3, blue: 0.3)
+                ? Color(red: 0.2, green: 0.8, blue: 0.4) // TODO: [Compass] → Color.Compass.olive
+                : Color(red: 0.9, green: 0.3, blue: 0.3) // TODO: [Compass] → Color.Compass.coral
         }
         return .white
     }
@@ -166,6 +215,7 @@ struct QuoridorView: View {
 
             ZStack {
                 // Board background
+                // TODO: [Compass] → cornerRadius: CGFloat.CompassRadius.sm, fill: Color.Compass.terracotta, .compassShadow(.lg)
                 RoundedRectangle(cornerRadius: 8)
                     .fill(Color(red: 0.8, green: 0.7, blue: 0.6))
                     .shadow(color: Color.black.opacity(0.4), radius: 10, x: 0, y: 5)
@@ -217,7 +267,7 @@ struct QuoridorView: View {
 
         return Button(action: {
             if gameLogic.selectedAction == .move {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { // TODO: [Compass] → Animation.Compass.snappy
                     gameLogic.handleCellTap(row: row, col: col)
                 }
             }
@@ -249,7 +299,7 @@ struct QuoridorView: View {
         } else if row == QuoridorGameLogic.gridSize - 1 {
             return QuoridorPlayer.player.color.opacity(0.2)
         }
-        return Color(red: 0.75, green: 0.65, blue: 0.55)
+        return Color(red: 0.75, green: 0.65, blue: 0.55) // TODO: [Compass] → Color.Compass.surfaceElevated
     }
 
     private func wallView(wall: Wall, cellSize: CGFloat, thickness: CGFloat, isPreview: Bool) -> some View {
@@ -268,8 +318,8 @@ struct QuoridorView: View {
 
         return RoundedRectangle(cornerRadius: thickness / 2)
             .fill(isPreview
-                ? Color.yellow.opacity(0.5)
-                : Color(red: 0.4, green: 0.25, blue: 0.15))
+                ? Color.yellow.opacity(0.5) // TODO: [Compass] → Color.Compass.gold.opacity(0.5)
+                : Color(red: 0.4, green: 0.25, blue: 0.15)) // TODO: [Compass] → Color.Compass.terracotta.opacity(0.9)
             .frame(
                 width: wall.orientation == .horizontal ? length : thickness,
                 height: wall.orientation == .vertical ? length : thickness
@@ -349,8 +399,8 @@ struct QuoridorView: View {
                 .background(
                     RoundedRectangle(cornerRadius: 10)
                         .fill(gameLogic.selectedAction == .move
-                            ? QuoridorPlayer.player.color.opacity(0.6)
-                            : Color.white.opacity(0.1))
+                            ? QuoridorPlayer.player.color.opacity(0.6) // TODO: [Compass] → Color.Compass.interactivePrimary
+                            : Color.white.opacity(0.1)) // TODO: [Compass] → Color.Compass.borderDefault
                 )
             }
 
@@ -372,8 +422,8 @@ struct QuoridorView: View {
                 .background(
                     RoundedRectangle(cornerRadius: 10)
                         .fill(gameLogic.selectedAction == .wall
-                            ? Color(red: 0.4, green: 0.25, blue: 0.15).opacity(0.8)
-                            : Color.white.opacity(0.1))
+                            ? Color(red: 0.4, green: 0.25, blue: 0.15).opacity(0.8) // TODO: [Compass] → Color.Compass.terracotta.opacity(0.8)
+                            : Color.white.opacity(0.1)) // TODO: [Compass] → Color.Compass.borderDefault
                 )
             }
             .disabled(gameLogic.playerWallsRemaining == 0)

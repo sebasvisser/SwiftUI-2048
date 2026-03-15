@@ -5,6 +5,69 @@
 //  Market view for buying and selling data assets.
 //
 
+// TODO: [Compass] Migrate to Compass Design System (Mediterranean-inspired)
+// ─── Colors ───
+// - .dataWarsAccent → Color.Compass.interactivePrimary
+// - .dataWarsProfit → Color.Compass.olive
+// - .dataWarsLoss → Color.Compass.coral
+// - asset.accentColor (per-asset hardcoded) → Compass Mediterranean palette per asset:
+//   - rawLogs gray → Color.Compass.textSecondary
+//   - csvDumps green → Color.Compass.olive
+//   - apiFeeds blue → Color.Compass.interactivePrimary
+//   - mlDatasets purple → Color.Compass.interactivePrimary variant
+//   - etlPipelines orange → Color.Compass.gold
+//   - trainedModels pink → Color.Compass.coral
+// - Card fill Color.white.opacity(0.05) → Color.Compass.surfaceElevated
+// - Card border Color.white.opacity(0.1) → Color.Compass.borderDefault
+// - Capsule fill .dataWarsAccent.opacity(0.2) → Color.Compass.interactivePrimary.opacity(0.2)
+// - Trade panel Color(red: 0.12, green: 0.14, blue: 0.18) → Color.Compass.surfacePrimary
+// - Trade panel border asset.accentColor.opacity(0.3) → Color.Compass.borderDefault
+// - Buy button .dataWarsAccent → Color.Compass.interactivePrimary
+// - Sell button .dataWarsProfit → Color.Compass.olive
+// - .white text → Color.Compass.textPrimary
+// - .white.opacity(0.4/.5) → Color.Compass.textSecondary
+// - .white.opacity(0.3) disabled → Color.Compass.textSecondary
+// ─── Typography ───
+// - .system(size: 28) emoji → keep (emoji sizing)
+// - .system(size: 14, weight: .semibold) asset name → Font.Compass.caption
+// - .system(size: 10) price range / indicator → Font.Compass.eyebrow
+// - .system(size: 12, weight: .medium/.bold) owned count → Font.Compass.caption
+// - .system(size: 16, weight: .bold) price / trade button → Font.Compass.body
+// - .system(size: 32, weight: .bold) quantity → Font.Compass.sectionTitle
+// - .system(size: 24, weight: .black) total cost → Font.Compass.cardTitle
+// - .system(size: 24) emoji in trade panel → keep
+// - .system(size: 11) "of N max" → Font.Compass.eyebrow
+// ─── Spacing ───
+// - padding(.horizontal, 16) → CGFloat.Compass.base
+// - padding(.bottom, 12) → CGFloat.Compass.md
+// - LazyVStack spacing: 8 → CGFloat.Compass.sm
+// - HStack spacing: 12 → CGFloat.Compass.md
+// - HStack spacing: 16 → CGFloat.Compass.base
+// - HStack spacing: 6 → CGFloat.Compass.xs + CGFloat.Compass.xxs
+// - HStack spacing: 4 → CGFloat.Compass.xs
+// - padding(.horizontal, 16) on rows → CGFloat.Compass.base
+// - padding(.vertical, 12) → CGFloat.Compass.md
+// - padding(.horizontal, 8) capsule → CGFloat.Compass.sm
+// - padding(.vertical, 4) capsule → CGFloat.Compass.xs
+// - padding(.horizontal, 12) MAX button → CGFloat.Compass.md
+// - padding(.vertical, 6) MAX button → CGFloat.Compass.xs + CGFloat.Compass.xxs
+// - padding(.horizontal, 24) buy/sell → CGFloat.Compass.xl
+// - padding(.vertical, 12) buy/sell → CGFloat.Compass.md
+// - padding(20) trade panel → CGFloat.Compass.lg
+// - padding(.bottom, 8) → CGFloat.Compass.sm
+// ─── Radii ───
+// - cornerRadius: 12 → CGFloat.CompassRadius.md
+// - cornerRadius: 20 → CGFloat.CompassRadius.xl
+// - Capsule → keep (pill shape)
+// ─── Shadows ───
+// - No explicit shadows, but consider adding .compassShadow(.sm) to trade panel
+// ─── Animations ───
+// - .easeInOut(duration: 0.15) → Animation.Compass.snappy
+// ─── Haptics ───
+// - Add .sensoryFeedback(.impact(.light), trigger:) on quantity change
+// - Add .sensoryFeedback(.success, trigger:) on successful buy/sell
+// - Add .sensoryFeedback(.selection, trigger:) on asset row selection
+
 import SwiftUI
 
 struct DataWarsMarketView: View {
@@ -151,7 +214,7 @@ struct AssetRow: View {
             .padding(.vertical, 12)
             .background(
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(isSelected ? asset.accentColor.opacity(0.15) : Color.white.opacity(0.05))
+                    .fill(isSelected ? asset.accentColor.opacity(0.15) : Color.white.opacity(0.05)) // TODO: [Compass] → Color.Compass.surfaceElevated
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
@@ -274,7 +337,7 @@ struct TradePanel: View {
                     .padding(.vertical, 12)
                     .background(
                         Capsule()
-                            .fill(canTrade ? (isBuying ? Color.dataWarsAccent : Color.dataWarsProfit) : Color.gray)
+                            .fill(canTrade ? (isBuying ? Color.dataWarsAccent : Color.dataWarsProfit) : Color.gray) // TODO: [Compass] → Color.Compass.interactivePrimary / Color.Compass.olive
                     )
                 }
                 .disabled(!canTrade)
@@ -283,7 +346,7 @@ struct TradePanel: View {
         .padding(20)
         .background(
             RoundedRectangle(cornerRadius: 20)
-                .fill(Color(red: 0.12, green: 0.14, blue: 0.18))
+                .fill(Color(red: 0.12, green: 0.14, blue: 0.18)) // TODO: [Compass] → Color.Compass.surfacePrimary
         )
         .overlay(
             RoundedRectangle(cornerRadius: 20)

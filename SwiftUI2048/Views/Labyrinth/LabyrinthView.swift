@@ -5,6 +5,63 @@
 //  Main view for Labyrinth sliding maze game.
 //
 
+// TODO: [Compass] Migrate to Compass Design System (Mediterranean-inspired)
+// ─── Colors ───
+// - Background gradient (0.10/0.12/0.16 → 0.15/0.17/0.22) → Color.Compass.surfacePrimary
+// - Board fill Color(red: 0.2, green: 0.15, blue: 0.25) → Color.Compass.surfacePrimary (deep navy variant)
+// - Tile background Color(red: 0.3, green: 0.25, blue: 0.35) → Color.Compass.surfaceElevated
+// - Path color Color(red: 0.6, green: 0.5, blue: 0.4) → Color.Compass.terracotta (sun-baked stone paths)
+// - Player Color.blue → Color.Compass.interactivePrimary (Mediterranean blue)
+// - AI Color.red → Color.Compass.coral (warm coral)
+// - Reachable Color.green.opacity(0.3) → Color.Compass.olive.opacity(0.3)
+// - Target highlight Color.yellow → Color.Compass.gold (golden target)
+// - Player treasure Color.green → Color.Compass.olive
+// - AI treasure Color.red → Color.Compass.coral
+// - Title shadow Color(red: 0.5, green: 0.3, blue: 0.7) → Color.Compass.interactivePrimary
+// - .white.opacity(0.5) labels → Color.Compass.textSecondary
+// - .white text → Color.Compass.textPrimary
+// - .white.opacity(0.2) empty treasure dots → Color.Compass.borderDefault
+// - Spare tile panel Color.white.opacity(0.05) → Color.Compass.surfaceElevated
+// - Rotate button Color.white.opacity(0.1) → Color.Compass.borderDefault
+// - Target find panel Color.white.opacity(0.05) → Color.Compass.surfaceElevated
+// - Win green .green → Color.Compass.olive
+// - Win red .red → Color.Compass.coral
+// ─── Typography ───
+// - .system(size: 24).weight(.black) title → Font.Compass.sectionTitle (28pt, slightly bigger)
+// - .system(size: 10, weight: .bold) labels → Font.Compass.eyebrow
+// - .system(size: 20, weight: .bold) result → Font.Compass.cardTitle
+// - .system(size: 14, weight: .semibold) status → Font.Compass.caption or .body
+// - .system(size: 16, weight: .bold) buttons → Font.Compass.body
+// - .system(size: 12, weight: .medium) "Find:" label → Font.Compass.caption
+// ─── Spacing ───
+// - padding(.top, 8) → .padding(.top, CGFloat.Compass.sm)
+// - padding(.bottom, 8) → .padding(.bottom, CGFloat.Compass.sm)
+// - padding(.horizontal, 12) → .padding(.horizontal, CGFloat.Compass.md)
+// - padding(.horizontal, 16) → .padding(.horizontal, CGFloat.Compass.base)
+// - padding(.bottom, 32) → .padding(.bottom, CGFloat.Compass.xl + CGFloat.Compass.sm)
+// - padding(.vertical, 8) → .padding(.vertical, CGFloat.Compass.sm)
+// - padding(8) → CGFloat.Compass.sm
+// - HStack spacing: 20 → CGFloat.Compass.lg
+// - HStack spacing: 8 → CGFloat.Compass.sm
+// - HStack spacing: 2 → CGFloat.Compass.xxs
+// ─── Radii ───
+// - cornerRadius: 8 → CGFloat.CompassRadius.sm
+// - cornerRadius: 12 → CGFloat.CompassRadius.md
+// ─── Shadows ───
+// - .shadow(color: .black.opacity(0.4), radius: 8) → .compassShadow(.md)
+// - .shadow(color: treasure.color.opacity(0.5), radius: 3) → .compassShadow(.sm)
+// - .shadow(color: Color.blue.opacity(0.5), radius: 3) → .compassShadow(.sm) with interactivePrimary
+// ─── Animations ───
+// - .spring(response: 0.2) → Animation.Compass.snappy
+// - .spring(response: 0.3) → Animation.Compass.snappy
+// - .spring() → Animation.Compass.standard
+// ─── Haptics ───
+// - Add .sensoryFeedback(.impact(.light), trigger:) on tile shift
+// - Add .sensoryFeedback(.impact(.medium), trigger:) on player move
+// - Add .sensoryFeedback(.success, trigger:) on treasure collected
+// - Add .sensoryFeedback(.success, trigger:) on game won
+// - Add .sensoryFeedback(.selection, trigger:) on spare tile rotate
+
 import SwiftUI
 
 struct LabyrinthView: View {
@@ -13,6 +70,7 @@ struct LabyrinthView: View {
     var body: some View {
         ZStack {
             // Background
+            // TODO: [Compass] → Color.Compass.surfacePrimary gradient
             LinearGradient(
                 gradient: Gradient(colors: [
                     Color(red: 0.10, green: 0.12, blue: 0.16),
@@ -80,9 +138,9 @@ struct LabyrinthView: View {
             // Title
             VStack(spacing: 2) {
                 Text("Labyrinth")
-                    .font(Font.system(size: 24).weight(.black))
-                    .foregroundColor(.white)
-                    .shadow(color: Color(red: 0.5, green: 0.3, blue: 0.7, opacity: 0.5), radius: 10)
+                    .font(Font.system(size: 24).weight(.black)) // TODO: [Compass] → Font.Compass.sectionTitle
+                    .foregroundColor(.white) // TODO: [Compass] → Color.Compass.textPrimary
+                    .shadow(color: Color(red: 0.5, green: 0.3, blue: 0.7, opacity: 0.5), radius: 10) // TODO: [Compass] → Color.Compass.interactivePrimary shadow, .compassShadow(.lg)
             }
 
             Spacer()
@@ -114,8 +172,8 @@ struct LabyrinthView: View {
             if case .won(let isPlayer) = gameLogic.gameResult {
                 Text(isPlayer ? "You Won!" : "AI Won!")
                     .font(.system(size: 20, weight: .bold))
-                    .foregroundColor(isPlayer ? .green : .red)
-                    .shadow(color: (isPlayer ? Color.green : Color.red).opacity(0.5), radius: 8)
+                    .foregroundColor(isPlayer ? .green : .red) // TODO: [Compass] → Color.Compass.olive / Color.Compass.coral
+                    .shadow(color: (isPlayer ? Color.green : Color.red).opacity(0.5), radius: 8) // TODO: [Compass] → .compassShadow(.md)
             } else if gameLogic.isPlayerTurn {
                 if gameLogic.hasShiftedThisTurn {
                     Text("Tap to move")
@@ -180,6 +238,7 @@ struct LabyrinthView: View {
 
             ZStack {
                 // Board background
+                // TODO: [Compass] → CGFloat.CompassRadius.sm, Color.Compass.surfacePrimary, .compassShadow(.md)
                 RoundedRectangle(cornerRadius: 8)
                     .fill(Color(red: 0.2, green: 0.15, blue: 0.25))
                     .shadow(color: Color.black.opacity(0.4), radius: 8)
@@ -374,6 +433,7 @@ struct TileView: View {
     var body: some View {
         ZStack {
             // Tile background
+            // TODO: [Compass] → Color.Compass.surfaceElevated
             Rectangle()
                 .fill(Color(red: 0.3, green: 0.25, blue: 0.35))
 
@@ -385,7 +445,7 @@ struct TileView: View {
             // Center connection
             if !tile.paths.isEmpty {
                 Circle()
-                    .fill(Color(red: 0.6, green: 0.5, blue: 0.4))
+                    .fill(Color(red: 0.6, green: 0.5, blue: 0.4)) // TODO: [Compass] → Color.Compass.terracotta
                     .frame(width: cellSize * 0.4, height: cellSize * 0.4)
             }
 
@@ -400,7 +460,7 @@ struct TileView: View {
             // Player
             if tile.hasPlayer {
                 Circle()
-                    .fill(Color.blue)
+                    .fill(Color.blue) // TODO: [Compass] → Color.Compass.interactivePrimary
                     .frame(width: cellSize * 0.35, height: cellSize * 0.35)
                     .overlay(
                         Circle()
@@ -412,7 +472,7 @@ struct TileView: View {
             // AI
             if tile.hasAI {
                 Circle()
-                    .fill(Color.red)
+                    .fill(Color.red) // TODO: [Compass] → Color.Compass.coral
                     .frame(width: cellSize * 0.35, height: cellSize * 0.35)
                     .overlay(
                         Circle()
@@ -424,14 +484,14 @@ struct TileView: View {
             // Reachable indicator
             if isReachable && !tile.hasPlayer {
                 Circle()
-                    .fill(Color.green.opacity(0.3))
+                    .fill(Color.green.opacity(0.3)) // TODO: [Compass] → Color.Compass.olive.opacity(0.3)
                     .frame(width: cellSize * 0.2, height: cellSize * 0.2)
             }
 
             // Target highlight
             if isTarget {
                 RoundedRectangle(cornerRadius: 4)
-                    .stroke(Color.yellow, lineWidth: 2)
+                    .stroke(Color.yellow, lineWidth: 2) // TODO: [Compass] → Color.Compass.gold
                     .padding(2)
             }
         }
@@ -444,7 +504,7 @@ struct TileView: View {
         let pathLength = cellSize * 0.5
 
         return Rectangle()
-            .fill(Color(red: 0.6, green: 0.5, blue: 0.4))
+            .fill(Color(red: 0.6, green: 0.5, blue: 0.4)) // TODO: [Compass] → Color.Compass.terracotta
             .frame(
                 width: direction == .left || direction == .right ? pathLength : pathWidth,
                 height: direction == .up || direction == .down ? pathLength : pathWidth

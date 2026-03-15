@@ -5,6 +5,58 @@
 //  Main view for Ricochet Robots puzzle game.
 //
 
+// TODO: [Compass] Migrate to Compass Design System (Mediterranean-inspired)
+// ─── Colors ───
+// - Background gradient (0.10/0.12/0.16 → 0.15/0.17/0.22) → Color.Compass.surfacePrimary
+// - Board fill Color(red: 0.15, green: 0.18, blue: 0.22) → Color.Compass.surfacePrimary (darker variant)
+// - Cell fill Color(red: 0.2, green: 0.23, blue: 0.28) → Color.Compass.surfaceElevated
+// - Cell stroke .white.opacity(0.05) → Color.Compass.borderDefault
+// - Wall color Color(red: 0.8, green: 0.6, blue: 0.3) → Color.Compass.gold (Mediterranean sunlit walls)
+// - Title shadow Color(red: 0.9, green: 0.2, blue: 0.2) → Color.Compass.coral
+// - Solved text Color(red: 0.2, green: 0.8, blue: 0.4) → Color.Compass.olive
+// - Optimal text .yellow → Color.Compass.gold
+// - .white.opacity(0.5) labels → Color.Compass.textSecondary
+// - .white text → Color.Compass.textPrimary
+// - .white.opacity(0.4) par text → Color.Compass.textSecondary
+// - Control panel Color.white.opacity(0.05) → Color.Compass.surfaceElevated
+// - Button backgrounds Color.white.opacity(0.1) → Color.Compass.borderDefault
+// - Button backgrounds Color.white.opacity(0.05) → Color.Compass.surfaceElevated
+// ─── Typography ───
+// - .system(size: 28).weight(.black) title → Font.Compass.sectionTitle
+// - .system(size: 20).weight(.black) stats → Font.Compass.cardTitle
+// - .system(size: 10, weight: .bold) labels → Font.Compass.eyebrow
+// - .system(size: 24, weight: .bold) solved → Font.Compass.sectionTitle (slightly smaller)
+// - .system(size: 16, weight: .semibold) → Font.Compass.body
+// - .system(size: 14, weight: .bold/.semibold/.medium) → Font.Compass.caption or .body
+// - .system(size: 20, weight: .bold) direction icons → Font.Compass.cardTitle
+// ─── Spacing ───
+// - padding(.top, 8) → .padding(.top, CGFloat.Compass.sm)
+// - padding(.bottom, 12) → .padding(.bottom, CGFloat.Compass.md)
+// - padding(.horizontal, 16) → .padding(.horizontal, CGFloat.Compass.base)
+// - padding(.bottom, 32) → .padding(.bottom, CGFloat.Compass.xl + CGFloat.Compass.sm)
+// - HStack spacing: 12 → CGFloat.Compass.md
+// - HStack spacing: 8 → CGFloat.Compass.sm
+// - HStack spacing: 6 → CGFloat.Compass.xs + CGFloat.Compass.xxs
+// - VStack spacing: 8 → CGFloat.Compass.sm
+// - padding(12) → CGFloat.Compass.md
+// - padding(.horizontal, 14) → CGFloat.Compass.md + CGFloat.Compass.xxs
+// - padding(.vertical, 10) → CGFloat.Compass.sm + CGFloat.Compass.xxs
+// ─── Radii ───
+// - cornerRadius: 8 → CGFloat.CompassRadius.sm
+// - cornerRadius: 10 → CGFloat.CompassRadius.md
+// - cornerRadius: 12 → CGFloat.CompassRadius.md
+// ─── Shadows ───
+// - .shadow(color: .black.opacity(0.4), radius: 10) → .compassShadow(.lg)
+// - .shadow(color: .black.opacity(0.4), radius: 3) → .compassShadow(.sm)
+// ─── Animations ───
+// - .spring(response: 0.3, dampingFraction: 0.6) → Animation.Compass.snappy
+// - .spring() → Animation.Compass.standard
+// ─── Haptics ───
+// - Add .sensoryFeedback(.impact(.medium), trigger:) on robot slide
+// - Add .sensoryFeedback(.success, trigger:) on puzzle solved
+// - Add .sensoryFeedback(.selection, trigger:) on robot selection change
+// - Add .sensoryFeedback(.warning, trigger:) when move is blocked (canMove == false)
+
 import SwiftUI
 
 struct RicochetRobotsView: View {
@@ -13,6 +65,7 @@ struct RicochetRobotsView: View {
     var body: some View {
         ZStack {
             // Background
+            // TODO: [Compass] → Color.Compass.surfacePrimary gradient
             LinearGradient(
                 gradient: Gradient(colors: [
                     Color(red: 0.10, green: 0.12, blue: 0.16),
@@ -72,9 +125,9 @@ struct RicochetRobotsView: View {
             // Title
             VStack(spacing: 2) {
                 Text("Ricochet")
-                    .font(Font.system(size: 28).weight(.black))
-                    .foregroundColor(.white)
-                    .shadow(color: Color(red: 0.9, green: 0.2, blue: 0.2, opacity: 0.5), radius: 10)
+                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] → Font.Compass.sectionTitle
+                    .foregroundColor(.white) // TODO: [Compass] → Color.Compass.textPrimary
+                    .shadow(color: Color(red: 0.9, green: 0.2, blue: 0.2, opacity: 0.5), radius: 10) // TODO: [Compass] → Color.Compass.coral shadow, .compassShadow(.lg)
             }
 
             Spacer()
@@ -100,14 +153,14 @@ struct RicochetRobotsView: View {
             if gameLogic.isSolved {
                 VStack(spacing: 4) {
                     Text("Solved!")
-                        .font(.system(size: 24, weight: .bold))
-                        .foregroundColor(Color(red: 0.2, green: 0.8, blue: 0.4))
-                        .shadow(color: Color(red: 0.2, green: 0.8, blue: 0.4, opacity: 0.5), radius: 8)
+                        .font(.system(size: 24, weight: .bold)) // TODO: [Compass] → Font.Compass.sectionTitle
+                        .foregroundColor(Color(red: 0.2, green: 0.8, blue: 0.4)) // TODO: [Compass] → Color.Compass.olive
+                        .shadow(color: Color(red: 0.2, green: 0.8, blue: 0.4, opacity: 0.5), radius: 8) // TODO: [Compass] → .compassShadow(.md) with olive
 
                     if gameLogic.moveCount <= gameLogic.optimalMoves {
                         Text("Optimal solution!")
                             .font(.system(size: 14, weight: .semibold))
-                            .foregroundColor(.yellow)
+                            .foregroundColor(.yellow) // TODO: [Compass] → Color.Compass.gold
                     }
                 }
             } else {
@@ -154,6 +207,7 @@ struct RicochetRobotsView: View {
 
             ZStack {
                 // Board background
+                // TODO: [Compass] → CGFloat.CompassRadius.sm, Color.Compass.surfacePrimary, .compassShadow(.lg)
                 RoundedRectangle(cornerRadius: 8)
                     .fill(Color(red: 0.15, green: 0.18, blue: 0.22))
                     .shadow(color: Color.black.opacity(0.4), radius: 10, x: 0, y: 5)
@@ -199,7 +253,7 @@ struct RicochetRobotsView: View {
             }
         }) {
             Rectangle()
-                .fill(Color(red: 0.2, green: 0.23, blue: 0.28))
+                .fill(Color(red: 0.2, green: 0.23, blue: 0.28)) // TODO: [Compass] → Color.Compass.surfaceElevated
                 .frame(width: cellSize, height: cellSize)
                 .overlay(
                     Rectangle()
@@ -241,7 +295,7 @@ struct RicochetRobotsView: View {
         }
 
         return Rectangle()
-            .fill(Color(red: 0.8, green: 0.6, blue: 0.3))
+            .fill(Color(red: 0.8, green: 0.6, blue: 0.3)) // TODO: [Compass] → Color.Compass.gold
             .frame(width: width, height: height)
             .position(x: x, y: y)
     }
@@ -367,8 +421,9 @@ struct RicochetRobotsView: View {
 
         return Button(action: {
             if let robot = gameLogic.selectedRobot {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { // TODO: [Compass] → Animation.Compass.snappy
                     gameLogic.moveRobot(robot, direction: direction)
+                    // TODO: [Compass] Add .sensoryFeedback(.impact(.medium)) on robot slide
                 }
             }
         }) {
