@@ -6,11 +6,22 @@
 //  Copyright © 2019 Cyandev. All rights reserved.
 //
 
+// TODO: [Compass] Migrate BlockView to Compass Design System
+// - Replace hardcoded Color(red:...) gradient pairs with Color.Compass.* tokens or a Compass-themed palette
+// - Replace blank tile colors with Color.Compass.surfaceElevated / Color.Compass.borderSubtle
+// - Replace .font(Font.system(size:).bold()) with Font.Compass.cardTitle (22pt) / .body (17pt) / .caption (13pt)
+// - Replace text Color.white / Color.black with Color.Compass.textPrimary / .textSecondary
+// - Replace hardcoded cornerRadius(6) with CGFloat.CompassRadius.sm (8)
+// - Add .compassShadow(.sm) to each block tile
+// - Add .sensoryFeedback(.impact(.light), trigger:) on block merge for haptic feedback
+// - Replace .opacity + .scale transition with Animation.Compass.micro for block appearance
+
 import SwiftUI
 
 struct BlockView : View {
     
     // Vibrant gradient color scheme: (gradientStart, gradientEnd, textColor)
+    // TODO: [Compass] Replace entire colorScheme with Compass-themed Mediterranean palette using Color.Compass.* tokens
     fileprivate let colorScheme: [(Color, Color, Color)] = [
         // 2 - Soft Cyan Gradient
         (Color(red:0.53, green:0.81, blue:0.92, opacity:1.00), Color(red:0.40, green:0.93, blue:0.93, opacity:1.00), Color.white),
@@ -69,17 +80,18 @@ struct BlockView : View {
     fileprivate var fontSize: CGFloat {
         let textLength = numberText.count
         if textLength < 3 {
-            return 32
+            return 32 // TODO: [Compass] → use Font.Compass.sectionTitle size (28pt) or heroTitle (34pt)
         } else if textLength < 4 {
-            return 18
+            return 18 // TODO: [Compass] → use Font.Compass.body size (17pt)
         } else {
-            return 12
+            return 12 // TODO: [Compass] → use Font.Compass.caption size (13pt)
         }
     }
     
     fileprivate var colorPair: (Color, Color, Color) {
         guard let number = number else {
             // Blank tile - subtle gray gradient
+            // TODO: [Compass] → (Color.Compass.surfaceElevated, Color.Compass.surfaceElevated, Color.Compass.textSecondary)
             return (Color(red:0.78, green:0.73, blue:0.68, opacity:1.00),
                     Color(red:0.70, green:0.65, blue:0.60, opacity:1.00),
                     Color.black)
@@ -104,15 +116,16 @@ struct BlockView : View {
             .zIndex(1)
 
             Text(numberText)
-                .font(Font.system(size: fontSize).bold())
-                .foregroundColor(colorPair.2)
+                .font(Font.system(size: fontSize).bold()) // TODO: [Compass] → Font.Compass.cardTitle / .body / .caption based on digit count (Lato for body)
+                .foregroundColor(colorPair.2) // TODO: [Compass] → Color.Compass.textPrimary or .textSecondary
                 .id(textId!)
                 // ⚠️ Gotcha: `zIndex` is important for removal transition!!
                 .zIndex(1000)
-                .transition(AnyTransition.opacity.combined(with: .scale))
+                .transition(AnyTransition.opacity.combined(with: .scale)) // TODO: [Compass] → use Animation.Compass.micro for transition
         }
         .clipped()
-        .cornerRadius(6)
+        .cornerRadius(6) // TODO: [Compass] → CGFloat.CompassRadius.sm (8)
+        // TODO: [Compass] Add .compassShadow(.sm) here
     }
     
 }

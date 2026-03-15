@@ -6,6 +6,15 @@
 //  Copyright © 2019 Cyandev. All rights reserved.
 //
 
+// TODO: [Compass] Migrate BlockGridView to Compass Design System
+// - Replace grid background LinearGradient with Color.Compass.surfaceElevated
+// - Replace hardcoded cornerRadius(6) with CGFloat.CompassRadius.sm (8)
+// - Replace hardcoded blockSize (65) and spacing (12) with CGFloat.Compass.* tokens
+// - Replace hardcoded frame(width: 320, height: 320) with computed values from Compass spacing
+// - Replace .interactiveSpring() animation with Animation.Compass.snappy or .expressive
+// - Add .compassShadow(.lg) to the grid container
+// - Add .compassReveal(index:) to grid blocks for scroll-in animation on appear
+
 import SwiftUI
 
 struct AnchoredScale : ViewModifier {
@@ -84,8 +93,8 @@ struct BlockGridView : View {
         }
         
         // TODO: Still need refactor, these hard-coded values sucks!!
-        let blockSize: CGFloat = 65
-        let spacing: CGFloat = 12
+        let blockSize: CGFloat = 65 // TODO: [Compass] → compute from Compass spacing tokens
+        let spacing: CGFloat = 12   // TODO: [Compass] → CGFloat.Compass.md (12)
         
         let position = CGPoint(
             x: CGFloat(index.0) * (blockSize + spacing) + blockSize / 2 + spacing,
@@ -93,12 +102,12 @@ struct BlockGridView : View {
         )
         
         return blockView
-            .frame(width: 65, height: 65, alignment: .center)
+            .frame(width: 65, height: 65, alignment: .center) // TODO: [Compass] → use computed blockSize from Compass tokens
             .position(x: position.x, y: position.y)
             .transition(.blockGenerated(
                 from: self.blockEnterEdge,
                 position: CGPoint(x: position.x, y: position.y),
-                in: CGRect(x: 0, y: 0, width: 320, height: 320)
+                in: CGRect(x: 0, y: 0, width: 320, height: 320) // TODO: [Compass] → compute from Compass spacing tokens
             ))
     }
     
@@ -125,21 +134,23 @@ struct BlockGridView : View {
                 self.createBlock($0.item, at: $0.index)
             }
             .zIndex(1000)
-            .animation(.interactiveSpring(response: 0.4, dampingFraction: 0.8), value: matrix.flatten.map { $0.item.id })
+            .animation(.interactiveSpring(response: 0.4, dampingFraction: 0.8), value: matrix.flatten.map { $0.item.id }) // TODO: [Compass] → Animation.Compass.expressive
         }
-        .frame(width: 320, height: 320, alignment: .center)
+        .frame(width: 320, height: 320, alignment: .center) // TODO: [Compass] → compute from blockSize * 4 + spacing * 5
         .background(
+            // TODO: [Compass] Replace with Color.Compass.surfaceElevated (adaptive)
             LinearGradient(
                 gradient: Gradient(colors: [
-                    Color(red:0.18, green:0.20, blue:0.25, opacity:1.00),
-                    Color(red:0.12, green:0.14, blue:0.18, opacity:1.00)
+                    Color(red:0.18, green:0.20, blue:0.25, opacity:1.00), // TODO: [Compass] → Color.Compass.surfaceElevated
+                    Color(red:0.12, green:0.14, blue:0.18, opacity:1.00)  // TODO: [Compass] → remove gradient, use solid adaptive surface
                 ]),
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
         )
         .clipped()
-        .cornerRadius(6)
+        .cornerRadius(6) // TODO: [Compass] → CGFloat.CompassRadius.sm (8)
+        // TODO: [Compass] Add .compassShadow(.lg) here
         .drawingGroup(opaque: false, colorMode: .linear)
     }
     
