@@ -5,6 +5,19 @@
 //  Unified scoreboard showing stats from all games.
 //
 
+// TODO: [Compass Design System] Full visual overhaul needed:
+//   - Background → Color.Compass.surfacePrimary (supports light/dark)
+//   - Header title → Font.Compass.heroTitle (Playfair Display Bold 34pt)
+//   - Header subtitle → Font.Compass.bodySmall + Color.Compass.textSecondary
+//   - Section eyebrow labels (e.g. "YOUR GAMES") using .compassEyebrow() modifier
+//   - Card spacing 24 → .Compass.xl (24pt) — already matches but use token
+//   - Horizontal padding 20 → .Compass.lg (20pt) — already matches but use token
+//   - Header top padding 16 → .Compass.base
+//   - Add .compassReveal(index:) scroll reveal animation to each card
+//   - Add CompassSectionHeader before card groups for progressive disclosure
+//   - Replace hardcoded accent colors with Compass brand tokens where appropriate
+//   - Consider grouping games into sections (e.g. "Puzzle", "Strategy", "Action")
+
 import SwiftUI
 
 struct ScoreboardView: View {
@@ -77,6 +90,12 @@ struct ScoreboardView: View {
 
     // MARK: - Header
 
+    // TODO: [Compass] Title → Font.Compass.heroTitle (Playfair Display Bold 34pt)
+    // TODO: [Compass] Title color → Color.Compass.textPrimary
+    // TODO: [Compass] Shadow → brand.gold-based or .compassShadow(.md)
+    // TODO: [Compass] Subtitle → Font.Compass.bodySmall (Lato Regular 15pt)
+    // TODO: [Compass] Subtitle color → Color.Compass.textSecondary
+    // TODO: [Compass] Spacing 4 → .Compass.xs
     private var headerView: some View {
         VStack(spacing: 4) {
             Text("Scoreboard")
@@ -353,6 +372,17 @@ struct ScoreboardView: View {
 
 // MARK: - Game Score Card Component
 
+// TODO: [Compass] GameScoreCard → Compass card pattern:
+//   - Icon → CompassIconContainer(icon:, tintColor:, size: 44) with tinted background
+//   - Title font → Font.Compass.cardTitle (Playfair Display SemiBold 22pt)
+//   - Title color → Color.Compass.textPrimary
+//   - Spacing 16 → .Compass.base, spacing 12 → .Compass.md
+//   - Padding 20 → .Compass.lg
+//   - CornerRadius 16 → .CompassRadius.lg (20)
+//   - Background → Color.Compass.surfaceElevated (white in light, #121D27 in dark)
+//   - Border → Color.Compass.borderSubtle instead of accentColor.opacity(0.3)
+//   - Add .compassShadow(.sm) for resting state
+//   - Add .sensoryFeedback(.selection) on tap if card is interactive
 struct GameScoreCard: View {
     let title: String
     let icon: String
@@ -398,6 +428,15 @@ struct GameScoreCard: View {
 
 // MARK: - Stat Item
 
+// TODO: [Compass] StatItem redesign:
+//   - Label → .compassEyebrow() (Montserrat SemiBold 11pt, tracking +1.5, uppercase)
+//   - Label color → Color.Compass.textTertiary
+//   - Value font → Font.Compass.overviewValue (Playfair Display SemiBold 20pt)
+//   - Value color → Color.Compass.textPrimary
+//   - Spacing 4 → .Compass.xs
+//   - Padding 12 → .Compass.md
+//   - CornerRadius 10 → .CompassRadius.md (12)
+//   - Background → Color.Compass.surfaceSecondary instead of accentColor.opacity(0.1)
 struct StatItem: View {
     let label: String
     let value: String
