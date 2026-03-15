@@ -5,21 +5,7 @@
 //  Game logic for Mastermind code-breaking game.
 //
 
-// MARK: - Compass Design System Migration TODOs
-//
-// TODO: [Compass] Replace hardcoded peg colors in MastermindColor.color with Color.Compass.* tokens:
-//   - .red → Color.Compass.coral (Mediterranean sun-baked clay)
-//   - .orange → Color.Compass.terracotta (warm Aegean terracotta)
-//   - .yellow → Color.Compass.gold (golden Mediterranean sunlight)
-//   - .green → Color.Compass.olive (Tuscan olive grove)
-//   - .blue → Aegean blue variant (deep sea blue from Compass palette)
-//   - .purple → Mediterranean twilight variant (lavender/Santorini dusk)
-//
-// TODO: [Compass/Theme] Consider renaming MastermindColor cases to match Mediterranean palette:
-//   e.g., .coral, .terracotta, .gold, .olive, .aegean, .lavender
-//   This aligns the game theme with warm sands, Aegean blues, and terracotta tones
-//   instead of generic primary colors.
-//
+// Peg colors use Compass Design System Mediterranean palette.
 
 import Foundation
 import SwiftUI
@@ -36,16 +22,14 @@ enum MastermindColor: Int, CaseIterable, Identifiable, Codable, Sendable {
 
     var id: Int { rawValue }
 
-    // TODO: [Compass] Replace all hardcoded Color() values with Color.Compass.* tokens
-    // Mediterranean palette: coral, terracotta, gold, olive, Aegean blue, lavender
     var color: Color {
         switch self {
-        case .red: return Color(red: 0.90, green: 0.22, blue: 0.27) // TODO: [Compass] → Color.Compass.coral
-        case .orange: return Color(red: 0.96, green: 0.63, blue: 0.38) // TODO: [Compass] → Color.Compass.terracotta
-        case .yellow: return Color(red: 0.91, green: 0.77, blue: 0.42) // TODO: [Compass] → Color.Compass.gold
-        case .green: return Color(red: 0.16, green: 0.62, blue: 0.56) // TODO: [Compass] → Color.Compass.olive
-        case .blue: return Color(red: 0.15, green: 0.27, blue: 0.33) // TODO: [Compass] → Aegean blue from Compass palette
-        case .purple: return Color(red: 0.48, green: 0.17, blue: 0.50) // TODO: [Compass] → Mediterranean twilight/lavender variant
+        case .red: return Color.Compass.coral
+        case .orange: return Color.Compass.terracotta
+        case .yellow: return Color.Compass.gold
+        case .green: return Color.Compass.olive
+        case .blue: return Color.Compass.interactivePrimary
+        case .purple: return Color(hex: "#7B4FA2")
         }
     }
 

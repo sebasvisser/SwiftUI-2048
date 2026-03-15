@@ -18,8 +18,8 @@ enum ReversiPlayer: Int, Codable, Sendable {
     var color: Color {
         switch self {
         case .none: return .clear
-        case .black: return Color(red: 0.10, green: 0.10, blue: 0.10)
-        case .white: return Color(red: 0.96, green: 0.96, blue: 0.96)
+        case .black: return Color.Compass.interactiveSecondary
+        case .white: return Color.Compass.surfaceWarm
         }
     }
 

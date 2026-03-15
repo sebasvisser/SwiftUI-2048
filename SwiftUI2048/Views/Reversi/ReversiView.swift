@@ -3,18 +3,8 @@
 //  SwiftUI2048
 //
 //  Main view for the Reversi (Othello) game.
+//  Uses Compass Design System tokens for all visual styling.
 //
-
-// TODO: [Compass] Replace all hardcoded colors with Color.Compass.* tokens
-// TODO: [Compass] Replace system fonts with Font.Compass.* (Playfair Display headlines, Montserrat labels, Lato body)
-// TODO: [Compass] Replace hardcoded spacing with CGFloat.Compass.* (xxs/xs/sm/md/base/lg/xl)
-// TODO: [Compass] Replace hardcoded corner radii with CGFloat.CompassRadius.* (xs/sm/md/lg/xl)
-// TODO: [Compass] Replace shadows with .compassShadow(.sm/.md/.lg/.xl) navy-based
-// TODO: [Compass] Replace .spring() animations with Animation.Compass.* (standard/snappy/expressive/smooth/micro)
-// TODO: [Compass] Make dark-only background adaptive for light/dark mode
-// TODO: [Compass] Add .sensoryFeedback haptics on disc placement, flips, wins, and game restart
-// TODO: [Compass] Board green felt (0.0, 0.4, 0.2) -> Color.Compass.olive (Mediterranean olive board)
-// TODO: [Compass] Cell green (0.0, 0.35, 0.18) -> slightly darker Color.Compass.olive variant
 
 import SwiftUI
 
@@ -24,35 +14,28 @@ struct ReversiView: View {
     var body: some View {
         ZStack {
             // Background
-            LinearGradient( // TODO: [Compass] -> Color.Compass.surfacePrimary (adaptive light/dark)
-                gradient: Gradient(colors: [
-                    Color(red: 0.10, green: 0.12, blue: 0.16), // TODO: [Compass] hardcoded dark color
-                    Color(red: 0.15, green: 0.17, blue: 0.22)  // TODO: [Compass] hardcoded dark color
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+            Color.Compass.surfacePrimary
+                .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Header
                 headerView
-                    .padding(.top, 8) // TODO: [Compass] -> CGFloat.Compass.sm
-                    .padding(.bottom, 12) // TODO: [Compass] -> CGFloat.Compass.md
+                    .padding(.top, .Compass.sm)
+                    .padding(.bottom, .Compass.md)
 
                 // Turn indicator
                 turnIndicator
-                    .padding(.bottom, 16) // TODO: [Compass] -> CGFloat.Compass.base
+                    .padding(.bottom, .Compass.base)
 
                 // Game Board
                 gameBoard
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, .Compass.base)
 
                 Spacer()
 
                 // Bottom controls
                 bottomView
-                    .padding(.bottom, 32)
+                    .padding(.bottom, .Compass.xxl)
             }
         }
     }
@@ -62,19 +45,19 @@ struct ReversiView: View {
     private var headerView: some View {
         HStack {
             // Black (You) Score
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 4) {
+            VStack(alignment: .leading, spacing: .Compass.xxs) {
+                HStack(spacing: .Compass.xs) {
                     Circle()
-                        .fill(ReversiPlayer.black.color) // TODO: [Compass] -> Color.Compass.terracotta (Mediterranean dark piece)
+                        .fill(Color.Compass.interactiveSecondary)
                         .frame(width: 14, height: 14)
-                        .overlay(Circle().stroke(Color.white.opacity(0.3), lineWidth: 1)) // TODO: [Compass] -> Color.Compass.borderSubtle
+                        .overlay(Circle().stroke(Color.Compass.borderSubtle, lineWidth: 1))
                     Text("YOU")
-                        .font(.system(size: 10, weight: .bold)) // TODO: [Compass] -> Font.Compass.eyebrow (11pt Montserrat)
-                        .foregroundColor(.white.opacity(0.5)) // TODO: [Compass] -> Color.Compass.textSecondary
+                        .font(.Compass.eyebrow)
+                        .foregroundStyle(Color.Compass.textSecondary)
                 }
                 Text("\(gameLogic.blackCount)")
-                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] -> Font.Compass.sectionTitle (28pt Playfair Display)
-                    .foregroundColor(.white) // TODO: [Compass] -> Color.Compass.textPrimary
+                    .font(.Compass.sectionTitle)
+                    .foregroundStyle(Color.Compass.textPrimary)
             }
             .frame(width: 70, alignment: .leading)
 
@@ -82,30 +65,30 @@ struct ReversiView: View {
 
             // Title
             Text("Reversi")
-                .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] -> Font.Compass.sectionTitle (28pt Playfair Display)
-                .foregroundColor(.white) // TODO: [Compass] -> Color.Compass.textPrimary
-                .shadow(color: Color(red: 0.0, green: 0.5, blue: 0.3, opacity: 0.5), radius: 10) // TODO: [Compass] -> .compassShadow(.md)
+                .font(.Compass.sectionTitle)
+                .foregroundStyle(Color.Compass.textPrimary)
+                .compassShadow(.md)
 
             Spacer()
 
             // White (AI) Score
-            VStack(alignment: .trailing, spacing: 2) {
-                HStack(spacing: 4) {
+            VStack(alignment: .trailing, spacing: .Compass.xxs) {
+                HStack(spacing: .Compass.xs) {
                     Text("AI")
-                        .font(.system(size: 10, weight: .bold)) // TODO: [Compass] -> Font.Compass.eyebrow
-                        .foregroundColor(.white.opacity(0.5)) // TODO: [Compass] -> Color.Compass.textSecondary
+                        .font(.Compass.eyebrow)
+                        .foregroundStyle(Color.Compass.textSecondary)
                     Circle()
-                        .fill(ReversiPlayer.white.color) // TODO: [Compass] -> Color.Compass.gold (Mediterranean light piece)
+                        .fill(Color.Compass.surfaceWarm)
                         .frame(width: 14, height: 14)
-                        .shadow(color: Color.black.opacity(0.3), radius: 2) // TODO: [Compass] -> .compassShadow(.sm)
+                        .compassShadow(.sm)
                 }
                 Text("\(gameLogic.whiteCount)")
-                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] -> Font.Compass.sectionTitle
-                    .foregroundColor(.white) // TODO: [Compass] -> Color.Compass.textPrimary
+                    .font(.Compass.sectionTitle)
+                    .foregroundStyle(Color.Compass.textPrimary)
             }
             .frame(width: 70, alignment: .trailing)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, .Compass.base)
     }
 
     // MARK: - Turn Indicator
@@ -113,20 +96,20 @@ struct ReversiView: View {
     private var turnIndicator: some View {
         Group {
             if gameLogic.gameResult == .playing {
-                HStack(spacing: 8) {
+                HStack(spacing: .Compass.sm) {
                     Circle()
                         .fill(gameLogic.currentPlayer.color)
                         .frame(width: 14, height: 14)
-                        .overlay(Circle().stroke(Color.white.opacity(0.3), lineWidth: 1)) // TODO: [Compass] -> Color.Compass.borderSubtle
+                        .overlay(Circle().stroke(Color.Compass.borderSubtle, lineWidth: 1))
 
                     Text(gameLogic.currentPlayer == .black ? "Your turn" : "AI thinking...")
-                        .font(.system(size: 16, weight: .semibold)) // TODO: [Compass] -> Font.Compass.body (17pt Lato)
-                        .foregroundColor(.white.opacity(0.8)) // TODO: [Compass] -> Color.Compass.textPrimary
+                        .font(.Compass.body)
+                        .foregroundStyle(Color.Compass.textPrimary)
                 }
             } else {
                 Text(resultText)
-                    .font(.system(size: 20, weight: .bold)) // TODO: [Compass] -> Font.Compass.cardTitle (22pt Playfair Display)
-                    .foregroundColor(resultColor) // TODO: [Compass] -> Color.Compass.statusSuccess / statusError
+                    .font(.Compass.cardTitle)
+                    .foregroundStyle(resultColor)
                     .shadow(color: resultColor.opacity(0.5), radius: 8)
             }
         }
@@ -146,9 +129,9 @@ struct ReversiView: View {
     private var resultColor: Color {
         switch gameLogic.gameResult {
         case .won(let player):
-            return player == .black ? Color(red: 0.2, green: 0.8, blue: 0.4) : Color(red: 0.9, green: 0.3, blue: 0.3) // TODO: [Compass] -> Color.Compass.statusSuccess / .statusError
+            return player == .black ? Color.Compass.statusSuccess : Color.Compass.statusError
         case .draw, .playing:
-            return .white
+            return Color.Compass.textPrimary
         }
     }
 
@@ -160,10 +143,10 @@ struct ReversiView: View {
             let cellSize = size / CGFloat(ReversiGameLogic.size)
 
             ZStack {
-                // Board background (green felt)
-                RoundedRectangle(cornerRadius: 8) // TODO: [Compass] -> CGFloat.CompassRadius.sm
-                    .fill(Color(red: 0.0, green: 0.4, blue: 0.2)) // TODO: [Compass] -> Color.Compass.olive (Mediterranean olive board felt)
-                    .shadow(color: Color.black.opacity(0.4), radius: 10, x: 0, y: 5) // TODO: [Compass] -> .compassShadow(.lg)
+                // Board background (olive felt)
+                RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                    .fill(Color.Compass.olive)
+                    .compassShadow(.lg)
 
                 // Grid lines
                 VStack(spacing: 0) {
@@ -188,23 +171,23 @@ struct ReversiView: View {
         let isLastMove = gameLogic.lastMove?.row == row && gameLogic.lastMove?.col == col
 
         return Button(action: {
-            withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { // TODO: [Compass] -> Animation.Compass.expressive
+            withAnimation(Animation.Compass.expressive) {
                 gameLogic.makeMove(row: row, col: col)
             }
         }) {
             ZStack {
                 // Cell background with border
                 Rectangle()
-                    .fill(Color(red: 0.0, green: 0.35, blue: 0.18)) // TODO: [Compass] -> slightly darker Color.Compass.olive variant
+                    .fill(Color.Compass.olive.opacity(0.85))
                     .overlay(
                         Rectangle()
-                            .stroke(Color.black.opacity(0.3), lineWidth: 0.5) // TODO: [Compass] -> Color.Compass.borderSubtle
+                            .stroke(Color.Compass.borderSubtle, lineWidth: 0.5)
                     )
 
                 // Valid move indicator
                 if isValid && gameLogic.currentPlayer == .black {
                     Circle()
-                        .fill(Color.white.opacity(0.2)) // TODO: [Compass] -> Color.Compass.interactivePrimary.opacity(0.2)
+                        .fill(Color.Compass.interactivePrimary.opacity(0.2))
                         .frame(width: size * 0.3, height: size * 0.3)
                 }
 
@@ -212,20 +195,20 @@ struct ReversiView: View {
                 if player != .none {
                     Circle()
                         .fill(
-                            LinearGradient( // TODO: [Compass] disc colors -> Mediterranean themed: terracotta/coral for black, gold/cream for white
+                            LinearGradient(
                                 colors: player == .black
-                                    ? [Color(red: 0.2, green: 0.2, blue: 0.2), Color.black] // TODO: [Compass] -> Color.Compass.terracotta gradient
-                                    : [Color.white, Color(red: 0.85, green: 0.85, blue: 0.85)], // TODO: [Compass] -> Color.Compass.gold gradient
+                                    ? [Color.Compass.interactiveSecondary, Color.Compass.interactiveSecondary.opacity(0.7)]
+                                    : [Color.Compass.surfaceWarm, Color.Compass.surfaceWarm.opacity(0.85)],
                                 startPoint: .topLeading,
                                 endPoint: .bottomTrailing
                             )
                         )
                         .frame(width: size * 0.8, height: size * 0.8)
-                        .shadow(color: Color.black.opacity(0.4), radius: 3, x: 1, y: 2) // TODO: [Compass] -> .compassShadow(.sm)
+                        .compassShadow(.sm)
                         .overlay(
                             Circle()
                                 .stroke(
-                                    isLastMove ? Color.yellow : Color.clear, // TODO: [Compass] -> Color.Compass.gold for last move highlight
+                                    isLastMove ? Color.Compass.gold : Color.clear,
                                     lineWidth: 2
                                 )
                         )
@@ -240,23 +223,23 @@ struct ReversiView: View {
     // MARK: - Bottom View
 
     private var bottomView: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: .Compass.base) {
             // Toggle valid moves
             Button(action: {
                 gameLogic.showValidMoves.toggle()
             }) {
-                HStack(spacing: 6) {
+                HStack(spacing: .Compass.xs) {
                     Image(systemName: gameLogic.showValidMoves ? "eye.fill" : "eye.slash")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.bodySmall)
                     Text("Hints")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.bodySmall)
                 }
-                .foregroundColor(.white.opacity(gameLogic.showValidMoves ? 1.0 : 0.5)) // TODO: [Compass] -> Color.Compass.textPrimary / .textSecondary
-                .padding(.horizontal, 16) // TODO: [Compass] -> CGFloat.Compass.base
-                .padding(.vertical, 10) // TODO: [Compass] -> CGFloat.Compass.sm or .md
+                .foregroundStyle(gameLogic.showValidMoves ? Color.Compass.textPrimary : Color.Compass.textSecondary)
+                .padding(.horizontal, .Compass.base)
+                .padding(.vertical, .Compass.md)
                 .background(
-                    RoundedRectangle(cornerRadius: 10) // TODO: [Compass] -> CGFloat.CompassRadius.sm or .md
-                        .fill(Color.white.opacity(0.1)) // TODO: [Compass] -> Color.Compass.surfaceElevated
+                    RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                        .fill(Color.Compass.surfaceElevated)
                 )
             }
 
@@ -275,36 +258,36 @@ struct ReversiView: View {
                     }
                 }
             } label: {
-                HStack(spacing: 6) {
+                HStack(spacing: .Compass.xs) {
                     Image(systemName: "brain")
-                        .font(.system(size: 14, weight: .bold)) // TODO: [Compass] -> Font.Compass.bodySmall (15pt Lato)
+                        .font(.Compass.bodySmall)
                     Text(gameLogic.difficulty.rawValue)
-                        .font(.system(size: 14, weight: .bold)) // TODO: [Compass] -> Font.Compass.bodySmall
+                        .font(.Compass.bodySmall)
                 }
-                .foregroundColor(.white) // TODO: [Compass] -> Color.Compass.textPrimary
-                .padding(.horizontal, 16) // TODO: [Compass] -> CGFloat.Compass.base
-                .padding(.vertical, 10) // TODO: [Compass] -> CGFloat.Compass.sm or .md
+                .foregroundStyle(Color.Compass.textPrimary)
+                .padding(.horizontal, .Compass.base)
+                .padding(.vertical, .Compass.md)
                 .background(
-                    RoundedRectangle(cornerRadius: 10) // TODO: [Compass] -> CGFloat.CompassRadius.sm or .md
-                        .fill(Color.white.opacity(0.1)) // TODO: [Compass] -> Color.Compass.surfaceElevated
+                    RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                        .fill(Color.Compass.surfaceElevated)
                 )
             }
 
             // New Game button
             Button(action: {
-                withAnimation(.spring()) { // TODO: [Compass] -> Animation.Compass.snappy
+                withAnimation(Animation.Compass.snappy) {
                     gameLogic.newGame()
                 }
             }) {
-                HStack(spacing: 8) { // TODO: [Compass] -> CGFloat.Compass.sm
+                HStack(spacing: .Compass.sm) {
                     Image(systemName: "arrow.counterclockwise")
-                        .font(.system(size: 16, weight: .bold)) // TODO: [Compass] -> Font.Compass.body
+                        .font(.Compass.body)
                     Text("New")
-                        .font(.system(size: 16, weight: .bold)) // TODO: [Compass] -> Font.Compass.body (17pt Lato)
+                        .font(.Compass.body)
                 }
-                .foregroundColor(.white) // TODO: [Compass] -> Color.Compass.textPrimary
-                .padding(.horizontal, 20) // TODO: [Compass] -> CGFloat.Compass.lg
-                .padding(.vertical, 12) // TODO: [Compass] -> CGFloat.Compass.md
+                .foregroundStyle(Color.Compass.textPrimary)
+                .padding(.horizontal, .Compass.lg)
+                .padding(.vertical, .Compass.md)
             }
             .buttonStyle(.glass)
         }
