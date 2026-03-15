@@ -5,6 +5,16 @@
 //  Main view for the Connect Four game.
 //
 
+// TODO: [Compass] Replace all hardcoded colors with Color.Compass.* tokens
+// TODO: [Compass] Replace system fonts with Font.Compass.* (Playfair Display headlines, Montserrat labels, Lato body)
+// TODO: [Compass] Replace hardcoded spacing with CGFloat.Compass.* (xxs/xs/sm/md/base/lg/xl)
+// TODO: [Compass] Replace hardcoded corner radii with CGFloat.CompassRadius.* (xs/sm/md/lg/xl)
+// TODO: [Compass] Replace shadows with .compassShadow(.sm/.md/.lg/.xl) navy-based
+// TODO: [Compass] Replace .spring() animations with Animation.Compass.* (standard/snappy/expressive/smooth/micro)
+// TODO: [Compass] Make dark-only background adaptive for light/dark mode
+// TODO: [Compass] Add .sensoryFeedback haptics on disc drops, wins, draws, and game restart
+// TODO: [Compass] Board frame blue (0.12, 0.35, 0.69) -> Color.Compass.surfaceElevated or a Mediterranean navy/terracotta board
+
 import SwiftUI
 
 struct ConnectFourView: View {
@@ -14,10 +24,10 @@ struct ConnectFourView: View {
     var body: some View {
         ZStack {
             // Background
-            LinearGradient(
+            LinearGradient( // TODO: [Compass] -> Color.Compass.surfacePrimary (adaptive light/dark)
                 gradient: Gradient(colors: [
-                    Color(red: 0.10, green: 0.12, blue: 0.16),
-                    Color(red: 0.15, green: 0.17, blue: 0.22)
+                    Color(red: 0.10, green: 0.12, blue: 0.16), // TODO: [Compass] hardcoded dark color
+                    Color(red: 0.15, green: 0.17, blue: 0.22)  // TODO: [Compass] hardcoded dark color
                 ]),
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
@@ -27,12 +37,12 @@ struct ConnectFourView: View {
             VStack(spacing: 0) {
                 // Header
                 headerView
-                    .padding(.top, 8)
-                    .padding(.bottom, 12)
+                    .padding(.top, 8) // TODO: [Compass] -> CGFloat.Compass.sm
+                    .padding(.bottom, 12) // TODO: [Compass] -> CGFloat.Compass.md
 
                 // Turn indicator
                 turnIndicator
-                    .padding(.bottom, 16)
+                    .padding(.bottom, 16) // TODO: [Compass] -> CGFloat.Compass.base
 
                 // Game Board
                 gameBoard
@@ -54,11 +64,11 @@ struct ConnectFourView: View {
             // Player Score
             VStack(alignment: .leading, spacing: 2) {
                 Text("YOU")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.white.opacity(0.5))
+                    .font(.system(size: 10, weight: .bold)) // TODO: [Compass] -> Font.Compass.eyebrow (11pt Montserrat)
+                    .foregroundColor(.white.opacity(0.5)) // TODO: [Compass] -> Color.Compass.textSecondary
                 Text("\(gameLogic.playerWins)")
-                    .font(Font.system(size: 28).weight(.black))
-                    .foregroundColor(ConnectFourPlayer.red.color)
+                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] -> Font.Compass.sectionTitle (28pt Playfair Display)
+                    .foregroundColor(ConnectFourPlayer.red.color) // TODO: [Compass] -> Color.Compass.terracotta (Mediterranean red)
                     .shadow(color: ConnectFourPlayer.red.color.opacity(0.5), radius: 8)
             }
             .frame(width: 70, alignment: .leading)
@@ -67,20 +77,20 @@ struct ConnectFourView: View {
 
             // Title
             Text("Connect 4")
-                .font(Font.system(size: 28).weight(.black))
-                .foregroundColor(.white)
-                .shadow(color: Color(red: 0.12, green: 0.35, blue: 0.69, opacity: 0.5), radius: 10)
+                .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] -> Font.Compass.sectionTitle (28pt Playfair Display)
+                .foregroundColor(.white) // TODO: [Compass] -> Color.Compass.textPrimary
+                .shadow(color: Color(red: 0.12, green: 0.35, blue: 0.69, opacity: 0.5), radius: 10) // TODO: [Compass] -> .compassShadow(.md)
 
             Spacer()
 
             // AI Score
             VStack(alignment: .trailing, spacing: 2) {
                 Text("AI")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.white.opacity(0.5))
+                    .font(.system(size: 10, weight: .bold)) // TODO: [Compass] -> Font.Compass.eyebrow
+                    .foregroundColor(.white.opacity(0.5)) // TODO: [Compass] -> Color.Compass.textSecondary
                 Text("\(gameLogic.aiWins)")
-                    .font(Font.system(size: 28).weight(.black))
-                    .foregroundColor(ConnectFourPlayer.yellow.color)
+                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] -> Font.Compass.sectionTitle
+                    .foregroundColor(ConnectFourPlayer.yellow.color) // TODO: [Compass] -> Color.Compass.gold (Mediterranean gold)
                     .shadow(color: ConnectFourPlayer.yellow.color.opacity(0.5), radius: 8)
             }
             .frame(width: 70, alignment: .trailing)
@@ -100,14 +110,14 @@ struct ConnectFourView: View {
                         .shadow(color: gameLogic.currentPlayer.color.opacity(0.8), radius: 4)
 
                     Text(gameLogic.currentPlayer == .red ? "Your turn" : "AI thinking...")
-                        .font(.system(size: 16, weight: .semibold))
-                        .foregroundColor(.white.opacity(0.8))
+                        .font(.system(size: 16, weight: .semibold)) // TODO: [Compass] -> Font.Compass.body (17pt Lato)
+                        .foregroundColor(.white.opacity(0.8)) // TODO: [Compass] -> Color.Compass.textPrimary
                 }
             } else {
                 Text(resultText)
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundColor(resultColor)
-                    .shadow(color: resultColor.opacity(0.5), radius: 8)
+                    .font(.system(size: 20, weight: .bold)) // TODO: [Compass] -> Font.Compass.cardTitle (22pt Playfair Display)
+                    .foregroundColor(resultColor) // TODO: [Compass] -> Color.Compass.statusSuccess / statusError
+                    .shadow(color: resultColor.opacity(0.5), radius: 8) // TODO: [Compass] -> .compassShadow(.md)
             }
         }
     }
@@ -154,8 +164,8 @@ struct ConnectFourView: View {
                 // Board frame
                 ZStack {
                     // Blue frame background
-                    RoundedRectangle(cornerRadius: 12)
-                        .fill(Color(red: 0.12, green: 0.35, blue: 0.69))
+                    RoundedRectangle(cornerRadius: 12) // TODO: [Compass] -> CGFloat.CompassRadius.md
+                        .fill(Color(red: 0.12, green: 0.35, blue: 0.69)) // TODO: [Compass] -> Color.Compass.interactivePrimary or Mediterranean navy board frame
 
                     // Grid of cells
                     VStack(spacing: 4) {
@@ -173,7 +183,7 @@ struct ConnectFourView: View {
                     width: cellSize * CGFloat(ConnectFourGameLogic.cols) + 16,
                     height: cellSize * CGFloat(ConnectFourGameLogic.rows) + 16
                 )
-                .shadow(color: Color.black.opacity(0.3), radius: 10, x: 0, y: 5)
+                .shadow(color: Color.black.opacity(0.3), radius: 10, x: 0, y: 5) // TODO: [Compass] -> .compassShadow(.lg)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
@@ -183,7 +193,7 @@ struct ConnectFourView: View {
     private func dropIndicator(column: Int, size: CGFloat) -> some View {
         Button(action: {
             if gameLogic.currentPlayer == .red && gameLogic.gameResult == .playing {
-                withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) { // TODO: [Compass] -> Animation.Compass.expressive
                     gameLogic.dropDisc(in: column)
                 }
             }
@@ -192,7 +202,7 @@ struct ConnectFourView: View {
                 if gameLogic.canDrop(in: column) && gameLogic.currentPlayer == .red && gameLogic.gameResult == .playing {
                     // Ghost disc preview
                     Circle()
-                        .fill(ConnectFourPlayer.red.color.opacity(0.3))
+                        .fill(ConnectFourPlayer.red.color.opacity(0.3)) // TODO: [Compass] -> Color.Compass.terracotta.opacity(0.3)
                         .frame(width: size * 0.7, height: size * 0.7)
 
                     // Drop arrow
@@ -213,7 +223,7 @@ struct ConnectFourView: View {
 
         return Button(action: {
             if gameLogic.currentPlayer == .red && gameLogic.gameResult == .playing {
-                withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) {
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) { // TODO: [Compass] -> Animation.Compass.expressive
                     gameLogic.dropDisc(in: col)
                 }
             }
@@ -221,7 +231,7 @@ struct ConnectFourView: View {
             ZStack {
                 // Cell background (hole)
                 Circle()
-                    .fill(Color(red: 0.08, green: 0.10, blue: 0.14))
+                    .fill(Color(red: 0.08, green: 0.10, blue: 0.14)) // TODO: [Compass] -> Color.Compass.surfacePrimary (board hole color)
                     .frame(width: size, height: size)
 
                 // Disc
@@ -238,12 +248,12 @@ struct ConnectFourView: View {
                             )
                         )
                         .frame(width: size * 0.85, height: size * 0.85)
-                        .shadow(color: Color.black.opacity(0.3), radius: 2, x: 0, y: 2)
+                        .shadow(color: Color.black.opacity(0.3), radius: 2, x: 0, y: 2) // TODO: [Compass] -> .compassShadow(.sm)
                         .overlay(
                             // Highlight
                             Circle()
                                 .fill(
-                                    LinearGradient(
+                                    LinearGradient( // TODO: [Compass] disc highlight - keep as decorative or use Compass token
                                         colors: [Color.white.opacity(0.4), Color.clear],
                                         startPoint: .topLeading,
                                         endPoint: .center
@@ -282,34 +292,34 @@ struct ConnectFourView: View {
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "brain")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.system(size: 14, weight: .bold)) // TODO: [Compass] -> Font.Compass.bodySmall (15pt Lato)
                     Text(gameLogic.difficulty.rawValue)
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.system(size: 14, weight: .bold)) // TODO: [Compass] -> Font.Compass.bodySmall
                 }
-                .foregroundColor(.white)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
+                .foregroundColor(.white) // TODO: [Compass] -> Color.Compass.textPrimary
+                .padding(.horizontal, 16) // TODO: [Compass] -> CGFloat.Compass.base
+                .padding(.vertical, 10) // TODO: [Compass] -> CGFloat.Compass.sm or .md
                 .background(
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.white.opacity(0.1))
+                    RoundedRectangle(cornerRadius: 10) // TODO: [Compass] -> CGFloat.CompassRadius.sm (8) or .md (12)
+                        .fill(Color.white.opacity(0.1)) // TODO: [Compass] -> Color.Compass.surfaceElevated
                 )
             }
 
             // New Game button
             Button(action: {
-                withAnimation(.spring()) {
+                withAnimation(.spring()) { // TODO: [Compass] -> Animation.Compass.snappy
                     gameLogic.newGame()
                 }
             }) {
-                HStack(spacing: 8) {
+                HStack(spacing: 8) { // TODO: [Compass] -> CGFloat.Compass.sm
                     Image(systemName: "arrow.counterclockwise")
-                        .font(.system(size: 16, weight: .bold))
+                        .font(.system(size: 16, weight: .bold)) // TODO: [Compass] -> Font.Compass.body
                     Text(gameLogic.gameResult == .playing ? "Restart" : "Play Again")
-                        .font(.system(size: 16, weight: .bold))
+                        .font(.system(size: 16, weight: .bold)) // TODO: [Compass] -> Font.Compass.body (17pt Lato)
                 }
-                .foregroundColor(.white)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
+                .foregroundColor(.white) // TODO: [Compass] -> Color.Compass.textPrimary
+                .padding(.horizontal, 20) // TODO: [Compass] -> CGFloat.Compass.lg
+                .padding(.vertical, 12) // TODO: [Compass] -> CGFloat.Compass.md
             }
             .buttonStyle(.glass)
         }

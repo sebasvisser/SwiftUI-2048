@@ -5,6 +5,10 @@
 //  Game logic for Tic-Tac-Toe with AI opponent.
 //
 
+// TODO: [Compass] Replace hardcoded Player colors with Color.Compass.* tokens
+// TODO: [Compass] Player .x cyan -> Color.Compass.terracotta (Mediterranean warm player)
+// TODO: [Compass] Player .o pink -> Color.Compass.coral (Mediterranean accent opponent)
+
 import Foundation
 import SwiftUI
 
@@ -15,8 +19,8 @@ enum Player: String {
 
     var color: Color {
         switch self {
-        case .x: return Color(red: 0.53, green: 0.81, blue: 0.92) // Cyan
-        case .o: return Color(red: 0.91, green: 0.12, blue: 0.39) // Pink
+        case .x: return Color(red: 0.53, green: 0.81, blue: 0.92) // Cyan — TODO: [Compass] -> Color.Compass.terracotta (warm Mediterranean player)
+        case .o: return Color(red: 0.91, green: 0.12, blue: 0.39) // Pink — TODO: [Compass] -> Color.Compass.coral (Mediterranean accent opponent)
         case .none: return .clear
         }
     }
