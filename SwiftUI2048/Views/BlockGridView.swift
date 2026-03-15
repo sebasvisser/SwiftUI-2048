@@ -6,59 +6,50 @@
 //  Copyright © 2019 Cyandev. All rights reserved.
 //
 
-// TODO: [Compass] Migrate BlockGridView to Compass Design System
-// - Replace grid background LinearGradient with Color.Compass.surfaceElevated
-// - Replace hardcoded cornerRadius(6) with CGFloat.CompassRadius.sm (8)
-// - Replace hardcoded blockSize (65) and spacing (12) with CGFloat.Compass.* tokens
-// - Replace hardcoded frame(width: 320, height: 320) with computed values from Compass spacing
-// - Replace .interactiveSpring() animation with Animation.Compass.snappy or .expressive
-// - Add .compassShadow(.lg) to the grid container
-// - Add .compassReveal(index:) to grid blocks for scroll-in animation on appear
-
 import SwiftUI
 
 struct AnchoredScale : ViewModifier {
-    
+
     let scaleFactor: CGFloat
     let anchor: UnitPoint
-    
+
     func body(content: Self.Content) -> some View {
         content.scaleEffect(scaleFactor, anchor: anchor)
     }
-    
+
 }
 
 struct BlurEffect : ViewModifier {
-    
+
     let blurRaduis: CGFloat
-    
+
     func body(content: Self.Content) -> some View {
         content.blur(radius: blurRaduis)
     }
-    
+
 }
 
 struct MergedViewModifier<M1, M2> : ViewModifier where M1: ViewModifier, M2: ViewModifier {
-    
+
     let m1: M1
     let m2: M2
-    
+
     init(first: M1, second: M2) {
         m1 = first
         m2 = second
     }
-    
+
     func body(content: Self.Content) -> some View {
         content.modifier(m1).modifier(m2)
     }
-    
+
 }
 
 extension AnyTransition {
-    
+
     static func blockGenerated(from: Edge, position: CGPoint, `in`: CGRect) -> AnyTransition {
         let anchor = UnitPoint(x: position.x / `in`.width, y: position.y / `in`.height)
-        
+
         return .asymmetric(
             insertion: AnyTransition.opacity.combined(with: .move(edge: from)),
             removal: AnyTransition.opacity.combined(with: .modifier(
@@ -73,16 +64,23 @@ extension AnyTransition {
             ))
         )
     }
-    
+
 }
 
 struct BlockGridView : View {
-    
+
     typealias SupportingMatrix = BlockMatrix<IdentifiedBlock>
-    
+
     let matrix: Self.SupportingMatrix
     let blockEnterEdge: Edge
-    
+
+    private let blockSize: CGFloat = 65
+    private let spacing: CGFloat = .Compass.md
+
+    private var gridSize: CGFloat {
+        blockSize * 4 + spacing * 5
+    }
+
     func createBlock(_ block: IdentifiedBlock?,
                      at index: IndexedBlock<IdentifiedBlock>.Index) -> some View {
         let blockView: BlockView
@@ -91,26 +89,22 @@ struct BlockGridView : View {
         } else {
             blockView = BlockView.blank()
         }
-        
-        // TODO: Still need refactor, these hard-coded values sucks!!
-        let blockSize: CGFloat = 65 // TODO: [Compass] → compute from Compass spacing tokens
-        let spacing: CGFloat = 12   // TODO: [Compass] → CGFloat.Compass.md (12)
-        
+
         let position = CGPoint(
             x: CGFloat(index.0) * (blockSize + spacing) + blockSize / 2 + spacing,
             y: CGFloat(index.1) * (blockSize + spacing) + blockSize / 2 + spacing
         )
-        
+
         return blockView
-            .frame(width: 65, height: 65, alignment: .center) // TODO: [Compass] → use computed blockSize from Compass tokens
+            .frame(width: blockSize, height: blockSize, alignment: .center)
             .position(x: position.x, y: position.y)
             .transition(.blockGenerated(
                 from: self.blockEnterEdge,
                 position: CGPoint(x: position.x, y: position.y),
-                in: CGRect(x: 0, y: 0, width: 320, height: 320) // TODO: [Compass] → compute from Compass spacing tokens
+                in: CGRect(x: 0, y: 0, width: gridSize, height: gridSize)
             ))
     }
-    
+
     // FIXME: This is existed as a workaround for a Swift compiler bug.
     func zIndex(_ block: IdentifiedBlock?) -> Double {
         if block == nil {
@@ -118,7 +112,7 @@ struct BlockGridView : View {
         }
         return 1000
     }
-    
+
     var body: some View {
         ZStack {
             // Background grid blocks:
@@ -128,37 +122,27 @@ struct BlockGridView : View {
                 }
             }
             .zIndex(1)
-            
+
             // Number blocks:
             ForEach(self.matrix.flatten, id: \.item.id) {
                 self.createBlock($0.item, at: $0.index)
             }
             .zIndex(1000)
-            .animation(.interactiveSpring(response: 0.4, dampingFraction: 0.8), value: matrix.flatten.map { $0.item.id }) // TODO: [Compass] → Animation.Compass.expressive
+            .animation(.Compass.expressive, value: matrix.flatten.map { $0.item.id })
         }
-        .frame(width: 320, height: 320, alignment: .center) // TODO: [Compass] → compute from blockSize * 4 + spacing * 5
-        .background(
-            // TODO: [Compass] Replace with Color.Compass.surfaceElevated (adaptive)
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    Color(red:0.18, green:0.20, blue:0.25, opacity:1.00), // TODO: [Compass] → Color.Compass.surfaceElevated
-                    Color(red:0.12, green:0.14, blue:0.18, opacity:1.00)  // TODO: [Compass] → remove gradient, use solid adaptive surface
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-        )
+        .frame(width: gridSize, height: gridSize, alignment: .center)
+        .background(Color.Compass.surfaceElevated)
         .clipped()
-        .cornerRadius(6) // TODO: [Compass] → CGFloat.CompassRadius.sm (8)
-        // TODO: [Compass] Add .compassShadow(.lg) here
+        .cornerRadius(.CompassRadius.sm)
+        .compassShadow(.lg)
         .drawingGroup(opaque: false, colorMode: .linear)
     }
-    
+
 }
 
 #if DEBUG
 struct BlockGridView_Previews : PreviewProvider {
-    
+
     static var matrix: BlockGridView.SupportingMatrix {
         var _matrix = BlockGridView.SupportingMatrix()
         _matrix.place(IdentifiedBlock(id: 1, number: 2), to: (2, 0))
@@ -171,11 +155,11 @@ struct BlockGridView_Previews : PreviewProvider {
         _matrix.place(IdentifiedBlock(id: 8, number: 8), to: (1, 3))
         return _matrix
     }
-    
+
     static var previews: some View {
         BlockGridView(matrix: matrix, blockEnterEdge: .top)
             .previewLayout(.sizeThatFits)
     }
-    
+
 }
 #endif
