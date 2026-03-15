@@ -5,58 +5,6 @@
 //  Main view for Ricochet Robots puzzle game.
 //
 
-// TODO: [Compass] Migrate to Compass Design System (Mediterranean-inspired)
-// ─── Colors ───
-// - Background gradient (0.10/0.12/0.16 → 0.15/0.17/0.22) → Color.Compass.surfacePrimary
-// - Board fill Color(red: 0.15, green: 0.18, blue: 0.22) → Color.Compass.surfacePrimary (darker variant)
-// - Cell fill Color(red: 0.2, green: 0.23, blue: 0.28) → Color.Compass.surfaceElevated
-// - Cell stroke .white.opacity(0.05) → Color.Compass.borderDefault
-// - Wall color Color(red: 0.8, green: 0.6, blue: 0.3) → Color.Compass.gold (Mediterranean sunlit walls)
-// - Title shadow Color(red: 0.9, green: 0.2, blue: 0.2) → Color.Compass.coral
-// - Solved text Color(red: 0.2, green: 0.8, blue: 0.4) → Color.Compass.olive
-// - Optimal text .yellow → Color.Compass.gold
-// - .white.opacity(0.5) labels → Color.Compass.textSecondary
-// - .white text → Color.Compass.textPrimary
-// - .white.opacity(0.4) par text → Color.Compass.textSecondary
-// - Control panel Color.white.opacity(0.05) → Color.Compass.surfaceElevated
-// - Button backgrounds Color.white.opacity(0.1) → Color.Compass.borderDefault
-// - Button backgrounds Color.white.opacity(0.05) → Color.Compass.surfaceElevated
-// ─── Typography ───
-// - .system(size: 28).weight(.black) title → Font.Compass.sectionTitle
-// - .system(size: 20).weight(.black) stats → Font.Compass.cardTitle
-// - .system(size: 10, weight: .bold) labels → Font.Compass.eyebrow
-// - .system(size: 24, weight: .bold) solved → Font.Compass.sectionTitle (slightly smaller)
-// - .system(size: 16, weight: .semibold) → Font.Compass.body
-// - .system(size: 14, weight: .bold/.semibold/.medium) → Font.Compass.caption or .body
-// - .system(size: 20, weight: .bold) direction icons → Font.Compass.cardTitle
-// ─── Spacing ───
-// - padding(.top, 8) → .padding(.top, CGFloat.Compass.sm)
-// - padding(.bottom, 12) → .padding(.bottom, CGFloat.Compass.md)
-// - padding(.horizontal, 16) → .padding(.horizontal, CGFloat.Compass.base)
-// - padding(.bottom, 32) → .padding(.bottom, CGFloat.Compass.xl + CGFloat.Compass.sm)
-// - HStack spacing: 12 → CGFloat.Compass.md
-// - HStack spacing: 8 → CGFloat.Compass.sm
-// - HStack spacing: 6 → CGFloat.Compass.xs + CGFloat.Compass.xxs
-// - VStack spacing: 8 → CGFloat.Compass.sm
-// - padding(12) → CGFloat.Compass.md
-// - padding(.horizontal, 14) → CGFloat.Compass.md + CGFloat.Compass.xxs
-// - padding(.vertical, 10) → CGFloat.Compass.sm + CGFloat.Compass.xxs
-// ─── Radii ───
-// - cornerRadius: 8 → CGFloat.CompassRadius.sm
-// - cornerRadius: 10 → CGFloat.CompassRadius.md
-// - cornerRadius: 12 → CGFloat.CompassRadius.md
-// ─── Shadows ───
-// - .shadow(color: .black.opacity(0.4), radius: 10) → .compassShadow(.lg)
-// - .shadow(color: .black.opacity(0.4), radius: 3) → .compassShadow(.sm)
-// ─── Animations ───
-// - .spring(response: 0.3, dampingFraction: 0.6) → Animation.Compass.snappy
-// - .spring() → Animation.Compass.standard
-// ─── Haptics ───
-// - Add .sensoryFeedback(.impact(.medium), trigger:) on robot slide
-// - Add .sensoryFeedback(.success, trigger:) on puzzle solved
-// - Add .sensoryFeedback(.selection, trigger:) on robot selection change
-// - Add .sensoryFeedback(.warning, trigger:) when move is blocked (canMove == false)
-
 import SwiftUI
 
 struct RicochetRobotsView: View {
@@ -65,42 +13,34 @@ struct RicochetRobotsView: View {
     var body: some View {
         ZStack {
             // Background
-            // TODO: [Compass] → Color.Compass.surfacePrimary gradient
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    Color(red: 0.10, green: 0.12, blue: 0.16),
-                    Color(red: 0.15, green: 0.17, blue: 0.22)
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+            Color.Compass.surfacePrimary
+                .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Header
                 headerView
-                    .padding(.top, 8)
-                    .padding(.bottom, 12)
+                    .padding(.top, CGFloat.Compass.sm)
+                    .padding(.bottom, CGFloat.Compass.md)
 
                 // Status
                 statusView
-                    .padding(.bottom, 12)
+                    .padding(.bottom, CGFloat.Compass.md)
 
                 // Game Board
                 gameBoard
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, CGFloat.Compass.base)
 
                 Spacer()
 
                 // Direction controls with integrated robot selectors
                 if !gameLogic.isSolved {
                     controlGrid
-                        .padding(.bottom, 12)
+                        .padding(.bottom, CGFloat.Compass.md)
                 }
 
                 // Bottom controls
                 bottomControls
-                    .padding(.bottom, 32)
+                    .padding(.bottom, CGFloat.Compass.xl + CGFloat.Compass.sm)
             }
         }
     }
@@ -110,40 +50,40 @@ struct RicochetRobotsView: View {
     private var headerView: some View {
         HStack {
             // Puzzle info
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: CGFloat.Compass.xxs) {
                 Text("PUZZLE")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.white.opacity(0.5))
+                    .font(.Compass.eyebrow)
+                    .foregroundStyle(Color.Compass.textSecondary)
                 Text("#\(gameLogic.puzzleNumber)")
-                    .font(Font.system(size: 20).weight(.black))
-                    .foregroundColor(.white)
+                    .font(.Compass.cardTitle)
+                    .foregroundStyle(Color.Compass.textPrimary)
             }
             .frame(width: 70, alignment: .leading)
 
             Spacer()
 
             // Title
-            VStack(spacing: 2) {
+            VStack(spacing: CGFloat.Compass.xxs) {
                 Text("Ricochet")
-                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] → Font.Compass.sectionTitle
-                    .foregroundColor(.white) // TODO: [Compass] → Color.Compass.textPrimary
-                    .shadow(color: Color(red: 0.9, green: 0.2, blue: 0.2, opacity: 0.5), radius: 10) // TODO: [Compass] → Color.Compass.coral shadow, .compassShadow(.lg)
+                    .font(.Compass.sectionTitle)
+                    .foregroundStyle(Color.Compass.textPrimary)
+                    .compassShadow(.lg)
             }
 
             Spacer()
 
             // Moves
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .trailing, spacing: CGFloat.Compass.xxs) {
                 Text("MOVES")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundColor(.white.opacity(0.5))
+                    .font(.Compass.eyebrow)
+                    .foregroundStyle(Color.Compass.textSecondary)
                 Text("\(gameLogic.moveCount)")
-                    .font(Font.system(size: 20).weight(.black))
-                    .foregroundColor(.white)
+                    .font(.Compass.cardTitle)
+                    .foregroundStyle(Color.Compass.textPrimary)
             }
             .frame(width: 70, alignment: .trailing)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, CGFloat.Compass.base)
     }
 
     // MARK: - Status View
@@ -151,48 +91,48 @@ struct RicochetRobotsView: View {
     private var statusView: some View {
         Group {
             if gameLogic.isSolved {
-                VStack(spacing: 4) {
+                VStack(spacing: CGFloat.Compass.xs) {
                     Text("Solved!")
-                        .font(.system(size: 24, weight: .bold)) // TODO: [Compass] → Font.Compass.sectionTitle
-                        .foregroundColor(Color(red: 0.2, green: 0.8, blue: 0.4)) // TODO: [Compass] → Color.Compass.olive
-                        .shadow(color: Color(red: 0.2, green: 0.8, blue: 0.4, opacity: 0.5), radius: 8) // TODO: [Compass] → .compassShadow(.md) with olive
+                        .font(.Compass.sectionTitle)
+                        .foregroundStyle(Color.Compass.olive)
+                        .compassShadow(.md)
 
                     if gameLogic.moveCount <= gameLogic.optimalMoves {
                         Text("Optimal solution!")
-                            .font(.system(size: 14, weight: .semibold))
-                            .foregroundColor(.yellow) // TODO: [Compass] → Color.Compass.gold
+                            .font(.Compass.captionStrong)
+                            .foregroundStyle(Color.Compass.gold)
                     }
                 }
             } else {
-                HStack(spacing: 12) {
+                HStack(spacing: CGFloat.Compass.md) {
                     // Robot indicator
                     Circle()
                         .fill(gameLogic.targetRobot.color)
                         .frame(width: 24, height: 24)
                         .overlay(
                             Circle()
-                                .stroke(Color.white, lineWidth: 2)
+                                .stroke(Color.Compass.textOnAccent, lineWidth: 2)
                         )
                         .shadow(color: gameLogic.targetRobot.color.opacity(0.5), radius: 4)
 
                     Image(systemName: "arrow.right")
-                        .font(.system(size: 14, weight: .bold))
-                        .foregroundColor(.white.opacity(0.5))
+                        .font(.Compass.captionStrong)
+                        .foregroundStyle(Color.Compass.textSecondary)
 
                     // Target indicator
                     ZStack {
-                        RoundedRectangle(cornerRadius: 4)
+                        RoundedRectangle(cornerRadius: .CompassRadius.xs)
                             .fill(gameLogic.targetRobot.color.opacity(0.3))
                             .frame(width: 28, height: 28)
                         Image(systemName: "star.fill")
                             .font(.system(size: 14))
-                            .foregroundColor(gameLogic.targetRobot.color)
+                            .foregroundStyle(gameLogic.targetRobot.color)
                     }
                     .shadow(color: gameLogic.targetRobot.color.opacity(0.5), radius: 4)
 
                     Text("par: \(gameLogic.optimalMoves)")
-                        .font(.system(size: 14, weight: .medium))
-                        .foregroundColor(.white.opacity(0.4))
+                        .font(.Compass.caption)
+                        .foregroundStyle(Color.Compass.textSecondary)
                 }
             }
         }
@@ -207,10 +147,9 @@ struct RicochetRobotsView: View {
 
             ZStack {
                 // Board background
-                // TODO: [Compass] → CGFloat.CompassRadius.sm, Color.Compass.surfacePrimary, .compassShadow(.lg)
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(Color(red: 0.15, green: 0.18, blue: 0.22))
-                    .shadow(color: Color.black.opacity(0.4), radius: 10, x: 0, y: 5)
+                RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                    .fill(Color.Compass.surfaceElevated)
+                    .compassShadow(.lg)
 
                 // Grid cells
                 VStack(spacing: 0) {
@@ -253,11 +192,11 @@ struct RicochetRobotsView: View {
             }
         }) {
             Rectangle()
-                .fill(Color(red: 0.2, green: 0.23, blue: 0.28)) // TODO: [Compass] → Color.Compass.surfaceElevated
+                .fill(Color.Compass.surfaceElevated)
                 .frame(width: cellSize, height: cellSize)
                 .overlay(
                     Rectangle()
-                        .stroke(Color.white.opacity(0.05), lineWidth: 0.5)
+                        .stroke(Color.Compass.borderSubtle, lineWidth: 0.5)
                 )
         }
         .buttonStyle(.plain)
@@ -295,7 +234,7 @@ struct RicochetRobotsView: View {
         }
 
         return Rectangle()
-            .fill(Color(red: 0.8, green: 0.6, blue: 0.3)) // TODO: [Compass] → Color.Compass.gold
+            .fill(Color.Compass.gold)
             .frame(width: width, height: height)
             .position(x: x, y: y)
     }
@@ -306,14 +245,14 @@ struct RicochetRobotsView: View {
 
         return ZStack {
             // Target background
-            RoundedRectangle(cornerRadius: 4)
+            RoundedRectangle(cornerRadius: .CompassRadius.xs)
                 .fill(gameLogic.targetRobot.color.opacity(0.3))
                 .frame(width: cellSize - 4, height: cellSize - 4)
 
             // Target symbol
             Image(systemName: "star.fill")
                 .font(.system(size: cellSize * 0.4))
-                .foregroundColor(gameLogic.targetRobot.color)
+                .foregroundStyle(gameLogic.targetRobot.color)
         }
         .position(x: x, y: y)
     }
@@ -335,12 +274,12 @@ struct RicochetRobotsView: View {
                     )
                 )
                 .frame(width: cellSize * 0.7, height: cellSize * 0.7)
-                .shadow(color: Color.black.opacity(0.4), radius: 3, x: 2, y: 2)
+                .compassShadow(.sm)
 
             // Selection indicator
             if isSelected {
                 Circle()
-                    .stroke(Color.white, lineWidth: 2)
+                    .stroke(Color.Compass.textOnAccent, lineWidth: 2)
                     .frame(width: cellSize * 0.75, height: cellSize * 0.75)
             }
         }
@@ -355,32 +294,32 @@ struct RicochetRobotsView: View {
     private var controlGrid: some View {
         let buttonSize: CGFloat = 50
 
-        return VStack(spacing: 8) {
+        return VStack(spacing: CGFloat.Compass.sm) {
             // Row 1: Red, Up, Blue
-            HStack(spacing: 8) {
+            HStack(spacing: CGFloat.Compass.sm) {
                 robotButton(.red, size: buttonSize)
                 directionButton(.up, size: buttonSize)
                 robotButton(.blue, size: buttonSize)
             }
 
             // Row 2: Left, Empty, Right
-            HStack(spacing: 8) {
+            HStack(spacing: CGFloat.Compass.sm) {
                 directionButton(.left, size: buttonSize)
                 Color.clear.frame(width: buttonSize, height: buttonSize)
                 directionButton(.right, size: buttonSize)
             }
 
             // Row 3: Green, Down, Yellow
-            HStack(spacing: 8) {
+            HStack(spacing: CGFloat.Compass.sm) {
                 robotButton(.green, size: buttonSize)
                 directionButton(.down, size: buttonSize)
                 robotButton(.yellow, size: buttonSize)
             }
         }
-        .padding(12)
+        .padding(CGFloat.Compass.md)
         .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color.white.opacity(0.05))
+            RoundedRectangle(cornerRadius: .CompassRadius.md)
+                .fill(Color.Compass.surfaceElevated)
         )
     }
 
@@ -392,8 +331,8 @@ struct RicochetRobotsView: View {
             gameLogic.selectedRobot = robot
         }) {
             ZStack {
-                RoundedRectangle(cornerRadius: 10)
-                    .fill(isSelected ? robot.color.opacity(0.4) : Color.white.opacity(0.05))
+                RoundedRectangle(cornerRadius: .CompassRadius.md)
+                    .fill(isSelected ? robot.color.opacity(0.4) : Color.Compass.surfaceSecondary)
 
                 Circle()
                     .fill(robot.color)
@@ -403,11 +342,11 @@ struct RicochetRobotsView: View {
                 if isTarget {
                     Image(systemName: "star.fill")
                         .font(.system(size: 10))
-                        .foregroundColor(.white)
+                        .foregroundStyle(Color.Compass.textOnAccent)
                 }
 
                 if isSelected {
-                    RoundedRectangle(cornerRadius: 10)
+                    RoundedRectangle(cornerRadius: .CompassRadius.md)
                         .stroke(robot.color, lineWidth: 2)
                 }
             }
@@ -421,21 +360,20 @@ struct RicochetRobotsView: View {
 
         return Button(action: {
             if let robot = gameLogic.selectedRobot {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { // TODO: [Compass] → Animation.Compass.snappy
+                withAnimation(.Compass.snappy) {
                     gameLogic.moveRobot(robot, direction: direction)
-                    // TODO: [Compass] Add .sensoryFeedback(.impact(.medium)) on robot slide
                 }
             }
         }) {
             Image(systemName: direction.icon)
-                .font(.system(size: 20, weight: .bold))
-                .foregroundColor(canMove ? .white : .white.opacity(0.3))
+                .font(.Compass.cardTitle)
+                .foregroundStyle(canMove ? Color.Compass.textPrimary : Color.Compass.textTertiary)
                 .frame(width: size, height: size)
                 .background(
-                    RoundedRectangle(cornerRadius: 10)
+                    RoundedRectangle(cornerRadius: .CompassRadius.md)
                         .fill(canMove
                             ? (gameLogic.selectedRobot?.color ?? Color.gray).opacity(0.4)
-                            : Color.white.opacity(0.05))
+                            : Color.Compass.surfaceSecondary)
                 )
         }
         .disabled(!canMove)
@@ -449,69 +387,69 @@ struct RicochetRobotsView: View {
     // MARK: - Bottom Controls
 
     private var bottomControls: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: CGFloat.Compass.md) {
             // Undo
             Button(action: {
-                withAnimation(.spring()) {
+                withAnimation(.Compass.standard) {
                     gameLogic.undoLastMove()
                 }
             }) {
-                HStack(spacing: 6) {
+                HStack(spacing: CGFloat.Compass.xs + CGFloat.Compass.xxs) {
                     Image(systemName: "arrow.uturn.backward")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.captionStrong)
                     Text("Undo")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.captionStrong)
                 }
-                .foregroundColor(gameLogic.moveCount == 0 ? .white.opacity(0.3) : .white)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
+                .foregroundStyle(gameLogic.moveCount == 0 ? Color.Compass.textTertiary : Color.Compass.textPrimary)
+                .padding(.horizontal, CGFloat.Compass.md + CGFloat.Compass.xxs)
+                .padding(.vertical, CGFloat.Compass.sm + CGFloat.Compass.xxs)
                 .background(
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.white.opacity(0.1))
+                    RoundedRectangle(cornerRadius: .CompassRadius.md)
+                        .fill(Color.Compass.borderDefault)
                 )
             }
             .disabled(gameLogic.moveCount == 0)
 
             // Reset
             Button(action: {
-                withAnimation(.spring()) {
+                withAnimation(.Compass.standard) {
                     gameLogic.resetPuzzle()
                 }
             }) {
-                HStack(spacing: 6) {
+                HStack(spacing: CGFloat.Compass.xs + CGFloat.Compass.xxs) {
                     Image(systemName: "arrow.counterclockwise")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.captionStrong)
                     Text("Reset")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.captionStrong)
                 }
-                .foregroundColor(gameLogic.moveCount == 0 ? .white.opacity(0.3) : .white)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
+                .foregroundStyle(gameLogic.moveCount == 0 ? Color.Compass.textTertiary : Color.Compass.textPrimary)
+                .padding(.horizontal, CGFloat.Compass.md + CGFloat.Compass.xxs)
+                .padding(.vertical, CGFloat.Compass.sm + CGFloat.Compass.xxs)
                 .background(
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.white.opacity(0.1))
+                    RoundedRectangle(cornerRadius: .CompassRadius.md)
+                        .fill(Color.Compass.borderDefault)
                 )
             }
             .disabled(gameLogic.moveCount == 0)
 
             // New Puzzle
             Button(action: {
-                withAnimation(.spring()) {
+                withAnimation(.Compass.standard) {
                     gameLogic.newPuzzle()
                 }
             }) {
-                HStack(spacing: 6) {
+                HStack(spacing: CGFloat.Compass.xs + CGFloat.Compass.xxs) {
                     Image(systemName: "shuffle")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.captionStrong)
                     Text("New")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.captionStrong)
                 }
-                .foregroundColor(.white)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 10)
+                .foregroundStyle(Color.Compass.textPrimary)
+                .padding(.horizontal, CGFloat.Compass.md + CGFloat.Compass.xxs)
+                .padding(.vertical, CGFloat.Compass.sm + CGFloat.Compass.xxs)
                 .background(
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.white.opacity(0.1))
+                    RoundedRectangle(cornerRadius: .CompassRadius.md)
+                        .fill(Color.Compass.borderDefault)
                 )
             }
         }

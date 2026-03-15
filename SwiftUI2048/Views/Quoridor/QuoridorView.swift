@@ -5,54 +5,6 @@
 //  Main view for Quoridor board game.
 //
 
-// TODO: [Compass] Migrate to Compass Design System (Mediterranean-inspired)
-// ─── Colors ───
-// - Background gradient → Color.Compass.surfacePrimary (replace hardcoded RGB 0.10/0.12/0.16 → 0.15/0.17/0.22)
-// - Board background Color(red: 0.8, green: 0.7, blue: 0.6) → Color.Compass.terracotta (warm sandstone board)
-// - Cell color Color(red: 0.75, green: 0.65, blue: 0.55) → Color.Compass.surfaceElevated (natural tile)
-// - Wall color Color(red: 0.4, green: 0.25, blue: 0.15) → Color.Compass.terracotta.opacity(0.9) (dark terracotta walls)
-// - Wall preview Color.yellow.opacity(0.5) → Color.Compass.gold.opacity(0.5) (Mediterranean gold)
-// - Valid move green → Color.Compass.olive (olive grove green)
-// - Win color Color(red: 0.2, green: 0.8, blue: 0.4) → Color.Compass.olive
-// - Loss color Color(red: 0.9, green: 0.3, blue: 0.3) → Color.Compass.coral
-// - Title shadow Color(red: 0.6, green: 0.4, blue: 0.2) → Color.Compass.terracotta
-// - .white.opacity(0.5) labels → Color.Compass.textSecondary
-// - .white text → Color.Compass.textPrimary
-// - Color.white.opacity(0.1) surfaces → Color.Compass.borderDefault
-// - Color.yellow instruction text → Color.Compass.gold
-// - Color.green.opacity(0.3) valid moves → Color.Compass.olive.opacity(0.3)
-// ─── Typography ───
-// - .system(size: 28).weight(.black) title → Font.Compass.sectionTitle
-// - .system(size: 20).weight(.black) score → Font.Compass.cardTitle (22pt)
-// - .system(size: 10, weight: .bold) labels → Font.Compass.eyebrow
-// - .system(size: 16, weight: .semibold) status → Font.Compass.body
-// - .system(size: 14, weight: .bold) buttons → Font.Compass.body (17pt)
-// - .system(size: 12, weight: .medium) instruction → Font.Compass.caption
-// ─── Spacing ───
-// - padding(.top, 8) → .padding(.top, CGFloat.Compass.sm)
-// - padding(.bottom, 12) → .padding(.bottom, CGFloat.Compass.md)
-// - padding(.horizontal, 16) → .padding(.horizontal, CGFloat.Compass.base)
-// - padding(.bottom, 32) → .padding(.bottom, CGFloat.Compass.xl + CGFloat.Compass.sm)
-// - HStack spacing: 16 → CGFloat.Compass.base
-// - HStack spacing: 6 → CGFloat.Compass.xs + CGFloat.Compass.xxs
-// - HStack spacing: 4 → CGFloat.Compass.xs
-// - HStack spacing: 8 → CGFloat.Compass.sm
-// ─── Radii ───
-// - cornerRadius: 8 → CGFloat.CompassRadius.sm
-// - cornerRadius: 10 → CGFloat.CompassRadius.md
-// ─── Shadows ───
-// - .shadow(color: .black.opacity(0.4), radius: 10) → .compassShadow(.lg)
-// - .shadow(color: .black.opacity(0.3), radius: 2) → .compassShadow(.sm)
-// - .shadow(color: .black.opacity(0.4), radius: 4) → .compassShadow(.md)
-// ─── Animations ───
-// - .spring(response: 0.3, dampingFraction: 0.6) → Animation.Compass.snappy
-// - .spring() → Animation.Compass.standard
-// ─── Haptics ───
-// - Add .sensoryFeedback(.impact, trigger:) on pawn moves
-// - Add .sensoryFeedback(.success, trigger:) on win
-// - Add .sensoryFeedback(.error, trigger:) on invalid wall placement
-// - Add .sensoryFeedback(.selection, trigger:) on action toggle (move/wall)
-
 import SwiftUI
 
 struct QuoridorView: View {
@@ -61,40 +13,32 @@ struct QuoridorView: View {
     var body: some View {
         ZStack {
             // Background
-            // TODO: [Compass] → Color.Compass.surfacePrimary gradient
-            LinearGradient(
-                gradient: Gradient(colors: [
-                    Color(red: 0.10, green: 0.12, blue: 0.16),
-                    Color(red: 0.15, green: 0.17, blue: 0.22)
-                ]),
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
-            .ignoresSafeArea()
+            Color.Compass.surfacePrimary
+                .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Header
                 headerView
-                    .padding(.top, 8)
-                    .padding(.bottom, 12)
+                    .padding(.top, CGFloat.Compass.sm)
+                    .padding(.bottom, CGFloat.Compass.md)
 
                 // Status indicator
                 statusView
-                    .padding(.bottom, 12)
+                    .padding(.bottom, CGFloat.Compass.md)
 
                 // Game Board
                 gameBoard
-                    .padding(.horizontal, 16)
+                    .padding(.horizontal, CGFloat.Compass.base)
 
                 Spacer()
 
                 // Action buttons
                 actionButtons
-                    .padding(.bottom, 12)
+                    .padding(.bottom, CGFloat.Compass.md)
 
                 // Bottom controls
                 bottomView
-                    .padding(.bottom, 32)
+                    .padding(.bottom, CGFloat.Compass.xl + CGFloat.Compass.sm)
             }
         }
     }
@@ -104,58 +48,58 @@ struct QuoridorView: View {
     private var headerView: some View {
         HStack {
             // Player info
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 4) {
+            VStack(alignment: .leading, spacing: CGFloat.Compass.xxs) {
+                HStack(spacing: CGFloat.Compass.xs) {
                     Circle()
                         .fill(QuoridorPlayer.player.color)
                         .frame(width: 12, height: 12)
                     Text("YOU")
-                        .font(.system(size: 10, weight: .bold)) // TODO: [Compass] → Font.Compass.eyebrow
-                        .foregroundColor(.white.opacity(0.5)) // TODO: [Compass] → Color.Compass.textSecondary
+                        .font(.Compass.eyebrow)
+                        .foregroundStyle(Color.Compass.textSecondary)
                 }
-                HStack(spacing: 4) {
+                HStack(spacing: CGFloat.Compass.xs) {
                     Image(systemName: "rectangle.portrait")
                         .font(.system(size: 10))
                     Text("\(gameLogic.playerWallsRemaining)")
-                        .font(Font.system(size: 20).weight(.black))
+                        .font(.Compass.cardTitle)
                 }
-                .foregroundColor(.white)
+                .foregroundStyle(Color.Compass.textPrimary)
             }
             .frame(width: 70, alignment: .leading)
 
             Spacer()
 
             // Title
-            VStack(spacing: 2) {
+            VStack(spacing: CGFloat.Compass.xxs) {
                 Text("Quoridor")
-                    .font(Font.system(size: 28).weight(.black)) // TODO: [Compass] → Font.Compass.sectionTitle
-                    .foregroundColor(.white) // TODO: [Compass] → Color.Compass.textPrimary
-                    .shadow(color: Color(red: 0.6, green: 0.4, blue: 0.2, opacity: 0.5), radius: 10) // TODO: [Compass] → Color.Compass.terracotta shadow, .compassShadow(.lg)
+                    .font(.Compass.sectionTitle)
+                    .foregroundStyle(Color.Compass.textPrimary)
+                    .compassShadow(.lg)
             }
 
             Spacer()
 
             // AI info
-            VStack(alignment: .trailing, spacing: 2) {
-                HStack(spacing: 4) {
+            VStack(alignment: .trailing, spacing: CGFloat.Compass.xxs) {
+                HStack(spacing: CGFloat.Compass.xs) {
                     Text("AI")
-                        .font(.system(size: 10, weight: .bold))
-                        .foregroundColor(.white.opacity(0.5))
+                        .font(.Compass.eyebrow)
+                        .foregroundStyle(Color.Compass.textSecondary)
                     Circle()
                         .fill(QuoridorPlayer.ai.color)
                         .frame(width: 12, height: 12)
                 }
-                HStack(spacing: 4) {
+                HStack(spacing: CGFloat.Compass.xs) {
                     Text("\(gameLogic.aiWallsRemaining)")
-                        .font(Font.system(size: 20).weight(.black))
+                        .font(.Compass.cardTitle)
                     Image(systemName: "rectangle.portrait")
                         .font(.system(size: 10))
                 }
-                .foregroundColor(.white)
+                .foregroundStyle(Color.Compass.textPrimary)
             }
             .frame(width: 70, alignment: .trailing)
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, CGFloat.Compass.base)
     }
 
     // MARK: - Status View
@@ -163,28 +107,28 @@ struct QuoridorView: View {
     private var statusView: some View {
         Group {
             if gameLogic.gameResult == .playing {
-                VStack(spacing: 4) {
-                    HStack(spacing: 8) {
+                VStack(spacing: CGFloat.Compass.xs) {
+                    HStack(spacing: CGFloat.Compass.sm) {
                         Circle()
                             .fill(gameLogic.currentPlayer.color)
                             .frame(width: 12, height: 12)
                         Text(gameLogic.currentPlayer == .player ? "Your turn" : "AI thinking...")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundColor(.white.opacity(0.8))
+                            .font(.Compass.body)
+                            .foregroundStyle(Color.Compass.textPrimary.opacity(0.8))
                     }
 
                     // Instruction text for wall placement
                     if gameLogic.currentPlayer == .player && gameLogic.selectedAction == .wall {
                         Text("Tap between cells to place a wall")
-                            .font(.system(size: 12, weight: .medium))
-                            .foregroundColor(.yellow.opacity(0.8))
+                            .font(.Compass.caption)
+                            .foregroundStyle(Color.Compass.gold.opacity(0.8))
                     }
                 }
             } else {
                 Text(resultText)
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundColor(resultColor)
-                    .shadow(color: resultColor.opacity(0.5), radius: 8)
+                    .font(.Compass.cardTitle)
+                    .foregroundStyle(resultColor)
+                    .compassShadow(.md)
             }
         }
     }
@@ -199,10 +143,10 @@ struct QuoridorView: View {
     private var resultColor: Color {
         if case .won(let player) = gameLogic.gameResult {
             return player == .player
-                ? Color(red: 0.2, green: 0.8, blue: 0.4) // TODO: [Compass] → Color.Compass.olive
-                : Color(red: 0.9, green: 0.3, blue: 0.3) // TODO: [Compass] → Color.Compass.coral
+                ? Color.Compass.olive
+                : Color.Compass.coral
         }
-        return .white
+        return Color.Compass.textPrimary
     }
 
     // MARK: - Game Board
@@ -215,10 +159,9 @@ struct QuoridorView: View {
 
             ZStack {
                 // Board background
-                // TODO: [Compass] → cornerRadius: CGFloat.CompassRadius.sm, fill: Color.Compass.terracotta, .compassShadow(.lg)
-                RoundedRectangle(cornerRadius: 8)
-                    .fill(Color(red: 0.8, green: 0.7, blue: 0.6))
-                    .shadow(color: Color.black.opacity(0.4), radius: 10, x: 0, y: 5)
+                RoundedRectangle(cornerRadius: .CompassRadius.sm)
+                    .fill(Color.Compass.surfaceWarm)
+                    .compassShadow(.lg)
 
                 // Grid cells
                 VStack(spacing: 0) {
@@ -267,7 +210,7 @@ struct QuoridorView: View {
 
         return Button(action: {
             if gameLogic.selectedAction == .move {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { // TODO: [Compass] → Animation.Compass.snappy
+                withAnimation(.Compass.snappy) {
                     gameLogic.handleCellTap(row: row, col: col)
                 }
             }
@@ -283,7 +226,7 @@ struct QuoridorView: View {
                     Group {
                         if isValidMove {
                             Circle()
-                                .fill(Color.green.opacity(0.3))
+                                .fill(Color.Compass.olive.opacity(0.3))
                                 .frame(width: cellSize * 0.4, height: cellSize * 0.4)
                         }
                     }
@@ -299,7 +242,7 @@ struct QuoridorView: View {
         } else if row == QuoridorGameLogic.gridSize - 1 {
             return QuoridorPlayer.player.color.opacity(0.2)
         }
-        return Color(red: 0.75, green: 0.65, blue: 0.55) // TODO: [Compass] → Color.Compass.surfaceElevated
+        return Color.Compass.surfaceElevated
     }
 
     private func wallView(wall: Wall, cellSize: CGFloat, thickness: CGFloat, isPreview: Bool) -> some View {
@@ -318,14 +261,14 @@ struct QuoridorView: View {
 
         return RoundedRectangle(cornerRadius: thickness / 2)
             .fill(isPreview
-                ? Color.yellow.opacity(0.5) // TODO: [Compass] → Color.Compass.gold.opacity(0.5)
-                : Color(red: 0.4, green: 0.25, blue: 0.15)) // TODO: [Compass] → Color.Compass.terracotta.opacity(0.9)
+                ? Color.Compass.gold.opacity(0.5)
+                : Color.Compass.terracotta.opacity(0.9))
             .frame(
                 width: wall.orientation == .horizontal ? length : thickness,
                 height: wall.orientation == .vertical ? length : thickness
             )
             .position(x: x, y: y)
-            .shadow(color: Color.black.opacity(isPreview ? 0 : 0.3), radius: 2, x: 1, y: 1)
+            .compassShadow(isPreview ? .sm : .sm)
             .onTapGesture {
                 if gameLogic.selectedAction == .wall {
                     gameLogic.handleWallTap(row: wall.row, col: wall.col)
@@ -339,17 +282,17 @@ struct QuoridorView: View {
         let y = CGFloat(row + 1) * cellSize
 
         return Button(action: {
-            withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) {
+            withAnimation(.Compass.snappy) {
                 gameLogic.handleWallTap(row: row, col: col)
             }
         }) {
             Circle()
-                .fill(Color.yellow.opacity(0.3))
+                .fill(Color.Compass.gold.opacity(0.3))
                 .frame(width: cellSize * 0.5, height: cellSize * 0.5)
                 .overlay(
                     Image(systemName: "plus")
                         .font(.system(size: 10, weight: .bold))
-                        .foregroundColor(.white.opacity(0.6))
+                        .foregroundStyle(Color.Compass.textSecondary)
                 )
         }
         .buttonStyle(.plain)
@@ -373,34 +316,34 @@ struct QuoridorView: View {
                 )
             )
             .frame(width: cellSize * 0.7, height: cellSize * 0.7)
-            .shadow(color: Color.black.opacity(0.4), radius: 4, x: 2, y: 2)
+            .compassShadow(.md)
             .position(x: x, y: y)
     }
 
     // MARK: - Action Buttons
 
     private var actionButtons: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: CGFloat.Compass.base) {
             // Move button
             Button(action: {
                 if gameLogic.selectedAction != .move {
                     gameLogic.toggleAction()
                 }
             }) {
-                HStack(spacing: 6) {
+                HStack(spacing: CGFloat.Compass.xs + CGFloat.Compass.xxs) {
                     Image(systemName: "arrow.up.left.and.arrow.down.right")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.body)
                     Text("Move")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.body)
                 }
-                .foregroundColor(gameLogic.selectedAction == .move ? .white : .white.opacity(0.5))
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
+                .foregroundStyle(gameLogic.selectedAction == .move ? Color.Compass.textPrimary : Color.Compass.textSecondary)
+                .padding(.horizontal, CGFloat.Compass.base)
+                .padding(.vertical, CGFloat.Compass.sm + CGFloat.Compass.xxs)
                 .background(
-                    RoundedRectangle(cornerRadius: 10)
+                    RoundedRectangle(cornerRadius: .CompassRadius.md)
                         .fill(gameLogic.selectedAction == .move
-                            ? QuoridorPlayer.player.color.opacity(0.6) // TODO: [Compass] → Color.Compass.interactivePrimary
-                            : Color.white.opacity(0.1)) // TODO: [Compass] → Color.Compass.borderDefault
+                            ? Color.Compass.interactivePrimary
+                            : Color.Compass.borderDefault)
                 )
             }
 
@@ -410,20 +353,20 @@ struct QuoridorView: View {
                     gameLogic.toggleAction()
                 }
             }) {
-                HStack(spacing: 6) {
+                HStack(spacing: CGFloat.Compass.xs + CGFloat.Compass.xxs) {
                     Image(systemName: "rectangle.portrait")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.body)
                     Text("Wall")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.body)
                 }
-                .foregroundColor(gameLogic.selectedAction == .wall ? .white : .white.opacity(0.5))
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
+                .foregroundStyle(gameLogic.selectedAction == .wall ? Color.Compass.textPrimary : Color.Compass.textSecondary)
+                .padding(.horizontal, CGFloat.Compass.base)
+                .padding(.vertical, CGFloat.Compass.sm + CGFloat.Compass.xxs)
                 .background(
-                    RoundedRectangle(cornerRadius: 10)
+                    RoundedRectangle(cornerRadius: .CompassRadius.md)
                         .fill(gameLogic.selectedAction == .wall
-                            ? Color(red: 0.4, green: 0.25, blue: 0.15).opacity(0.8) // TODO: [Compass] → Color.Compass.terracotta.opacity(0.8)
-                            : Color.white.opacity(0.1)) // TODO: [Compass] → Color.Compass.borderDefault
+                            ? Color.Compass.terracotta.opacity(0.8)
+                            : Color.Compass.borderDefault)
                 )
             }
             .disabled(gameLogic.playerWallsRemaining == 0)
@@ -436,12 +379,12 @@ struct QuoridorView: View {
                     Image(systemName: gameLogic.wallOrientation == .horizontal
                         ? "arrow.left.and.right"
                         : "arrow.up.and.down")
-                        .font(.system(size: 14, weight: .bold))
-                        .foregroundColor(.white)
-                        .padding(10)
+                        .font(.Compass.body)
+                        .foregroundStyle(Color.Compass.textPrimary)
+                        .padding(CGFloat.Compass.sm + CGFloat.Compass.xxs)
                         .background(
-                            RoundedRectangle(cornerRadius: 10)
-                                .fill(Color.white.opacity(0.1))
+                            RoundedRectangle(cornerRadius: .CompassRadius.md)
+                                .fill(Color.Compass.borderDefault)
                         )
                 }
             }
@@ -451,7 +394,7 @@ struct QuoridorView: View {
     // MARK: - Bottom View
 
     private var bottomView: some View {
-        HStack(spacing: 16) {
+        HStack(spacing: CGFloat.Compass.base) {
             // Difficulty picker
             Menu {
                 ForEach(QuoridorDifficulty.allCases, id: \.self) { diff in
@@ -467,36 +410,36 @@ struct QuoridorView: View {
                     }
                 }
             } label: {
-                HStack(spacing: 6) {
+                HStack(spacing: CGFloat.Compass.xs + CGFloat.Compass.xxs) {
                     Image(systemName: "brain")
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.body)
                     Text(gameLogic.difficulty.rawValue)
-                        .font(.system(size: 14, weight: .bold))
+                        .font(.Compass.body)
                 }
-                .foregroundColor(.white)
-                .padding(.horizontal, 16)
-                .padding(.vertical, 10)
+                .foregroundStyle(Color.Compass.textPrimary)
+                .padding(.horizontal, CGFloat.Compass.base)
+                .padding(.vertical, CGFloat.Compass.sm + CGFloat.Compass.xxs)
                 .background(
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(Color.white.opacity(0.1))
+                    RoundedRectangle(cornerRadius: .CompassRadius.md)
+                        .fill(Color.Compass.borderDefault)
                 )
             }
 
             // New Game button
             Button(action: {
-                withAnimation(.spring()) {
+                withAnimation(.Compass.standard) {
                     gameLogic.newGame()
                 }
             }) {
-                HStack(spacing: 8) {
+                HStack(spacing: CGFloat.Compass.sm) {
                     Image(systemName: "arrow.counterclockwise")
-                        .font(.system(size: 16, weight: .bold))
+                        .font(.Compass.body)
                     Text("New")
-                        .font(.system(size: 16, weight: .bold))
+                        .font(.Compass.body)
                 }
-                .foregroundColor(.white)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 12)
+                .foregroundStyle(Color.Compass.textPrimary)
+                .padding(.horizontal, CGFloat.Compass.lg)
+                .padding(.vertical, CGFloat.Compass.md)
             }
             .buttonStyle(.glass)
         }
