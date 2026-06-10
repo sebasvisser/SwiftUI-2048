@@ -2,7 +2,9 @@
 
 ## Project Overview
 
-A SwiftUI multi-game iOS/macOS app with 6 games: 2048, Wordle, Flappy Bird, TicTacToe, and Data Wars. Tab-based navigation with unified scoreboard.
+A SwiftUI multi-game iOS/macOS app with 15 games. Navigation: two tabs — a **Games** library (card grid in a `NavigationStack`, defined in `MainTabView.swift` via the `Game` enum) and a **Scores** tab with the unified scoreboard. Game views are pushed from the library and hide the tab bar while playing.
+
+All UI uses the **Compass Design System** tokens in `CompassDesignTokens.swift` (`Color.Compass.*`, `Font.Compass.*`, `CGFloat.Compass.*`, `CGFloat.CompassRadius.*`, `.compassShadow()`, `Animation.Compass.*`). Never hardcode colors, fonts, spacing, or radii.
 
 **Build Command:**
 ```bash
@@ -18,6 +20,16 @@ xcodebuild -project SwiftUI2048.xcodeproj -scheme "2048" -destination 'platform=
 | FlappyBird | `Models/FlappyBird/*.swift` | `Views/FlappyBird/*.swift` | `ObservableObject` |
 | TicTacToe | `Models/TicTacToe/*.swift` | `Views/TicTacToe/*.swift` | `ObservableObject` |
 | DataWars | `Models/DataWars/*.swift` | `Views/DataWars/*.swift` | `@Observable` (iOS 17+) |
+| ConnectFour | `Models/ConnectFour/*.swift` | `Views/ConnectFour/*.swift` | `@Observable` |
+| Reversi | `Models/Reversi/*.swift` | `Views/Reversi/*.swift` | `@Observable` |
+| Mastermind | `Models/Mastermind/*.swift` | `Views/Mastermind/*.swift` | `@Observable` |
+| Mancala | `Models/Mancala/*.swift` | `Views/Mancala/*.swift` | `@Observable` |
+| NineMensMorris | `Models/NineMensMorris/*.swift` | `Views/NineMensMorris/*.swift` | `@Observable` |
+| Quoridor | `Models/Quoridor/*.swift` | `Views/Quoridor/*.swift` | `@Observable` |
+| RicochetRobots | `Models/RicochetRobots/*.swift` | `Views/RicochetRobots/*.swift` | `@Observable` |
+| Labyrinth | `Models/Labyrinth/*.swift` | `Views/Labyrinth/*.swift` | `@Observable` |
+| Snake | `Models/Snake/*.swift` | `Views/Snake/*.swift` | `@Observable` |
+| Minesweeper | `Models/Minesweeper/*.swift` | `Views/Minesweeper/*.swift` | `@Observable` |
 
 ## Adding a New Game - Quick Reference
 
@@ -219,13 +231,12 @@ struct [GameName]GameOverView: View {
 
 ### 5. Integration Checklist
 
-**MainTabView.swift** - Add tab:
+**MainTabView.swift** - Add a case to the `Game` enum and fill in `title`, `tagline`, `icon`, `accent`, and `destination`. The library grid and navigation pick it up automatically:
 ```swift
-[GameName]View()
-    .tabItem {
-        Image(systemName: "icon.name")
-        Text("[GameName]")
-    }
+enum Game: String, CaseIterable, Identifiable {
+    // ...
+    case [gameName]
+}
 ```
 
 **ScoreboardView.swift** - Add score card:
@@ -283,12 +294,16 @@ private var [gameName]Card: some View {
 - `FB` - FlappyBird
 - `TT` - TicTacToe
 - `DW` - DataWars
-- Available: `AA`-`CK`, `CM`-`DV`, `DX`-`FA`, `FC`-`TS`, `TU`-`WK`, `WM`-`ZZ`
+- `CF` - ConnectFour, `RV` - Reversi, `MM` - Mastermind, `MC` - Mancala
+- `NM` - NineMensMorris, `QR` - Quoridor, `RR` - RicochetRobots, `LB` - Labyrinth
+- `SH` - Shared, `SN` - Snake, `MW` - Minesweeper
+- Available: any unused two-letter prefix (check the list above and project.pbxproj first)
 
 ## Notes
 
 - iOS 26.0+ deployment target
-- Tab bar shows "More" with 6+ tabs
-- Use `@StateObject` for view-owned game logic
+- Navigation stays at 2 tabs (Games library + Scores) per Compass rule of 3-5 tabs max — never add per-game tabs
+- Use `@StateObject` for view-owned `ObservableObject` game logic, `@State` for `@Observable` game logic
 - Use `@ObservedObject` for passed-in game logic
-- For iOS 17+ only features, can use `@Observable` macro (like DataWars)
+- Prefer the `@Observable` macro for new games
+- Game logic that runs a Timer/CADisplayLink must expose a pause method and the view must call it in `.onDisappear` (the run loop retains the target otherwise)

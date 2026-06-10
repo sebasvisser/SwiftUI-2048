@@ -33,6 +33,8 @@ struct ScoreboardView: View {
                     quoridorCard.compassReveal(index: 10)
                     ricochetCard.compassReveal(index: 11)
                     labyrinthCard.compassReveal(index: 12)
+                    snakeCard.compassReveal(index: 13)
+                    minesweeperCard.compassReveal(index: 14)
 
                     Spacer(minLength: .Compass.xxxl)
                 }
@@ -304,6 +306,44 @@ struct ScoreboardView: View {
                 ("AI Wins", "\(aiWins)"),
                 ("Games Played", "\(gamesPlayed)"),
                 ("Win Rate", "\(winRate)%")
+            ]
+        )
+    }
+
+    // MARK: - Snake Card
+
+    private var snakeCard: some View {
+        let highScore = UserDefaults.standard.integer(forKey: "SnakeHighScore")
+        let gamesPlayed = SnakeGameLogic.gamesPlayed
+
+        return GameScoreCard(
+            title: "Snake",
+            icon: "point.topleft.down.curvedto.point.bottomright.up.fill",
+            accentColor: Color.Compass.olive,
+            stats: [
+                ("High Score", "\(highScore)"),
+                ("Games Played", "\(gamesPlayed)")
+            ]
+        )
+    }
+
+    // MARK: - Minesweeper Card
+
+    private var minesweeperCard: some View {
+        let gamesWon = MinesweeperGameLogic.gamesWon
+        let gamesPlayed = MinesweeperGameLogic.gamesPlayed
+        let bestTimeEasy = UserDefaults.standard.integer(forKey: "MinesweeperBestTimeEasy")
+        let winRate = gamesPlayed > 0 ? Int((Double(gamesWon) / Double(gamesPlayed)) * 100) : 0
+
+        return GameScoreCard(
+            title: "Minesweeper",
+            icon: "flag.fill",
+            accentColor: Color.Compass.coral,
+            stats: [
+                ("Games Won", "\(gamesWon)"),
+                ("Win Rate", "\(winRate)%"),
+                ("Games Played", "\(gamesPlayed)"),
+                ("Best Time", bestTimeEasy > 0 ? String(format: "%d:%02d", bestTimeEasy / 60, bestTimeEasy % 60) : "-")
             ]
         )
     }
