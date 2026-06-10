@@ -73,6 +73,14 @@ final class FlappyBirdGameLogic: ObservableObject {
         scrollOffset = 0
     }
 
+    /// Tears down the run loop when the view goes away. CADisplayLink retains
+    /// its target, so without this the loop (and the game logic) outlive the view.
+    func pauseGame() {
+        guard case .playing = gameState else { return }
+        stopGameLoop()
+        restartGame()
+    }
+
     // MARK: - Private Methods
 
     private func startGame() {

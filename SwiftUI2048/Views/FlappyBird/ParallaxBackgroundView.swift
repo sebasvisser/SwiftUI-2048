@@ -211,11 +211,11 @@ struct Triangle: Shape {
 
 extension Color {
     // Cloud colors — warm Mediterranean tones
-    static let cloudBase = Color(hex: "#E8F8FD") // sky100 — warm white with Aegean tint
-    static let cloudHighlight = Color(hex: "#FAD87A") // gold300 — golden-hour highlight
+    static let cloudBase = Color.Compass.skyMist
+    static let cloudHighlight = Color.Compass.goldLight
 
     // Mountain colors — Mediterranean landscape
-    static let mountainFar = Color(hex: "#1B4965") // navy700 — distant Aegean blue-grey hills
+    static let mountainFar = Color.Compass.navy // distant Aegean blue-grey hills
     static let mountainMid = Color.Compass.olive // olive-green Mediterranean hillside
     static let snowCap = Color.Compass.gold // sun-bleached golden stone peak
 }

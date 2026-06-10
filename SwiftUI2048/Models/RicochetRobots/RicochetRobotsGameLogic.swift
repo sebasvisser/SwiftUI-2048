@@ -44,10 +44,10 @@ enum RRRobot: Int, CaseIterable, Sendable {
 
     var color: Color {
         switch self {
-        case .red: return Color(red: 0.9, green: 0.2, blue: 0.2)
-        case .blue: return Color(red: 0.2, green: 0.4, blue: 0.9)
-        case .green: return Color(red: 0.2, green: 0.8, blue: 0.3)
-        case .yellow: return Color(red: 0.95, green: 0.8, blue: 0.2)
+        case .red: return Color.Compass.coral
+        case .blue: return Color.Compass.aegean
+        case .green: return Color.Compass.olive
+        case .yellow: return Color.Compass.gold
         }
     }
 

@@ -20,8 +20,8 @@ enum MorrisPlayer: Int, CaseIterable, Sendable {
 
     var color: Color {
         switch self {
-        case .player: return .white
-        case .ai: return Color(red: 0.15, green: 0.15, blue: 0.15)
+        case .player: return Color.Compass.skyMist
+        case .ai: return Color.Compass.navyDeep
         }
     }
 }

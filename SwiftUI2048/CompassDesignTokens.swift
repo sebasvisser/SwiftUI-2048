@@ -32,11 +32,15 @@ private enum ColorPrimitive {
     // Accent pigments
     static let gold500   = Color(hex: "#F4B942")
     static let gold300   = Color(hex: "#FAD87A")
+    static let terra700  = Color(hex: "#A04820")
     static let terra600  = Color(hex: "#C45B28")
     static let terra400  = Color(hex: "#E07848")
     static let coral500  = Color(hex: "#D95B43")
+    static let olive700  = Color(hex: "#4A6B28")
     static let olive500  = Color(hex: "#6B8F3C")
     static let olive300  = Color(hex: "#92B85A")
+    static let plum500   = Color(hex: "#7B4FA2")
+    static let aegean200 = Color(hex: "#6AD8F0")
 
     // Dark mode surfaces
     static let ink900    = Color(hex: "#0F1923")
@@ -179,6 +183,23 @@ extension Color {
         static let terracotta = ColorPrimitive.terra600
         static let coral      = ColorPrimitive.coral500
         static let olive      = ColorPrimitive.olive500
+
+        // MARK: Game Palette (stable accents for game pieces & illustrations)
+        // Named shades of the brand pigments so game art never hardcodes hex.
+        static let aegean          = ColorPrimitive.aegean500
+        static let aegeanLight     = ColorPrimitive.aegean300
+        static let aegeanGlow      = ColorPrimitive.aegean200
+        static let skyPale         = ColorPrimitive.sky200
+        static let skyMist         = ColorPrimitive.sky100
+        static let navy            = ColorPrimitive.navy700
+        static let navyMid         = ColorPrimitive.navy500
+        static let navyDeep        = ColorPrimitive.navy900
+        static let goldLight       = ColorPrimitive.gold300
+        static let terracottaLight = ColorPrimitive.terra400
+        static let terracottaDeep  = ColorPrimitive.terra700
+        static let oliveLight      = ColorPrimitive.olive300
+        static let oliveDeep       = ColorPrimitive.olive700
+        static let plum            = ColorPrimitive.plum500
     }
 }
 

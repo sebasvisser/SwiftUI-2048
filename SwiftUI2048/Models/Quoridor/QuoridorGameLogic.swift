@@ -20,8 +20,8 @@ enum QuoridorPlayer: Int, CaseIterable, Sendable {
 
     var color: Color {
         switch self {
-        case .player: return Color(red: 0.2, green: 0.6, blue: 0.9)
-        case .ai: return Color(red: 0.9, green: 0.3, blue: 0.3)
+        case .player: return Color.Compass.aegean
+        case .ai: return Color.Compass.coral
         }
     }
 }

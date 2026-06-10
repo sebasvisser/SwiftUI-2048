@@ -224,13 +224,13 @@ struct Sparkle: View {
 extension Color {
     // Terracotta column pipes
     static let pipeCandy1 = Color.Compass.terracotta
-    static let pipeCandy2 = Color(hex: "#A04820") // darker terracotta shade
-    static let pipeShadow = Color(hex: "#0D2D42") // navy-based shadow
+    static let pipeCandy2 = Color.Compass.terracottaDeep
+    static let pipeShadow = Color.Compass.navyDeep
 
     // Cap colors — warm gold / sandstone
     static let pipeCap = Color.Compass.gold
-    static let pipeCapLight = Color(hex: "#FAD87A") // warm gold highlight
-    static let pipeCapDark = Color(hex: "#C45B28") // deep terracotta shadow
+    static let pipeCapLight = Color.Compass.goldLight
+    static let pipeCapDark = Color.Compass.terracotta
 
     // Face color — olive
     static let pipeFace = Color.Compass.olive

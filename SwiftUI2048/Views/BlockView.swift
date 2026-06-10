@@ -13,27 +13,27 @@ struct BlockView : View {
     // Mediterranean-inspired gradient color scheme using Compass tokens: (gradientStart, gradientEnd, textColor)
     fileprivate let colorScheme: [(Color, Color, Color)] = [
         // 2 - Aegean sky
-        (Color(hex: "#48CAE4"), Color(hex: "#CAF0F8"), Color.Compass.textPrimary),
+        (Color.Compass.aegeanLight, Color.Compass.skyPale, Color.Compass.textPrimary),
         // 4 - Terracotta warmth
-        (Color(hex: "#E07848"), Color(hex: "#C45B28"), Color.Compass.textOnAccent),
+        (Color.Compass.terracottaLight, Color.Compass.terracotta, Color.Compass.textOnAccent),
         // 8 - Coral sunset
-        (Color(hex: "#D95B43"), Color(hex: "#C45B28"), Color.Compass.textOnAccent),
+        (Color.Compass.coral, Color.Compass.terracotta, Color.Compass.textOnAccent),
         // 16 - Gold sand
-        (Color(hex: "#F4B942"), Color(hex: "#FAD87A"), Color.Compass.textOnGold),
+        (Color.Compass.gold, Color.Compass.goldLight, Color.Compass.textOnGold),
         // 32 - Olive grove
-        (Color(hex: "#92B85A"), Color(hex: "#6B8F3C"), Color.Compass.textOnAccent),
+        (Color.Compass.oliveLight, Color.Compass.olive, Color.Compass.textOnAccent),
         // 64 - Deep terracotta
-        (Color(hex: "#C45B28"), Color(hex: "#A04820"), Color.Compass.textOnAccent),
+        (Color.Compass.terracotta, Color.Compass.terracottaDeep, Color.Compass.textOnAccent),
         // 128 - Bright gold
-        (Color(hex: "#FAD87A"), Color(hex: "#F4B942"), Color.Compass.textOnGold),
+        (Color.Compass.goldLight, Color.Compass.gold, Color.Compass.textOnGold),
         // 256 - Warm amber
-        (Color(hex: "#F4B942"), Color(hex: "#E07848"), Color.Compass.textOnAccent),
+        (Color.Compass.gold, Color.Compass.terracottaLight, Color.Compass.textOnAccent),
         // 512 - Deep olive
-        (Color(hex: "#6B8F3C"), Color(hex: "#4A6B28"), Color.Compass.textOnAccent),
+        (Color.Compass.olive, Color.Compass.oliveDeep, Color.Compass.textOnAccent),
         // 1024 - Aegean deep
-        (Color(hex: "#0077B6"), Color(hex: "#1B4965"), Color.Compass.textOnAccent),
+        (Color.Compass.aegean, Color.Compass.navy, Color.Compass.textOnAccent),
         // 2048 - Navy victory
-        (Color(hex: "#1B4965"), Color(hex: "#0D2D42"), Color.Compass.textOnAccent),
+        (Color.Compass.navy, Color.Compass.navyDeep, Color.Compass.textOnAccent),
     ]
 
     fileprivate let number: Int?
@@ -84,10 +84,8 @@ struct BlockView : View {
                     Color.Compass.surfaceElevated,
                     Color.Compass.textSecondary)
         }
-        let index = Int(log2(Double(number))) - 1
-        if index < 0 || index >= colorScheme.count {
-            fatalError("No color for such number")
-        }
+        // Clamp instead of crashing: tiles beyond 2048 (4096, 8192, …) reuse the top color.
+        let index = max(0, min(Int(log2(Double(number))) - 1, colorScheme.count - 1))
         return colorScheme[index]
     }
 

@@ -322,18 +322,12 @@ enum LabyrinthResult: Equatable, Sendable {
                 }
                 board[row][0] = spareTile
 
-                // Move player/AI if on this row
+                // Pawns pushed off the board wrap to the newly inserted tile
                 if playerPosition.row == row {
                     playerPosition.col = (playerPosition.col + 1) % Self.gridSize
-                    if playerPosition.col == 0 {
-                        playerPosition.col = Self.gridSize - 1
-                    }
                 }
                 if aiPosition.row == row {
                     aiPosition.col = (aiPosition.col + 1) % Self.gridSize
-                    if aiPosition.col == 0 {
-                        aiPosition.col = Self.gridSize - 1
-                    }
                 }
             } else {
                 newSpare = board[row][0]
@@ -342,18 +336,12 @@ enum LabyrinthResult: Equatable, Sendable {
                 }
                 board[row][Self.gridSize - 1] = spareTile
 
-                // Move player/AI if on this row
+                // Pawns pushed off the board wrap to the newly inserted tile
                 if playerPosition.row == row {
-                    playerPosition.col = playerPosition.col - 1
-                    if playerPosition.col < 0 {
-                        playerPosition.col = 0
-                    }
+                    playerPosition.col = (playerPosition.col - 1 + Self.gridSize) % Self.gridSize
                 }
                 if aiPosition.row == row {
-                    aiPosition.col = aiPosition.col - 1
-                    if aiPosition.col < 0 {
-                        aiPosition.col = 0
-                    }
+                    aiPosition.col = (aiPosition.col - 1 + Self.gridSize) % Self.gridSize
                 }
             }
         } else if let col = col {
@@ -365,18 +353,12 @@ enum LabyrinthResult: Equatable, Sendable {
                 }
                 board[0][col] = spareTile
 
-                // Move player/AI if on this column
+                // Pawns pushed off the board wrap to the newly inserted tile
                 if playerPosition.col == col {
                     playerPosition.row = (playerPosition.row + 1) % Self.gridSize
-                    if playerPosition.row == 0 {
-                        playerPosition.row = Self.gridSize - 1
-                    }
                 }
                 if aiPosition.col == col {
                     aiPosition.row = (aiPosition.row + 1) % Self.gridSize
-                    if aiPosition.row == 0 {
-                        aiPosition.row = Self.gridSize - 1
-                    }
                 }
             } else {
                 newSpare = board[0][col]
@@ -385,18 +367,12 @@ enum LabyrinthResult: Equatable, Sendable {
                 }
                 board[Self.gridSize - 1][col] = spareTile
 
-                // Move player/AI if on this column
+                // Pawns pushed off the board wrap to the newly inserted tile
                 if playerPosition.col == col {
-                    playerPosition.row = playerPosition.row - 1
-                    if playerPosition.row < 0 {
-                        playerPosition.row = 0
-                    }
+                    playerPosition.row = (playerPosition.row - 1 + Self.gridSize) % Self.gridSize
                 }
                 if aiPosition.col == col {
-                    aiPosition.row = aiPosition.row - 1
-                    if aiPosition.row < 0 {
-                        aiPosition.row = 0
-                    }
+                    aiPosition.row = (aiPosition.row - 1 + Self.gridSize) % Self.gridSize
                 }
             }
         } else {

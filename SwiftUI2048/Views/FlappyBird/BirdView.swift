@@ -201,8 +201,8 @@ struct ChibiWing: View {
 extension Color {
     // Main body colors — Aegean blue tones
     static let chibiMain = Color.Compass.interactivePrimary
-    static let chibiHighlight = Color(hex: "#6AD8F0") // lighter Aegean tint
-    static let chibiShadow = Color(hex: "#0D2D42") // deep navy shadow
+    static let chibiHighlight = Color.Compass.aegeanGlow
+    static let chibiShadow = Color.Compass.navyDeep
     static let chibiGlow = Color.Compass.gold
 
     // Face features — terracotta blush
@@ -210,12 +210,12 @@ extension Color {
     static let chibiMouth = Color.Compass.textSecondary
 
     // Eye colors — deep navy
-    static let chibiEyeDark = Color(hex: "#0D2D42") // navy900
-    static let chibiEyeLight = Color(hex: "#2D6A8F") // navy500 / Aegean tint
+    static let chibiEyeDark = Color.Compass.navyDeep
+    static let chibiEyeLight = Color.Compass.navyMid
 
     // Wing colors — olive accents
     static let chibiWing = Color.Compass.olive
-    static let chibiWingLight = Color(hex: "#92B85A") // olive300 lighter
+    static let chibiWingLight = Color.Compass.oliveLight
 }
 
 #if DEBUG

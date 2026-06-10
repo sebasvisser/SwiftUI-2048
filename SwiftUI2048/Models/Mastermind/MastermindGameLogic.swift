@@ -29,7 +29,7 @@ enum MastermindColor: Int, CaseIterable, Identifiable, Codable, Sendable {
         case .yellow: return Color.Compass.gold
         case .green: return Color.Compass.olive
         case .blue: return Color.Compass.interactivePrimary
-        case .purple: return Color(hex: "#7B4FA2")
+        case .purple: return Color.Compass.plum
         }
     }
 

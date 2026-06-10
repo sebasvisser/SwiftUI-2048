@@ -57,6 +57,9 @@ struct FlappyBirdView: View {
                     height: gameHeight
                 )
             }
+            .onDisappear {
+                gameLogic.pauseGame()
+            }
         }
     }
 
