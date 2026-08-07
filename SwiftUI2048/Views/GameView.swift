@@ -30,30 +30,8 @@ struct GameView : View {
     @State var ignoreGesture = false
     @EnvironmentObject var gameLogic: GameLogic
 
-    fileprivate struct LayoutTraits {
-        let bannerOffset: CGSize
-        let showsBanner: Bool
-        let containerAlignment: Alignment
-    }
-
-    fileprivate func layoutTraits(`for` proxy: GeometryProxy) -> LayoutTraits {
-#if os(macOS)
-        let landscape = false
-#else
-        let landscape = proxy.size.width > proxy.size.height
-#endif
-
-        return LayoutTraits(
-            bannerOffset: landscape
-                ? .init(width: 32, height: 0)
-                : .init(width: 0, height: 32),
-            showsBanner: landscape ? proxy.size.width > 720 : proxy.size.height > 550,
-            containerAlignment: landscape ? .leading : .top
-        )
-    }
-
     var gestureEnabled: Bool {
-        // Existed for future usage.
+        // Mac targets are driven by the keyboard instead.
 #if os(macOS) || targetEnvironment(macCatalyst)
         return false
 #else
@@ -63,37 +41,33 @@ struct GameView : View {
 
     var gesture: some Gesture {
         let threshold: CGFloat = 44
-        let drag = DragGesture()
+        return DragGesture()
             .onChanged { v in
                 guard !self.ignoreGesture else { return }
 
-                guard abs(v.translation.width) > threshold ||
-                    abs(v.translation.height) > threshold else {
+                let w = v.translation.width
+                let h = v.translation.height
+                guard abs(w) > threshold || abs(h) > threshold else {
                     return
+                }
+
+                // Dispatch on the dominant axis so diagonal drags do what the
+                // player meant instead of always resolving horizontally.
+                let direction: GameLogic.Direction
+                if abs(w) > abs(h) {
+                    direction = w > 0 ? .right : .left
+                } else {
+                    direction = h > 0 ? .down : .up
                 }
 
                 withTransaction(Transaction(animation: .Compass.expressive)) {
                     self.ignoreGesture = true
-
-                    if v.translation.width > threshold {
-                        // Move right
-                        self.gameLogic.move(.right)
-                    } else if v.translation.width < -threshold {
-                        // Move left
-                        self.gameLogic.move(.left)
-                    } else if v.translation.height > threshold {
-                        // Move down
-                        self.gameLogic.move(.down)
-                    } else if v.translation.height < -threshold {
-                        // Move up
-                        self.gameLogic.move(.up)
-                    }
+                    self.gameLogic.move(direction)
                 }
             }
             .onEnded { _ in
                 self.ignoreGesture = false
             }
-        return drag
     }
 
     var content: some View {
@@ -131,8 +105,88 @@ struct GameView : View {
                     .padding(.bottom, .Compass.xl)
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height, alignment: .center)
+
+                if gameLogic.state != .playing {
+                    gameStateOverlay
+                }
             }
         }
+    }
+
+    // MARK: - Game Over / Win Overlay
+
+    private var gameStateOverlay: some View {
+        ZStack {
+            Color.Compass.surfacePrimary.opacity(0.85)
+                .edgesIgnoringSafeArea(.all)
+
+            VStack(spacing: .Compass.lg) {
+                Text(gameLogic.state == .won ? "You Win!" : "Game Over")
+                    .font(.Compass.heroTitle)
+                    .foregroundStyle(Color.Compass.textPrimary)
+
+                VStack(spacing: .Compass.xxs) {
+                    Text("SCORE")
+                        .font(.Compass.eyebrow)
+                        .foregroundStyle(Color.Compass.textTertiary)
+                    Text("\(gameLogic.score)")
+                        .font(.Compass.sectionTitle)
+                        .foregroundStyle(Color.Compass.interactivePrimary)
+                }
+
+                if gameLogic.score >= gameLogic.highScore && gameLogic.score > 0 {
+                    Text("NEW HIGH SCORE!")
+                        .font(.Compass.captionStrong)
+                        .foregroundStyle(Color.Compass.statusWarning)
+                }
+
+                VStack(spacing: .Compass.sm) {
+                    if gameLogic.state == .won {
+                        Button(action: {
+                            withAnimation(.Compass.snappy) {
+                                self.gameLogic.keepPlaying()
+                            }
+                        }) {
+                            Text("KEEP GOING")
+                                .font(.Compass.captionStrong)
+                                .foregroundStyle(Color.Compass.textPrimary)
+                                .frame(maxWidth: .infinity)
+                                .padding(.vertical, .Compass.md)
+                        }
+                        .buttonStyle(.glass)
+                    }
+
+                    Button(action: {
+                        withAnimation(.Compass.snappy) {
+                            self.gameLogic.newGame()
+                        }
+                    }) {
+                        HStack(spacing: .Compass.sm) {
+                            Image(systemName: "arrow.counterclockwise")
+                            Text("PLAY AGAIN")
+                        }
+                        .font(.Compass.captionStrong)
+                        .foregroundStyle(Color.Compass.textPrimary)
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, .Compass.md)
+                    }
+                    .buttonStyle(.glass)
+                }
+            }
+            .padding(.horizontal, .Compass.xxl)
+            .padding(.vertical, .Compass.xl)
+            .frame(width: 280)
+            .background(
+                RoundedRectangle(cornerRadius: .CompassRadius.lg)
+                    .fill(Color.Compass.surfaceElevated)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: .CompassRadius.lg)
+                    .stroke(Color.Compass.borderSubtle, lineWidth: 1)
+            )
+            .compassShadow(.lg)
+        }
+        .transition(.opacity)
     }
 
     // MARK: - Header View (Score - Title - High Score)

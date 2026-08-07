@@ -9,22 +9,23 @@
 import SwiftUI
 
 struct GameViewWrapper : View {
-    
-    fileprivate let gameLogic: GameLogic
-    
+
+    let gameLogic: GameLogic
+
     var body: some View {
         GameView()
             .environmentObject(gameLogic)
     }
-    
+
 }
 
 class GameMainHostingView: NSHostingView<GameViewWrapper> {
 
-    fileprivate var gameLogic: GameLogic!
-    
+    private let gameLogic: GameLogic
+
     init() {
-        gameLogic = GameLogic()
+        let gameLogic = GameLogic()
+        self.gameLogic = gameLogic
         super.init(rootView: GameViewWrapper(gameLogic: gameLogic))
     }
     
@@ -49,23 +50,29 @@ class GameMainHostingView: NSHostingView<GameViewWrapper> {
             return
         }
         
+        // ANSI keyboard arrow-key codes.
+        let direction: GameLogic.Direction?
+        switch event.keyCode {
+        case 123:
+            direction = .left
+        case 124:
+            direction = .right
+        case 125:
+            direction = .down
+        case 126:
+            direction = .up
+        default:
+            direction = nil
+        }
+
+        guard let resolved = direction else {
+            // Preserve the responder chain for keys we don't own.
+            super.keyDown(with: event)
+            return
+        }
+
         withTransaction(Transaction(animation: .spring())) {
-            switch event.keyCode {
-            case 125:
-                self.gameLogic.move(.down)
-                return
-            case 123:
-                self.gameLogic.move(.left)
-                return
-            case 124:
-                self.gameLogic.move(.right)
-                return
-            case 126:
-                self.gameLogic.move(.up)
-                return
-            default:
-                return
-            }
+            gameLogic.move(resolved)
         }
     }
     

@@ -7,200 +7,266 @@
 //
 
 import Foundation
-import SwiftUI
 import Combine
 
 final class GameLogic : ObservableObject {
-    
+
     enum Direction {
         case left
         case right
         case up
         case down
     }
-    
+
+    /// Play state of the current board.
+    enum State {
+        case playing
+        case won
+        case lost
+    }
+
     typealias BlockMatrixType = BlockMatrix<IdentifiedBlock>
-    
-    let objectWillChange = PassthroughSubject<GameLogic, Never>()
-    
-    fileprivate var _blockMatrix: BlockMatrixType!
-    var blockMatrix: BlockMatrixType {
-        return _blockMatrix
-    }
-    
-    @Published fileprivate(set) var lastGestureDirection: Direction = .up
-    @Published fileprivate(set) var score: Int = 0
-    @Published fileprivate(set) var highScore: Int = 0
 
-    fileprivate var _globalID = 0
+    static let winningNumber = 2048
 
-    private let highScoreKey = "2048HighScore"
-    fileprivate var newGlobalID: Int {
-        _globalID += 1
-        return _globalID
+    // MARK: - Persistence Keys
+
+    private static let highScoreKey = "2048HighScore"
+    private static let gamesPlayedKey = "2048GamesPlayed"
+
+    // MARK: - Published State
+
+    @Published private(set) var blockMatrix: BlockMatrixType
+    @Published private(set) var lastGestureDirection: Direction = .up
+    @Published private(set) var score: Int = 0
+    @Published private(set) var highScore: Int
+    @Published private(set) var state: State = .playing
+
+    // MARK: - Dependencies
+
+    private let userDefaults: UserDefaults
+    private let randomInt: (Range<Int>) -> Int
+
+    private var hasWonOnce = false
+    private var countedThisGame = false
+
+    private var globalID = 0
+    private var newGlobalID: Int {
+        globalID += 1
+        return globalID
     }
-    
-    init() {
-        highScore = UserDefaults.standard.integer(forKey: highScoreKey)
+
+    // MARK: - Initialization
+
+    convenience init() {
+        self.init(userDefaults: .standard)
+    }
+
+    /// The random source is injectable so tests can drive the game deterministically.
+    init(userDefaults: UserDefaults,
+         randomInt: @escaping (Range<Int>) -> Int = { Int.random(in: $0) }) {
+        self.userDefaults = userDefaults
+        self.randomInt = randomInt
+        self.highScore = userDefaults.integer(forKey: GameLogic.highScoreKey)
+        self.blockMatrix = BlockMatrixType()
         newGame()
     }
 
-    func newGame() {
-        _blockMatrix = BlockMatrixType()
-        score = 0
-        resetLastGestureDirection()
-        generateNewBlocks()
+    /// Starts from a known board instead of a random one — for tests and previews.
+    init(matrix: BlockMatrixType,
+         userDefaults: UserDefaults,
+         randomInt: @escaping (Range<Int>) -> Int = { Int.random(in: $0) }) {
+        self.userDefaults = userDefaults
+        self.randomInt = randomInt
+        self.highScore = userDefaults.integer(forKey: GameLogic.highScoreKey)
+        self.blockMatrix = matrix
+        self.globalID = matrix.flatten.map { $0.item.id }.max() ?? 0
+    }
 
-        objectWillChange.send(self)
+    // MARK: - Game Actions
+
+    func newGame() {
+        blockMatrix = BlockMatrixType()
+        score = 0
+        state = .playing
+        hasWonOnce = false
+        countedThisGame = false
+        lastGestureDirection = .up
+        generateBlocks(count: 2)
+    }
+
+    /// Dismisses the win banner and lets the player chase tiles beyond 2048.
+    func keepPlaying() {
+        guard state == .won else {
+            return
+        }
+        state = hasAvailableMoves() ? .playing : .lost
+    }
+
+    func move(_ direction: Direction) {
+        guard state == .playing else {
+            return
+        }
+
+        lastGestureDirection = direction
+
+        let size = blockMatrix.size
+        let horizontal = direction == .left || direction == .right
+        let towardEnd = direction == .right || direction == .down
+
+        var moved = false
+        var gained = 0
+
+        for i in 0..<size {
+            var line = [IdentifiedBlock?]()
+            for j in 0..<size {
+                line.append(blockMatrix[horizontal ? (j, i) : (i, j)])
+            }
+
+            let result = GameLogic.slideAndMerge(line, towardEnd: towardEnd)
+            guard result.changed else {
+                continue
+            }
+
+            moved = true
+            gained += result.score
+            for (j, block) in result.line.enumerated() {
+                blockMatrix.place(block, to: horizontal ? (j, i) : (i, j))
+            }
+        }
+
+        // A swipe that slides or merges nothing is not a move: no spawn, no score.
+        guard moved else {
+            return
+        }
+
+        score += gained
+        updateHighScore()
+        generateBlocks(count: 1)
+        updateState()
+    }
+
+    // MARK: - Rules
+
+    /// Slides one line toward its start (or end when `towardEnd`), merging each
+    /// pair of equal neighbors at most once, per the canonical 2048 rules.
+    /// Pure and deterministic so it can be tested in isolation.
+    static func slideAndMerge(_ line: [IdentifiedBlock?], towardEnd: Bool)
+        -> (line: [IdentifiedBlock?], changed: Bool, score: Int) {
+        var blocks = line.compactMap { $0 }
+        if towardEnd {
+            blocks.reverse()
+        }
+
+        var merged = [IdentifiedBlock]()
+        var score = 0
+        var index = 0
+        while index < blocks.count {
+            var block = blocks[index]
+            if index + 1 < blocks.count && blocks[index + 1].number == block.number {
+                block.number *= 2
+                score += block.number
+                index += 2
+            } else {
+                index += 1
+            }
+            merged.append(block)
+        }
+
+        if towardEnd {
+            merged.reverse()
+        }
+
+        var newLine = [IdentifiedBlock?](repeating: nil, count: line.count)
+        let offset = towardEnd ? line.count - merged.count : 0
+        for (i, block) in merged.enumerated() {
+            newLine[offset + i] = block
+        }
+
+        let changed = !newLine.elementsEqual(line) {
+            $0?.id == $1?.id && $0?.number == $1?.number
+        }
+        return (newLine, changed, score)
+    }
+
+    /// True while any slide or merge is still possible somewhere on the board.
+    func hasAvailableMoves() -> Bool {
+        let size = blockMatrix.size
+        for row in 0..<size {
+            for col in 0..<size {
+                guard let block = blockMatrix[(col, row)] else {
+                    return true
+                }
+                if blockMatrix[(col + 1, row)]?.number == block.number ||
+                    blockMatrix[(col, row + 1)]?.number == block.number {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
+    // MARK: - Board
+
+    /// Spawns `count` tiles on random blank cells: a 2 with 90% probability,
+    /// a 4 with 10%, matching the original game.
+    private func generateBlocks(count: Int) {
+        for _ in 0..<count {
+            let blanks = blankIndices()
+            guard !blanks.isEmpty else {
+                return
+            }
+            let location = blanks[randomInt(0..<blanks.count)]
+            let number = randomInt(0..<10) == 0 ? 4 : 2
+            blockMatrix.place(IdentifiedBlock(id: newGlobalID, number: number), to: location)
+        }
+    }
+
+    private func blankIndices() -> [BlockMatrixType.Index] {
+        var indices = [BlockMatrixType.Index]()
+        for row in 0..<blockMatrix.size {
+            for col in 0..<blockMatrix.size {
+                if blockMatrix[(col, row)] == nil {
+                    indices.append((col, row))
+                }
+            }
+        }
+        return indices
+    }
+
+    private func updateState() {
+        if !hasWonOnce && blockMatrix.flatten.contains(where: { $0.item.number >= GameLogic.winningNumber }) {
+            hasWonOnce = true
+            state = .won
+            recordGamePlayed()
+        } else if !hasAvailableMoves() {
+            state = .lost
+            recordGamePlayed()
+        }
+    }
+
+    // MARK: - Persistence
+
+    static var gamesPlayed: Int {
+        UserDefaults.standard.integer(forKey: gamesPlayedKey)
     }
 
     private func updateHighScore() {
-        if score > highScore {
-            highScore = score
-            UserDefaults.standard.set(highScore, forKey: highScoreKey)
+        guard score > highScore else {
+            return
         }
+        highScore = score
+        userDefaults.set(highScore, forKey: GameLogic.highScoreKey)
     }
-    
-    func resetLastGestureDirection() {
-        lastGestureDirection = .up
-    }
-    
-    func move(_ direction: Direction) {
-        defer {
-            objectWillChange.send(self)
-        }
-        
-        lastGestureDirection = direction
-        
-        var moved = false
-        
-        let axis = direction == .left || direction == .right
-        for row in 0..<4 {
-            var rowSnapshot = [IdentifiedBlock?]()
-            var compactRow = [IdentifiedBlock]()
-            for col in 0..<4 {
-                // Transpose if necessary.
-                if let block = _blockMatrix[axis ? (col, row) : (row, col)] {
-                    rowSnapshot.append(block)
-                    compactRow.append(block)
-                }
-                rowSnapshot.append(nil)
-            }
-            
-            let mergeScore = merge(blocks: &compactRow, reverse: direction == .down || direction == .right)
-            score += mergeScore
-            if mergeScore > 0 {
-                updateHighScore()
-            }
 
-            var newRow = [IdentifiedBlock?]()
-            compactRow.forEach { newRow.append($0) }
-            if compactRow.count < 4 {
-                for _ in 0..<(4 - compactRow.count) {
-                    if direction == .left || direction == .up {
-                        newRow.append(nil)
-                    } else {
-                        newRow.insert(nil, at: 0)
-                    }
-                }
-            }
-            
-            newRow.enumerated().forEach {
-                if rowSnapshot[$0]?.number != $1?.number {
-                    moved = true
-                }
-                _blockMatrix.place($1, to: axis ? ($0, row) : (row, $0))
-            }
+    /// Counts a finished game once, whether it ended in a win or a loss.
+    private func recordGamePlayed() {
+        guard !countedThisGame else {
+            return
         }
-        
-        if moved {
-            generateNewBlocks()
-        }
+        countedThisGame = true
+        let played = userDefaults.integer(forKey: GameLogic.gamesPlayedKey)
+        userDefaults.set(played + 1, forKey: GameLogic.gamesPlayedKey)
     }
-    
-    @discardableResult
-    fileprivate func merge(blocks: inout [IdentifiedBlock], reverse: Bool) -> Int {
-        if reverse {
-            blocks = blocks.reversed()
-        }
 
-        var mergeScore = 0
-        blocks = blocks
-            .map { (false, $0) }
-            .reduce([(Bool, IdentifiedBlock)]()) { acc, item in
-                if acc.last?.0 == false && acc.last?.1.number == item.1.number {
-                    var accPrefix = Array(acc.dropLast())
-                    var mergedBlock = item.1
-                    mergedBlock.number *= 2
-                    mergeScore += mergedBlock.number
-                    accPrefix.append((true, mergedBlock))
-                    return accPrefix
-                } else {
-                    var accTmp = acc
-                    accTmp.append((false, item.1))
-                    return accTmp
-                }
-            }
-            .map { $0.1 }
-
-        if reverse {
-            blocks = blocks.reversed()
-        }
-        return mergeScore
-    }
-    
-    @discardableResult fileprivate func generateNewBlocks() -> Bool {
-        var blankLocations = [BlockMatrixType.Index]()
-        for rowIndex in 0..<4 {
-            for colIndex in 0..<4 {
-                let index = (colIndex, rowIndex)
-                if _blockMatrix[index] == nil {
-                    blankLocations.append(index)
-                }
-            }
-        }
-        
-        guard blankLocations.count >= 2 else {
-            return false
-        }
-        
-        // Don't forget to sync data.
-        defer {
-            objectWillChange.send(self)
-        }
-        
-        // Place the first block.
-        var placeLocIndex = Int.random(in: 0..<blankLocations.count)
-        _blockMatrix.place(IdentifiedBlock(id: newGlobalID, number: 2), to: blankLocations[placeLocIndex])
-        
-        // Place the second block.
-        guard let lastLoc = blankLocations.last else {
-            return false
-        }
-        blankLocations[placeLocIndex] = lastLoc
-        placeLocIndex = Int.random(in: 0..<(blankLocations.count - 1))
-        _blockMatrix.place(IdentifiedBlock(id: newGlobalID, number: 2), to: blankLocations[placeLocIndex])
-        
-        return true
-    }
-    
-//    fileprivate func forEachBlockIndices(mode: ForEachMode = .rowByRow,
-//                                         reversed: Bool = false,
-//                                         _ action: (BlockMatrixType.Index) -> ()) {
-//        var indices = (0..<4).map { $0 }
-//        if reversed {
-//            indices = indices.reversed()
-//        }
-//
-//        for row in indices {
-//            for col in indices {
-//                if mode == .rowByRow {
-//                    action((col, row))
-//                } else {
-//                    action((row, col))  // transpose
-//                }
-//            }
-//        }
-//    }
-    
 }
