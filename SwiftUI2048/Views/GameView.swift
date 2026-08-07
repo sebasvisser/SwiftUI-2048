@@ -134,7 +134,7 @@ struct GameView : View {
                         .foregroundStyle(Color.Compass.interactivePrimary)
                 }
 
-                if gameLogic.score >= gameLogic.highScore && gameLogic.score > 0 {
+                if gameLogic.didSetHighScore {
                     Text("NEW HIGH SCORE!")
                         .font(.Compass.captionStrong)
                         .foregroundStyle(Color.Compass.statusWarning)

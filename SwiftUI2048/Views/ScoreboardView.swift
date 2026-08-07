@@ -67,7 +67,7 @@ struct ScoreboardView: View {
             accentColor: Color.Compass.gold,
             stats: [
                 ("High Score", "\(gameLogic.highScore)"),
-                ("Games Played", "\(GameLogic.gamesPlayed)")
+                ("Games Played", "\(gameLogic.gamesPlayed)")
             ]
         )
     }

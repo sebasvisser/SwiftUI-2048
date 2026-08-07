@@ -233,6 +233,42 @@ final class GameLogicTests: XCTestCase {
         XCTAssertEqual(game.highScore, 4)
     }
 
+    func testTyingTheHighScoreIsNotReportedAsANewRecord() {
+        defaults.set(4, forKey: "2048HighScore")
+
+        let game = GameLogic(matrix: matrix([
+            [2, 2, nil, nil],
+            [nil, nil, nil, nil],
+            [nil, nil, nil, nil],
+            [nil, nil, nil, nil],
+        ]), userDefaults: defaults, randomInt: scriptedRandom([0, 1]))
+
+        game.move(.left)
+
+        XCTAssertEqual(game.score, 4)
+        XCTAssertEqual(game.highScore, 4)
+        XCTAssertFalse(game.didSetHighScore, "equalling the old best is not a new record")
+    }
+
+    func testBeatingTheHighScoreIsReportedAsANewRecord() {
+        defaults.set(2, forKey: "2048HighScore")
+
+        let game = GameLogic(matrix: matrix([
+            [2, 2, nil, nil],
+            [nil, nil, nil, nil],
+            [nil, nil, nil, nil],
+            [nil, nil, nil, nil],
+        ]), userDefaults: defaults, randomInt: scriptedRandom([0, 1]))
+
+        game.move(.left)
+
+        XCTAssertTrue(game.didSetHighScore)
+        XCTAssertEqual(game.highScore, 4)
+
+        game.newGame()
+        XCTAssertFalse(game.didSetHighScore, "the flag resets with each new game")
+    }
+
     func testFinishedGameIsCountedOnceInGamesPlayed() {
         let game = GameLogic(matrix: matrix([
             [32, 2, 2, 8],
@@ -246,12 +282,38 @@ final class GameLogicTests: XCTestCase {
         game.move(.left)
 
         XCTAssertEqual(game.state, .lost)
+        XCTAssertEqual(game.gamesPlayed, 1)
         XCTAssertEqual(defaults.integer(forKey: "2048GamesPlayed"), 1)
 
         // A lost board accepts no further moves, so the count cannot inflate.
         game.move(.right)
         game.move(.up)
+        XCTAssertEqual(game.gamesPlayed, 1)
         XCTAssertEqual(defaults.integer(forKey: "2048GamesPlayed"), 1)
+    }
+
+    func testSeededDeadBoardStartsInLostState() {
+        // A board with no legal move must not report itself as playable:
+        // move() returns early on such a board and would never evaluate it.
+        let game = GameLogic(matrix: matrix([
+            [2, 4, 2, 4],
+            [4, 2, 4, 2],
+            [2, 4, 2, 4],
+            [4, 2, 4, 2],
+        ]), userDefaults: defaults, randomInt: scriptedRandom([]))
+
+        XCTAssertFalse(game.hasAvailableMoves())
+        XCTAssertEqual(game.state, .lost)
+    }
+
+    func testNewGamePreservesBoardSize() {
+        let game = GameLogic(matrix: BlockMatrix<IdentifiedBlock>(size: 5),
+                             userDefaults: defaults,
+                             randomInt: scriptedRandom([0, 1, 0, 1]))
+
+        game.newGame()
+
+        XCTAssertEqual(game.blockMatrix.size, 5, "reset must not silently shrink the board")
     }
 
     // MARK: - New game

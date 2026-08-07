@@ -40,7 +40,12 @@ final class GameLogic : ObservableObject {
     @Published private(set) var lastGestureDirection: Direction = .up
     @Published private(set) var score: Int = 0
     @Published private(set) var highScore: Int
+    @Published private(set) var gamesPlayed: Int
     @Published private(set) var state: State = .playing
+
+    /// True once this game's score has overtaken the previous best, so the UI
+    /// can distinguish a genuinely new record from merely equalling the old one.
+    @Published private(set) var didSetHighScore = false
 
     // MARK: - Dependencies
 
@@ -68,6 +73,7 @@ final class GameLogic : ObservableObject {
         self.userDefaults = userDefaults
         self.randomInt = randomInt
         self.highScore = userDefaults.integer(forKey: GameLogic.highScoreKey)
+        self.gamesPlayed = userDefaults.integer(forKey: GameLogic.gamesPlayedKey)
         self.blockMatrix = BlockMatrixType()
         newGame()
     }
@@ -79,18 +85,26 @@ final class GameLogic : ObservableObject {
         self.userDefaults = userDefaults
         self.randomInt = randomInt
         self.highScore = userDefaults.integer(forKey: GameLogic.highScoreKey)
+        self.gamesPlayed = userDefaults.integer(forKey: GameLogic.gamesPlayedKey)
         self.blockMatrix = matrix
         self.globalID = matrix.flatten.map { $0.item.id }.max() ?? 0
+        // A seeded board may already be finished; `move()` returns early on a
+        // dead board and would never evaluate the state otherwise.
+        if !hasAvailableMoves() {
+            self.state = .lost
+        }
     }
 
     // MARK: - Game Actions
 
     func newGame() {
-        blockMatrix = BlockMatrixType()
+        // Preserve the current board size rather than assuming the default.
+        blockMatrix = BlockMatrixType(size: blockMatrix.size)
         score = 0
         state = .playing
         hasWonOnce = false
         countedThisGame = false
+        didSetHighScore = false
         lastGestureDirection = .up
         generateBlocks(count: 2)
     }
@@ -247,26 +261,25 @@ final class GameLogic : ObservableObject {
 
     // MARK: - Persistence
 
-    static var gamesPlayed: Int {
-        UserDefaults.standard.integer(forKey: gamesPlayedKey)
-    }
-
     private func updateHighScore() {
         guard score > highScore else {
             return
         }
         highScore = score
+        didSetHighScore = true
         userDefaults.set(highScore, forKey: GameLogic.highScoreKey)
     }
 
     /// Counts a finished game once, whether it ended in a win or a loss.
+    /// Reads and writes the same store the instance was built with, so a
+    /// test store never leaks into (or reads from) the real user defaults.
     private func recordGamePlayed() {
         guard !countedThisGame else {
             return
         }
         countedThisGame = true
-        let played = userDefaults.integer(forKey: GameLogic.gamesPlayedKey)
-        userDefaults.set(played + 1, forKey: GameLogic.gamesPlayedKey)
+        gamesPlayed = userDefaults.integer(forKey: GameLogic.gamesPlayedKey) + 1
+        userDefaults.set(gamesPlayed, forKey: GameLogic.gamesPlayedKey)
     }
 
 }
