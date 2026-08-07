@@ -25,6 +25,7 @@ enum Game: String, CaseIterable, Identifiable {
     case labyrinth
     case snake
     case minesweeper
+    case saltAndRust
 
     var id: String { rawValue }
 
@@ -45,6 +46,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .labyrinth:   return "Labyrinth"
         case .snake:       return "Snake"
         case .minesweeper: return "Minesweeper"
+        case .saltAndRust: return "Salt and Rust"
         }
     }
 
@@ -65,6 +67,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .labyrinth:   return "Shift the maze, find relics"
         case .snake:       return "Eat, grow, don't crash"
         case .minesweeper: return "Clear the field, dodge mines"
+        case .saltAndRust: return "Find the water, choose who drinks"
         }
     }
 
@@ -85,6 +88,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .labyrinth:   return "square.grid.3x3.topleft.filled"
         case .snake:       return "point.topleft.down.curvedto.point.bottomright.up.fill"
         case .minesweeper: return "flag.fill"
+        case .saltAndRust: return "drop.triangle"
         }
     }
 
@@ -105,6 +109,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .labyrinth:   return Color.Compass.interactivePrimary
         case .snake:       return Color.Compass.olive
         case .minesweeper: return Color.Compass.coral
+        case .saltAndRust: return Color.Compass.aegean
         }
     }
 
@@ -126,6 +131,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .labyrinth:   LabyrinthView()
         case .snake:       SnakeView()
         case .minesweeper: MinesweeperView()
+        case .saltAndRust: SaltAndRustView()
         }
     }
 }

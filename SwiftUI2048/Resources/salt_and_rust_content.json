@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "startNode": "harbour",
+  "nodes": [
+    {
+      "id": "harbour",
+      "name": "The Harbour",
+      "area": "Cape Vela",
+      "icon": "sailboat",
+      "body": "Nine boats, four of them still float. The rest lie on their sides in the shallows like animals that lay down and never got up. Salt has eaten the paint off every railing on the quay.\n\nA girl sits on a bollard, kicking her heels, watching you the way children watch weather.",
+      "npcs": ["zoe"],
+      "exits": [
+        { "to": "square", "label": "Up the steps to the square" },
+        {
+          "to": "cistern",
+          "label": "Along the wall to the cistern house",
+          "requires": [{ "kind": "flag", "key": "knows_cistern" }]
+        }
+      ]
+    },
+    {
+      "id": "square",
+      "name": "The Square",
+      "area": "Cape Vela",
+      "icon": "building.columns",
+      "body": "A plane tree holds up most of the shade in Cape Vela. Under it, three empty chairs and a table with a backgammon board nobody has moved in a while.\n\nThe fountain in the middle is dry. Someone has left a cup on its rim anyway, the way you leave a light on for somebody who is not coming back.",
+      "npcs": ["andreas"],
+      "exits": [
+        { "to": "harbour", "label": "Down to the harbour" }
+      ]
+    },
+    {
+      "id": "cistern",
+      "name": "The Cistern House",
+      "area": "Cape Vela",
+      "icon": "drop.triangle",
+      "body": "A low vaulted room cut into the rock, older than anything else standing. The water below is black and very still, and it smells faintly, wrongly, of the sea.\n\nA brass gauge is set into the wall. The needle sits far below where somebody has scratched a line and the word ENOUGH.",
+      "npcs": [],
+      "exits": [
+        { "to": "harbour", "label": "Back out into the light" }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "zoe",
+      "name": "Zoe",
+      "blurb": "A girl of about nine, sunburnt, entirely unafraid.",
+      "icon": "figure.child",
+      "dialogue": "zoe_intro"
+    },
+    {
+      "id": "andreas",
+      "name": "Andreas",
+      "blurb": "Harbourmaster of a harbour with nothing to master.",
+      "icon": "figure.stand",
+      "dialogue": "andreas_intro"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "zoe_intro",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Zoe",
+          "text": "You're the water-finder. You're shorter than I thought.\n\nEveryone's been saying you'd come since the spring. Mostly they said you wouldn't.",
+          "options": [
+            {
+              "id": "who",
+              "text": "\"Who said I wouldn't?\"",
+              "next": "who"
+            },
+            {
+              "id": "water",
+              "text": "\"Tell me about the water.\"",
+              "next": "water"
+            },
+            {
+              "id": "lore_taste",
+              "text": "\"The harbour smells wrong. Brackish, this far up.\"",
+              "requires": [{ "kind": "skill", "key": "lore", "value": 2 }],
+              "effects": [{ "kind": "setFlag", "key": "suspects_seawater" }],
+              "next": "lore_taste"
+            },
+            {
+              "id": "leave",
+              "text": "\"Later, kid.\""
+            }
+          ]
+        },
+        {
+          "id": "who",
+          "speaker": "Zoe",
+          "text": "Everyone. The mayor said it politest.\n\nShe says nobody's coming and we should be grown up about it. She says that a lot. Being grown up about it mostly means less water.",
+          "options": [
+            { "id": "back_water", "text": "\"Tell me about the water.\"", "next": "water" },
+            { "id": "leave2", "text": "\"Thanks, Zoe.\"" }
+          ]
+        },
+        {
+          "id": "water",
+          "speaker": "Zoe",
+          "text": "It's in the cistern house, down the wall there. It was sweet last summer. Now it's not.\n\nMy father says it's the drought. My father says a lot of things while looking at his hands.",
+          "options": [
+            {
+              "id": "learn_cistern",
+              "text": "\"Show me where.\"",
+              "effects": [{ "kind": "setFlag", "key": "knows_cistern" }],
+              "next": "shown"
+            },
+            {
+              "id": "father",
+              "text": "\"What do you think it is?\"",
+              "next": "shethinks"
+            }
+          ]
+        },
+        {
+          "id": "shethinks",
+          "speaker": "Zoe",
+          "text": "I think somebody did it.\n\nGrown-ups think things happen. Kids know somebody does them.",
+          "options": [
+            {
+              "id": "learn_cistern2",
+              "text": "\"Show me the cistern.\"",
+              "effects": [
+                { "kind": "setFlag", "key": "knows_cistern" },
+                { "kind": "setFlag", "key": "zoe_trusts_you" }
+              ],
+              "next": "shown"
+            }
+          ]
+        },
+        {
+          "id": "lore_taste",
+          "speaker": "Zoe",
+          "text": "She goes quiet for the first time, and looks at you properly.\n\n\"Nobody else said that. They all said drought.\"\n\nShe hops off the bollard. \"Come on. I'll show you the door.\"",
+          "options": [
+            {
+              "id": "learn_cistern3",
+              "text": "Follow her.",
+              "effects": [
+                { "kind": "setFlag", "key": "knows_cistern" },
+                { "kind": "setFlag", "key": "zoe_trusts_you" }
+              ],
+              "next": "shown"
+            }
+          ]
+        },
+        {
+          "id": "shown",
+          "speaker": "Zoe",
+          "text": "Along the sea wall, past the nets. There's a door in the rock with a brass gauge on it.\n\n\"If you fix it,\" she says, not quite looking at you, \"tell me first. Before them.\"",
+          "options": [
+            { "id": "promise", "text": "\"Before anyone.\"", "effects": [{ "kind": "setFlag", "key": "promised_zoe" }] },
+            { "id": "nopromise", "text": "Say nothing." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "andreas_intro",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Andreas",
+          "text": "He looks up from a ledger with no entries in it this year.\n\n\"You're the diviner. Good. I'll say to you what I said to the council: we have until the grapes, and then we have nothing.\"",
+          "options": [
+            {
+              "id": "ask",
+              "text": "\"How long, exactly?\"",
+              "next": "howlong"
+            },
+            {
+              "id": "nerve",
+              "text": "\"You're calmer than a man with sixty days of water should be.\"",
+              "requires": [{ "kind": "skill", "key": "nerve", "value": 3 }],
+              "effects": [{ "kind": "setFlag", "key": "andreas_rattled" }],
+              "next": "rattled"
+            },
+            {
+              "id": "craft",
+              "text": "\"Who maintains the cistern gauge?\"",
+              "requires": [{ "kind": "skill", "key": "craft", "value": 2 }],
+              "effects": [{ "kind": "setFlag", "key": "knows_cistern" }],
+              "next": "gauge"
+            },
+            { "id": "leave", "text": "\"We'll speak again.\"" }
+          ]
+        },
+        {
+          "id": "howlong",
+          "speaker": "Andreas",
+          "text": "\"Sixty days of drinking. Less if the summer is honest about itself.\"\n\nHe closes the ledger. \"The mayor will tell you ninety. The mayor is counting the rain she expects.\"",
+          "options": [
+            { "id": "ok", "text": "\"Understood.\"" }
+          ]
+        },
+        {
+          "id": "rattled",
+          "speaker": "Andreas",
+          "text": "The ledger stops halfway to the drawer.\n\n\"Because I have seen the gauge,\" he says quietly, \"and the fall is too even. Drought comes in steps. This comes like something opened a tap.\"\n\nHe looks at the door. \"I did not say that.\"",
+          "options": [
+            {
+              "id": "press",
+              "text": "\"You did. Where's the gauge?\"",
+              "effects": [
+                { "kind": "setFlag", "key": "knows_cistern" },
+                { "kind": "setFlag", "key": "suspects_seawater" }
+              ],
+              "next": "gauge"
+            }
+          ]
+        },
+        {
+          "id": "gauge",
+          "speaker": "Andreas",
+          "text": "\"Cistern house, in the rock under the sea wall. Kostas reads it on Sundays and writes the number on the wall.\"\n\n\"Go and look at the numbers. Then come back and tell me I am imagining it.\"",
+          "options": [
+            { "id": "will", "text": "\"I'll look.\"" }
+          ]
+        }
+      ]
+    }
+  ]
+}

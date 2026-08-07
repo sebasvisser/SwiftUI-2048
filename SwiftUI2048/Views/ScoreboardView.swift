@@ -35,6 +35,7 @@ struct ScoreboardView: View {
                     labyrinthCard.compassReveal(index: 12)
                     snakeCard.compassReveal(index: 13)
                     minesweeperCard.compassReveal(index: 14)
+                    saltAndRustCard.compassReveal(index: 15)
 
                     Spacer(minLength: .Compass.xxxl)
                 }
@@ -323,6 +324,20 @@ struct ScoreboardView: View {
             stats: [
                 ("High Score", "\(highScore)"),
                 ("Games Played", "\(gamesPlayed)")
+            ]
+        )
+    }
+
+    // MARK: - Salt and Rust Card
+
+    private var saltAndRustCard: some View {
+        GameScoreCard(
+            title: "Salt and Rust",
+            icon: "drop.triangle",
+            accentColor: Color.Compass.aegean,
+            stats: [
+                ("Runs Begun", "\(SRGameLogic.gamesPlayed)"),
+                ("Endings Seen", "\(SRGameLogic.endingsSeen)")
             ]
         )
     }
