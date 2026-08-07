@@ -21,10 +21,10 @@ struct AnchoredScale : ViewModifier {
 
 struct BlurEffect : ViewModifier {
 
-    let blurRaduis: CGFloat
+    let blurRadius: CGFloat
 
     func body(content: Self.Content) -> some View {
-        content.blur(radius: blurRaduis)
+        content.blur(radius: blurRadius)
     }
 
 }
@@ -55,11 +55,11 @@ extension AnyTransition {
             removal: AnyTransition.opacity.combined(with: .modifier(
                 active: MergedViewModifier(
                     first: AnchoredScale(scaleFactor: 0.8, anchor: anchor),
-                    second: BlurEffect(blurRaduis: 20)
+                    second: BlurEffect(blurRadius: 20)
                 ),
                 identity: MergedViewModifier(
                     first: AnchoredScale(scaleFactor: 1, anchor: anchor),
-                    second: BlurEffect(blurRaduis: 0)
+                    second: BlurEffect(blurRadius: 0)
                 )
             ))
         )
@@ -78,7 +78,7 @@ struct BlockGridView : View {
     private let spacing: CGFloat = .Compass.md
 
     private var gridSize: CGFloat {
-        blockSize * 4 + spacing * 5
+        CGFloat(matrix.size) * (blockSize + spacing) + spacing
     }
 
     func createBlock(_ block: IdentifiedBlock?,
@@ -105,19 +105,11 @@ struct BlockGridView : View {
             ))
     }
 
-    // FIXME: This is existed as a workaround for a Swift compiler bug.
-    func zIndex(_ block: IdentifiedBlock?) -> Double {
-        if block == nil {
-            return 1
-        }
-        return 1000
-    }
-
     var body: some View {
         ZStack {
             // Background grid blocks:
-            ForEach(0..<4) { x in
-                ForEach(0..<4) { y in
+            ForEach(0..<matrix.size, id: \.self) { x in
+                ForEach(0..<self.matrix.size, id: \.self) { y in
                     self.createBlock(nil, at: (x, y))
                 }
             }

@@ -12,13 +12,10 @@ import SwiftUI
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
 
-    var gameLogic: GameLogic!
+    let gameLogic = GameLogic()
     var window: UIWindow?
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-
-        gameLogic = GameLogic()
-
         return true
     }
 
@@ -53,26 +50,32 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 #if targetEnvironment(macCatalyst)
     override func pressesBegan(_ presses: Set<UIPress>, with event: UIPressesEvent?) {
         guard let key = presses.first?.key else {
+            super.pressesBegan(presses, with: event)
             return
         }
-        
+
+        let direction: GameLogic.Direction?
+        switch key.keyCode {
+        case .keyboardDownArrow:
+            direction = .down
+        case .keyboardLeftArrow:
+            direction = .left
+        case .keyboardRightArrow:
+            direction = .right
+        case .keyboardUpArrow:
+            direction = .up
+        default:
+            direction = nil
+        }
+
+        guard let resolved = direction else {
+            // Let the responder chain handle everything we don't own.
+            super.pressesBegan(presses, with: event)
+            return
+        }
+
         withTransaction(Transaction(animation: .spring())) {
-            switch key.keyCode {
-            case .keyboardDownArrow:
-                self.gameLogic.move(.down)
-                return
-            case .keyboardLeftArrow:
-                self.gameLogic.move(.left)
-                return
-            case .keyboardRightArrow:
-                self.gameLogic.move(.right)
-                return
-            case .keyboardUpArrow:
-                self.gameLogic.move(.up)
-                return
-            default:
-                return
-            }
+            gameLogic.move(resolved)
         }
     }
 #endif

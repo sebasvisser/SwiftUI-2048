@@ -288,6 +288,11 @@ private var [gameName]Card: some View {
 - Games played: `[GameName]GamesPlayed`
 - Other stats: `[GameName][StatName]`
 
+Most games expose stats as `static var gamesPlayed` because their logic is
+view-owned. 2048 is the exception: its `GameLogic` is the shared
+`environmentObject`, so it publishes `gamesPlayed` as an instance property —
+the scoreboard reads `gameLogic.gamesPlayed` and updates live.
+
 ### 8. project.pbxproj ID Prefixes (used)
 - `CL` - Core/Main views
 - `WL` - Wordle
