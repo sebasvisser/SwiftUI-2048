@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-A SwiftUI multi-game iOS/macOS app with 15 games. Navigation: two tabs — a **Games** library (card grid in a `NavigationStack`, defined in `MainTabView.swift` via the `Game` enum) and a **Scores** tab with the unified scoreboard. Game views are pushed from the library and hide the tab bar while playing.
+A SwiftUI multi-game iOS/macOS app with 16 games. Navigation: two tabs — a **Games** library (card grid in a `NavigationStack`, defined in `MainTabView.swift` via the `Game` enum) and a **Scores** tab with the unified scoreboard. Game views are pushed from the library and hide the tab bar while playing.
 
 All UI uses the **Compass Design System** tokens in `CompassDesignTokens.swift` (`Color.Compass.*`, `Font.Compass.*`, `CGFloat.Compass.*`, `CGFloat.CompassRadius.*`, `.compassShadow()`, `Animation.Compass.*`). Never hardcode colors, fonts, spacing, or radii.
 
@@ -30,6 +30,7 @@ xcodebuild -project SwiftUI2048.xcodeproj -scheme "2048" -destination 'platform=
 | Labyrinth | `Models/Labyrinth/*.swift` | `Views/Labyrinth/*.swift` | `@Observable` |
 | Snake | `Models/Snake/*.swift` | `Views/Snake/*.swift` | `@Observable` |
 | Minesweeper | `Models/Minesweeper/*.swift` | `Views/Minesweeper/*.swift` | `@Observable` |
+| Salt and Rust | `Models/SaltAndRust/*.swift` | `Views/SaltAndRust/*.swift` | `@Observable` |
 
 ## Adding a New Game - Quick Reference
 
@@ -301,8 +302,25 @@ the scoreboard reads `gameLogic.gamesPlayed` and updates live.
 - `DW` - DataWars
 - `CF` - ConnectFour, `RV` - Reversi, `MM` - Mastermind, `MC` - Mancala
 - `NM` - NineMensMorris, `QR` - Quoridor, `RR` - RicochetRobots, `LB` - Labyrinth
-- `SH` - Shared, `SN` - Snake, `MW` - Minesweeper
+- `SH` - Shared, `SN` - Snake, `MW` - Minesweeper, `SR` - Salt and Rust, `TS` - Tests
 - Available: any unused two-letter prefix (check the list above and project.pbxproj first)
+
+## Salt and Rust (the RPG)
+
+Unlike the other games, Salt and Rust is **content-driven**: all of its writing,
+quests, items, enemies and endings live in
+`SwiftUI2048/Resources/salt_and_rust_content.json`, not in Swift. Editing a line
+of dialogue must never require a recompile.
+
+Two rules hold throughout it:
+
+- **No randomness anywhere.** Skill checks are `skill >= threshold`, combat damage
+  is arithmetic, and enemy moves are a fixed rule. The whole game is a pure
+  function of (save state, content), which is what makes it unit-testable.
+- **Full state lives in `SRSaveState`.** The runtime holds no hidden state, so
+  autosave is just writing what we have, and a save round-trip is lossless.
+
+Design doc: `docs/salt-and-rust.md`.
 
 ## Notes
 

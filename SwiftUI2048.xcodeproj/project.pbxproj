@@ -154,6 +154,11 @@
 		SR10000000000000000008 /* SaltAndRustTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR0000000000000000000008 /* SaltAndRustTests.swift */; };
 		SR10000000000000000010 /* salt_and_rust_content.json in Resources */ = {isa = PBXBuildFile; fileRef = SR0000000000000000000009 /* salt_and_rust_content.json */; };
 		SR20000000000000000010 /* salt_and_rust_content.json in Resources */ = {isa = PBXBuildFile; fileRef = SR0000000000000000000009 /* salt_and_rust_content.json */; };
+		SR10000000000000000011 /* SRCombat.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR0000000000000000000011 /* SRCombat.swift */; };
+		SR10000000000000000012 /* SRCombatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR0000000000000000000012 /* SRCombatView.swift */; };
+		SR10000000000000000013 /* SRPanelViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR0000000000000000000013 /* SRPanelViews.swift */; };
+		SR20000000000000000011 /* SRCombat.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR0000000000000000000011 /* SRCombat.swift */; };
+		SR10000000000000000014 /* SaltAndRustCombatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000014 /* SaltAndRustCombatTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -260,6 +265,10 @@
 		SR0000000000000000000007 /* SRDialogueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRDialogueView.swift; sourceTree = "<group>"; };
 		SR0000000000000000000008 /* SaltAndRustTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaltAndRustTests.swift; sourceTree = "<group>"; };
 		SR0000000000000000000009 /* salt_and_rust_content.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = salt_and_rust_content.json; sourceTree = "<group>"; };
+		SR0000000000000000000011 /* SRCombat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRCombat.swift; sourceTree = "<group>"; };
+		SR0000000000000000000012 /* SRCombatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRCombatView.swift; sourceTree = "<group>"; };
+		SR0000000000000000000013 /* SRPanelViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRPanelViews.swift; sourceTree = "<group>"; };
+		SR00000000000000000014 /* SaltAndRustCombatTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaltAndRustCombatTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -686,6 +695,7 @@
 				TS0000000000000000000003 /* GameLogicTests.swift */,
 				TS0000000000000000000004 /* BlockMatrixTests.swift */,
 				SR0000000000000000000008 /* SaltAndRustTests.swift */,
+				SR00000000000000000014 /* SaltAndRustCombatTests.swift */,
 			);
 			path = SwiftUI2048Tests;
 			sourceTree = "<group>";
@@ -698,6 +708,7 @@
 				SR0000000000000000000003 /* SRSaveStore.swift */,
 				SR0000000000000000000004 /* SRContentLoader.swift */,
 				SR0000000000000000000005 /* SRGameLogic.swift */,
+				SR0000000000000000000011 /* SRCombat.swift */,
 			);
 			path = SaltAndRust;
 			sourceTree = "<group>";
@@ -707,6 +718,8 @@
 			children = (
 				SR0000000000000000000006 /* SaltAndRustView.swift */,
 				SR0000000000000000000007 /* SRDialogueView.swift */,
+				SR0000000000000000000012 /* SRCombatView.swift */,
+				SR0000000000000000000013 /* SRPanelViews.swift */,
 			);
 			path = SaltAndRust;
 			sourceTree = "<group>";
@@ -865,6 +878,9 @@
 				SR10000000000000000005 /* SRGameLogic.swift in Sources */,
 				SR10000000000000000006 /* SaltAndRustView.swift in Sources */,
 				SR10000000000000000007 /* SRDialogueView.swift in Sources */,
+				SR10000000000000000011 /* SRCombat.swift in Sources */,
+				SR10000000000000000012 /* SRCombatView.swift in Sources */,
+				SR10000000000000000013 /* SRPanelViews.swift in Sources */,
 				FA633E3922A79AFA00DE6288 /* GameLogic.swift in Sources */,
 				FA633E3422A77D5700DE6288 /* BlockView.swift in Sources */,
 				CP00000000000000000001 /* CompassDesignTokens.swift in Sources */,
@@ -1004,7 +1020,9 @@
 				SR20000000000000000003 /* SRSaveStore.swift in Sources */,
 				SR20000000000000000004 /* SRContentLoader.swift in Sources */,
 				SR20000000000000000005 /* SRGameLogic.swift in Sources */,
+				SR20000000000000000011 /* SRCombat.swift in Sources */,
 				SR10000000000000000008 /* SaltAndRustTests.swift in Sources */,
+				SR10000000000000000014 /* SaltAndRustCombatTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

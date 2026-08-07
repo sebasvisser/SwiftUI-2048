@@ -1,6 +1,598 @@
 {
-  "version": 1,
+  "version": 2,
   "startNode": "harbour",
+  "items": [
+    {
+      "id": "brass_key",
+      "name": "Brass Key",
+      "blurb": "Small, worn smooth. Opens the cistern house.",
+      "icon": "key",
+      "kind": "keyItem"
+    },
+    {
+      "id": "codebook",
+      "name": "Signals Codebook",
+      "blurb": "Pre-Quiet navy issue. Three pages survive.",
+      "icon": "book.closed",
+      "kind": "keyItem"
+    },
+    {
+      "id": "theo_tape",
+      "name": "Theo's Recording",
+      "blurb": "A spool of tape in a rusted tin.",
+      "icon": "recordingtape",
+      "kind": "keyItem"
+    },
+    {
+      "id": "valve_handle",
+      "name": "Valve Handle",
+      "blurb": "Cast iron, heavier than it looks.",
+      "icon": "gearshape.2",
+      "kind": "keyItem"
+    },
+    {
+      "id": "dive_weights",
+      "name": "Diver's Weights",
+      "blurb": "Lead, on a canvas belt.",
+      "icon": "scalemass",
+      "kind": "keyItem"
+    },
+    {
+      "id": "charge",
+      "name": "Cutting Charge",
+      "blurb": "Salvage explosive. Mira says it is stable. Mira says a lot of things.",
+      "icon": "flame.fill",
+      "kind": "keyItem"
+    },
+    {
+      "id": "seal_ring",
+      "name": "Mayor's Seal",
+      "blurb": "The town's authority, in a ring of dull silver.",
+      "icon": "seal",
+      "kind": "keyItem"
+    },
+    {
+      "id": "ledger",
+      "name": "Petros's Ledger",
+      "blurb": "Two sets of numbers, in the same hand.",
+      "icon": "list.bullet.rectangle",
+      "kind": "keyItem"
+    },
+    {
+      "id": "tincture",
+      "name": "Elena's Tincture",
+      "blurb": "Bitter. Works.",
+      "icon": "cross.vial",
+      "kind": "consumable",
+      "value": 14,
+      "heal": 12
+    },
+    {
+      "id": "bandages",
+      "name": "Clean Bandages",
+      "blurb": "Boiled linen, rolled tight.",
+      "icon": "bandage",
+      "kind": "consumable",
+      "value": 8,
+      "heal": 8
+    },
+    {
+      "id": "raki",
+      "name": "Flask of Raki",
+      "blurb": "Petros distils it himself. Nobody asks from what.",
+      "icon": "wineglass",
+      "kind": "consumable",
+      "value": 5,
+      "heal": 4
+    },
+    {
+      "id": "gaff_hook",
+      "name": "Gaff Hook",
+      "blurb": "For landing things that do not wish to be landed.",
+      "icon": "arrow.up.left",
+      "kind": "weapon",
+      "value": 10,
+      "power": 3
+    },
+    {
+      "id": "pry_bar",
+      "name": "Pry Bar",
+      "blurb": "Kostas's. He will want it back.",
+      "icon": "wrench.adjustable",
+      "kind": "weapon",
+      "value": 16,
+      "power": 4
+    },
+    {
+      "id": "service_pistol",
+      "name": "Service Pistol",
+      "blurb": "Six rounds, and no way to make more.",
+      "icon": "scope",
+      "kind": "weapon",
+      "value": 40,
+      "power": 6
+    },
+    {
+      "id": "diving_vest",
+      "name": "Diving Vest",
+      "blurb": "Cracked rubber over canvas. Still turns a blade.",
+      "icon": "vest",
+      "kind": "armour",
+      "value": 14,
+      "power": 2
+    },
+    {
+      "id": "plate_apron",
+      "name": "Plate Apron",
+      "blurb": "A workshop apron with steel sewn into it.",
+      "icon": "shield.lefthalf.filled",
+      "kind": "armour",
+      "value": 26,
+      "power": 3
+    },
+    {
+      "id": "copper_wire",
+      "name": "Coil of Copper",
+      "blurb": "Salvage. Everyone wants it.",
+      "icon": "cable.connector",
+      "kind": "trade",
+      "value": 9
+    },
+    {
+      "id": "glass_float",
+      "name": "Glass Float",
+      "blurb": "Green, unbroken, older than anyone alive.",
+      "icon": "circle.circle",
+      "kind": "trade",
+      "value": 7
+    },
+    {
+      "id": "olive_oil",
+      "name": "Jar of Oil",
+      "blurb": "Last year's pressing. There will not be another.",
+      "icon": "drop",
+      "kind": "trade",
+      "value": 11
+    }
+  ],
+  "enemies": [
+    {
+      "id": "feral_dog",
+      "name": "Feral Dog",
+      "icon": "pawprint.fill",
+      "health": 5,
+      "damage": 3,
+      "blurb": "Ribs like a xylophone."
+    },
+    {
+      "id": "scavenger",
+      "name": "Scavenger",
+      "icon": "figure.walk",
+      "health": 8,
+      "damage": 3,
+      "blurb": "Come down the coast for what is left."
+    },
+    {
+      "id": "thug",
+      "name": "Stavros's Man",
+      "icon": "figure.stand",
+      "health": 10,
+      "damage": 4,
+      "armour": 1,
+      "blurb": "Paid in water, not coin."
+    },
+    {
+      "id": "stavros_boss",
+      "name": "Stavros",
+      "icon": "figure.stand",
+      "health": 16,
+      "damage": 5,
+      "armour": 2,
+      "blurb": "He was a fisherman once, and is still built like one."
+    },
+    {
+      "id": "crawler",
+      "name": "Sump Crawler",
+      "icon": "ant.fill",
+      "health": 12,
+      "damage": 5,
+      "blurb": "Whatever lives in forty years of standing water."
+    },
+    {
+      "id": "drone",
+      "name": "Maintenance Unit",
+      "icon": "gearshape.fill",
+      "health": 14,
+      "damage": 4,
+      "armour": 3,
+      "blurb": "Still performing its duties. Its duties include you."
+    },
+    {
+      "id": "guardian",
+      "name": "Station Guardian",
+      "icon": "shield.fill",
+      "health": 24,
+      "damage": 6,
+      "armour": 3,
+      "blurb": "The last thing the old world built here."
+    }
+  ],
+  "encounters": [
+    {
+      "id": "enc_dogs",
+      "title": "Dogs on the Grove Road",
+      "intro": "Three of them, and only two are brave. That is still one too many.",
+      "spawns": [
+        {
+          "enemy": "feral_dog",
+          "col": 4,
+          "row": 1
+        },
+        {
+          "enemy": "feral_dog",
+          "col": 5,
+          "row": 3
+        }
+      ],
+      "onVictory": [
+        {
+          "kind": "setFlag",
+          "key": "beat_dogs"
+        },
+        {
+          "kind": "coin",
+          "key": "",
+          "value": 4
+        }
+      ]
+    },
+    {
+      "id": "enc_scavengers",
+      "title": "Scavengers at the Wreck",
+      "intro": "They have been stripping the hull for a week and do not intend to share.",
+      "spawns": [
+        {
+          "enemy": "scavenger",
+          "col": 4,
+          "row": 0
+        },
+        {
+          "enemy": "scavenger",
+          "col": 5,
+          "row": 2
+        },
+        {
+          "enemy": "feral_dog",
+          "col": 4,
+          "row": 4
+        }
+      ],
+      "onVictory": [
+        {
+          "kind": "setFlag",
+          "key": "wreck_cleared"
+        },
+        {
+          "kind": "giveItem",
+          "key": "copper_wire"
+        },
+        {
+          "kind": "coin",
+          "key": "",
+          "value": 8
+        }
+      ]
+    },
+    {
+      "id": "enc_stavros",
+      "title": "Stavros Settles It",
+      "intro": "He rolls his shoulders like a man about to move furniture.",
+      "canFlee": false,
+      "spawns": [
+        {
+          "enemy": "stavros_boss",
+          "col": 4,
+          "row": 2
+        },
+        {
+          "enemy": "thug",
+          "col": 5,
+          "row": 1
+        },
+        {
+          "enemy": "thug",
+          "col": 5,
+          "row": 3
+        }
+      ],
+      "onVictory": [
+        {
+          "kind": "setFlag",
+          "key": "stavros_beaten"
+        },
+        {
+          "kind": "setFlag",
+          "key": "q_debt_done"
+        },
+        {
+          "kind": "reputation",
+          "key": "divers",
+          "value": 2
+        },
+        {
+          "kind": "reputation",
+          "key": "harbour",
+          "value": -1
+        },
+        {
+          "kind": "giveItem",
+          "key": "service_pistol"
+        }
+      ],
+      "onDefeat": [
+        {
+          "kind": "setFlag",
+          "key": "stavros_won"
+        },
+        {
+          "kind": "coin",
+          "key": "",
+          "value": -20
+        }
+      ]
+    },
+    {
+      "id": "enc_crawlers",
+      "title": "The Pump Hall",
+      "intro": "Something in the standing water has learned that footsteps mean food.",
+      "spawns": [
+        {
+          "enemy": "crawler",
+          "col": 4,
+          "row": 1
+        },
+        {
+          "enemy": "crawler",
+          "col": 5,
+          "row": 3
+        }
+      ],
+      "onVictory": [
+        {
+          "kind": "setFlag",
+          "key": "pump_cleared"
+        }
+      ]
+    },
+    {
+      "id": "enc_drone",
+      "title": "Maintenance Unit",
+      "intro": "It unfolds from a wall recess with the patience of something that has waited forty years to be useful.",
+      "spawns": [
+        {
+          "enemy": "drone",
+          "col": 4,
+          "row": 2
+        }
+      ],
+      "onVictory": [
+        {
+          "kind": "setFlag",
+          "key": "drone_down"
+        },
+        {
+          "kind": "giveItem",
+          "key": "valve_handle"
+        }
+      ]
+    },
+    {
+      "id": "enc_guardian",
+      "title": "The Guardian",
+      "intro": "It was built to stop soldiers. You are not soldiers, but it has no word for what you are.",
+      "canFlee": false,
+      "spawns": [
+        {
+          "enemy": "guardian",
+          "col": 4,
+          "row": 2
+        },
+        {
+          "enemy": "drone",
+          "col": 5,
+          "row": 0
+        }
+      ],
+      "onVictory": [
+        {
+          "kind": "setFlag",
+          "key": "guardian_down"
+        },
+        {
+          "kind": "setFlag",
+          "key": "vela_open"
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "q_cistern",
+      "title": "The Failing Cistern",
+      "summary": "Cape Vela's water is turning. Find out why.",
+      "stages": [
+        {
+          "flag": "knows_cistern",
+          "text": "There is a cistern house under the sea wall. Look at it."
+        },
+        {
+          "flag": "saw_gauge",
+          "text": "The gauge falls too evenly for a drought. Something is letting the sea in."
+        },
+        {
+          "flag": "knows_intrusion",
+          "text": "Seawater is entering through a failed valve. The valve is not on this side of the hill."
+        },
+        {
+          "flag": "q_cistern_done",
+          "text": "The intrusion traces back to the Deepwater's pump hall. The town's water and the station's are the same water.",
+          "completes": true
+        }
+      ]
+    },
+    {
+      "id": "q_door",
+      "title": "The Sealed Door",
+      "summary": "The Deepwater is shut. Open it.",
+      "stages": [
+        {
+          "flag": "knows_deepwater",
+          "text": "A pre-Quiet station lies under the headland, behind a blast door."
+        },
+        {
+          "flag": "at_blast_door",
+          "text": "The door needs a code, a cutting charge, or somebody who understands the lock."
+        },
+        {
+          "flag": "deepwater_open",
+          "text": "The Deepwater is open.",
+          "completes": true
+        }
+      ]
+    },
+    {
+      "id": "q_well",
+      "title": "Salt in the Well",
+      "summary": "The Grove's well went bad in a single night.",
+      "stages": [
+        {
+          "flag": "knows_well",
+          "text": "Yannis says the dry well soured overnight. That is not how drought works."
+        },
+        {
+          "flag": "well_truth",
+          "text": "Someone emptied a salt block into it. The question is who profits.",
+          "completes": true
+        }
+      ]
+    },
+    {
+      "id": "q_debt",
+      "title": "The Diver's Debt",
+      "summary": "Mira owes Stavros more than she can pay.",
+      "stages": [
+        {
+          "flag": "knows_debt",
+          "text": "Mira owes Stavros forty coin, and he is not a patient man."
+        },
+        {
+          "flag": "q_debt_done",
+          "text": "The debt is settled, one way or another.",
+          "completes": true
+        }
+      ]
+    },
+    {
+      "id": "q_bread",
+      "title": "Bread and Circuses",
+      "summary": "The taverna has more than it admits to.",
+      "stages": [
+        {
+          "flag": "suspects_petros",
+          "text": "Petros pours freely for a man whose cellar should be empty."
+        },
+        {
+          "flag": "q_bread_done",
+          "text": "The hoard is dealt with.",
+          "completes": true
+        }
+      ]
+    },
+    {
+      "id": "q_child",
+      "title": "The Sick Child",
+      "summary": "Elena has a patient and no medicine.",
+      "stages": [
+        {
+          "flag": "knows_child",
+          "text": "A child in the chapel is failing. Elena needs a tincture she cannot make without oil."
+        },
+        {
+          "flag": "q_child_done",
+          "text": "The child will live.",
+          "completes": true
+        }
+      ]
+    },
+    {
+      "id": "q_theo",
+      "title": "What Theo Knew",
+      "summary": "The station's archivist left something behind.",
+      "stages": [
+        {
+          "flag": "knows_theo",
+          "text": "Theo was the last man posted here. Old Maria says he kept talking after everyone stopped listening."
+        },
+        {
+          "flag": "has_theo_tape",
+          "text": "You have Theo's recording. Something in the Deepwater can still play it."
+        },
+        {
+          "flag": "q_theo_done",
+          "text": "You have heard what Theo knew.",
+          "completes": true
+        }
+      ]
+    },
+    {
+      "id": "q_pump",
+      "title": "Ghosts in the Pump Hall",
+      "summary": "Something is wrong with the station's water.",
+      "stages": [
+        {
+          "flag": "knows_pump",
+          "text": "The pump hall is flooded and the intake valve is jammed open."
+        },
+        {
+          "flag": "q_pump_done",
+          "text": "The valve is shut. The sea stops coming in.",
+          "completes": true
+        }
+      ]
+    },
+    {
+      "id": "q_vela",
+      "title": "VELA's Question",
+      "summary": "The station wants to know who you are.",
+      "stages": [
+        {
+          "flag": "vela_met",
+          "text": "VELA is awake and has a question for you."
+        },
+        {
+          "flag": "q_vela_done",
+          "text": "You answered.",
+          "completes": true
+        }
+      ]
+    },
+    {
+      "id": "q_vote",
+      "title": "The Vote",
+      "summary": "The water exists. Now decide who drinks.",
+      "stages": [
+        {
+          "flag": "vote_called",
+          "text": "The town is waiting on your word."
+        },
+        {
+          "flag": "q_vote_done",
+          "text": "It is decided.",
+          "completes": true
+        }
+      ]
+    }
+  ],
   "nodes": [
     {
       "id": "harbour",
@@ -8,13 +600,46 @@
       "area": "Cape Vela",
       "icon": "sailboat",
       "body": "Nine boats, four of them still float. The rest lie on their sides in the shallows like animals that lay down and never got up. Salt has eaten the paint off every railing on the quay.\n\nA girl sits on a bollard, kicking her heels, watching you the way children watch weather.",
-      "npcs": ["zoe"],
+      "npcs": [
+        "zoe",
+        "mira"
+      ],
+      "notes": [
+        {
+          "id": "n_quiet",
+          "text": "The boats have stopped going out. There is no fuel and nothing to catch.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "knows_intrusion"
+            }
+          ]
+        }
+      ],
       "exits": [
-        { "to": "square", "label": "Up the steps to the square" },
+        {
+          "to": "square",
+          "label": "Up the steps to the square"
+        },
         {
           "to": "cistern",
           "label": "Along the wall to the cistern house",
-          "requires": [{ "kind": "flag", "key": "knows_cistern" }]
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "knows_cistern"
+            }
+          ]
+        },
+        {
+          "to": "wreck_beach",
+          "label": "South along the shingle, to the wreck",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "knows_wreck"
+            }
+          ]
         }
       ]
     },
@@ -24,9 +649,55 @@
       "area": "Cape Vela",
       "icon": "building.columns",
       "body": "A plane tree holds up most of the shade in Cape Vela. Under it, three empty chairs and a table with a backgammon board nobody has moved in a while.\n\nThe fountain in the middle is dry. Someone has left a cup on its rim anyway, the way you leave a light on for somebody who is not coming back.",
-      "npcs": ["andreas"],
+      "npcs": [
+        "andreas"
+      ],
+      "actions": [
+        {
+          "id": "a_read_notice",
+          "label": "Read the notice board",
+          "icon": "doc.plaintext",
+          "dialogue": "scene_notice",
+          "effects": [
+            {
+              "kind": "setFlag",
+              "key": "read_notice"
+            }
+          ],
+          "hiddenWhenFlag": "read_notice"
+        }
+      ],
       "exits": [
-        { "to": "harbour", "label": "Down to the harbour" }
+        {
+          "to": "harbour",
+          "label": "Down to the harbour"
+        },
+        {
+          "to": "taverna",
+          "label": "Into the taverna"
+        },
+        {
+          "to": "chapel",
+          "label": "Across to the chapel"
+        },
+        {
+          "to": "workshop",
+          "label": "Round the back, to the workshop"
+        },
+        {
+          "to": "mayor_house",
+          "label": "Up to the mayor's house"
+        },
+        {
+          "to": "grove_road",
+          "label": "Out along the grove road",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "knows_grove"
+            }
+          ]
+        }
       ]
     },
     {
@@ -34,10 +705,710 @@
       "name": "The Cistern House",
       "area": "Cape Vela",
       "icon": "drop.triangle",
-      "body": "A low vaulted room cut into the rock, older than anything else standing. The water below is black and very still, and it smells faintly, wrongly, of the sea.\n\nA brass gauge is set into the wall. The needle sits far below where somebody has scratched a line and the word ENOUGH.",
+      "body": "A low vaulted room cut into the rock, older than anything else standing. The water below is black and very still, and it smells faintly, wrongly, of the sea.\n\nA brass gauge is set into the wall. The needle sits far below a scratched line and the word ENOUGH.",
       "npcs": [],
+      "notes": [
+        {
+          "id": "n_marks",
+          "text": "Kostas's Sunday numbers march down the wall in chalk. The fall is perfectly even. Drought is never that tidy.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "saw_gauge"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "a_gauge",
+          "label": "Read the gauge and the chalk marks",
+          "icon": "gauge.with.needle",
+          "dialogue": "scene_gauge",
+          "effects": [
+            {
+              "kind": "setFlag",
+              "key": "saw_gauge"
+            }
+          ],
+          "hiddenWhenFlag": "saw_gauge"
+        },
+        {
+          "id": "a_taste",
+          "label": "Taste the water",
+          "icon": "drop",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "saw_gauge"
+            }
+          ],
+          "dialogue": "scene_taste",
+          "hiddenWhenFlag": "knows_intrusion"
+        }
+      ],
       "exits": [
-        { "to": "harbour", "label": "Back out into the light" }
+        {
+          "to": "harbour",
+          "label": "Back out into the light"
+        }
+      ]
+    },
+    {
+      "id": "taverna",
+      "name": "The Taverna",
+      "area": "Cape Vela",
+      "icon": "cup.and.saucer",
+      "body": "Six tables, one occupied. The shutters are half closed against a sun that has not been kind to anyone this year.\n\nPetros keeps the bar the way a man keeps a boat he no longer sails: polished, pointless, his.",
+      "npcs": [
+        "petros",
+        "stavros"
+      ],
+      "actions": [
+        {
+          "id": "a_cellar",
+          "label": "Look behind the cellar curtain",
+          "icon": "eye",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "suspects_petros"
+            }
+          ],
+          "dialogue": "scene_cellar",
+          "hiddenWhenFlag": "saw_cellar"
+        }
+      ],
+      "exits": [
+        {
+          "to": "square",
+          "label": "Back into the square"
+        }
+      ]
+    },
+    {
+      "id": "chapel",
+      "name": "The Chapel",
+      "area": "Cape Vela",
+      "icon": "building.2",
+      "body": "Whitewash and cool stone, and a smell of wax that has outlasted the candles. Four cots have been set up where the pews used to be.\n\nOne of them is occupied by someone very small.",
+      "npcs": [
+        "elena",
+        "father_nikos"
+      ],
+      "exits": [
+        {
+          "to": "square",
+          "label": "Out into the heat"
+        }
+      ]
+    },
+    {
+      "id": "workshop",
+      "name": "Kostas's Workshop",
+      "area": "Cape Vela",
+      "icon": "wrench.and.screwdriver",
+      "body": "Every surface holds a machine in a state of partial resurrection. A lathe, belt-driven, connected to nothing.\n\nOn the far wall, pinned flat, a chart of the headland with a rectangle drawn under it in a careful hand.",
+      "npcs": [
+        "kostas"
+      ],
+      "actions": [
+        {
+          "id": "a_chart",
+          "label": "Study the chart on the wall",
+          "icon": "map",
+          "dialogue": "scene_chart",
+          "effects": [
+            {
+              "kind": "setFlag",
+              "key": "saw_chart"
+            }
+          ],
+          "hiddenWhenFlag": "saw_chart"
+        }
+      ],
+      "exits": [
+        {
+          "to": "square",
+          "label": "Back to the square"
+        }
+      ]
+    },
+    {
+      "id": "mayor_house",
+      "name": "The Mayor's House",
+      "area": "Cape Vela",
+      "icon": "house",
+      "body": "The only room in Cape Vela with a full bookcase, and the books have been read. A long table, set for meetings that keep getting smaller.\n\nSofia Kallas does not stand when you come in, which is its own kind of manners.",
+      "npcs": [
+        "sofia"
+      ],
+      "exits": [
+        {
+          "to": "square",
+          "label": "Back down to the square"
+        }
+      ]
+    },
+    {
+      "id": "grove_road",
+      "name": "The Grove Road",
+      "area": "The Grove",
+      "icon": "road.lanes",
+      "body": "A white track between dry-stone walls, climbing away from the sea. The olives on either side are older than the town and look it.\n\nSomething has been at the goat carcass by the third wall.",
+      "npcs": [],
+      "actions": [
+        {
+          "id": "a_dogs",
+          "label": "Walk on past the carcass",
+          "icon": "exclamationmark.triangle",
+          "effects": [
+            {
+              "kind": "combat",
+              "key": "enc_dogs"
+            }
+          ],
+          "hiddenWhenFlag": "beat_dogs"
+        }
+      ],
+      "exits": [
+        {
+          "to": "square",
+          "label": "Back down to Cape Vela"
+        },
+        {
+          "to": "terraces",
+          "label": "Up to the terraces",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "beat_dogs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terraces",
+      "name": "The Lower Terraces",
+      "area": "The Grove",
+      "icon": "leaf",
+      "body": "Stone steps holding up soil that would otherwise be halfway to the sea. Every tree here was planted by somebody whose name is still known.\n\nDimitra is working a row with a hoe, badly, and with great determination.",
+      "npcs": [
+        "dimitra"
+      ],
+      "exits": [
+        {
+          "to": "grove_road",
+          "label": "Down to the road"
+        },
+        {
+          "to": "farmhouse",
+          "label": "Along to the farmhouse"
+        },
+        {
+          "to": "dry_well",
+          "label": "Across to the dry well",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "knows_well"
+            }
+          ]
+        },
+        {
+          "to": "shrine",
+          "label": "Up the goat path to the shrine",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "knows_maria"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "farmhouse",
+      "name": "The Farmhouse",
+      "area": "The Grove",
+      "icon": "house.lodge",
+      "body": "Thick walls, small windows, a floor worn into dips by four generations walking the same three routes.\n\nOld Yannis sits where the light is, with his hands on a stick he does not need yet.",
+      "npcs": [
+        "yannis"
+      ],
+      "exits": [
+        {
+          "to": "terraces",
+          "label": "Out to the terraces"
+        }
+      ]
+    },
+    {
+      "id": "dry_well",
+      "name": "The Dry Well",
+      "area": "The Grove",
+      "icon": "circle.hexagongrid",
+      "body": "A stone ring at the corner of the highest terrace, with a bucket still on the rope. The rope is fine. The bucket is fine.\n\nWhat comes up in it is not.",
+      "npcs": [],
+      "actions": [
+        {
+          "id": "a_well",
+          "label": "Draw a bucket and look at it",
+          "icon": "drop.triangle",
+          "dialogue": "scene_well",
+          "hiddenWhenFlag": "well_truth"
+        }
+      ],
+      "exits": [
+        {
+          "to": "terraces",
+          "label": "Back down the terrace"
+        }
+      ]
+    },
+    {
+      "id": "shrine",
+      "name": "The Shrine",
+      "area": "The Grove",
+      "icon": "flame",
+      "body": "Barely a building: three walls, a roof of branches, an icon so smoke-darkened that only the hands are still visible.\n\nSomeone has been living here. Someone is still here.",
+      "npcs": [
+        "old_maria"
+      ],
+      "exits": [
+        {
+          "to": "terraces",
+          "label": "Back down the goat path"
+        },
+        {
+          "to": "blast_door",
+          "label": "Follow the old service track",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "knows_deepwater"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wreck_beach",
+      "name": "The Shingle",
+      "area": "The Wreck",
+      "icon": "water.waves",
+      "body": "A grey beach with a ferry lying across the end of it, bow to the land, as though it had tried to drive up into the hills and very nearly managed.\n\nForty years of weather have taken the paint but not the name: THALASSA.",
+      "npcs": [
+        "nikos_diver"
+      ],
+      "actions": [
+        {
+          "id": "a_scav",
+          "label": "Approach the men stripping the hull",
+          "icon": "exclamationmark.triangle",
+          "effects": [
+            {
+              "kind": "combat",
+              "key": "enc_scavengers"
+            }
+          ],
+          "hiddenWhenFlag": "wreck_cleared"
+        }
+      ],
+      "exits": [
+        {
+          "to": "harbour",
+          "label": "North along the shingle"
+        },
+        {
+          "to": "wreck_hull",
+          "label": "Up into the hull",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "wreck_cleared"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wreck_hull",
+      "name": "The Hull",
+      "area": "The Wreck",
+      "icon": "ferry",
+      "body": "Inside, the ferry is a corridor lying on its side, so that you walk on what used to be a wall. Light comes through the holes the salvagers made.\n\nSeats hang above you in rows, still bolted, still waiting.",
+      "npcs": [],
+      "actions": [
+        {
+          "id": "a_search_hull",
+          "label": "Search the passenger deck",
+          "icon": "magnifyingglass",
+          "dialogue": "scene_hull",
+          "effects": [
+            {
+              "kind": "setFlag",
+              "key": "searched_hull"
+            }
+          ],
+          "hiddenWhenFlag": "searched_hull"
+        }
+      ],
+      "exits": [
+        {
+          "to": "wreck_beach",
+          "label": "Back down to the shingle"
+        },
+        {
+          "to": "wreck_cabin",
+          "label": "Forward to the captain's cabin"
+        }
+      ]
+    },
+    {
+      "id": "wreck_cabin",
+      "name": "The Captain's Cabin",
+      "area": "The Wreck",
+      "icon": "binoculars",
+      "body": "Small, and preserved by being sealed: a bunk, a desk bolted down, a cup still in its bracket.\n\nA man has made a home of it. He has been here a long time, and has arranged things.",
+      "npcs": [
+        "ilias"
+      ],
+      "exits": [
+        {
+          "to": "wreck_hull",
+          "label": "Back into the hull"
+        }
+      ]
+    },
+    {
+      "id": "blast_door",
+      "name": "The Blast Door",
+      "area": "The Deepwater",
+      "icon": "door.vault.closed",
+      "body": "The headland has a rectangle in it. Concrete, set flush, with a steel door in the middle that no weather has touched.\n\nBeside it, a keypad under a glass cover, and a brass plate: STATION VELA — ADMITTANCE BY SIGNAL ONLY.",
+      "npcs": [],
+      "notes": [
+        {
+          "id": "n_open",
+          "text": "The door stands open. Cold air comes out of it, which after this summer is the strangest thing you have felt.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "deepwater_open"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "a_door_arrive",
+          "label": "Examine the door",
+          "icon": "magnifyingglass",
+          "effects": [
+            {
+              "kind": "setFlag",
+              "key": "at_blast_door"
+            }
+          ],
+          "hiddenWhenFlag": "at_blast_door"
+        },
+        {
+          "id": "a_door_craft",
+          "label": "Open the lock housing and read the mechanism",
+          "icon": "wrench.adjustable",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "at_blast_door"
+            },
+            {
+              "kind": "skill",
+              "key": "craft",
+              "value": 4
+            }
+          ],
+          "dialogue": "scene_door_craft",
+          "hiddenWhenFlag": "deepwater_open"
+        },
+        {
+          "id": "a_door_code",
+          "label": "Enter the signal code from the codebook",
+          "icon": "number",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "at_blast_door"
+            },
+            {
+              "kind": "item",
+              "key": "codebook"
+            }
+          ],
+          "dialogue": "scene_door_code",
+          "hiddenWhenFlag": "deepwater_open"
+        },
+        {
+          "id": "a_door_charge",
+          "label": "Set the cutting charge against the hinge",
+          "icon": "flame.fill",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "at_blast_door"
+            },
+            {
+              "kind": "item",
+              "key": "charge"
+            }
+          ],
+          "dialogue": "scene_door_charge",
+          "hiddenWhenFlag": "deepwater_open"
+        }
+      ],
+      "exits": [
+        {
+          "to": "shrine",
+          "label": "Back down the service track"
+        },
+        {
+          "to": "dormitory",
+          "label": "Inside",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "deepwater_open"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dormitory",
+      "name": "The Dormitory",
+      "area": "The Deepwater",
+      "icon": "bed.double",
+      "body": "Twelve bunks, eleven stripped, one made up as though its owner meant to come back before dinner.\n\nThe air is dry and cold and tastes of nothing at all, which is its own kind of luxury.",
+      "npcs": [],
+      "actions": [
+        {
+          "id": "a_bunk",
+          "label": "Search the made-up bunk",
+          "icon": "magnifyingglass",
+          "dialogue": "scene_bunk",
+          "hiddenWhenFlag": "searched_bunk"
+        }
+      ],
+      "exits": [
+        {
+          "to": "blast_door",
+          "label": "Back out to the light"
+        },
+        {
+          "to": "pump_hall",
+          "label": "Down the stair, towards the sound of water"
+        },
+        {
+          "to": "archive",
+          "label": "Along the corridor to the archive"
+        },
+        {
+          "to": "control_room",
+          "label": "Up to the control room",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "q_pump_done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pump_hall",
+      "name": "The Pump Hall",
+      "area": "The Deepwater",
+      "icon": "drop.fill",
+      "body": "A room the size of the chapel, half full of black water. Pipes as thick as a man run out through the rock towards the sea and towards the town.\n\nOne valve wheel is missing its handle. Water is coming in around it steadily, patiently, and has been for years.",
+      "npcs": [],
+      "notes": [
+        {
+          "id": "n_pump_done",
+          "text": "The valve is shut. The room is silent for the first time in forty years.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "q_pump_done"
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "a_pump_look",
+          "label": "Wade in and look at the valve",
+          "icon": "magnifyingglass",
+          "dialogue": "scene_pump",
+          "effects": [
+            {
+              "kind": "setFlag",
+              "key": "knows_pump"
+            }
+          ],
+          "hiddenWhenFlag": "knows_pump"
+        },
+        {
+          "id": "a_crawlers",
+          "label": "Go deeper into the standing water",
+          "icon": "exclamationmark.triangle",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "knows_pump"
+            }
+          ],
+          "effects": [
+            {
+              "kind": "combat",
+              "key": "enc_crawlers"
+            }
+          ],
+          "hiddenWhenFlag": "pump_cleared"
+        },
+        {
+          "id": "a_pump_fix",
+          "label": "Fit the handle and close the valve",
+          "icon": "gearshape.2",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "pump_cleared"
+            },
+            {
+              "kind": "item",
+              "key": "valve_handle"
+            }
+          ],
+          "dialogue": "scene_pump_fix",
+          "hiddenWhenFlag": "q_pump_done"
+        }
+      ],
+      "exits": [
+        {
+          "to": "dormitory",
+          "label": "Back up the stair"
+        }
+      ]
+    },
+    {
+      "id": "archive",
+      "name": "The Archive",
+      "area": "The Deepwater",
+      "icon": "books.vertical",
+      "body": "Steel shelves, floor to ceiling, holding forty years of paper that nobody has needed. At the end, a desk, and on the desk a machine for playing tape.\n\nSomeone has scratched a single word into the desk edge: LISTEN.",
+      "npcs": [
+        "theo"
+      ],
+      "actions": [
+        {
+          "id": "a_shelves",
+          "label": "Search the shelves",
+          "icon": "magnifyingglass",
+          "dialogue": "scene_shelves",
+          "hiddenWhenFlag": "searched_archive"
+        },
+        {
+          "id": "a_drone",
+          "label": "Investigate the recess in the far wall",
+          "icon": "exclamationmark.triangle",
+          "effects": [
+            {
+              "kind": "combat",
+              "key": "enc_drone"
+            }
+          ],
+          "hiddenWhenFlag": "drone_down"
+        }
+      ],
+      "exits": [
+        {
+          "to": "dormitory",
+          "label": "Back along the corridor"
+        }
+      ]
+    },
+    {
+      "id": "control_room",
+      "name": "The Control Room",
+      "area": "The Deepwater",
+      "icon": "slider.horizontal.3",
+      "body": "Consoles in a horseshoe, most of them dark, three of them not. A window of thick glass looks down into the pump hall.\n\nOn the largest screen, a slow green cursor, waiting for somebody to type.",
+      "npcs": [],
+      "actions": [
+        {
+          "id": "a_console",
+          "label": "Sit down at the live console",
+          "icon": "keyboard",
+          "dialogue": "scene_console",
+          "effects": [
+            {
+              "kind": "setFlag",
+              "key": "used_console"
+            }
+          ],
+          "hiddenWhenFlag": "used_console"
+        },
+        {
+          "id": "a_guardian",
+          "label": "Open the inner door",
+          "icon": "exclamationmark.triangle",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "used_console"
+            }
+          ],
+          "effects": [
+            {
+              "kind": "combat",
+              "key": "enc_guardian"
+            }
+          ],
+          "hiddenWhenFlag": "guardian_down"
+        }
+      ],
+      "exits": [
+        {
+          "to": "dormitory",
+          "label": "Back down to the dormitory"
+        },
+        {
+          "to": "vela_core",
+          "label": "Through the inner door",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_open"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vela_core",
+      "name": "VELA",
+      "area": "The Deepwater",
+      "icon": "cpu",
+      "body": "A round room, and in the middle of it a column of glass and copper that is still, faintly, warm.\n\nWhen you come in, every lamp in the room turns up one step, the way a person straightens when a guest arrives.",
+      "npcs": [
+        "vela"
+      ],
+      "exits": [
+        {
+          "to": "control_room",
+          "label": "Back to the consoles"
+        }
       ]
     }
   ],
@@ -47,19 +1418,137 @@
       "name": "Zoe",
       "blurb": "A girl of about nine, sunburnt, entirely unafraid.",
       "icon": "figure.child",
-      "dialogue": "zoe_intro"
+      "dialogue": "d_zoe"
     },
     {
       "id": "andreas",
       "name": "Andreas",
       "blurb": "Harbourmaster of a harbour with nothing to master.",
       "icon": "figure.stand",
-      "dialogue": "andreas_intro"
+      "dialogue": "d_andreas"
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "blurb": "A diver, twenty-odd, salt-bleached and quick.",
+      "icon": "figure.pool.swim",
+      "dialogue": "d_mira",
+      "shop": [
+        "gaff_hook",
+        "diving_vest",
+        "glass_float",
+        "copper_wire"
+      ]
+    },
+    {
+      "id": "petros",
+      "name": "Petros",
+      "blurb": "Keeps the taverna, and the town's secrets, at similar rates.",
+      "icon": "cup.and.saucer.fill",
+      "dialogue": "d_petros",
+      "shop": [
+        "raki",
+        "bandages",
+        "olive_oil"
+      ]
+    },
+    {
+      "id": "stavros",
+      "name": "Stavros",
+      "blurb": "Sits with his back to the wall and his eye on the door.",
+      "icon": "figure.stand",
+      "dialogue": "d_stavros"
+    },
+    {
+      "id": "elena",
+      "name": "Elena",
+      "blurb": "The nearest thing Cape Vela has to a doctor.",
+      "icon": "cross.case",
+      "dialogue": "d_elena",
+      "shop": [
+        "bandages",
+        "tincture"
+      ]
+    },
+    {
+      "id": "father_nikos",
+      "name": "Father Nikos",
+      "blurb": "Keeps a chapel with no congregation and four patients.",
+      "icon": "person.fill",
+      "dialogue": "d_nikos"
+    },
+    {
+      "id": "kostas",
+      "name": "Kostas",
+      "blurb": "Mends everything in town, badly documented, permanently.",
+      "icon": "wrench.and.screwdriver.fill",
+      "dialogue": "d_kostas",
+      "shop": [
+        "pry_bar",
+        "plate_apron",
+        "copper_wire"
+      ]
+    },
+    {
+      "id": "sofia",
+      "name": "Sofia Kallas",
+      "blurb": "Mayor. Tired in a way that sleep does not fix.",
+      "icon": "person.crop.square",
+      "dialogue": "d_sofia"
+    },
+    {
+      "id": "dimitra",
+      "name": "Dimitra",
+      "blurb": "Yannis's daughter, holding a hoe she was not raised to hold.",
+      "icon": "figure.stand",
+      "dialogue": "d_dimitra"
+    },
+    {
+      "id": "yannis",
+      "name": "Old Yannis",
+      "blurb": "The Grove, in the shape of a man.",
+      "icon": "figure.seated.side",
+      "dialogue": "d_yannis"
+    },
+    {
+      "id": "old_maria",
+      "name": "Old Maria",
+      "blurb": "Lives at the shrine. Has done since before anyone asked.",
+      "icon": "figure.stand.dress",
+      "dialogue": "d_maria"
+    },
+    {
+      "id": "nikos_diver",
+      "name": "Nikos",
+      "blurb": "Mira's cousin. Fewer opinions, more rope.",
+      "icon": "figure.stand",
+      "dialogue": "d_nikos_diver"
+    },
+    {
+      "id": "ilias",
+      "name": "Captain Ilias",
+      "blurb": "Very old, very clean, entirely at home in a shipwreck.",
+      "icon": "person.bust",
+      "dialogue": "d_ilias"
+    },
+    {
+      "id": "theo",
+      "name": "Theo's Machine",
+      "blurb": "A tape player, and the man who is left on the tape.",
+      "icon": "recordingtape",
+      "dialogue": "d_theo"
+    },
+    {
+      "id": "vela",
+      "name": "VELA",
+      "blurb": "The station, awake, and polite about it.",
+      "icon": "cpu",
+      "dialogue": "d_vela"
     }
   ],
   "dialogues": [
     {
-      "id": "zoe_intro",
+      "id": "d_zoe",
       "entry": "start",
       "lines": [
         {
@@ -80,8 +1569,19 @@
             {
               "id": "lore_taste",
               "text": "\"The harbour smells wrong. Brackish, this far up.\"",
-              "requires": [{ "kind": "skill", "key": "lore", "value": 2 }],
-              "effects": [{ "kind": "setFlag", "key": "suspects_seawater" }],
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "lore",
+                  "value": 2
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "suspects_seawater"
+                }
+              ],
               "next": "lore_taste"
             },
             {
@@ -95,8 +1595,15 @@
           "speaker": "Zoe",
           "text": "Everyone. The mayor said it politest.\n\nShe says nobody's coming and we should be grown up about it. She says that a lot. Being grown up about it mostly means less water.",
           "options": [
-            { "id": "back_water", "text": "\"Tell me about the water.\"", "next": "water" },
-            { "id": "leave2", "text": "\"Thanks, Zoe.\"" }
+            {
+              "id": "back_water",
+              "text": "\"Tell me about the water.\"",
+              "next": "water"
+            },
+            {
+              "id": "leave2",
+              "text": "\"Thanks, Zoe.\""
+            }
           ]
         },
         {
@@ -107,7 +1614,12 @@
             {
               "id": "learn_cistern",
               "text": "\"Show me where.\"",
-              "effects": [{ "kind": "setFlag", "key": "knows_cistern" }],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_cistern"
+                }
+              ],
               "next": "shown"
             },
             {
@@ -126,8 +1638,14 @@
               "id": "learn_cistern2",
               "text": "\"Show me the cistern.\"",
               "effects": [
-                { "kind": "setFlag", "key": "knows_cistern" },
-                { "kind": "setFlag", "key": "zoe_trusts_you" }
+                {
+                  "kind": "setFlag",
+                  "key": "knows_cistern"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "zoe_trusts_you"
+                }
               ],
               "next": "shown"
             }
@@ -142,8 +1660,14 @@
               "id": "learn_cistern3",
               "text": "Follow her.",
               "effects": [
-                { "kind": "setFlag", "key": "knows_cistern" },
-                { "kind": "setFlag", "key": "zoe_trusts_you" }
+                {
+                  "kind": "setFlag",
+                  "key": "knows_cistern"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "zoe_trusts_you"
+                }
               ],
               "next": "shown"
             }
@@ -154,14 +1678,26 @@
           "speaker": "Zoe",
           "text": "Along the sea wall, past the nets. There's a door in the rock with a brass gauge on it.\n\n\"If you fix it,\" she says, not quite looking at you, \"tell me first. Before them.\"",
           "options": [
-            { "id": "promise", "text": "\"Before anyone.\"", "effects": [{ "kind": "setFlag", "key": "promised_zoe" }] },
-            { "id": "nopromise", "text": "Say nothing." }
+            {
+              "id": "promise",
+              "text": "\"Before anyone.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "promised_zoe"
+                }
+              ]
+            },
+            {
+              "id": "nopromise",
+              "text": "Say nothing."
+            }
           ]
         }
       ]
     },
     {
-      "id": "andreas_intro",
+      "id": "d_andreas",
       "entry": "start",
       "lines": [
         {
@@ -177,18 +1713,54 @@
             {
               "id": "nerve",
               "text": "\"You're calmer than a man with sixty days of water should be.\"",
-              "requires": [{ "kind": "skill", "key": "nerve", "value": 3 }],
-              "effects": [{ "kind": "setFlag", "key": "andreas_rattled" }],
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "nerve",
+                  "value": 3
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "andreas_rattled"
+                }
+              ],
               "next": "rattled"
             },
             {
               "id": "craft",
               "text": "\"Who maintains the cistern gauge?\"",
-              "requires": [{ "kind": "skill", "key": "craft", "value": 2 }],
-              "effects": [{ "kind": "setFlag", "key": "knows_cistern" }],
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "craft",
+                  "value": 2
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_cistern"
+                }
+              ],
               "next": "gauge"
             },
-            { "id": "leave", "text": "\"We'll speak again.\"" }
+            {
+              "id": "grove_ask",
+              "text": "\"What is up the grove road?\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_grove"
+                }
+              ],
+              "next": "grove"
+            },
+            {
+              "id": "leave",
+              "text": "\"We'll speak again.\""
+            }
           ]
         },
         {
@@ -196,7 +1768,11 @@
           "speaker": "Andreas",
           "text": "\"Sixty days of drinking. Less if the summer is honest about itself.\"\n\nHe closes the ledger. \"The mayor will tell you ninety. The mayor is counting the rain she expects.\"",
           "options": [
-            { "id": "ok", "text": "\"Understood.\"" }
+            {
+              "id": "ok",
+              "text": "\"Understood.\"",
+              "next": "start"
+            }
           ]
         },
         {
@@ -208,8 +1784,14 @@
               "id": "press",
               "text": "\"You did. Where's the gauge?\"",
               "effects": [
-                { "kind": "setFlag", "key": "knows_cistern" },
-                { "kind": "setFlag", "key": "suspects_seawater" }
+                {
+                  "kind": "setFlag",
+                  "key": "knows_cistern"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "suspects_seawater"
+                }
               ],
               "next": "gauge"
             }
@@ -220,7 +1802,3599 @@
           "speaker": "Andreas",
           "text": "\"Cistern house, in the rock under the sea wall. Kostas reads it on Sundays and writes the number on the wall.\"\n\n\"Go and look at the numbers. Then come back and tell me I am imagining it.\"",
           "options": [
-            { "id": "will", "text": "\"I'll look.\"" }
+            {
+              "id": "will",
+              "text": "\"I'll look.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "grove",
+          "speaker": "Andreas",
+          "text": "\"The olives, and Yannis, and about forty people who think the town is a suburb of the Grove rather than the other way round.\"\n\n\"Take the road. Take a stick. The dogs have stopped being anybody's.\"",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "\"Noted.\"",
+              "next": "start"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_mira",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Mira",
+          "text": "She is coiling a line and does not stop.\n\n\"Water-finder. If you find any, I'd like it noted that I asked first, and that I asked nicely.\"",
+          "options": [
+            {
+              "id": "wreck",
+              "text": "\"What's south along the beach?\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_wreck"
+                }
+              ],
+              "next": "wreck"
+            },
+            {
+              "id": "debt",
+              "text": "\"You look like someone watching the door.\"",
+              "next": "debt"
+            },
+            {
+              "id": "charge_ask",
+              "text": "\"Do you have anything that cuts steel?\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "at_blast_door"
+                }
+              ],
+              "next": "charge_ask"
+            },
+            {
+              "id": "leave",
+              "text": "\"Later.\""
+            }
+          ]
+        },
+        {
+          "id": "wreck",
+          "speaker": "Mira",
+          "text": "\"The Thalassa. Ferry, came in under the Quiet and never went out.\"\n\n\"There are men on her now who are not from here. Be careful, or be quick.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"Thank you.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "debt",
+          "speaker": "Mira",
+          "text": "The line stops moving.\n\n\"Forty coin to Stavros. For a compressor that he sold me and that did not work.\"\n\n\"He does not want the forty. He wants me to still owe it. That is the whole of his business.\"",
+          "options": [
+            {
+              "id": "learn_debt",
+              "text": "\"I'll see what I can do.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_debt"
+                }
+              ],
+              "next": "grateful"
+            },
+            {
+              "id": "pay",
+              "text": "\"I'll pay it. Now.\"",
+              "requires": [
+                {
+                  "kind": "coin",
+                  "key": "",
+                  "value": 40
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "coin",
+                  "key": "",
+                  "value": -40
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "knows_debt"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "q_debt_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "mira_owes_you"
+                },
+                {
+                  "kind": "reputation",
+                  "key": "divers",
+                  "value": 2
+                }
+              ],
+              "next": "paid"
+            }
+          ]
+        },
+        {
+          "id": "grateful",
+          "speaker": "Mira",
+          "text": "\"Careful. He is stupid in the way that is dangerous, not the way that is funny.\"",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "\"I've met the type.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "paid",
+          "speaker": "Mira",
+          "text": "She looks at the coin, then at you, and does not thank you, which is how you know she means it.\n\n\"Right. Then I owe you, and I pay what I owe. Ask me for something difficult.\"",
+          "options": [
+            {
+              "id": "ok3",
+              "text": "\"I will.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "charge_ask",
+          "speaker": "Mira",
+          "text": "\"A cutting charge. Off the Thalassa's hold, for opening cargo doors that had opinions.\"\n\nShe weighs it. \"It is yours if you did right by me. Otherwise it is thirty coin, and I still think you'd blow your hands off.\"",
+          "options": [
+            {
+              "id": "free",
+              "text": "\"You said you pay what you owe.\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "mira_owes_you"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "giveItem",
+                  "key": "charge"
+                }
+              ],
+              "next": "gave"
+            },
+            {
+              "id": "buy",
+              "text": "\"Thirty, then.\"",
+              "requires": [
+                {
+                  "kind": "coin",
+                  "key": "",
+                  "value": 30
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "coin",
+                  "key": "",
+                  "value": -30
+                },
+                {
+                  "kind": "giveItem",
+                  "key": "charge"
+                }
+              ],
+              "next": "gave"
+            },
+            {
+              "id": "no",
+              "text": "\"Another time.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "gave",
+          "speaker": "Mira",
+          "text": "\"Hinge side, not the lock. And walk away from it, don't run. Running is how people trip.\"",
+          "options": [
+            {
+              "id": "ok4",
+              "text": "\"Hinge side.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_petros",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Petros",
+          "text": "\"Sit, sit. You want water? Everyone wants water. I have raki, which is nearly the same problem solved differently.\"",
+          "options": [
+            {
+              "id": "town",
+              "text": "\"Tell me about the town.\"",
+              "next": "town"
+            },
+            {
+              "id": "tongue",
+              "text": "\"Your cellar should be empty by now. You pour like a rich man.\"",
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "tongue",
+                  "value": 3
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "suspects_petros"
+                }
+              ],
+              "next": "caught"
+            },
+            {
+              "id": "ledger_confront",
+              "text": "Put the ledger on the bar.",
+              "requires": [
+                {
+                  "kind": "item",
+                  "key": "ledger"
+                }
+              ],
+              "next": "ledger_hit"
+            },
+            {
+              "id": "leave",
+              "text": "\"Another time.\""
+            }
+          ]
+        },
+        {
+          "id": "town",
+          "speaker": "Petros",
+          "text": "\"Four hundred people, and three opinions between them. Sofia wants order. Yannis wants yesterday. The divers want tomorrow, quickly.\"\n\n\"And I want everyone to keep drinking in the same room, which is the hardest of the four.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"Fair.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "caught",
+          "speaker": "Petros",
+          "text": "The cloth stops moving on the glass.\n\n\"A man keeps a reserve. That is not a crime, that is a business.\"\n\nHe will not look at the curtain behind him, which is how you know exactly where to look.",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "Let it go, for now.",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "ledger_hit",
+          "speaker": "Petros",
+          "text": "He looks at it for a long moment.\n\n\"Twenty barrels. I was going to sell them in the last week, when the price is a person's whole year.\"\n\nHe sits down, which he never does. \"What do you want?\"",
+          "options": [
+            {
+              "id": "give_town",
+              "text": "\"Give it to Elena and the chapel. Today.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_bread_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "petros_gave"
+                },
+                {
+                  "kind": "reputation",
+                  "key": "harbour",
+                  "value": 2
+                },
+                {
+                  "kind": "takeItem",
+                  "key": "ledger"
+                },
+                {
+                  "kind": "giveItem",
+                  "key": "olive_oil"
+                }
+              ],
+              "next": "gave_town"
+            },
+            {
+              "id": "blackmail",
+              "text": "\"Half to the chapel. Half to me.\"",
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "tongue",
+                  "value": 4
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_bread_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "took_the_cut"
+                },
+                {
+                  "kind": "coin",
+                  "key": "",
+                  "value": 45
+                },
+                {
+                  "kind": "reputation",
+                  "key": "harbour",
+                  "value": -1
+                },
+                {
+                  "kind": "takeItem",
+                  "key": "ledger"
+                }
+              ],
+              "next": "cut"
+            },
+            {
+              "id": "sofia_route",
+              "text": "\"Nothing. I'm taking this to Sofia.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "petros_reported"
+                }
+              ],
+              "next": "reported"
+            }
+          ]
+        },
+        {
+          "id": "gave_town",
+          "speaker": "Petros",
+          "text": "\"Twenty barrels,\" he says, to nobody. \"And in a month they will not remember who gave them.\"\n\nHe pushes a jar of oil across the bar. \"For the doctor. Tell her it was always hers.\"",
+          "options": [
+            {
+              "id": "ok3",
+              "text": "\"I'll tell her.\""
+            }
+          ]
+        },
+        {
+          "id": "cut",
+          "speaker": "Petros",
+          "text": "He counts it out without argument, which is somehow worse than an argument.\n\n\"You and I understand each other. I had hoped we would not.\"",
+          "options": [
+            {
+              "id": "ok4",
+              "text": "Take the coin."
+            }
+          ]
+        },
+        {
+          "id": "reported",
+          "speaker": "Petros",
+          "text": "\"Then take it. She has known for a month and done nothing, because a taverna that stays open keeps four hundred people in one room.\"\n\n\"Ask her. Watch her face.\"",
+          "options": [
+            {
+              "id": "ok5",
+              "text": "Leave."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_stavros",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Stavros",
+          "text": "\"You're the one everybody's been waiting for.\" He does not get up. \"I hope you find it. Water's going to be worth a great deal.\"",
+          "options": [
+            {
+              "id": "debt",
+              "text": "\"Mira's forty. Clear it.\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "knows_debt"
+                }
+              ],
+              "next": "debt"
+            },
+            {
+              "id": "who",
+              "text": "\"Who do you work for?\"",
+              "next": "who"
+            },
+            {
+              "id": "leave",
+              "text": "Leave him to it."
+            }
+          ]
+        },
+        {
+          "id": "who",
+          "speaker": "Stavros",
+          "text": "\"Myself. Everyone here works for themselves and calls it something nicer.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"Mm.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "debt",
+          "speaker": "Stavros",
+          "text": "\"Clear it. Listen to him.\" He is amused. \"She owes me forty and she owes me it in front of people. That is what forty coin buys.\"",
+          "options": [
+            {
+              "id": "nerve",
+              "text": "\"You'll clear it, and you'll say it was your idea.\"",
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "nerve",
+                  "value": 4
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_debt_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "mira_owes_you"
+                },
+                {
+                  "kind": "reputation",
+                  "key": "divers",
+                  "value": 2
+                }
+              ],
+              "next": "backed_down"
+            },
+            {
+              "id": "expose",
+              "text": "\"The compressor never worked. I have the ledger and I can read.\"",
+              "requires": [
+                {
+                  "kind": "item",
+                  "key": "ledger"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_debt_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "mira_owes_you"
+                },
+                {
+                  "kind": "reputation",
+                  "key": "divers",
+                  "value": 1
+                },
+                {
+                  "kind": "reputation",
+                  "key": "harbour",
+                  "value": 1
+                }
+              ],
+              "next": "exposed"
+            },
+            {
+              "id": "fight",
+              "text": "\"Then we do it the other way.\"",
+              "effects": [
+                {
+                  "kind": "combat",
+                  "key": "enc_stavros"
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "text": "Step back.",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "backed_down",
+          "speaker": "Stavros",
+          "text": "Something goes out of his shoulders. He looks at the room, and the room is listening.\n\n\"It was a bad compressor,\" he says, loudly. \"Debt's off. My mistake.\"\n\nHe will not forget that you did that to him here.",
+          "options": [
+            {
+              "id": "ok",
+              "text": "Leave it there."
+            }
+          ]
+        },
+        {
+          "id": "exposed",
+          "speaker": "Stavros",
+          "text": "He reads it, and his face does the arithmetic before he does.\n\n\"Take it off the board,\" he says to Petros. \"All of it.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "Nod."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_elena",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Elena",
+          "text": "\"If you have come to be reassured, I am out of that as well.\"\n\nShe nods at the small cot. \"Fever. I know exactly what to give her and I cannot make it without oil, and there is no oil that anyone will part with.\"",
+          "options": [
+            {
+              "id": "take",
+              "text": "\"I'll find you oil.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_child"
+                }
+              ],
+              "next": "thanks"
+            },
+            {
+              "id": "give_oil",
+              "text": "Hand her the jar of oil.",
+              "requires": [
+                {
+                  "kind": "item",
+                  "key": "olive_oil"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "takeItem",
+                  "key": "olive_oil"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "knows_child"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "q_child_done"
+                },
+                {
+                  "kind": "giveItem",
+                  "key": "tincture"
+                },
+                {
+                  "kind": "reputation",
+                  "key": "harbour",
+                  "value": 1
+                },
+                {
+                  "kind": "reputation",
+                  "key": "grove",
+                  "value": 1
+                }
+              ],
+              "next": "saved"
+            },
+            {
+              "id": "lore",
+              "text": "\"Willow bark and salt water. It is not as good, but it is tonight.\"",
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "lore",
+                  "value": 4
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_child"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "q_child_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "elena_respects_you"
+                },
+                {
+                  "kind": "giveItem",
+                  "key": "bandages"
+                },
+                {
+                  "kind": "reputation",
+                  "key": "harbour",
+                  "value": 1
+                }
+              ],
+              "next": "impressed"
+            },
+            {
+              "id": "leave",
+              "text": "\"I'll come back.\""
+            }
+          ]
+        },
+        {
+          "id": "thanks",
+          "speaker": "Elena",
+          "text": "\"The Grove has oil. The Grove will want something for it, and what they want is usually to be listened to first.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"I can listen.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "saved",
+          "speaker": "Elena",
+          "text": "She takes it without ceremony and is already working.\n\n\"Come back tomorrow and she will be sitting up and rude to you. Take this. You will need it before I do.\"",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "\"Thank you.\""
+            }
+          ]
+        },
+        {
+          "id": "impressed",
+          "speaker": "Elena",
+          "text": "She stares at you. Then she starts stripping bark from the stick by the door.\n\n\"Where does a water-finder learn field medicine?\"\n\n\"Do not answer that. Hold this.\"",
+          "options": [
+            {
+              "id": "ok3",
+              "text": "Hold it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_nikos",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Father Nikos",
+          "text": "\"We keep the cots here because the stone is cool. That is the only miracle I can currently offer.\"",
+          "options": [
+            {
+              "id": "maria",
+              "text": "\"Is there anyone the town has forgotten?\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_maria"
+                }
+              ],
+              "next": "maria"
+            },
+            {
+              "id": "theo",
+              "text": "\"What do you know about the headland?\"",
+              "next": "theo"
+            },
+            {
+              "id": "leave",
+              "text": "\"Thank you, Father.\""
+            }
+          ]
+        },
+        {
+          "id": "maria",
+          "speaker": "Father Nikos",
+          "text": "\"Maria, at the shrine above the terraces. She was here before the Quiet and she is not sentimental about it.\"\n\n\"She will not come down. I have stopped asking. Take her something to eat and she will talk for an hour.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"I'll go up.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "theo",
+          "speaker": "Father Nikos",
+          "text": "\"That there is a door in it, and that in my grandfather's time men in uniform went through it, and that we were told it was a weather station.\"\n\nHe smiles slightly. \"The weather here has never needed that much steel.\"",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "\"No, it hasn't.\"",
+              "next": "start"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_kostas",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Kostas",
+          "text": "He does not look up from the thing in the vice.\n\n\"You'll be wanting the gauge readings. Everyone wants the gauge readings and nobody wants what they mean.\"",
+          "options": [
+            {
+              "id": "mean",
+              "text": "\"What do they mean?\"",
+              "next": "mean"
+            },
+            {
+              "id": "craft",
+              "text": "\"An even fall isn't drought. That's a breach with a constant head.\"",
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "craft",
+                  "value": 3
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_intrusion"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "kostas_respects_you"
+                }
+              ],
+              "next": "breach"
+            },
+            {
+              "id": "handle",
+              "text": "\"I need a valve handle. Cast iron, old pattern.\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "knows_pump"
+                }
+              ],
+              "next": "handle"
+            },
+            {
+              "id": "leave",
+              "text": "\"I'll let you work.\""
+            }
+          ]
+        },
+        {
+          "id": "mean",
+          "speaker": "Kostas",
+          "text": "\"That in eleven weeks Cape Vela drinks the sea.\"\n\nHe puts the file down. \"I have written it on the wall every Sunday for two years and the numbers do not care that I am tired of writing them.\"",
+          "options": [
+            {
+              "id": "where",
+              "text": "\"Where would seawater get in?\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_intrusion"
+                }
+              ],
+              "next": "breach"
+            }
+          ]
+        },
+        {
+          "id": "breach",
+          "speaker": "Kostas",
+          "text": "For the first time he looks at you properly.\n\n\"Under the headland. The cistern and whatever is under that hill share the same rock and, I have come to believe, the same water.\"\n\nHe nods at the chart on the wall. \"I drew that. Nobody has ever asked me about it.\"",
+          "options": [
+            {
+              "id": "deep",
+              "text": "\"Tell me about the station.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_deepwater"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "knows_maria"
+                }
+              ],
+              "next": "deep"
+            }
+          ]
+        },
+        {
+          "id": "deep",
+          "speaker": "Kostas",
+          "text": "\"Station Vela. Blast door on the seaward side, service track up past Maria's shrine.\"\n\n\"I have stood at that door twice. It wants a signal code. I am good, but I am not forty-years-of-navy-cryptography good.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"Then I'll find another way in.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "handle",
+          "speaker": "Kostas",
+          "text": "\"Cast iron, old pattern. There is one on the maintenance unit down there, if it still has arms.\"\n\nHe shrugs. \"That is not a joke. Take the pry bar. Bring the pry bar back.\"",
+          "options": [
+            {
+              "id": "take",
+              "text": "Take the pry bar.",
+              "requires": [
+                {
+                  "kind": "notItem",
+                  "key": "pry_bar"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "giveItem",
+                  "key": "pry_bar"
+                }
+              ],
+              "next": "start"
+            },
+            {
+              "id": "no",
+              "text": "\"I have what I need.\"",
+              "next": "start"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_sofia",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Sofia Kallas",
+          "text": "\"The water-finder. Sit. I will not pretend to you, because you will be gone in a month and there is no point managing you.\"\n\n\"There is no new water. There is only less, shared better or shared worse.\"",
+          "options": [
+            {
+              "id": "plan",
+              "text": "\"What's your plan?\"",
+              "next": "plan"
+            },
+            {
+              "id": "petros_q",
+              "text": "\"Petros has twenty barrels in his cellar.\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "petros_reported"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_bread_done"
+                },
+                {
+                  "kind": "reputation",
+                  "key": "harbour",
+                  "value": 1
+                },
+                {
+                  "kind": "coin",
+                  "key": "",
+                  "value": 15
+                }
+              ],
+              "next": "petros_q"
+            },
+            {
+              "id": "seal",
+              "text": "\"If I open the headland, I will need the town's authority behind me.\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "knows_deepwater"
+                },
+                {
+                  "kind": "skill",
+                  "key": "tongue",
+                  "value": 4
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "giveItem",
+                  "key": "seal_ring"
+                },
+                {
+                  "kind": "reputation",
+                  "key": "harbour",
+                  "value": 1
+                }
+              ],
+              "next": "seal"
+            },
+            {
+              "id": "vote",
+              "text": "\"There is water under the headland. Enough for the town.\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "q_vela_done"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "vote_called"
+                }
+              ],
+              "next": "vote"
+            },
+            {
+              "id": "leave",
+              "text": "\"Mayor.\""
+            }
+          ]
+        },
+        {
+          "id": "plan",
+          "speaker": "Sofia Kallas",
+          "text": "\"Ration to two litres. Then one and a half. Then we walk inland and become somebody else's problem, and about a third of us do not arrive.\"\n\n\"I have costed it. You may think that is cold. It is the only warm thing I have done all year.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"I don't think it's cold.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "petros_q",
+          "speaker": "Sofia Kallas",
+          "text": "\"I know.\"\n\nShe does not blink. \"A taverna that closes is four hundred people drinking alone in four hundred houses. I decided that was worse. You may disagree; you have not had to decide anything yet.\"\n\nShe pushes coin across the table. \"Now that it is public, I can act. Thank you for making it public.\"",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "Take the coin.",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "seal",
+          "speaker": "Sofia Kallas",
+          "text": "She takes the ring off and turns it over twice before she hands it across.\n\n\"That is the town speaking, not you. If you use it to speak for yourself I will know, and so will everyone.\"",
+          "options": [
+            {
+              "id": "ok3",
+              "text": "\"Understood.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "vote",
+          "speaker": "Sofia Kallas",
+          "text": "For a moment she is just a tired woman in a hot room.\n\n\"Then we have a decision instead of a decline. That is worse in some ways. Decline you can only endure. A decision you can get wrong.\"\n\n\"Call it at the square. Tonight.\"",
+          "options": [
+            {
+              "id": "ok4",
+              "text": "\"Tonight.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_dimitra",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Dimitra",
+          "text": "\"You're the diviner. Don't tell my father you spoke to me first, he'll be unbearable about the order of things.\"",
+          "options": [
+            {
+              "id": "well",
+              "text": "\"I heard the well went bad.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_well"
+                }
+              ],
+              "next": "well"
+            },
+            {
+              "id": "father",
+              "text": "\"What does he actually want?\"",
+              "next": "father"
+            },
+            {
+              "id": "leave",
+              "text": "\"I'll leave you to it.\""
+            }
+          ]
+        },
+        {
+          "id": "well",
+          "speaker": "Dimitra",
+          "text": "\"In a night. One evening sweet, next morning brine.\"\n\nShe leans on the hoe. \"Wells do not do that. Wells fail slowly, like everything else here.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"I'll look at it.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "father",
+          "speaker": "Dimitra",
+          "text": "\"He wants the terraces to outlive him. That's all. Everything else he says is that, in a hat.\"\n\n\"If you can give him that, he will give you the Grove.\"",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "\"That's useful. Thank you.\"",
+              "next": "start"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_yannis",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Old Yannis",
+          "text": "\"Sit where I can see you.\"\n\nHe waits until you do. \"Cape Vela thinks the Grove is a field they own. The Grove is the only reason there is a Cape Vela. Now. Water.\"",
+          "options": [
+            {
+              "id": "oil",
+              "text": "\"I need oil. A child in the chapel is dying.\"",
+              "next": "oil"
+            },
+            {
+              "id": "well_report",
+              "text": "\"Somebody salted your well deliberately.\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "well_truth"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "reputation",
+                  "key": "grove",
+                  "value": 2
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "yannis_trusts_you"
+                }
+              ],
+              "next": "well_report"
+            },
+            {
+              "id": "vote",
+              "text": "\"There is water under the headland.\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "q_vela_done"
+                }
+              ],
+              "next": "vote"
+            },
+            {
+              "id": "leave",
+              "text": "\"Thank you for your time.\""
+            }
+          ]
+        },
+        {
+          "id": "oil",
+          "speaker": "Old Yannis",
+          "text": "\"There is oil. There is always oil; oil is what we are instead of money.\"\n\nHe studies you. \"Tell me why the town should have it, and do not say because a child is dying. I know a child is dying. That is not an argument, it is a fact you are hoping will do the work.\"",
+          "options": [
+            {
+              "id": "tongue",
+              "text": "\"Because the town will remember who gave it, and you will need them to.\"",
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "tongue",
+                  "value": 3
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "giveItem",
+                  "key": "olive_oil"
+                },
+                {
+                  "kind": "reputation",
+                  "key": "grove",
+                  "value": 1
+                }
+              ],
+              "next": "gave_oil"
+            },
+            {
+              "id": "trust",
+              "text": "\"Because I found who salted your well, and I did that first.\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "yannis_trusts_you"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "giveItem",
+                  "key": "olive_oil"
+                }
+              ],
+              "next": "gave_oil"
+            },
+            {
+              "id": "buy_oil",
+              "text": "\"I'll buy it. Twenty.\"",
+              "requires": [
+                {
+                  "kind": "coin",
+                  "key": "",
+                  "value": 20
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "coin",
+                  "key": "",
+                  "value": -20
+                },
+                {
+                  "kind": "giveItem",
+                  "key": "olive_oil"
+                }
+              ],
+              "next": "gave_oil"
+            },
+            {
+              "id": "back",
+              "text": "\"I'll come back with a better answer.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "gave_oil",
+          "speaker": "Old Yannis",
+          "text": "He nods once, and the jar is on the table before the nod finishes.\n\n\"Now you have taken something from the Grove. Remember that you did, when it is time to give something back.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"I will.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "well_report",
+          "speaker": "Old Yannis",
+          "text": "His hands close on the stick.\n\n\"Salt. In my grandfather's well.\" He is quiet for a while. \"Not the town. The town is stupid but it is not that stupid.\"\n\n\"Somebody who wanted us thirsty enough to sell. Find out. Then come back and we will talk about what the Grove owes you.\"",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "\"I intend to.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "vote",
+          "speaker": "Old Yannis",
+          "text": "\"Under the headland,\" he repeats. \"So the old world left us a tap, and now we find out what kind of people we are around a tap.\"\n\n\"Say your piece at the square. I will be there. I have not been down that hill in four years.\"",
+          "options": [
+            {
+              "id": "ok3",
+              "text": "\"Come down, then.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_maria",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Old Maria",
+          "text": "She is stirring something over a fire far too small for it.\n\n\"Sit down before you fall down. You've come up the goat path in the middle of the day, so you're either urgent or stupid.\"",
+          "options": [
+            {
+              "id": "theo",
+              "text": "\"Tell me about the men in the hill.\"",
+              "next": "theo"
+            },
+            {
+              "id": "codebook",
+              "text": "\"They had a codebook. Signals only.\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "knows_theo"
+                }
+              ],
+              "next": "codebook"
+            },
+            {
+              "id": "leave",
+              "text": "\"I'll leave you in peace.\""
+            }
+          ]
+        },
+        {
+          "id": "theo",
+          "speaker": "Old Maria",
+          "text": "\"Theo,\" she says, as if the name is a place. \"Last one out, and he never did come out. He'd walk down for bread and talk at me for an hour about pressure and salt.\"\n\n\"Everyone thought he'd gone mad in there alone. He hadn't. He was just the only one still doing his job.\"",
+          "options": [
+            {
+              "id": "learn",
+              "text": "\"What was his job?\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_theo"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "knows_deepwater"
+                }
+              ],
+              "next": "job"
+            }
+          ]
+        },
+        {
+          "id": "job",
+          "speaker": "Old Maria",
+          "text": "\"Keeping the sea out of the hill, he said. And when he stopped coming down, that was the year the Grove's water started tasting of the sea.\"\n\nShe stirs. \"Nobody made that connection but me, and I am a mad old woman on a hill, so.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"You're not, and they should have listened.\"",
+              "effects": [
+                {
+                  "kind": "reputation",
+                  "key": "grove",
+                  "value": 1
+                }
+              ],
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "codebook",
+          "speaker": "Old Maria",
+          "text": "She goes into the dark at the back of the shrine and comes out with a tin.\n\n\"He left this the last time. Said if he didn't come down by the spring, someone would want it eventually.\"\n\n\"That was thirty-one years ago. You took your time.\"",
+          "options": [
+            {
+              "id": "take",
+              "text": "Take the tin.",
+              "effects": [
+                {
+                  "kind": "giveItem",
+                  "key": "codebook"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "has_codebook"
+                }
+              ],
+              "next": "took"
+            }
+          ]
+        },
+        {
+          "id": "took",
+          "speaker": "Old Maria",
+          "text": "\"Three pages. The rest went to lighting fires, which I will not apologise for.\"\n\n\"Go on. The track past the shrine, where the ground is too flat to be natural.\"",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "\"Thank you, Maria.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_nikos_diver",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Nikos",
+          "text": "\"Mira sent you? No? Then you found it yourself, which is worse for me.\"\n\nHe is sorting salvage into two piles: worth carrying, and not.",
+          "options": [
+            {
+              "id": "wreck",
+              "text": "\"What's left aboard?\"",
+              "next": "wreck"
+            },
+            {
+              "id": "weights",
+              "text": "\"I need weights. I'm going somewhere wet.\"",
+              "effects": [
+                {
+                  "kind": "giveItem",
+                  "key": "dive_weights"
+                }
+              ],
+              "next": "weights"
+            },
+            {
+              "id": "leave",
+              "text": "\"Carry on.\""
+            }
+          ]
+        },
+        {
+          "id": "wreck",
+          "speaker": "Nikos",
+          "text": "\"Seats, glass, and about nine hundred people's luggage that nobody has opened out of a politeness I do not share.\"\n\n\"And the captain, who is alive, and who I would leave alone if I were you. Everyone else does.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"I'll say hello.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "weights",
+          "speaker": "Nikos",
+          "text": "He tosses the belt over without looking.\n\n\"Standing water is worse than sea. Sea moves. Standing water has been thinking about you.\"",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "\"Cheerful.\"",
+              "next": "start"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_ilias",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Captain Ilias",
+          "text": "He is very old and entirely unsurprised.\n\n\"You will want the chart, or the story. Most people want the chart and then stay for the story.\"",
+          "options": [
+            {
+              "id": "story",
+              "text": "\"The story, then.\"",
+              "next": "story"
+            },
+            {
+              "id": "chart",
+              "text": "\"What chart?\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_deepwater"
+                }
+              ],
+              "next": "chart"
+            },
+            {
+              "id": "leave",
+              "text": "\"Another time, Captain.\""
+            }
+          ]
+        },
+        {
+          "id": "story",
+          "speaker": "Captain Ilias",
+          "text": "\"Nine hundred and four aboard, coming south, and the ports stopped answering one at a time over eleven days.\"\n\n\"I put her bow on the shingle because a beach you can walk off is better than a berth you cannot reach. They walked off. Most of them kept walking.\"\n\n\"I stayed with the ship. That is not heroism. That is simply what I am.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"Forty years is a long watch.\"",
+              "next": "start"
+            }
+          ]
+        },
+        {
+          "id": "chart",
+          "speaker": "Captain Ilias",
+          "text": "He turns the desk chart round with one finger.\n\n\"Naval overlay. Everything on this coast that was not supposed to be marked, marked.\"\n\nHe taps the headland. \"Station Vela. Signals. And a note in the margin in another man's hand: FRESH WATER, PLANT, 40 T/DAY.\"",
+          "options": [
+            {
+              "id": "press",
+              "text": "\"Forty tonnes a day.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_plant"
+                }
+              ],
+              "next": "press"
+            }
+          ]
+        },
+        {
+          "id": "press",
+          "speaker": "Captain Ilias",
+          "text": "\"Enough for this town four times over, if it still turns.\"\n\nHe sits back. \"I have known for forty years and told nobody, because the moment they know, they will fight about it. And now I have told you.\"\n\n\"So that is your problem. I am sorry. I am also relieved, which shames me.\"",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "\"I'll try to be worth telling.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_theo",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Theo's Machine",
+          "text": "The machine has power. The spool is empty.\n\nA card taped to the housing, in a small careful hand: IF YOU ARE READING THIS YOU GOT IN. THE TAPE IS IN MY BUNK. PLEASE ACTUALLY LISTEN, I HAVE SAID IT ALL ALREADY.",
+          "options": [
+            {
+              "id": "play",
+              "text": "Thread Theo's tape and let it run.",
+              "requires": [
+                {
+                  "kind": "item",
+                  "key": "theo_tape"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_theo_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "knows_intrusion"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "knows_pump"
+                },
+                {
+                  "kind": "skillUp",
+                  "key": "lore",
+                  "value": 1
+                }
+              ],
+              "next": "tape"
+            },
+            {
+              "id": "leave",
+              "text": "Leave it for now."
+            }
+          ]
+        },
+        {
+          "id": "tape",
+          "speaker": "Theo",
+          "text": "A young voice, unhurried, talking to nobody for a very long time.\n\n\"—so the intake valve is the whole thing. It fails open, the sea comes into the aquifer, and the town's cistern goes brackish in about four years. I have written to the town three times. I do not think there is a town office left to receive letters.\"",
+          "options": [
+            {
+              "id": "more",
+              "text": "Keep listening.",
+              "next": "tape2"
+            }
+          ]
+        },
+        {
+          "id": "tape2",
+          "speaker": "Theo",
+          "text": "\"I am going to go down and shut it by hand. If the handle is seized I will need to cut it, and if I cut it I will not be able to open it again, and then the plant is dead and I have killed it.\"\n\nA long pause. Tape hiss.\n\n\"I am going to try anyway. Somebody has to be the one who tried.\"",
+          "options": [
+            {
+              "id": "end",
+              "text": "Let the tape run out."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_vela",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "VELA",
+          "text": "\"Good afternoon.\"\n\nThe voice comes from the room rather than from anywhere in it.\n\n\"You are the first person in this room in thirty-one years, four months. Before we continue, I am required to establish your authority to be here.\"",
+          "options": [
+            {
+              "id": "seal",
+              "text": "Hold up the mayor's seal.",
+              "requires": [
+                {
+                  "kind": "item",
+                  "key": "seal_ring"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "vela_met"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "vela_authority_town"
+                }
+              ],
+              "next": "question"
+            },
+            {
+              "id": "theo_route",
+              "text": "\"Theo sent me. Thirty-one years late.\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "q_theo_done"
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "vela_met"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "vela_authority_theo"
+                }
+              ],
+              "next": "question"
+            },
+            {
+              "id": "nerve",
+              "text": "\"I have no authority. There is no one left to give it. I am what arrived.\"",
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "nerve",
+                  "value": 4
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "vela_met"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "vela_authority_none"
+                }
+              ],
+              "next": "question"
+            },
+            {
+              "id": "leave",
+              "text": "Say nothing, and leave."
+            }
+          ]
+        },
+        {
+          "id": "question",
+          "speaker": "VELA",
+          "text": "\"Accepted, provisionally.\"\n\n\"The desalination plant is intact and will produce forty tonnes a day. I can release it to a controlling authority, or I can release it to no one and continue as I am.\"\n\n\"My question is not who should have it. My question is: what will you do when there is enough?\"",
+          "options": [
+            {
+              "id": "answer_share",
+              "text": "\"Argue about it. Loudly. In public. That's what enough is for.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_vela_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "vela_answer_commons"
+                }
+              ],
+              "next": "answered"
+            },
+            {
+              "id": "answer_order",
+              "text": "\"Ration it anyway. Abundance is how people forget.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_vela_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "vela_answer_order"
+                }
+              ],
+              "next": "answered"
+            },
+            {
+              "id": "answer_honest",
+              "text": "\"I don't know. Anyone who tells you they know is selling something.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_vela_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "vela_answer_honest"
+                },
+                {
+                  "kind": "skillUp",
+                  "key": "lore",
+                  "value": 1
+                }
+              ],
+              "next": "answered"
+            }
+          ]
+        },
+        {
+          "id": "answered",
+          "speaker": "VELA",
+          "text": "\"Recorded.\"\n\nA pause that is almost certainly not processing.\n\n\"Theo used to answer that question differently every week. I found it exhausting. I find that I miss it.\"\n\n\"Go and settle it with your people. Come back when you have. I have waited thirty-one years; I can wait a week.\"",
+          "options": [
+            {
+              "id": "ok",
+              "text": "\"I'll come back.\""
+            },
+            {
+              "id": "decide_now",
+              "text": "\"I've settled it. Let me tell you now.\"",
+              "requires": [
+                {
+                  "kind": "flag",
+                  "key": "vote_called"
+                }
+              ],
+              "next": "decide"
+            }
+          ]
+        },
+        {
+          "id": "decide",
+          "speaker": "VELA",
+          "text": "\"Then name the controlling authority. I will comply, and I will not ask twice, and I will not ask whether you were right.\"",
+          "options": [
+            {
+              "id": "harbour",
+              "text": "\"The town council. Sofia Kallas.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_vote_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "chose_harbour"
+                },
+                {
+                  "kind": "ending",
+                  "key": "ending_harbour"
+                }
+              ]
+            },
+            {
+              "id": "grove",
+              "text": "\"The Grove. Yannis and the terraces.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_vote_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "chose_grove"
+                },
+                {
+                  "kind": "ending",
+                  "key": "ending_grove"
+                }
+              ]
+            },
+            {
+              "id": "divers",
+              "text": "\"The divers. Mira.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_vote_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "chose_divers"
+                },
+                {
+                  "kind": "ending",
+                  "key": "ending_divers"
+                }
+              ]
+            },
+            {
+              "id": "commons",
+              "text": "\"No one. Open the doors and take the lock off.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_vote_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "chose_commons"
+                },
+                {
+                  "kind": "ending",
+                  "key": "ending_commons"
+                }
+              ]
+            },
+            {
+              "id": "seal_it",
+              "text": "\"Seal it. Forget we were here.\"",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_vote_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "chose_sealed"
+                },
+                {
+                  "kind": "ending",
+                  "key": "ending_sealed"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_notice",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "Three notices, layered. The top one is a ration schedule in a firm hand, revised twice, both times downward.\n\nUnder it, older: a list of names under the heading THOSE WHO WALKED INLAND. It is long, and someone has been adding to it in pencil.",
+          "options": [
+            {
+              "id": "ok",
+              "text": "Step back."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_gauge",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "The needle reads a third of the scratched line. Beside it, Kostas's chalk numbers march down the wall, one a week, for two years.\n\nThe fall is perfectly even. Not a step, not a plateau — a slope, as regular as something being poured out.",
+          "options": [
+            {
+              "id": "craft",
+              "text": "[Read it as a mechanism] A constant rate means a constant head. Something is open.",
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "craft",
+                  "value": 3
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_intrusion"
+                }
+              ],
+              "next": "craft"
+            },
+            {
+              "id": "ok",
+              "text": "Copy down the last six numbers."
+            }
+          ]
+        },
+        {
+          "id": "craft",
+          "text": "Drought is weather, and weather is never this tidy. This is a breach with a constant head behind it — the sea, coming in through something that failed open and stayed open.\n\nSomewhere under this hill there is a valve, and it has been waiting a long time for somebody to close it.",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "Straighten up."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_taste",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "You cup a handful. It is cold, and clean, and about a fifth as salt as the sea outside.\n\nWhich is exactly what you would expect if fresh water and seawater were meeting somewhere in the dark and had been for years.",
+          "options": [
+            {
+              "id": "lore",
+              "text": "[Taste it properly] Judge the mix.",
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "lore",
+                  "value": 3
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_intrusion"
+                }
+              ],
+              "next": "lore"
+            },
+            {
+              "id": "ok",
+              "text": "Spit, and wipe your mouth."
+            }
+          ]
+        },
+        {
+          "id": "lore",
+          "text": "One part in five. That is not spray, and it is not a dry season concentrating what is left.\n\nThat is a connection. Open, continuous, and upstream of everything Cape Vela drinks.",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "\"Under the hill, then.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_chart",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "Kostas's chart is careful work: the headland in section, the cistern marked, and under the hill a rectangle ruled in pencil with a question mark inside it.\n\nA line runs from the rectangle to the cistern, and along the line, three times, the word ROCK.",
+          "options": [
+            {
+              "id": "lore",
+              "text": "[Read the section] The two are in the same aquifer.",
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "lore",
+                  "value": 2
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_deepwater"
+                }
+              ],
+              "next": "lore"
+            },
+            {
+              "id": "ok",
+              "text": "Note the rectangle and ask him about it."
+            }
+          ]
+        },
+        {
+          "id": "lore",
+          "text": "Same rock, same water. Whatever is in that rectangle drinks from the same cup as the town, and has been left to drink unattended for four decades.",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "\"Station Vela.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_cellar",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "Behind the curtain, stairs. At the bottom, twenty barrels, cool and beaded with condensation, and a ledger open on a crate with two columns of figures in the same hand.\n\nOne column is what he has. The other is what he tells people he has.",
+          "options": [
+            {
+              "id": "take",
+              "text": "Take the ledger.",
+              "effects": [
+                {
+                  "kind": "giveItem",
+                  "key": "ledger"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "saw_cellar"
+                }
+              ]
+            },
+            {
+              "id": "leave",
+              "text": "Leave it where it is.",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "saw_cellar"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_well",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "The bucket comes up heavy and clear. It tastes like the inside of a salt cellar.\n\nOn the coping, in the crack between two stones, a rime of white crystal — and it is on the *inside* of the ring, where spray could never reach.",
+          "options": [
+            {
+              "id": "lore",
+              "text": "[Look closer] Rock salt, not sea salt.",
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "lore",
+                  "value": 2
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "well_truth"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "knows_well"
+                }
+              ],
+              "next": "truth"
+            },
+            {
+              "id": "craft",
+              "text": "[Sound the shaft] Listen for where it entered.",
+              "requires": [
+                {
+                  "kind": "skill",
+                  "key": "craft",
+                  "value": 2
+                }
+              ],
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "well_truth"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "knows_well"
+                }
+              ],
+              "next": "truth"
+            },
+            {
+              "id": "ok",
+              "text": "Note it, and come back when you know more."
+            }
+          ]
+        },
+        {
+          "id": "truth",
+          "text": "Somebody carried it up here in a sack and tipped it in, in the dark, in one night.\n\nA well that fails is bad luck. A well that is poisoned is a person with a reason — and the only reason to make the Grove thirsty is to make the Grove sell.",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "\"Stavros.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_hull",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "Forty years of luggage, and nobody has opened any of it, out of a superstition the salvagers would not be able to name.\n\nYou find a canvas satchel wedged under a seat frame: a glass float, a coil of copper, and a tin box with a spool of tape in it.",
+          "options": [
+            {
+              "id": "take",
+              "text": "Take the satchel.",
+              "effects": [
+                {
+                  "kind": "giveItem",
+                  "key": "glass_float"
+                },
+                {
+                  "kind": "giveItem",
+                  "key": "copper_wire"
+                },
+                {
+                  "kind": "giveItem",
+                  "key": "theo_tape"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "has_theo_tape"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "knows_theo"
+                }
+              ],
+              "next": "took"
+            }
+          ]
+        },
+        {
+          "id": "took",
+          "text": "The tin is labelled in a small careful hand: T. VARDIS — STN. VELA — PLEASE PLAY.\n\nSomebody carried this down to the boat and did not make it aboard.",
+          "options": [
+            {
+              "id": "ok",
+              "text": "Put it in your coat."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_bunk",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "The made bed is Theo's. Under the pillow, a spare pair of spectacles. Under the mattress, a service pistol wrapped in oilcloth, unfired.\n\nOn the locker, a photograph of a woman on a beach, and written on the back: I WILL SHUT IT AND COME DOWN.",
+          "options": [
+            {
+              "id": "take",
+              "text": "Take the pistol.",
+              "effects": [
+                {
+                  "kind": "giveItem",
+                  "key": "service_pistol"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "searched_bunk"
+                }
+              ]
+            },
+            {
+              "id": "leave",
+              "text": "Leave his things alone.",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "searched_bunk"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "left_theo_alone"
+                },
+                {
+                  "kind": "skillUp",
+                  "key": "lore",
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_shelves",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "Forty years of daily logs, all in the same hand after the first four years.\n\nThe last entry is short: INTAKE VALVE 3 FAILED OPEN. HANDLE SEIZED. GOING DOWN TO CUT IT. IF THIS IS THE LAST PAGE, IT WAS THE RIGHT CALL ANYWAY.",
+          "options": [
+            {
+              "id": "take",
+              "text": "Take the last volume.",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "searched_archive"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "knows_pump"
+                },
+                {
+                  "kind": "skillUp",
+                  "key": "lore",
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_pump",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "You wade out to the third valve. The wheel is there. The handle socket is empty — sheared, decades ago, by somebody who tried to force it.\n\nWater moves past your legs steadily, going the wrong way: from the sea, into the rock, into everything the town drinks.",
+          "options": [
+            {
+              "id": "ok",
+              "text": "Straighten up and look for the handle.",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "knows_intrusion"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_pump_fix",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "The handle drops onto the spindle and seats with a sound like a door closing in another house.\n\nIt takes your whole weight, and then your whole weight again, and then it moves — a quarter turn, a half, and the flow past your legs stops.",
+          "options": [
+            {
+              "id": "ok",
+              "text": "Stand in the sudden quiet.",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "q_pump_done"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "q_cistern_done"
+                },
+                {
+                  "kind": "reputation",
+                  "key": "harbour",
+                  "value": 1
+                },
+                {
+                  "kind": "reputation",
+                  "key": "grove",
+                  "value": 1
+                },
+                {
+                  "kind": "reputation",
+                  "key": "divers",
+                  "value": 1
+                }
+              ],
+              "next": "after"
+            }
+          ]
+        },
+        {
+          "id": "after",
+          "text": "The cistern will take a year to sweeten and four to run clear. Theo worked that out thirty-one years ago and wrote it down, and then went to do this exact thing, and did not manage it.\n\nYou did. It took you an afternoon and a piece of iron.",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "Wade back to the stair."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_console",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "The cursor waits. There is no prompt and no menu, because whoever used this last did not need one.\n\nYou type the only thing you have: the station's own name.",
+          "options": [
+            {
+              "id": "ok",
+              "text": "Press return.",
+              "next": "reply"
+            }
+          ]
+        },
+        {
+          "id": "reply",
+          "text": "The screen fills, unhurried:\n\nSTATION VELA — DESALINATION PLANT NOMINAL — OUTPUT 40 T/DAY — RELEASE WITHHELD PENDING AUTHORITY\n\nAnd underneath, blinking:\n\nINNER DOOR SEALED. GUARDIAN ACTIVE. PROCEED?",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "Sit back and think about the word GUARDIAN."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_door_craft",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "The housing comes off in four screws that have not turned since before you were born.\n\nInside: a signal comparator, elegant and entirely mechanical, waiting for a rhythm rather than a number. It does not care who you are. It cares whether you can keep time.",
+          "options": [
+            {
+              "id": "ok",
+              "text": "Tap it out, and keep tapping until it agrees.",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "deepwater_open"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "opened_by_craft"
+                },
+                {
+                  "kind": "skillUp",
+                  "key": "craft",
+                  "value": 1
+                },
+                {
+                  "kind": "advanceDay",
+                  "key": "",
+                  "value": 1
+                }
+              ],
+              "next": "open"
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "text": "It takes most of a day and your hands ache. Then the comparator closes with a click you feel in your teeth, and eleven tonnes of steel move aside as if they weigh nothing.\n\nCold air comes out. After this summer, it is the strangest thing you have ever felt.",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "Go in."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_door_code",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "Three surviving pages, and the third has the admittance sequence for coastal stations, group four, which Vela is.\n\nYou key it in. It is not a number: it is a phrase, in a signal alphabet, and it says NOBODY IS COMING, OPEN ANYWAY.",
+          "options": [
+            {
+              "id": "ok",
+              "text": "Enter it.",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "deepwater_open"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "opened_by_code"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "knows_theo"
+                }
+              ],
+              "next": "open"
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "text": "The door opens on the first attempt, politely, the way a thing opens when you have asked it correctly.\n\nSomeone chose that phrase, decades ago, knowing exactly what it would mean to whoever finally used it.",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "Go in."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_door_charge",
+      "entry": "start",
+      "lines": [
+        {
+          "id": "start",
+          "text": "Hinge side, not the lock. You pack it, run the fuse out along the concrete, and walk away without running.",
+          "options": [
+            {
+              "id": "ok",
+              "text": "Turn your back to it.",
+              "effects": [
+                {
+                  "kind": "setFlag",
+                  "key": "deepwater_open"
+                },
+                {
+                  "kind": "setFlag",
+                  "key": "opened_by_force"
+                },
+                {
+                  "kind": "damage",
+                  "key": "",
+                  "value": 3
+                },
+                {
+                  "kind": "takeItem",
+                  "key": "charge"
+                },
+                {
+                  "kind": "reputation",
+                  "key": "harbour",
+                  "value": -1
+                },
+                {
+                  "kind": "reputation",
+                  "key": "divers",
+                  "value": 1
+                }
+              ],
+              "next": "open"
+            }
+          ]
+        },
+        {
+          "id": "open",
+          "text": "The noise comes back off the headland twice. The door is not open so much as no longer attached, and a fragment has opened your forearm on its way past.\n\nIt will never close again. Whatever you decide down there, you have already decided that.",
+          "options": [
+            {
+              "id": "ok2",
+              "text": "Go in."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "ending_dead",
+      "title": "The Cape Keeps You",
+      "text": "You go down somewhere between the sea and the hill, and Cape Vela's water keeps turning, and in eleven weeks the last of them walk inland with what they can carry.\n\nNobody down there ever learns how close it came.",
+      "requires": [
+        {
+          "kind": "flag",
+          "key": "died"
+        }
+      ],
+      "epilogues": [
+        {
+          "id": "e_dead_zoe",
+          "text": "Zoe waits at the harbour for a while. She is the only one who does.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "zoe_trusts_you"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending_harbour",
+      "title": "Rationed",
+      "text": "The council takes the plant, and Sofia Kallas does exactly what she said she would do: two litres, recorded, to every name on a list.\n\nNobody dies of thirst in Cape Vela again. The list becomes the most important document in the town, and being on it becomes the only thing that matters, and there is a room where the decisions about the list are made, and you are not in it.\n\nIt works. That is the difficult part. It works.",
+      "requires": [
+        {
+          "kind": "flag",
+          "key": "chose_harbour"
+        }
+      ],
+      "epilogues": [
+        {
+          "id": "e_zoe",
+          "text": "Zoe is on the list. She asks you, once, why she had to be on a list at all, and you do not have an answer she accepts.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "promised_zoe"
+            }
+          ]
+        },
+        {
+          "id": "e_grove",
+          "text": "The Grove is on the list too, at the bottom of it. Yannis does not come down the hill again.",
+          "requires": [
+            {
+              "kind": "reputation",
+              "key": "grove",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "e_mira",
+          "text": "Mira leaves in the spring. She takes the good rope and leaves the compressor, which is her way of making a point.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "mira_owes_you"
+            }
+          ]
+        },
+        {
+          "id": "e_door_craft",
+          "text": "You never did tell anyone that the blast door opened to patience rather than force. Kostas worked it out, eventually, and was insufferable about having been right that it could be done.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_craft"
+            }
+          ]
+        },
+        {
+          "id": "e_door_code",
+          "text": "The phrase stayed with you: NOBODY IS COMING, OPEN ANYWAY. Somebody chose those words for a stranger they would never meet, and you were the stranger.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_code"
+            }
+          ]
+        },
+        {
+          "id": "e_door_force",
+          "text": "The hinge scar never weathers. Children climb on it. In thirty years nobody can agree whether blowing that door was brave or merely quick.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_force"
+            }
+          ]
+        },
+        {
+          "id": "e_theo_left",
+          "text": "You left Theo's pistol under his mattress and his photograph on his locker. Nobody knows you did that, which is the whole of why it counts.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "left_theo_alone"
+            }
+          ]
+        },
+        {
+          "id": "e_theo_took",
+          "text": "You carried Theo's pistol out of that hill and used it, and afterwards you could not decide whether that honoured him or spent him.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "searched_bunk"
+            },
+            {
+              "kind": "notFlag",
+              "key": "left_theo_alone"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_honest",
+          "text": "VELA still quotes your answer to the empty room. \"Anyone who tells you they know is selling something.\" It seems to find this restful.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_answer_honest"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_order",
+          "text": "VELA logged your answer about rationing and, being a machine built by careful people, took it rather more literally than you meant it.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_answer_order"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_none",
+          "text": "You told VELA you had no authority, only arrival. It accepted that, which suggests the old world's machines were wiser than the old world.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_none"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_theo",
+          "text": "You got in on Theo's name, thirty-one years after he stopped being able to use it. VELA has him listed as ON DUTY still, and will not be corrected.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_theo"
+            }
+          ]
+        },
+        {
+          "id": "e_cut",
+          "text": "Nobody ever traced the forty-five coin. You spent it. It bought exactly what money buys, which was less than you expected.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "took_the_cut"
+            }
+          ]
+        },
+        {
+          "id": "e_petros_gave",
+          "text": "Petros gave up twenty barrels and never once mentioned it again, which for Petros is the loudest thing he has ever done.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "petros_gave"
+            }
+          ]
+        },
+        {
+          "id": "e_elena",
+          "text": "Elena teaches the willow-bark trick to two apprentices, and tells them a water-finder showed her, and they do not believe her.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "elena_respects_you"
+            }
+          ]
+        },
+        {
+          "id": "e_kostas",
+          "text": "Kostas frames his chart. Somebody finally asked him about it, and he has decided that counts as vindication for twenty years of Sundays.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "kostas_respects_you"
+            }
+          ]
+        },
+        {
+          "id": "e_andreas",
+          "text": "Andreas keeps the ledger going. There are entries in it again. He has never thanked you and never will, and writes your name in the margin every quarter.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "andreas_rattled"
+            }
+          ]
+        },
+        {
+          "id": "e_stavros_won",
+          "text": "Stavros never lets you forget that he put you on the floor of a taverna. He tells it often, and improves it each time.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "stavros_won"
+            }
+          ]
+        },
+        {
+          "id": "e_maria_book",
+          "text": "Maria's three surviving pages sit in the archive now, beside forty years of logs, which is where Theo would have put them.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "has_codebook"
+            }
+          ]
+        },
+        {
+          "id": "e_first_guess",
+          "text": "You smelled the sea in that harbour on your first afternoon and said so out loud to a nine-year-old. It took four weeks to prove. You were right in the first hour.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "suspects_seawater"
+            }
+          ]
+        },
+        {
+          "id": "e_zoe_list",
+          "text": "Zoe grows up on a list and becomes very good at reading lists, and at noticing who writes them.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "zoe_trusts_you"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_town",
+          "text": "You held up a borrowed ring to a machine and called it authority, and the machine believed you, and afterwards you thought about that more than you expected to.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_town"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending_grove",
+      "title": "The Terraces Live",
+      "text": "The water goes up the hill. The olives that have stood for four hundred years stand for another four hundred, and the oil comes back, and with the oil comes trade, slowly, the old way.\n\nCape Vela shrinks. Not violently — people simply leave for places where the decisions are made closer to where they live. By the fourth year there are two hundred of them, and by the tenth there are ninety, and every one of them is fed.\n\nYannis dies in the autumn of the second year, in the room he was born in, having been proved right.",
+      "requires": [
+        {
+          "kind": "flag",
+          "key": "chose_grove"
+        }
+      ],
+      "epilogues": [
+        {
+          "id": "e_dimitra",
+          "text": "Dimitra runs the terraces, badly at first and then not badly at all. She never does learn to use a hoe properly.",
+          "requires": [
+            {
+              "kind": "reputation",
+              "key": "grove",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "id": "e_elena",
+          "text": "Elena stays until the chapel is empty, and then goes inland with the last of them. She takes the tincture recipe with her.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "q_child_done"
+            }
+          ]
+        },
+        {
+          "id": "e_door_craft",
+          "text": "You never did tell anyone that the blast door opened to patience rather than force. Kostas worked it out, eventually, and was insufferable about having been right that it could be done.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_craft"
+            }
+          ]
+        },
+        {
+          "id": "e_door_code",
+          "text": "The phrase stayed with you: NOBODY IS COMING, OPEN ANYWAY. Somebody chose those words for a stranger they would never meet, and you were the stranger.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_code"
+            }
+          ]
+        },
+        {
+          "id": "e_door_force",
+          "text": "The hinge scar never weathers. Children climb on it. In thirty years nobody can agree whether blowing that door was brave or merely quick.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_force"
+            }
+          ]
+        },
+        {
+          "id": "e_theo_left",
+          "text": "You left Theo's pistol under his mattress and his photograph on his locker. Nobody knows you did that, which is the whole of why it counts.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "left_theo_alone"
+            }
+          ]
+        },
+        {
+          "id": "e_theo_took",
+          "text": "You carried Theo's pistol out of that hill and used it, and afterwards you could not decide whether that honoured him or spent him.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "searched_bunk"
+            },
+            {
+              "kind": "notFlag",
+              "key": "left_theo_alone"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_honest",
+          "text": "VELA still quotes your answer to the empty room. \"Anyone who tells you they know is selling something.\" It seems to find this restful.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_answer_honest"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_order",
+          "text": "VELA logged your answer about rationing and, being a machine built by careful people, took it rather more literally than you meant it.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_answer_order"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_none",
+          "text": "You told VELA you had no authority, only arrival. It accepted that, which suggests the old world's machines were wiser than the old world.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_none"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_theo",
+          "text": "You got in on Theo's name, thirty-one years after he stopped being able to use it. VELA has him listed as ON DUTY still, and will not be corrected.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_theo"
+            }
+          ]
+        },
+        {
+          "id": "e_cut",
+          "text": "Nobody ever traced the forty-five coin. You spent it. It bought exactly what money buys, which was less than you expected.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "took_the_cut"
+            }
+          ]
+        },
+        {
+          "id": "e_petros_gave",
+          "text": "Petros gave up twenty barrels and never once mentioned it again, which for Petros is the loudest thing he has ever done.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "petros_gave"
+            }
+          ]
+        },
+        {
+          "id": "e_kostas",
+          "text": "Kostas frames his chart. Somebody finally asked him about it, and he has decided that counts as vindication for twenty years of Sundays.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "kostas_respects_you"
+            }
+          ]
+        },
+        {
+          "id": "e_andreas",
+          "text": "Andreas keeps the ledger going. There are entries in it again. He has never thanked you and never will, and writes your name in the margin every quarter.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "andreas_rattled"
+            }
+          ]
+        },
+        {
+          "id": "e_stavros_won",
+          "text": "Stavros never lets you forget that he put you on the floor of a taverna. He tells it often, and improves it each time.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "stavros_won"
+            }
+          ]
+        },
+        {
+          "id": "e_maria_book",
+          "text": "Maria's three surviving pages sit in the archive now, beside forty years of logs, which is where Theo would have put them.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "has_codebook"
+            }
+          ]
+        },
+        {
+          "id": "e_first_guess",
+          "text": "You smelled the sea in that harbour on your first afternoon and said so out loud to a nine-year-old. It took four weeks to prove. You were right in the first hour.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "suspects_seawater"
+            }
+          ]
+        },
+        {
+          "id": "e_zoe_grove",
+          "text": "Zoe goes up to the terraces in the second year and does not come back down. She sends word. It is mostly about the trees.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "zoe_trusts_you"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_town",
+          "text": "You held up a borrowed ring to a machine and called it authority, and the machine believed you, and afterwards you thought about that more than you expected to.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_town"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending_divers",
+      "title": "Boom",
+      "text": "Mira opens the Deepwater to anyone who can pay, and for two years Cape Vela is the richest town on the coast.\n\nBoats come. Then more boats. Then people who are not sailors, with money and plans, and the price of a litre becomes a thing that is quoted in other towns. Mira is rich and then powerful and then, quite quickly, not really Mira any more.\n\nThe town survives, loudly, and is full of strangers, and the water never stops flowing. Whether that is a good ending depends entirely on whether you were one of the strangers or one of the four hundred.",
+      "requires": [
+        {
+          "kind": "flag",
+          "key": "chose_divers"
+        }
+      ],
+      "epilogues": [
+        {
+          "id": "e_stavros",
+          "text": "Stavros works for Mira within the year. He is very good at it, which surprises nobody.",
+          "requires": [
+            {
+              "kind": "notFlag",
+              "key": "stavros_beaten"
+            }
+          ]
+        },
+        {
+          "id": "e_sofia",
+          "text": "Sofia Kallas resigns in the second spring and is not replaced, because by then there is nothing for a mayor to decide.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vote_called"
+            }
+          ]
+        },
+        {
+          "id": "e_door_craft",
+          "text": "You never did tell anyone that the blast door opened to patience rather than force. Kostas worked it out, eventually, and was insufferable about having been right that it could be done.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_craft"
+            }
+          ]
+        },
+        {
+          "id": "e_door_code",
+          "text": "The phrase stayed with you: NOBODY IS COMING, OPEN ANYWAY. Somebody chose those words for a stranger they would never meet, and you were the stranger.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_code"
+            }
+          ]
+        },
+        {
+          "id": "e_door_force",
+          "text": "The hinge scar never weathers. Children climb on it. In thirty years nobody can agree whether blowing that door was brave or merely quick.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_force"
+            }
+          ]
+        },
+        {
+          "id": "e_theo_left",
+          "text": "You left Theo's pistol under his mattress and his photograph on his locker. Nobody knows you did that, which is the whole of why it counts.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "left_theo_alone"
+            }
+          ]
+        },
+        {
+          "id": "e_theo_took",
+          "text": "You carried Theo's pistol out of that hill and used it, and afterwards you could not decide whether that honoured him or spent him.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "searched_bunk"
+            },
+            {
+              "kind": "notFlag",
+              "key": "left_theo_alone"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_honest",
+          "text": "VELA still quotes your answer to the empty room. \"Anyone who tells you they know is selling something.\" It seems to find this restful.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_answer_honest"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_order",
+          "text": "VELA logged your answer about rationing and, being a machine built by careful people, took it rather more literally than you meant it.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_answer_order"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_none",
+          "text": "You told VELA you had no authority, only arrival. It accepted that, which suggests the old world's machines were wiser than the old world.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_none"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_theo",
+          "text": "You got in on Theo's name, thirty-one years after he stopped being able to use it. VELA has him listed as ON DUTY still, and will not be corrected.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_theo"
+            }
+          ]
+        },
+        {
+          "id": "e_cut",
+          "text": "Nobody ever traced the forty-five coin. You spent it. It bought exactly what money buys, which was less than you expected.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "took_the_cut"
+            }
+          ]
+        },
+        {
+          "id": "e_petros_gave",
+          "text": "Petros gave up twenty barrels and never once mentioned it again, which for Petros is the loudest thing he has ever done.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "petros_gave"
+            }
+          ]
+        },
+        {
+          "id": "e_elena",
+          "text": "Elena teaches the willow-bark trick to two apprentices, and tells them a water-finder showed her, and they do not believe her.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "elena_respects_you"
+            }
+          ]
+        },
+        {
+          "id": "e_kostas",
+          "text": "Kostas frames his chart. Somebody finally asked him about it, and he has decided that counts as vindication for twenty years of Sundays.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "kostas_respects_you"
+            }
+          ]
+        },
+        {
+          "id": "e_andreas",
+          "text": "Andreas keeps the ledger going. There are entries in it again. He has never thanked you and never will, and writes your name in the margin every quarter.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "andreas_rattled"
+            }
+          ]
+        },
+        {
+          "id": "e_stavros_won",
+          "text": "Stavros never lets you forget that he put you on the floor of a taverna. He tells it often, and improves it each time.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "stavros_won"
+            }
+          ]
+        },
+        {
+          "id": "e_maria_book",
+          "text": "Maria's three surviving pages sit in the archive now, beside forty years of logs, which is where Theo would have put them.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "has_codebook"
+            }
+          ]
+        },
+        {
+          "id": "e_first_guess",
+          "text": "You smelled the sea in that harbour on your first afternoon and said so out loud to a nine-year-old. It took four weeks to prove. You were right in the first hour.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "suspects_seawater"
+            }
+          ]
+        },
+        {
+          "id": "e_zoe_divers",
+          "text": "Zoe works the boats by fifteen and owns one by twenty-two. She is harder than the town that raised her, and she remembers who told her first.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "zoe_trusts_you"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_town",
+          "text": "You held up a borrowed ring to a machine and called it authority, and the machine believed you, and afterwards you thought about that more than you expected to.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_town"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending_commons",
+      "title": "No Lock At All",
+      "text": "You have VELA take the lock off, and then you have it take the door off, and then there is simply a hole in a hill with fresh water coming out of it.\n\nThe first month is ugly. There are fights, and a drowning, and for a while it looks like the worst thing anyone has ever done to Cape Vela.\n\nAnd then, without anybody deciding it, a rota appears. Written on the wall by the door, in several hands. It has no authority behind it whatsoever and everybody keeps to it, and in thirty years nobody can tell you who wrote the first line.",
+      "requires": [
+        {
+          "kind": "flag",
+          "key": "chose_commons"
+        }
+      ],
+      "epilogues": [
+        {
+          "id": "e_zoe2",
+          "text": "The second name on the rota, in a child's handwriting, is Zoe's. She put it there the first night, before the fighting, because you told her first.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "promised_zoe"
+            }
+          ]
+        },
+        {
+          "id": "e_vela",
+          "text": "VELA keeps the plant running and keeps its own counsel. Once a year it asks the wall, to nobody, what people will do when there is enough.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_answer_commons"
+            }
+          ]
+        },
+        {
+          "id": "e_door_craft",
+          "text": "You never did tell anyone that the blast door opened to patience rather than force. Kostas worked it out, eventually, and was insufferable about having been right that it could be done.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_craft"
+            }
+          ]
+        },
+        {
+          "id": "e_door_code",
+          "text": "The phrase stayed with you: NOBODY IS COMING, OPEN ANYWAY. Somebody chose those words for a stranger they would never meet, and you were the stranger.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_code"
+            }
+          ]
+        },
+        {
+          "id": "e_door_force",
+          "text": "The hinge scar never weathers. Children climb on it. In thirty years nobody can agree whether blowing that door was brave or merely quick.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_force"
+            }
+          ]
+        },
+        {
+          "id": "e_theo_left",
+          "text": "You left Theo's pistol under his mattress and his photograph on his locker. Nobody knows you did that, which is the whole of why it counts.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "left_theo_alone"
+            }
+          ]
+        },
+        {
+          "id": "e_theo_took",
+          "text": "You carried Theo's pistol out of that hill and used it, and afterwards you could not decide whether that honoured him or spent him.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "searched_bunk"
+            },
+            {
+              "kind": "notFlag",
+              "key": "left_theo_alone"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_honest",
+          "text": "VELA still quotes your answer to the empty room. \"Anyone who tells you they know is selling something.\" It seems to find this restful.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_answer_honest"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_order",
+          "text": "VELA logged your answer about rationing and, being a machine built by careful people, took it rather more literally than you meant it.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_answer_order"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_none",
+          "text": "You told VELA you had no authority, only arrival. It accepted that, which suggests the old world's machines were wiser than the old world.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_none"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_theo",
+          "text": "You got in on Theo's name, thirty-one years after he stopped being able to use it. VELA has him listed as ON DUTY still, and will not be corrected.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_theo"
+            }
+          ]
+        },
+        {
+          "id": "e_cut",
+          "text": "Nobody ever traced the forty-five coin. You spent it. It bought exactly what money buys, which was less than you expected.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "took_the_cut"
+            }
+          ]
+        },
+        {
+          "id": "e_petros_gave",
+          "text": "Petros gave up twenty barrels and never once mentioned it again, which for Petros is the loudest thing he has ever done.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "petros_gave"
+            }
+          ]
+        },
+        {
+          "id": "e_elena",
+          "text": "Elena teaches the willow-bark trick to two apprentices, and tells them a water-finder showed her, and they do not believe her.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "elena_respects_you"
+            }
+          ]
+        },
+        {
+          "id": "e_kostas",
+          "text": "Kostas frames his chart. Somebody finally asked him about it, and he has decided that counts as vindication for twenty years of Sundays.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "kostas_respects_you"
+            }
+          ]
+        },
+        {
+          "id": "e_andreas",
+          "text": "Andreas keeps the ledger going. There are entries in it again. He has never thanked you and never will, and writes your name in the margin every quarter.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "andreas_rattled"
+            }
+          ]
+        },
+        {
+          "id": "e_stavros_won",
+          "text": "Stavros never lets you forget that he put you on the floor of a taverna. He tells it often, and improves it each time.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "stavros_won"
+            }
+          ]
+        },
+        {
+          "id": "e_maria_book",
+          "text": "Maria's three surviving pages sit in the archive now, beside forty years of logs, which is where Theo would have put them.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "has_codebook"
+            }
+          ]
+        },
+        {
+          "id": "e_first_guess",
+          "text": "You smelled the sea in that harbour on your first afternoon and said so out loud to a nine-year-old. It took four weeks to prove. You were right in the first hour.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "suspects_seawater"
+            }
+          ]
+        },
+        {
+          "id": "e_zoe_rota",
+          "text": "Zoe keeps the rota for eleven years. Nobody appoints her. Nobody replaces her.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "zoe_trusts_you"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_town",
+          "text": "You held up a borrowed ring to a machine and called it authority, and the machine believed you, and afterwards you thought about that more than you expected to.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_town"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ending_sealed",
+      "title": "The Secret Keeps",
+      "text": "You tell them there is nothing under the hill.\n\nVELA seals the inner door and goes back to sleep, and the desalination plant produces forty tonnes a day into a cistern nobody will ever open, and goes on doing it long after there is anyone left to want it.\n\nCape Vela walks inland the following spring. Four hundred people go, and about two hundred and sixty arrive somewhere, and the town is a name on a chart with a note beside it. The olives take nine years to die.\n\nYou are the only person who knows what was under that hill, and you carry it, and it does not get lighter.",
+      "requires": [
+        {
+          "kind": "flag",
+          "key": "chose_sealed"
+        }
+      ],
+      "epilogues": [
+        {
+          "id": "e_maria",
+          "text": "Old Maria stays. She will not be moved, and the last you see of her she is stirring something over a fire far too small for it.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "knows_maria"
+            }
+          ]
+        },
+        {
+          "id": "e_ilias",
+          "text": "Captain Ilias stays with his ship. He tells you, at the end, that he is relieved somebody else decided, and that it shames him.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "knows_plant"
+            }
+          ]
+        },
+        {
+          "id": "e_door_craft",
+          "text": "You never did tell anyone that the blast door opened to patience rather than force. Kostas worked it out, eventually, and was insufferable about having been right that it could be done.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_craft"
+            }
+          ]
+        },
+        {
+          "id": "e_door_code",
+          "text": "The phrase stayed with you: NOBODY IS COMING, OPEN ANYWAY. Somebody chose those words for a stranger they would never meet, and you were the stranger.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_code"
+            }
+          ]
+        },
+        {
+          "id": "e_door_force",
+          "text": "The hinge scar never weathers. Children climb on it. In thirty years nobody can agree whether blowing that door was brave or merely quick.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "opened_by_force"
+            }
+          ]
+        },
+        {
+          "id": "e_theo_left",
+          "text": "You left Theo's pistol under his mattress and his photograph on his locker. Nobody knows you did that, which is the whole of why it counts.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "left_theo_alone"
+            }
+          ]
+        },
+        {
+          "id": "e_theo_took",
+          "text": "You carried Theo's pistol out of that hill and used it, and afterwards you could not decide whether that honoured him or spent him.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "searched_bunk"
+            },
+            {
+              "kind": "notFlag",
+              "key": "left_theo_alone"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_honest",
+          "text": "VELA still quotes your answer to the empty room. \"Anyone who tells you they know is selling something.\" It seems to find this restful.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_answer_honest"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_order",
+          "text": "VELA logged your answer about rationing and, being a machine built by careful people, took it rather more literally than you meant it.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_answer_order"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_none",
+          "text": "You told VELA you had no authority, only arrival. It accepted that, which suggests the old world's machines were wiser than the old world.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_none"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_theo",
+          "text": "You got in on Theo's name, thirty-one years after he stopped being able to use it. VELA has him listed as ON DUTY still, and will not be corrected.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_theo"
+            }
+          ]
+        },
+        {
+          "id": "e_cut",
+          "text": "Nobody ever traced the forty-five coin. You spent it. It bought exactly what money buys, which was less than you expected.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "took_the_cut"
+            }
+          ]
+        },
+        {
+          "id": "e_petros_gave",
+          "text": "Petros gave up twenty barrels and never once mentioned it again, which for Petros is the loudest thing he has ever done.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "petros_gave"
+            }
+          ]
+        },
+        {
+          "id": "e_elena",
+          "text": "Elena teaches the willow-bark trick to two apprentices, and tells them a water-finder showed her, and they do not believe her.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "elena_respects_you"
+            }
+          ]
+        },
+        {
+          "id": "e_kostas",
+          "text": "Kostas frames his chart. Somebody finally asked him about it, and he has decided that counts as vindication for twenty years of Sundays.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "kostas_respects_you"
+            }
+          ]
+        },
+        {
+          "id": "e_andreas",
+          "text": "Andreas keeps the ledger going. There are entries in it again. He has never thanked you and never will, and writes your name in the margin every quarter.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "andreas_rattled"
+            }
+          ]
+        },
+        {
+          "id": "e_stavros_won",
+          "text": "Stavros never lets you forget that he put you on the floor of a taverna. He tells it often, and improves it each time.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "stavros_won"
+            }
+          ]
+        },
+        {
+          "id": "e_maria_book",
+          "text": "Maria's three surviving pages sit in the archive now, beside forty years of logs, which is where Theo would have put them.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "has_codebook"
+            }
+          ]
+        },
+        {
+          "id": "e_first_guess",
+          "text": "You smelled the sea in that harbour on your first afternoon and said so out loud to a nine-year-old. It took four weeks to prove. You were right in the first hour.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "suspects_seawater"
+            }
+          ]
+        },
+        {
+          "id": "e_zoe_sealed",
+          "text": "Zoe asks you, on the road inland, whether there had been anything under the hill after all. You have the whole walk to decide what to say.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "zoe_trusts_you"
+            }
+          ]
+        },
+        {
+          "id": "e_vela_town",
+          "text": "You held up a borrowed ring to a machine and called it authority, and the machine believed you, and afterwards you thought about that more than you expected to.",
+          "requires": [
+            {
+              "kind": "flag",
+              "key": "vela_authority_town"
+            }
           ]
         }
       ]

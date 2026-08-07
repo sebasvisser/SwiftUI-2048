@@ -2,8 +2,8 @@
 //  SaltAndRustView.swift
 //  SwiftUI2048
 //
-//  Salt and Rust — root view. Title, character creation, and the location
-//  scene. All styling comes from Compass tokens.
+//  Salt and Rust — root view. Title, character creation, the location scene,
+//  and the panels hung off it. All styling comes from Compass tokens.
 //
 
 import SwiftUI
@@ -11,6 +11,9 @@ import SwiftUI
 struct SaltAndRustView: View {
 
     @State private var game = SRGameLogic()
+    @State private var showJournal = false
+    @State private var showInventory = false
+    @State private var shopkeeper: SRNPC?
 
     var body: some View {
         ZStack {
@@ -18,6 +21,8 @@ struct SaltAndRustView: View {
 
             if let error = game.loadError {
                 contentError(error)
+            } else if let ending = game.ending {
+                SREndingView(game: game, ending: ending)
             } else if !game.isPlaying {
                 titleScreen
             } else if (game.state?.unspentPoints ?? 0) > 0 {
@@ -27,12 +32,25 @@ struct SaltAndRustView: View {
             }
         }
         .overlay {
-            if game.isInConversation {
+            if let combat = game.combat {
+                SRCombatView(game: game, combat: combat)
+                    .transition(.opacity)
+            } else if game.isInConversation {
                 SRDialogueView(game: game)
                     .transition(.opacity)
             }
         }
         .animation(.Compass.smooth, value: game.isInConversation)
+        .animation(.Compass.smooth, value: game.isInCombat)
+        .sheet(isPresented: $showJournal) {
+            SRJournalView(game: game)
+        }
+        .sheet(isPresented: $showInventory) {
+            SRInventoryView(game: game)
+        }
+        .sheet(item: $shopkeeper) { npc in
+            SRShopView(game: game, npc: npc)
+        }
         .navigationTitle("Salt and Rust")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -61,38 +79,48 @@ struct SaltAndRustView: View {
                     Button {
                         game.continueGame()
                     } label: {
-                        Text("CONTINUE")
-                            .font(.Compass.captionStrong)
-                            .tracking(1.5)
-                            .foregroundStyle(Color.Compass.textOnAccent)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, .Compass.md)
-                            .background(
-                                RoundedRectangle(cornerRadius: .CompassRadius.md)
-                                    .fill(Color.Compass.interactivePrimary)
-                            )
+                        primaryLabel("CONTINUE")
                     }
+                    .buttonStyle(.plain)
                 }
 
                 Button {
                     game.newGame()
                 } label: {
-                    Text(game.hasSavedGame ? "NEW RUN" : "BEGIN")
-                        .font(.Compass.captionStrong)
-                        .tracking(1.5)
-                        .foregroundStyle(Color.Compass.textPrimary)
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, .Compass.md)
-                        .background(
-                            RoundedRectangle(cornerRadius: .CompassRadius.md)
-                                .fill(Color.Compass.surfaceElevated)
-                        )
+                    secondaryLabel(game.hasSavedGame ? "NEW RUN" : "BEGIN")
                 }
+                .buttonStyle(.plain)
             }
             .padding(.horizontal, .Compass.xxl)
             .padding(.bottom, .Compass.xxxl)
         }
         .padding(.horizontal, .Compass.lg)
+    }
+
+    private func primaryLabel(_ text: String) -> some View {
+        Text(text)
+            .font(.Compass.captionStrong)
+            .tracking(1.5)
+            .foregroundStyle(Color.Compass.textOnAccent)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, .Compass.md)
+            .background(
+                RoundedRectangle(cornerRadius: .CompassRadius.md)
+                    .fill(Color.Compass.interactivePrimary)
+            )
+    }
+
+    private func secondaryLabel(_ text: String) -> some View {
+        Text(text)
+            .font(.Compass.captionStrong)
+            .tracking(1.5)
+            .foregroundStyle(Color.Compass.textPrimary)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, .Compass.md)
+            .background(
+                RoundedRectangle(cornerRadius: .CompassRadius.md)
+                    .fill(Color.Compass.surfaceElevated)
+            )
     }
 
     // MARK: - Character creation
@@ -157,6 +185,7 @@ struct SaltAndRustView: View {
                                      ? Color.Compass.interactivePrimary
                                      : Color.Compass.interactiveDisabled)
             }
+            .buttonStyle(.plain)
             .disabled(!canRaise)
         }
         .padding(.Compass.md)
@@ -195,10 +224,31 @@ struct SaltAndRustView: View {
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
+                    ForEach(game.visibleNotes) { note in
+                        Text(note.text)
+                            .font(.Compass.bodySmall)
+                            .foregroundStyle(Color.Compass.textTertiary)
+                            .lineSpacing(4)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.leading, .Compass.md)
+                            .overlay(alignment: .leading) {
+                                Rectangle()
+                                    .fill(Color.Compass.borderStrong)
+                                    .frame(width: 2)
+                            }
+                    }
+
                     if !game.presentNPCs.isEmpty {
                         sectionLabel("HERE WITH YOU")
                         ForEach(game.presentNPCs) { npc in
                             npcRow(npc)
+                        }
+                    }
+
+                    if !game.availableActions.isEmpty {
+                        sectionLabel("WHAT YOU CAN DO")
+                        ForEach(game.availableActions) { action in
+                            actionRow(action)
                         }
                     }
 
@@ -223,32 +273,69 @@ struct SaltAndRustView: View {
     }
 
     private func npcRow(_ npc: SRNPC) -> some View {
+        HStack(spacing: .Compass.md) {
+            Button {
+                game.talk(to: npc)
+            } label: {
+                HStack(spacing: .Compass.md) {
+                    Image(systemName: npc.icon)
+                        .font(.Compass.cardTitle)
+                        .foregroundStyle(Color.Compass.terracotta)
+                        .frame(width: 30)
+
+                    VStack(alignment: .leading, spacing: .Compass.xxs) {
+                        Text(npc.name)
+                            .font(.Compass.cardSubtitle)
+                            .foregroundStyle(Color.Compass.textPrimary)
+                        Text(npc.blurb)
+                            .font(.Compass.caption)
+                            .foregroundStyle(Color.Compass.textSecondary)
+                            .multilineTextAlignment(.leading)
+                    }
+
+                    Spacer(minLength: 0)
+                }
+            }
+            .buttonStyle(.plain)
+
+            if !npc.stock.isEmpty {
+                Button {
+                    shopkeeper = npc
+                } label: {
+                    Image(systemName: "bag")
+                        .font(.Compass.bodySmall)
+                        .foregroundStyle(Color.Compass.gold)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Trade with \(npc.name)")
+            }
+        }
+        .padding(.Compass.md)
+        .background(
+            RoundedRectangle(cornerRadius: .CompassRadius.md)
+                .fill(Color.Compass.surfaceElevated)
+        )
+    }
+
+    private func actionRow(_ action: SRAction) -> some View {
         Button {
-            game.talk(to: npc)
+            game.perform(action)
         } label: {
             HStack(spacing: .Compass.md) {
-                Image(systemName: npc.icon)
-                    .font(.Compass.cardTitle)
-                    .foregroundStyle(Color.Compass.terracotta)
+                Image(systemName: action.symbol)
+                    .font(.Compass.bodySmall)
+                    .foregroundStyle(Color.Compass.gold)
                     .frame(width: 30)
 
-                VStack(alignment: .leading, spacing: .Compass.xxs) {
-                    Text(npc.name)
-                        .font(.Compass.cardSubtitle)
-                        .foregroundStyle(Color.Compass.textPrimary)
-                    Text(npc.blurb)
-                        .font(.Compass.caption)
-                        .foregroundStyle(Color.Compass.textSecondary)
-                        .multilineTextAlignment(.leading)
-                }
+                Text(action.label)
+                    .font(.Compass.bodySmall)
+                    .foregroundStyle(Color.Compass.textPrimary)
+                    .multilineTextAlignment(.leading)
 
-                Spacer()
-
-                Image(systemName: "bubble.left")
-                    .font(.Compass.caption)
-                    .foregroundStyle(Color.Compass.textTertiary)
+                Spacer(minLength: 0)
             }
             .padding(.Compass.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: .CompassRadius.md)
                     .fill(Color.Compass.surfaceElevated)
@@ -272,9 +359,10 @@ struct SaltAndRustView: View {
                     .foregroundStyle(Color.Compass.textPrimary)
                     .multilineTextAlignment(.leading)
 
-                Spacer()
+                Spacer(minLength: 0)
             }
             .padding(.Compass.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(
                 RoundedRectangle(cornerRadius: .CompassRadius.md)
                     .fill(Color.Compass.surfaceSecondary)
@@ -286,25 +374,34 @@ struct SaltAndRustView: View {
     // MARK: - Status
 
     private var statusBar: some View {
-        HStack(spacing: .Compass.lg) {
+        HStack(spacing: .Compass.base) {
             statusItem("DAY", value: "\(game.state?.day ?? 1)", tint: Color.Compass.textPrimary)
             statusItem("CISTERN", value: "\(game.state?.cistern ?? 0)", tint: cisternTint)
             statusItem("HEALTH",
                        value: "\(game.state?.health ?? 0)",
-                       tint: Color.Compass.statusSuccess)
+                       tint: healthTint)
 
             Spacer()
 
-            ForEach(SRSkill.allCases) { skill in
-                VStack(spacing: .Compass.xxs) {
-                    Image(systemName: skill.icon)
-                        .font(.Compass.tag)
-                        .foregroundStyle(Color.Compass.textTertiary)
-                    Text("\(game.state?.skill(skill) ?? 1)")
-                        .font(.Compass.captionStrong)
-                        .foregroundStyle(Color.Compass.textPrimary)
-                }
+            Button {
+                showJournal = true
+            } label: {
+                Image(systemName: "book")
+                    .font(.Compass.bodySmall)
+                    .foregroundStyle(Color.Compass.textPrimary)
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Journal")
+
+            Button {
+                showInventory = true
+            } label: {
+                Image(systemName: "backpack")
+                    .font(.Compass.bodySmall)
+                    .foregroundStyle(Color.Compass.textPrimary)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Inventory and standing")
         }
         .padding(.horizontal, .Compass.lg)
         .padding(.vertical, .Compass.md)
@@ -316,6 +413,13 @@ struct SaltAndRustView: View {
         if level > 60 { return Color.Compass.statusSuccess }
         if level > 30 { return Color.Compass.statusWarning }
         return Color.Compass.statusError
+    }
+
+    private var healthTint: Color {
+        guard let state = game.state else { return Color.Compass.textPrimary }
+        return state.health <= state.maxHealth / 3
+            ? Color.Compass.statusError
+            : Color.Compass.statusSuccess
     }
 
     private func statusItem(_ label: String, value: String, tint: Color) -> some View {

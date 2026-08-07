@@ -202,14 +202,20 @@ dialogue or checks, so the whole game is unit-testable.
 
 Every milestone is playable and ships into the Games library.
 
-| M | Deliverable | Play |
+| M | Deliverable | Status |
 |---|---|---|
-| **M0** | Spine: save/load, JSON content, node travel, dialogue with skill checks and flag gating | 2–3 min |
-| **M1** | 1 area, 3 NPCs, 1 quest with 3 solutions, journal | ~10 min |
-| **M2** | Tactical combat, inventory, equipment, 3 enemies | ~25 min |
-| **M3** | Cape Vela complete: 16 NPCs, 6 quests, reputation, shops, rumor-gated nodes | ~1.5 h |
-| **M4** | The Deepwater: dungeon, 4 quests, companions, a boss, secrets | ~3 h |
-| **M5** | 5 endings, epilogues, balance, audio, polish | 3–5 h |
+| **M0** | Spine: save/load, JSON content, node travel, dialogue with skill checks and flag gating | shipped |
+| **M1** | Quests and journal, node actions, notes, reputation | shipped |
+| **M2** | Tactical combat, inventory, equipment, trade, 7 enemies, 6 encounters | shipped |
+| **M3** | Cape Vela + the Grove + the Wreck: 16 NPCs, shops, rumor-gated nodes | shipped |
+| **M4** | The Deepwater: 6 nodes, the pump hall, the archive, VELA, a boss | shipped |
+| **M5** | 6 endings with 101 conditional epilogues | shipped |
+
+Shipped totals: 21 nodes, 16 NPCs, 31 dialogues, 99 lines, 170 options,
+10 quests, 19 items, 7 enemies, 6 encounters, 6 endings.
+
+Remaining before it is *finished* rather than *complete*: audio, balance passes
+from real play, and a second editorial pass on the prose.
 
 ---
 

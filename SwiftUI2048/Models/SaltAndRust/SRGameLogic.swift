@@ -25,9 +25,17 @@ final class SRGameLogic {
         var text: String { option.text }
     }
 
+    struct JournalEntry: Identifiable {
+        let quest: SRQuest
+        let stage: SRQuestStage
+        let isComplete: Bool
+
+        var id: String { quest.id }
+    }
+
     // MARK: - Persistence keys
 
-    private static let endingsSeenKey = "SaltAndRustEndingsSeen"
+    private static let endingsSeenKey = "SaltAndRustEndingsSeenIDs"
     private static let gamesPlayedKey = "SaltAndRustGamesPlayed"
 
     // MARK: - State
@@ -39,6 +47,11 @@ final class SRGameLogic {
     /// Non-nil while a conversation is open.
     private(set) var currentLine: SRLine?
     private(set) var currentSpeaker: SRNPC?
+
+    /// Non-nil while a fight is happening.
+    private(set) var combat: SRCombat?
+    /// Non-nil once the run has resolved.
+    private(set) var ending: SREnding?
 
     private var currentDialogue: SRDialogue?
     private let store: SRSaveStore
@@ -63,20 +76,21 @@ final class SRGameLogic {
     // MARK: - Derived
 
     var hasSavedGame: Bool { store.hasSave }
-
     var isPlaying: Bool { state != nil }
-
     var isInConversation: Bool { currentLine != nil }
+    var isInCombat: Bool { combat != nil }
 
     var currentNode: SRNode? {
         guard let content = content, let state = state else { return nil }
         return content.node(state.nodeID)
     }
 
-    /// NPCs standing in the current node.
+    /// NPCs standing in the current node whose own conditions hold.
     var presentNPCs: [SRNPC] {
-        guard let content = content, let node = currentNode else { return [] }
-        return node.npcIDs.compactMap { content.npc($0) }
+        guard let content = content, let state = state, let node = currentNode else { return [] }
+        return node.npcIDs
+            .compactMap { content.npc($0) }
+            .filter { state.satisfies($0.requirements) }
     }
 
     /// Exits whose requirements are met. Unmet exits are hidden entirely —
@@ -84,6 +98,19 @@ final class SRGameLogic {
     var availableExits: [SRExit] {
         guard let state = state, let node = currentNode else { return [] }
         return node.allExits.filter { state.satisfies($0.requirements) }
+    }
+
+    var availableActions: [SRAction] {
+        guard let state = state, let node = currentNode else { return [] }
+        return node.allActions.filter { action in
+            if let hide = action.hiddenWhenFlag, state.flags.contains(hide) { return false }
+            return state.satisfies(action.requirements)
+        }
+    }
+
+    var visibleNotes: [SRNote] {
+        guard let state = state, let node = currentNode else { return [] }
+        return node.allNotes.filter { state.satisfies($0.requirements) }
     }
 
     var presentedOptions: [PresentedOption] {
@@ -97,12 +124,34 @@ final class SRGameLogic {
         }
     }
 
+    /// Quests the player has started, most recently advanced first.
+    var journal: [JournalEntry] {
+        guard let content = content, let state = state else { return [] }
+        return content.allQuests.compactMap { quest in
+            guard let stage = quest.stages.last(where: { state.flags.contains($0.flag) })
+            else { return nil }
+            return JournalEntry(quest: quest, stage: stage, isComplete: stage.isFinal)
+        }
+    }
+
+    var carriedItems: [SRItem] {
+        guard let content = content, let state = state else { return [] }
+        return state.inventory.compactMap { content.item($0) }
+    }
+
+    func item(_ id: String?) -> SRItem? {
+        guard let id = id else { return nil }
+        return content?.item(id)
+    }
+
     // MARK: - Lifecycle
 
     func newGame() {
         guard let content = content else { return }
         state = SRSaveState(startNode: content.startNode)
         closeConversation()
+        combat = nil
+        ending = nil
         bumpGamesPlayed()
         persist()
     }
@@ -113,6 +162,8 @@ final class SRGameLogic {
         case .loaded(let saved):
             state = saved
             closeConversation()
+            combat = nil
+            ending = saved.endingID.flatMap { content?.ending($0) }
             return true
         case .empty, .incompatible, .corrupt:
             return false
@@ -121,6 +172,8 @@ final class SRGameLogic {
 
     func abandonRun() {
         state = nil
+        ending = nil
+        combat = nil
         closeConversation()
         store.delete()
     }
@@ -128,7 +181,7 @@ final class SRGameLogic {
     // MARK: - World
 
     func travel(to nodeID: String) {
-        guard var current = state, content?.node(nodeID) != nil else { return }
+        guard var current = state, content?.node(nodeID) != nil, !current.isFinished else { return }
         current.nodeID = nodeID
         current.advanceDays(1)
         state = current
@@ -145,13 +198,37 @@ final class SRGameLogic {
         currentLine = line
     }
 
+    func perform(_ action: SRAction) {
+        guard var current = state, current.satisfies(action.requirements) else { return }
+        let deferred = current.apply(action.appliedEffects)
+        state = current
+        resolve(deferred)
+
+        if combat == nil, ending == nil,
+           let dialogueID = action.dialogue,
+           let dialogue = content?.dialogue(dialogueID),
+           let line = dialogue.line(dialogue.entry) {
+            currentDialogue = dialogue
+            currentSpeaker = nil
+            currentLine = line
+        }
+        persist()
+    }
+
     /// Applies an option's effects and advances (or ends) the conversation.
     func choose(_ presented: PresentedOption) {
         guard presented.isAvailable, var current = state else { return }
 
         let option = presented.option
-        current.apply(option.appliedEffects)
+        let deferred = current.apply(option.appliedEffects)
         state = current
+
+        if !deferred.isEmpty {
+            closeConversation()
+            resolve(deferred)
+            persist()
+            return
+        }
 
         // A travel effect leaves the conversation for the new place.
         if option.appliedEffects.contains(where: { $0.kind == .travel }) {
@@ -174,13 +251,138 @@ final class SRGameLogic {
         currentDialogue = nil
     }
 
-    // MARK: - Character
+    private func resolve(_ deferred: [SRSaveState.Deferred]) {
+        for item in deferred {
+            switch item {
+            case .combat(let id):
+                startCombat(id)
+            case .ending(let id):
+                finish(endingID: id.isEmpty ? nil : id)
+            }
+        }
+    }
+
+    // MARK: - Trade
+
+    func buy(_ item: SRItem) {
+        guard var current = state, current.coin >= item.price, !current.has(item: item.id) else { return }
+        current.coin -= item.price
+        current.inventory.append(item.id)
+        state = current
+        persist()
+    }
+
+    func sell(_ item: SRItem) {
+        guard var current = state, current.has(item: item.id), item.kind != .keyItem else { return }
+        current.inventory.removeAll { $0 == item.id }
+        if current.equippedWeapon == item.id { current.equippedWeapon = nil }
+        if current.equippedArmour == item.id { current.equippedArmour = nil }
+        current.coin += max(item.price / 2, 1)
+        state = current
+        persist()
+    }
+
+    // MARK: - Inventory
+
+    func equip(_ item: SRItem) {
+        guard var current = state else { return }
+        current.equip(item)
+        state = current
+        persist()
+    }
+
+    func unequip(_ item: SRItem) {
+        guard var current = state else { return }
+        current.unequip(item)
+        state = current
+        persist()
+    }
+
+    func use(_ item: SRItem) {
+        guard var current = state, item.kind == .consumable, current.has(item: item.id) else { return }
+        current.health = min(current.health + item.healing, current.maxHealth)
+        current.inventory.removeAll { $0 == item.id }
+        state = current
+        persist()
+    }
 
     func spendPoint(on skill: SRSkill) {
         guard var current = state else { return }
         current.spendPoint(on: skill)
         state = current
         persist()
+    }
+
+    // MARK: - Combat
+
+    func startCombat(_ encounterID: String) {
+        guard let content = content,
+              let encounter = content.encounter(encounterID),
+              let current = state else { return }
+        closeConversation()
+        combat = SRCombat(encounter: encounter, content: content, state: current)
+    }
+
+    /// Folds the fight's result back into the world and clears the board.
+    func concludeCombat() {
+        guard let fight = combat, var current = state else { return }
+
+        if let player = fight.player {
+            current.health = max(player.health, 0)
+        }
+
+        var deferred: [SRSaveState.Deferred] = []
+        switch fight.outcome {
+        case .victory:
+            deferred = current.apply(fight.encounter.victoryEffects)
+        case .defeat:
+            deferred = current.apply(fight.encounter.defeatEffects)
+        case .fled, .ongoing:
+            break
+        }
+
+        state = current
+        combat = nil
+        resolve(deferred)
+
+        // Dying with nothing else to say ends the run.
+        if var now = state, now.isDead, ending == nil {
+            now.flags.insert("died")
+            state = now
+            finish(endingID: "ending_dead")
+        }
+        persist()
+    }
+
+    // MARK: - Endings
+
+    /// Picks the first ending whose requirements hold, so authoring order is
+    /// the priority order.
+    func resolveEnding() -> SREnding? {
+        guard let content = content, let state = state else { return nil }
+        return content.allEndings.first { state.satisfies($0.requirements) }
+    }
+
+    func finish(endingID: String?) {
+        guard var current = state, let content = content else { return }
+        let resolved: SREnding?
+        if let endingID = endingID {
+            resolved = content.ending(endingID) ?? resolveEnding()
+        } else {
+            resolved = resolveEnding()
+        }
+        guard let outcome = resolved else { return }
+
+        current.endingID = outcome.id
+        state = current
+        ending = outcome
+        recordEndingSeen(outcome.id)
+        persist()
+    }
+
+    func epilogues(for ending: SREnding) -> [SREpilogue] {
+        guard let state = state else { return [] }
+        return ending.allEpilogues.filter { state.satisfies($0.requirements) }
     }
 
     // MARK: - Persistence
@@ -195,11 +397,17 @@ final class SRGameLogic {
         UserDefaults.standard.set(played + 1, forKey: SRGameLogic.gamesPlayedKey)
     }
 
+    private func recordEndingSeen(_ id: String) {
+        var seen = Set(UserDefaults.standard.stringArray(forKey: SRGameLogic.endingsSeenKey) ?? [])
+        seen.insert(id)
+        UserDefaults.standard.set(Array(seen).sorted(), forKey: SRGameLogic.endingsSeenKey)
+    }
+
     static var gamesPlayed: Int {
         UserDefaults.standard.integer(forKey: gamesPlayedKey)
     }
 
     static var endingsSeen: Int {
-        UserDefaults.standard.integer(forKey: endingsSeenKey)
+        (UserDefaults.standard.stringArray(forKey: endingsSeenKey) ?? []).count
     }
 }
