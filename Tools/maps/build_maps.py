@@ -30,22 +30,47 @@ ROOT = Path(__file__).resolve().parents[2]
 SOURCES = Path(__file__).resolve().parent
 
 # glyph -> (ground tile, solid, decor tile)
+#
+# The index order is the contract with ORDER in Tools/art/pack_sprites.sh.
+# Decor tiles are transparent cut-outs drawn over the ground, so a tree glyph
+# picks whatever ground suits the place it stands in — that is why there are
+# several tree glyphs rather than one. Baking the ground into the decor tile is
+# what previously put a sand square under every tree standing on paving.
 LEGEND = {
+    # ground
     ".": (1,  False, 0),   # dirt path
-    ",": (2,  False, 0),   # paving
-    "g": (3,  False, 0),   # long grass (encounter)
-    "s": (4,  False, 0),   # sand
-    "w": (5,  True,  0),   # water
-    "#": (6,  True,  0),   # wall / cliff
-    "T": (1,  True,  7),   # tree
-    "R": (1,  True,  8),   # rock
-    "H": (2,  True,  9),   # house wall
-    "D": (2,  False, 10),  # doorway
-    "f": (11, False, 0),   # floor (interior)
-    "=": (12, True,  0),   # interior wall
-    "~": (13, False, 0),   # shallow water
-    "^": (14, True,  0),   # crag
-    "b": (15, False, 0),   # boardwalk
+    "'": (2,  False, 0),   # dirt, stonier variant
+    ",": (3,  False, 0),   # paving
+    ";": (4,  False, 0),   # paving, older and mossier
+    "v": (5,  False, 0),   # short grass
+    "d": (6,  False, 0),   # dry grass
+    "g": (7,  False, 0),   # long grass (encounter zones live here)
+    "s": (8,  False, 0),   # sand
+    "b": (9,  False, 0),   # boardwalk
+    "f": (10, False, 0),   # interior floorboards
+    "F": (11, False, 0),   # interior flagstones
+    # water
+    "w": (12, True,  0),   # deep water
+    "~": (13, False, 0),   # shallow water, wadeable
+    # blocking
+    "#": (14, True,  0),   # cliff
+    "^": (15, True,  0),   # crag
+    "=": (16, True,  0),   # interior wall
+    "H": (17, True,  0),   # house roof
+}
+
+# Decor glyphs: (decor tile, solid). They carry no ground of their own and
+# inherit it from their surroundings — a tree on a paved square stands on
+# paving, the same tree on a beach stands on sand. Giving each decor glyph a
+# fixed ground is what previously drew every bush on its own green rectangle in
+# the middle of a plaza.
+DECOR_LEGEND = {
+    "T": (18, True),   # olive tree
+    "Y": (19, True),   # cypress
+    "R": (20, True),   # boulder
+    "o": (21, False),  # bush, walk-through
+    "*": (22, False),  # flowers
+    "D": (23, False),  # doorway
 }
 
 
@@ -73,14 +98,37 @@ def build(path, known_ids):
     width = max(len(row) for row in grid)
     grid = [row.ljust(width, "#") for row in grid]
 
+    def inherited_ground(x, y):
+        """The ground a decoration is standing on.
+
+        Nearest plain ground glyph, searched in rings outward, so a tree in the
+        middle of a copse still finds the surface the copse sits on. Falls back
+        to dirt in the pathological case of a map made entirely of trees.
+        """
+        for radius in range(1, max(width, height)):
+            for dy in range(-radius, radius + 1):
+                for dx in range(-radius, radius + 1):
+                    if max(abs(dx), abs(dy)) != radius:
+                        continue
+                    nx, ny = x + dx, y + dy
+                    if 0 <= ny < len(grid) and 0 <= nx < len(grid[ny]):
+                        neighbour = grid[ny][nx]
+                        if neighbour in LEGEND:
+                            return LEGEND[neighbour][0]
+        return 1
+
     ground, decor, collision = [], [], []
     zone_cells = {}
 
     for y, row in enumerate(grid):
         for x, glyph in enumerate(row):
-            if glyph not in LEGEND:
+            if glyph in LEGEND:
+                tile, solid, dec = LEGEND[glyph]
+            elif glyph in DECOR_LEGEND:
+                dec, solid = DECOR_LEGEND[glyph]
+                tile = inherited_ground(x, y)
+            else:
                 raise SystemExit(f"{path.name}: unknown glyph {glyph!r} at ({x}, {y})")
-            tile, solid, dec = LEGEND[glyph]
             ground.append(tile)
             decor.append(dec)
             collision.append(solid)

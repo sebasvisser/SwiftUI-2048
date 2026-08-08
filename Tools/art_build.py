@@ -123,6 +123,8 @@ def build(manifest_path, only, force, dry_run, keep_raw):
                 "--out", str(final), "--size", template["size"]]
         if template.get("trim_border"):
             post.append("--trim-border")
+        if template.get("seamless"):
+            post.append("--seamless")
         if template.get("key_out"):
             post.append("--key-out")
         if template.get("quantise"):

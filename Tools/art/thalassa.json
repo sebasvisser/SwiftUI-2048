@@ -9,11 +9,12 @@
       "aspect": "1:1",
       "resolution": "1K",
       "size": "32x32",
-      "quantise": true,
       "trim_border": true,
       "format": "png",
-      "prompt": "A SINGLE SEAMLESSLY TILEABLE TERRAIN TILE seen from directly overhead, top-down, flat orthographic. The texture fills the whole square edge to edge and repeats seamlessly on all four sides. No objects, no border, no vignette, no perspective, no horizon.",
-      "output": "Tools/art/src"
+      "prompt": "A SINGLE SEAMLESSLY TILEABLE TERRAIN TEXTURE seen from directly overhead, top-down, flat orthographic. The texture fills the whole square edge to edge and repeats seamlessly on all four sides.\n\nIT MUST READ AS A SURFACE, NOT AS A PICTURE. It will be repeated hundreds of times across a map, so: NO single distinctive feature that would obviously repeat — no large rock, no one big plant, no bright speck, no focal point. ABSOLUTELY UNIFORM BRIGHTNESS across the entire square: the four corners, the four edges and the centre must all be the same lightness. NO vignette, NO darker edges, NO brighter centre, NO lighting gradient in any direction, NO cast shadow. This is the instruction most often got wrong and it ruins the tiling. Think of a swatch cut from the middle of a much larger surface.\n\nBUT IT MUST STILL HAVE TEXTURE. Use THREE OR FOUR CLEARLY DISTINCT TONES of the material — a base, a shadow and a highlight — in a fine, even, all-over grain. Not flat colour. Not a single tone. The variation should be even and all-over, never dramatic.\n\nCOLOUR: rich, full, real material colour — the colour the material actually is under strong Mediterranean sun. NOT pale, NOT washed out, NOT pastel, NOT desaturated, NOT bleached. Grass is green. Earth is warm brown. Stone is grey. Say the colour plainly.\n\nNo objects, no border, no vignette, no perspective, no horizon.",
+      "output": "Tools/art/src",
+      "seamless": true,
+      "grade": 0.4
     },
     "creature": {
       "category": "creatures",
@@ -37,6 +38,18 @@
       "format": "png",
       "prompt": "A SINGLE HUMAN CHARACTER SPRITE, full body, facing the viewer, standing, tiny 16-bit overworld scale, head slightly large for the body. Simple readable clothing shapes.\n\nBACKGROUND OVERRIDE — THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255, 0, 255), a single solid uniform rectangle edge to edge behind the subject. Magenta is deliberately NOT in the palette — it is a keying colour removed automatically afterwards. Do NOT substitute terracotta, rust, red, orange, brown or any palette colour. The palette restriction applies ONLY to the subject. No ground, no cast shadow, no scenery.",
       "output": "Tools/art/src"
+    },
+    "decor": {
+      "category": "tiles",
+      "output": "Tools/art/src",
+      "aspect": "1:1",
+      "resolution": "1K",
+      "size": "32x32",
+      "quantise": true,
+      "key_out": true,
+      "min_clear": 0.25,
+      "format": "png",
+      "prompt": "A SINGLE SMALL OBJECT seen from DIRECTLY OVERHEAD, top-down, flat orthographic, filling most of the square but with clear space at the edges. It must read at 32 pixels across. No ground, no grass, no soil, no sand, no surface of any kind beneath it — the object is cut out and will be placed on terrain later.\n\nBACKGROUND OVERRIDE — THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255, 0, 255), a single solid uniform rectangle edge to edge behind the subject. Magenta is deliberately NOT in the palette — it is a keying colour removed automatically afterwards. Do NOT substitute terracotta, rust, red, orange, brown or any palette colour. The palette restriction applies ONLY to the subject. No ground, no cast shadow, no scenery."
     }
   },
   "assets": [
@@ -44,7 +57,15 @@
       "id": "t_dirt",
       "template": "tile",
       "reference": [],
-      "subject": "SUBJECT: Dry pale dirt path, compacted, a few small stones."
+      "subject": "SUBJECT: A dry earth path seen from above: warm grey-brown soil, the colour of dust and dry clay. NOT orange, NOT terracotta, NOT red. Fine even grain, three close brown-grey tones."
+    },
+    {
+      "id": "t_dirt_worn",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: A dry earth path with a scatter of small embedded stones, warm grey-brown, slightly cooler and darker than plain earth. NOT orange. Fine even grain."
     },
     {
       "id": "t_paving",
@@ -52,93 +73,45 @@
       "reference": [
         "t_dirt"
       ],
-      "subject": "SUBJECT: Old worn stone paving slabs with grass in the cracks."
+      "subject": "SUBJECT: Old stone paving slabs seen from above, warm mid-grey stone, darker joins in a simple regular grid, weathered, three tones."
+    },
+    {
+      "id": "t_paving_old",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Old worn stone paving seen from above: irregular slabs of slightly different sizes and tones, warm mid-grey, thin darker joins that do NOT form a regular repeating grid, a little moss. Even lighting."
     },
     {
       "id": "t_grass",
       "template": "tile",
-      "reference": [],
-      "subject": "SUBJECT: A dense field of tall dry grass seen from directly overhead. Olive-green and straw-gold blades, uniform texture, no soil visible, no flowers, no path. It must read clearly as GRASS and nothing else."
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Short Mediterranean grass seen from above, proper olive GREEN, fine even blade texture, three green tones from shadow to highlight."
+    },
+    {
+      "id": "t_grass_dry",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Sun-dried short grass seen from above: straw gold with olive green still in it, fine even blade texture, three tones."
+    },
+    {
+      "id": "t_grass_tall",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Long dry grass tall enough to hide in, seen from above: olive green going to straw gold, dense fine vertical blades, even all over."
     },
     {
       "id": "t_sand",
       "template": "tile",
       "reference": [],
-      "subject": "SUBJECT: Fine pale beach sand seen from directly overhead. Almost uniform cream and pale grey, very low contrast, faint ripple lines. No plants, no stones, no dirt, no orange."
-    },
-    {
-      "id": "t_water",
-      "template": "tile",
-      "reference": [
-        "t_dirt"
-      ],
-      "subject": "SUBJECT: Deep aegean sea water with gentle darker ripples."
-    },
-    {
-      "id": "t_wall",
-      "template": "tile",
-      "reference": [
-        "t_dirt"
-      ],
-      "subject": "SUBJECT: Rough grey stone cliff face seen from above, unwalkable."
-    },
-    {
-      "id": "t_tree",
-      "template": "tile",
-      "reference": [
-        "t_dirt"
-      ],
-      "subject": "SUBJECT: The canopy of a single old olive tree seen from directly above, round and silver-green, on flat pale dirt."
-    },
-    {
-      "id": "t_rock",
-      "template": "tile",
-      "reference": [
-        "t_dirt"
-      ],
-      "subject": "SUBJECT: A single large grey boulder seen from above, on flat pale dirt."
-    },
-    {
-      "id": "t_house",
-      "template": "tile",
-      "reference": [],
-      "subject": "SUBJECT: The roof of a house seen from directly overhead: rows of curved terracotta roof tiles in deep orange-red, running in neat parallel lines, a few tiles missing. It must read clearly as a TILED ROOF."
-    },
-    {
-      "id": "t_door",
-      "template": "tile",
-      "reference": [
-        "t_dirt"
-      ],
-      "subject": "SUBJECT: A dark timber doorway set in a whitewashed wall, seen from above at the base of a building."
-    },
-    {
-      "id": "t_floor",
-      "template": "tile",
-      "reference": [],
-      "subject": "SUBJECT: Worn indoor timber floorboards seen from directly overhead: long parallel grey-brown planks with visible joins. It must read clearly as a WOODEN FLOOR, not as earth."
-    },
-    {
-      "id": "t_intwall",
-      "template": "tile",
-      "reference": [],
-      "subject": "SUBJECT: A pale whitewashed interior plaster wall seen from directly overhead, almost flat cream and grey, hairline cracks. Very low contrast, no soil, no orange, no vegetation."
-    },
-    {
-      "id": "t_shallow",
-      "template": "tile",
-      "reference": [
-        "t_dirt"
-      ],
-      "subject": "SUBJECT: Shallow clear turquoise water over pale sand, seen from above."
-    },
-    {
-      "id": "t_crag",
-      "template": "tile",
-      "reference": [
-        "t_dirt"
-      ],
-      "subject": "SUBJECT: Jagged dark rock outcrop seen from above, unwalkable."
+      "subject": "SUBJECT: fine dry grains of pale gold, packed flat and even, seen from straight above."
     },
     {
       "id": "t_boardwalk",
@@ -146,7 +119,117 @@
       "reference": [
         "t_dirt"
       ],
-      "subject": "SUBJECT: Weathered grey timber boardwalk planks seen from above."
+      "subject": "SUBJECT: Weathered timber decking seen from above: silvered grey-brown planks in parallel, three tones."
+    },
+    {
+      "id": "t_floor",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Indoor timber floorboards seen from above: warm grey-brown planks in parallel, visible joins, three tones."
+    },
+    {
+      "id": "t_floorstone",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Indoor stone flagstones seen from above: irregular pale grey slabs of varying size, thin joins that do NOT line up into a repeating grid, three tones. Even lighting."
+    },
+    {
+      "id": "t_water",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Deep Mediterranean sea seen from directly above: rich aegean blue, completely even all over, a very fine uniform ripple grain with no distinct wave shapes and no foam. Perfectly flat lighting."
+    },
+    {
+      "id": "t_shallow",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Shallow clear turquoise water over pale sand seen from above: bright even turquoise, very fine uniform ripple grain, perfectly flat lighting."
+    },
+    {
+      "id": "t_wall",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Grey limestone cliff rock seen from above: cool mid-grey stone, even weathered texture, three grey tones."
+    },
+    {
+      "id": "t_crag",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Dark volcanic rock seen from above: deep cool grey, even jagged texture, three tones."
+    },
+    {
+      "id": "t_intwall",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Whitewashed interior plaster seen from above: warm off-white cream, hairline cracks, very fine even texture."
+    },
+    {
+      "id": "t_house",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Curved terracotta roof tiles in neat parallel rows seen from directly above: muted brick orange-red, regular, even, three tones. Flat lighting."
+    },
+    {
+      "id": "t_tree",
+      "template": "decor",
+      "reference": [],
+      "subject": "SUBJECT: the round silver-green canopy of a single old olive tree seen from directly above."
+    },
+    {
+      "id": "t_tree_pine",
+      "template": "decor",
+      "reference": [
+        "t_tree"
+      ],
+      "subject": "SUBJECT: the dark green conical canopy of a single cypress tree seen from directly above."
+    },
+    {
+      "id": "t_rock",
+      "template": "decor",
+      "reference": [
+        "t_tree"
+      ],
+      "subject": "SUBJECT: a single grey boulder seen from directly above."
+    },
+    {
+      "id": "t_bush",
+      "template": "decor",
+      "reference": [
+        "t_tree"
+      ],
+      "subject": "SUBJECT: a single low round scrubby bush, dusty green, seen from directly above."
+    },
+    {
+      "id": "t_flowers",
+      "template": "decor",
+      "reference": [
+        "t_tree"
+      ],
+      "subject": "SUBJECT: a small clump of pale wild flowers seen from directly above."
+    },
+    {
+      "id": "t_door",
+      "template": "decor",
+      "reference": [
+        "t_tree"
+      ],
+      "subject": "SUBJECT: a dark timber doorway in a whitewashed wall, seen from directly above at the foot of a building."
     },
     {
       "id": "kymatis",

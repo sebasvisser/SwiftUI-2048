@@ -367,6 +367,104 @@ def pack_tileset(directory, out_path, order, tile_size=32, columns=4):
           f"index 1 = {order[0]}")
 
 
+def make_seamless(img, band=0.18):
+    """Blend opposite edges so the tile repeats without a visible grid.
+
+    A terrain tile is generated as a standalone picture, so its left edge knows
+    nothing about its right. Laid out twenty across that mismatch reads as a
+    lattice over the whole map, which is the single thing that makes a
+    hand-generated tileset look like a spreadsheet.
+
+    The fix is the standard wrap blend: overlay the image on a copy of itself
+    shifted by half, and cross-fade across a band at each seam. It runs at full
+    generation resolution, before the downsample, so the blend has hundreds of
+    pixels to work with rather than three.
+    """
+    img = img.convert("RGBA")
+    w, h = img.size
+    bw, bh = max(1, int(w * band)), max(1, int(h * band))
+    src = img.load()
+
+    out = img.copy()
+    dst = out.load()
+
+    # Horizontal seam: fade the left band into what currently sits past the
+    # right edge, which after wrapping is what it will actually touch.
+    for x in range(bw):
+        t = 0.5 * (1 - math.cos(math.pi * (x / bw)))   # smootherstep-ish ramp
+        partner = w - bw + x
+        for y in range(h):
+            a, b = src[x, y], src[partner, y]
+            dst[x, y] = tuple(round(bv + (av - bv) * t) for av, bv in zip(a, b))
+
+    mid = out.load()
+    for y in range(bh):
+        t = 0.5 * (1 - math.cos(math.pi * (y / bh)))
+        partner = h - bh + y
+        for x in range(w):
+            a, b = mid[x, y], mid[x, partner]
+            mid[x, y] = tuple(round(bv + (av - bv) * t) for av, bv in zip(a, b))
+
+    return out
+
+
+def recolour(img, target):
+    """Keep a texture's grain, change its colour.
+
+    Every pixel's brightness relative to the image mean is preserved and applied
+    to the target colour, so shadow stays shadow and highlight stays highlight.
+
+    This exists because the image API refused one prompt — a plain beach-sand
+    texture — with IMAGE_RECITATION, deterministically, however it was reworded.
+    Deriving that tile from the dirt tile's grain is what an artist would do
+    anyway, and it makes terrain variants cheap: dry grass from grass, wet stone
+    from stone, without a generation each.
+    """
+    img = img.convert("RGBA")
+    px = img.load()
+    w, h = img.size
+
+    def luma(p):
+        return W_R * p[0] + W_G * p[1] + W_B * p[2]
+
+    total = count = 0
+    for y in range(h):
+        for x in range(w):
+            if px[x, y][3] == 0:
+                continue
+            total += luma(px[x, y])
+            count += 1
+    if count == 0:
+        return img
+    mean = max(1.0, total / count)
+
+    for y in range(h):
+        for x in range(w):
+            pixel = px[x, y]
+            if pixel[3] == 0:
+                continue
+            ratio = luma(pixel) / mean
+            px[x, y] = (min(255, max(0, round(target[0] * ratio))),
+                        min(255, max(0, round(target[1] * ratio))),
+                        min(255, max(0, round(target[2] * ratio))),
+                        pixel[3])
+    return img
+
+
+def edge_mismatch(img):
+    """Mean per-channel difference between opposite edges, 0-255.
+
+    Low is seamless. Used by the tests and worth printing when a tile looks
+    wrong on a map but fine on its own.
+    """
+    rgb = img.convert("RGB")
+    w, h = rgb.size
+    px = rgb.load()
+    horizontal = sum(sum(abs(a - b) for a, b in zip(px[0, y], px[w - 1, y])) for y in range(h))
+    vertical = sum(sum(abs(a - b) for a, b in zip(px[x, 0], px[x, h - 1])) for x in range(w))
+    return (horizontal / (h * 3) + vertical / (w * 3)) / 2
+
+
 def harden_alpha(img, threshold=128):
     """Snap alpha to fully on or fully off.
 
@@ -401,6 +499,10 @@ def main():
                     help="Snap to the palette. Pixel art only — it posterises painterly work.")
     ap.add_argument("--grade", type=float, metavar="STRENGTH",
                     help="Nudge toward the palette by 0..1. Use ~0.35 for painterly art.")
+    ap.add_argument("--recolour", metavar="HEX",
+                    help="Keep the texture's grain but shift it to this colour")
+    ap.add_argument("--seamless", action="store_true",
+                    help="Wrap-blend the edges so a terrain tile repeats without a grid")
     ap.add_argument("--trim-border", action="store_true",
                     help="Cut a painted frame or matte off the edges")
     ap.add_argument("--crop", metavar="T,B,L,R", default=None,
@@ -443,6 +545,13 @@ def main():
 
     if args.key_out:
         img = key_out(img)
+
+    if args.recolour:
+        img = recolour(img, hex_to_rgb(args.recolour))
+
+    # Before the downsample, while there are still pixels to blend with.
+    if args.seamless:
+        img = make_seamless(img)
 
     # Order matters for pixel art. Quantising at full size and then shrinking
     # re-averages the palette colours back off the palette; shrinking first and

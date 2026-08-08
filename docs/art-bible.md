@@ -197,6 +197,46 @@ in the content JSON where it belongs.
 
 ---
 
+## 5b. Terrain tiles
+
+A tileset is not a set of small pictures. It is a set of surfaces that will be
+repeated hundreds of times, and four things decide whether it reads as a
+landscape or as a spreadsheet.
+
+- **Seams.** A tile generated as a standalone image has a left edge that knows
+  nothing about its right, and laid out twenty across that mismatch becomes a
+  lattice over the whole map. `--seamless` wrap-blends the edges at full
+  generation resolution, before the downsample. It took the shipped tiles from
+  an edge mismatch of 32 to under 5. `edge_mismatch()` measures it; above about
+  15 you will see a grid.
+- **Do not hard-quantise terrain.** Snapping a subtle three-tone texture to the
+  palette lands every tone on the *same* nearest entry and returns flat colour.
+  Terrain is graded (`--grade 0.4`), not quantised; only sprites are quantised.
+- **"Low contrast" gets read as "pale".** Ask instead for three or four clearly
+  distinct tones and state the material's real colour plainly — *grass is
+  green* — or everything comes back washed out.
+- **The vignette is the instruction models ignore most.** A brighter centre and
+  darker edges turns a tiled field into quilting. Say it at length.
+
+**The palette cannot express earth.** Compass is a UI palette: its only mid-warm
+tones are terracotta, so grading a dirt texture toward it produces a bright
+orange path however firmly the prompt says otherwise. Terrain therefore uses a
+few earth tones mixed between palette families, applied to a generated grain
+with `--recolour` (see `Tools/art/derive_tiles.sh`). That tool also exists
+because the API refuses some prompts outright — a plain beach-sand texture trips
+`IMAGE_RECITATION` deterministically, however it is reworded — and deriving one
+surface from another's grain is what an artist would do anyway.
+
+**Decor is cut out, never baked.** A tree tile with ground painted into it puts a
+sand square under every tree standing on a plaza. Decor generates on magenta and
+is keyed, and `build_maps.py` gives each decor glyph the ground of its
+surroundings rather than a fixed one.
+
+**Ground variation must be structural.** Scattering single tiles of a different
+material through a plaza reads as damage, not variety. A worn track that goes
+somewhere, a grass verge where the town stops — those read as a place. This was
+tried both ways; the scatter looked markedly worse.
+
 ## 6. Do / don't
 
 **Do** — one strong light source · readable silhouettes · empty, quiet

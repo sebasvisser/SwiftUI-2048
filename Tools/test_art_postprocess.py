@@ -151,6 +151,46 @@ class BorderTrim(unittest.TestCase):
         trimmed = ap.trim_border(sky.convert("RGBA"))
         self.assertGreaterEqual(trimmed.width, 70)
 
+class Seamless(unittest.TestCase):
+    """A visible grid across the map is the thing that makes a generated tileset
+    look wrong, and it is entirely an edge-matching problem."""
+
+    def gradient(self, size=256):
+        # Left edge black, right edge white: the worst possible seam.
+        img = Image.new("RGB", (size, size))
+        px = img.load()
+        for y in range(size):
+            for x in range(size):
+                px[x, y] = (x * 255 // (size - 1),) * 3
+        return img.convert("RGBA")
+
+    def test_edge_mismatch_measures_what_it_claims(self):
+        # The gradient runs left to right only, so its horizontal seam is a full
+        # 255 and its vertical seam is zero. The score averages both directions,
+        # which puts a one-directional worst case at about half.
+        self.assertGreater(ap.edge_mismatch(self.gradient()), 120)
+        flat = Image.new("RGBA", (64, 64), (100, 120, 140, 255))
+        self.assertEqual(ap.edge_mismatch(flat), 0)
+
+    def test_blending_removes_most_of_the_seam(self):
+        before = ap.edge_mismatch(self.gradient())
+        after = ap.edge_mismatch(ap.make_seamless(self.gradient()))
+        self.assertLess(after, before * 0.25,
+                        f"seam went from {before:.0f} to {after:.0f}; expected far less")
+
+    def test_the_middle_of_the_tile_is_left_alone(self):
+        source = self.gradient()
+        blended = ap.make_seamless(source)
+        # The centre is well outside the blend band and must be untouched, or the
+        # tile has been smeared rather than joined.
+        self.assertEqual(blended.getpixel((128, 128)), source.getpixel((128, 128)))
+
+    def test_a_real_shipped_tile_tiles_cleanly(self):
+        tile = Path(__file__).resolve().parent / "art" / "src" / "tiles" / "t_grass.png"
+        if not tile.is_file():
+            self.skipTest("tiles not generated in this checkout")
+        self.assertLess(ap.edge_mismatch(Image.open(tile)), 40,
+                        "this tile will show a grid when laid out across a map")
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
