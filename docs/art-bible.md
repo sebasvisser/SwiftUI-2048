@@ -1,107 +1,171 @@
 # Art bible
 
-The rules every generated asset in this app obeys. Paste the relevant palette
-block and prompt template into **every** generation call — consistency across
-hundreds of independently-generated images is the hard problem, not volume.
+The visual reference for the illustrated games. Everything here is extracted
+from two working prototypes whose source and screenshots live in
+`docs/reference/` — look at those images before generating anything.
 
-The palette below is lifted verbatim from `SwiftUI2048/CompassDesignTokens.swift`.
-If a token changes there, change it here too, and re-run the post-processor.
+- `docs/reference/vesper/` — a meditative isometric puzzle, four chapters,
+  each a different hour of light. Source: `vesper.html`.
+- `docs/reference/nocturne/` — an arena game in the same world, five chambers
+  descending through night into a boss hall. Source: `nocturne.html`.
 
----
-
-## 1. The locked palette
-
-Twenty-nine colours, grouped into ramps. Nothing outside this list ships.
-
-### Sea — aegean blues (water, sky, depth, VELA's glow)
-```
-#0D2D42  navy900     darkest water, night sky
-#1B4965  navy700     deep shadow, hull shade
-#2D6A8F  navy500     mid water
-#0077B6  aegean500   the signature blue
-#48CAE4  aegean300   shallow water, highlight
-#6AD8F0  aegean200   glow, caustics
-#CAF0F8  sky200      pale sky, foam
-#E8F8FD  sky100      haze, brightest highlight
-```
-
-### Earth — terracotta (roofs, rust, clay, dried blood)
-```
-#A04820  terra700    deep rust, shadowed clay
-#C45B28  terra600    terracotta roof tile
-#E07848  terra400    sunlit clay
-#D95B43  coral500    warning, wound, painted trim
-```
-
-### Sun — gold (light, brass, lamplight, wheat)
-```
-#F4B942  gold500     direct sun, brass
-#FAD87A  gold300     highlight on metal, lamp bloom
-```
-
-### Grove — olive (foliage, moss, oxidised copper)
-```
-#4A6B28  olive700    shadowed leaf
-#6B8F3C  olive500    olive canopy
-#92B85A  olive300    sunlit leaf, new growth
-```
-
-### Stone — cool neutrals (masonry, concrete, bone, metal)
-```
-#1A1A1A  gray900     true black accents
-#546978  gray700     wet stone
-#8B95A2  gray500     dry stone, weathered steel
-#C8CDD3  gray300     limewash, dust
-#E2E6EA  gray100     bright plaster
-#F4F5F6  gray50      near-white stone
-```
-
-### Warm neutrals (paper, linen, sand, skin base)
-```
-#FAFBFC  sand50
-#F5F5F0  sand100
-#FFF8F0  cream50
-#FFFFFF  white
-```
-
-### Ink — night surfaces (interiors, the Deepwater, UI ground)
-```
-#0F1923  ink900
-#121D27  ink800
-#182430  ink700
-#1E2D3A  ink600
-#243340  ink500
-#2D3F4E  ink400
-```
-
-### Accent, used sparingly
-```
-#7B4FA2  plum500     the uncanny — VELA, anomaly, magic
-```
-
-**Shading rule.** Ramps shade *within* their family and bottom out in Ink, never
-in pure black. Highlights top out in Sky or Warm neutral, never in pure white
-except for a specular pinpoint.
+Both were drawn entirely in canvas with no image assets at all. That is why
+they are useful as a style guide: **every colour and rule is explicit in the
+source**, so it can be lifted exactly rather than eyeballed.
 
 ---
 
-## 2. Canvas sizes
+## 1. The five rules that make this look work
 
-Never scale by a non-integer factor. Generate large, downsample once, ship exact.
+Get these right and generated art will look like one game. Get them wrong and
+no amount of prompt-wrangling will save it.
 
-| Asset | Ships at | Generate at | Ratio |
-|---|---|---|---|
-| Salt and Rust location | 1536×864 | 2K | 16:9 |
-| Salt and Rust portrait | 512×512 | 1K | 1:1 |
-| Item icon | 128×128 | 1K | 1:1 |
-| Enemy sprite | 192×192 | 1K | 1:1 |
-| Tile (B/C) | 32×32 | 1K | 1:1 |
-| Character walk sheet (B/C) | 256×192 (4 dir × 2 frames of 32×48) | 1K | 4:3 |
-| Creature / battler (B/C) | 96×96 | 1K | 1:1 |
+1. **Three flat tones per solid, never a gradient on a face.** Every block has
+   a `top`, a `left` and a `right` value. Faces are flat colour. Only the *sky*
+   is a gradient. This single rule is what makes the isometric forms read.
+2. **One warm accent against a cool ground** (or the reverse at dawn). The
+   accent is used for exactly one thing per scene — the goal, the door, the
+   thing you want the eye to go to — and for nothing else.
+3. **A thin white rim on top edges only** — `rgba(255,255,255,0.22)`, one pixel,
+   along the two upper edges of a top face. It reads as sunlight without
+   costing a shading system.
+4. **The figure is near-white ivory `#FAF5EA`** in every palette, with a cap in
+   that scene's accent. The protagonist never changes colour; the world does.
+   That is what keeps them findable against five different grounds.
+5. **Soft ellipse shadows, never hard ones.** `rgba(20,12,40,0.22-0.25)`,
+   flattened to roughly 0.4 of the width.
+
+Supporting notes: silhouettes are simple enough to read at 32px; detail lives
+in *colour*, not in linework; there are no outlines anywhere.
 
 ---
 
-## 3. Transparency
+## 2. Palettes, verbatim
+
+Each scene is a complete set. Do not mix across sets — pick one per area and
+stay inside it.
+
+### Vesper — Dawn (apricot / terracotta)
+| Role | Hex |
+|---|---|
+| sky top / bottom | `#F6D8C3` → `#C39AC0` |
+| surface top / alt | `#F2E0CD` / `#EED6BD` |
+| left face / right face | `#D98F74` / `#B06A72` |
+| deep (cypress, shadow mass) | `#8D5570` |
+| accent | `#4FB8A8` |
+| figure | `#FAF5EA` |
+
+### Vesper — Rose (dusk pink / violet)
+| Role | Hex |
+|---|---|
+| sky top / bottom | `#EFB7C0` → `#7D6B9E` |
+| surface top / alt | `#F4DBD6` / `#EECCC9` |
+| left / right | `#D38BA0` / `#A06A94` |
+| deep | `#7B5484` |
+| accent | `#F2C879` |
+
+### Vesper — Water Garden (aegean / olive)
+| Role | Hex |
+|---|---|
+| sky top / bottom | `#9AD7CE` → `#31606E` |
+| surface top / alt | `#E9F0E2` / `#DBE8D6` |
+| left / right | `#5F9E95` / `#3F7A7C` |
+| deep | `#2E5C63` |
+| water near / far | `#3D8A86` / `#2F6F74` |
+| accent | `#F0A35E` |
+
+### Vesper — Night (indigo)
+| Role | Hex |
+|---|---|
+| sky top / bottom | `#2B2D5C` → `#0E1030` |
+| surface top / alt | `#8B8FC4` / `#7D81B8` |
+| left / right | `#4A4E8C` / `#343768` |
+| deep | `#232451` |
+| accent | `#F2C879` |
+| stars | `#E8E6F5` |
+
+### Nocturne — the descent
+Shares Vesper's Dusk, Twilight and Night sets, and adds two darker ones:
+
+**Deep Night** — sky `#1B1638` → `#070613`, top `#6F6AA8` / `#635E9C`,
+faces `#3A3670` / `#2A2757`, enemy mass `#141031`, orb `#C96FAE`
+
+**The Warden's hall** — sky `#241233` → `#0A0512`, top `#7A6198` / `#6D568C`,
+faces `#453061` / `#33234C`, enemy mass `#170C26`, orb `#E2698A`
+
+### Enemy treatment
+Enemies are a **near-black mass in the scene's own hue** — `#5C4066` at dusk,
+`#274B52` at twilight, `#1D1E44` at night — with two small warm eyes
+(`#F7D9A0` / `#F2C879`). They are shapes of absence, not creatures with detail.
+This is cheap to generate and reads instantly at any size.
+
+---
+
+## 3. Relationship to the Compass Design System
+
+**Compass still governs all UI** — every colour, font, spacing value and radius
+in a SwiftUI view. This bible governs *artwork inside the game canvas* only.
+
+They are compatible, which is not a coincidence: Compass is Mediterranean
+(aegean, terracotta, olive, gold, navy) and so is Vesper. Direct correspondences:
+
+| Compass token | Nearest scene colour |
+|---|---|
+| `terracotta` `#C45B28` | Dawn left face `#D98F74` |
+| `coral` `#D95B43` | Dawn right face `#B06A72` |
+| `gold` `#F4B942` | Night accent `#F2C879` |
+| `aegean` `#0077B6` | Water Garden faces `#3F7A7C` |
+| `olive` `#6B8F3C` | Water Garden deep `#2E5C63` |
+| `navy` `#0D2D42` | Night sky bottom `#0E1030` |
+
+So a Compass-styled HUD sits over this art without clashing. **When they
+conflict, Compass wins for UI chrome and the scene palette wins inside the
+frame.**
+
+---
+
+## 4. Typography, lifted from the prototypes
+
+Display type is thin, uppercase, and very widely tracked — the tracking is
+doing the work, not the weight.
+
+- Title: weight 200, `letter-spacing: 0.34em`, uppercase
+- Eyebrow / label: weight 400, `letter-spacing: 0.55em`, uppercase, dimmed
+- Body: weight 300, `letter-spacing: 0.14em`, generous line height
+
+In the app this maps onto Compass's serif display faces with `.tracking()`
+applied. Do not import a webfont; the prototypes deliberately used a system
+stack.
+
+---
+
+---
+
+## 5. What is drawn, and what is generated
+
+The prototypes settle this: **they contain no image assets at all.** The
+isometric world — solids, faces, rim light, sky, shadows — is drawn in code,
+which is why it stays sharp at any size, weighs nothing in the bundle, and never
+drifts between two pieces that were generated an hour apart.
+
+| Thing | How |
+|---|---|
+| Ground, blocks, water, sky, shadows | **Drawn** in SwiftUI `Canvas`, from the rules in §1 and a palette from §2 |
+| The figure, NPCs, enemies | **Drawn** — they are a silhouette plus one accent |
+| Portraits, creature art, item icons, location paintings | **Generated**, then quantised to the scene palette |
+
+Generation is for the things that genuinely need illustration. Anything that
+repeats, tiles, or has to stay consistent across a whole map is drawn.
+
+A tileset of generated terrain textures was tried first and abandoned: it is the
+wrong aesthetic (texture where this language wants flat shape), and it fights
+every one of the five rules above.
+
+---
+
+## 6. Generating the things that are generated
+
+### Transparency
 
 Image models produce unreliable alpha. **Generate on flat magenta** and key it
 out with `Tools/art_postprocess.py --key-out`, which also de-fringes the halo
@@ -125,48 +189,7 @@ Two things that cost a full regeneration to learn:
 Locations and portraits are full-bleed and need no keying; portraits are clipped
 to a circle in SwiftUI instead. Items, enemies, tiles and sprites all need it.
 
----
-
-## 4. The two styles
-
-### A — painterly (Salt and Rust)
-
-Salt and Rust's prose is dry and understated. The art runs **warmer than the
-text** as deliberate counterpoint: the writing withholds, the light does not.
-
-```
-Mediterranean gouache illustration, painterly, visible brush texture, matte.
-Forty years after a quiet collapse — sun-bleached, salt-eaten, weathered, but
-never grimy or post-apocalyptic-cliché. Warm raking Mediterranean light,
-long shadows, generous colour. Unromantic subjects, beautiful light.
-No text, no lettering, no watermark, no signature, no UI, no frame or border.
-Restrict every colour to this palette: <PALETTE HEXES>
-```
-
-**Portraits:** three-quarter view, head and shoulders, plain mid-tone ground,
-eye-level, neutral expression. Faces are lived-in and specific, never heroic or
-idealised. Weather, age and work show.
-
-**Locations:** wide establishing view, no people, no visible text or signage,
-mid-distance framing, strong single light source.
-
-### B/C — pixel art (Thalassa, Sunstone)
-
-```
-16-bit era pixel art sprite, crisp hard pixel edges, no anti-aliasing,
-no dithering gradients, limited flat colour with two-step shading,
-readable silhouette at small size, flat magenta #FF00FF background.
-No text, no watermark, no border, no drop shadow.
-Restrict every colour to this palette: <PALETTE HEXES>
-```
-
-Pixel art is **hard-quantised** to the palette (`--quantise`). Painterly art is
-**graded** toward it (`--grade`) — hard quantisation posterises gouache and
-destroys it.
-
----
-
-## 5. Reference chaining — the thing that actually works
+### Reference chaining
 
 Prompt wording matters far less than feeding a previous image back in.
 
@@ -195,9 +218,7 @@ compositional split: indoor/outdoor, close-up/wide, day/night.
 attempts, four refusals. Describe the role and the face instead; the name lives
 in the content JSON where it belongs.
 
----
-
-## 5b. Terrain tiles
+### Terrain tiles
 
 A tileset is not a set of small pictures. It is a set of surfaces that will be
 repeated hundreds of times, and four things decide whether it reads as a
@@ -237,7 +258,7 @@ material through a plaza reads as damage, not variety. A worn track that goes
 somewhere, a grass verge where the town stops — those read as a place. This was
 tried both ways; the scatter looked markedly worse.
 
-## 6. Do / don't
+### Do / don't
 
 **Do** — one strong light source · readable silhouettes · empty, quiet
 compositions · texture from brush or pixel, not from noise · leave headroom
@@ -248,9 +269,7 @@ localised) · drop shadows baked into a sprite · gradients that leave the palet
 photographic realism · modern branding · anything that reads as generic
 post-apocalyptic concept art.
 
----
-
-## 7. Pipeline
+### Commands
 
 ```bash
 # generate, chaining from an approved reference
@@ -274,3 +293,19 @@ python3 Tools/art_postprocess.py /tmp/raw/tile.png \
 python3 Tools/art_postprocess.py --pack SwiftUI2048/Resources/Art/creatures \
   --out SwiftUI2048/Resources/Art/creatures.png
 ```
+
+---
+
+## 7. What to actually look at
+
+Open these before writing a prompt:
+
+| Image | What to take from it |
+|---|---|
+| `vesper/01-dawn-the-steps.png` | The three-tone solid, the rim light, warm ground |
+| `vesper/03-dusk-water-garden.png` | Cool palette, water shimmer, accent as goal |
+| `vesper/04-night-the-summit.png` | Dark scene that stays readable; stars, moon |
+| `nocturne/01-dusk.png` | Enemies as dark masses with warm eyes |
+| `nocturne/04-the-warden.png` | A boss that is only silhouette plus a halo |
+| `nocturne/05-lit-gateway.png` | How an accent-lit goal reads on a floor |
+| `nocturne/06-blessing-choice.png` | Card UI over a game scene |

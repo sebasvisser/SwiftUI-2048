@@ -111,6 +111,24 @@ this repo had zero image assets** and no pipeline. Nano Banana removes that
 constraint but does not remove the hard part, which is **consistency across
 hundreds of assets**. Solve consistency first, then generate volume.
 
+### Start here: there are two working visual prototypes in this repo
+
+`docs/art-bible.md` holds the extracted palettes and the five rules that make
+the look work. It is drawn from two prototypes whose **source and screenshots
+are committed** under `docs/reference/`:
+
+- `vesper/` — meditative isometric puzzle, four chapters, one per hour of light
+- `nocturne/` — arena game in the same world, descending through night
+
+Both were drawn entirely in canvas with zero image assets, which is precisely
+what makes them a usable style guide: every colour and rule is explicit in the
+source rather than something to eyeball. **Look at the PNGs and read the
+palettes before writing a single generation prompt.**
+
+The single most transferable rule: **three flat tones per solid (top / left /
+right), no gradients on faces, one warm accent per scene used for exactly one
+thing.** That is what makes independently-generated isometric assets cohere.
+
 ### Lock these before generating a single sprite
 
 1. **A fixed palette, derived from Compass tokens.** Write the exact hex list
@@ -141,13 +159,14 @@ hundreds of assets**. Solve consistency first, then generate volume.
 ### Suggested structure
 
 ```
+docs/reference/          # the two prototypes: source + screenshots
+docs/art-bible.md        # palettes, rules, prompt template
 SwiftUI2048/Resources/Art/
   tiles_overworld.png + tiles_overworld.json
   chars_party.png     + chars_party.json
   creatures.png       + creatures.json
 Tools/
   art_postprocess.py     # magenta key-out, palette quantise, atlas pack
-docs/art-bible.md        # palette, sizes, prompt template, do/don't
 ```
 
 Build `Tools/art_postprocess.py` **before** generating the bulk of the art.
@@ -209,6 +228,8 @@ one.
 | Project conventions | `CLAUDE.md` |
 | Salt and Rust design | `docs/salt-and-rust.md` |
 | Content validator | `Tools/validate_salt_and_rust.py` |
+| Art bible (palettes, rules) | `docs/art-bible.md` |
+| Visual prototypes | `docs/reference/vesper/`, `docs/reference/nocturne/` |
 | Design tokens | `SwiftUI2048/CompassDesignTokens.swift` |
 | Game registration | `SwiftUI2048/Views/MainTabView.swift` |
 | Shared UI components | `SwiftUI2048/Views/Shared/StandardGameComponents.swift` |

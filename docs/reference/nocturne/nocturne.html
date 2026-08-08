@@ -1,0 +1,1324 @@
+<title>Nocturne — a vesper trial</title>
+<style>
+  :root {
+    --ink: #f7f2e9;
+    --ink-dim: rgba(247, 242, 233, 0.62);
+    --display: "Optima", "Candara", "Gill Sans", "Gill Sans MT", "Century Gothic", "Avenir Next", "Trebuchet MS", sans-serif;
+  }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: #14102a;
+    font-family: var(--display);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #stage { position: fixed; inset: 0; display: block; touch-action: none; }
+
+  .overlay {
+    position: fixed; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    color: var(--ink);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  .overlay.visible { opacity: 1; pointer-events: auto; }
+  .overlay .eyebrow, .overlay .subtitle, .overlay .hint, .overlay .dedication {
+    text-shadow: 0 1px 14px rgba(15, 10, 35, 0.6);
+  }
+  .scrim { background: radial-gradient(ellipse at center, rgba(12, 9, 28, 0.55), rgba(12, 9, 28, 0.25) 75%); }
+
+  .eyebrow {
+    font-size: clamp(11px, 1.6vmin, 14px);
+    letter-spacing: 0.55em; text-indent: 0.55em;
+    color: var(--ink-dim); text-transform: uppercase;
+  }
+  .title {
+    margin: 0.5em 0 0.4em;
+    font-size: clamp(40px, 10vmin, 96px);
+    font-weight: 200;
+    letter-spacing: 0.32em; text-indent: 0.32em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    text-shadow: 0 2px 30px rgba(10, 6, 25, 0.5);
+  }
+  .subtitle {
+    font-size: clamp(13px, 2vmin, 17px); font-weight: 300;
+    letter-spacing: 0.28em; text-indent: 0.28em;
+    text-transform: uppercase; color: var(--ink-dim);
+  }
+  .hint {
+    margin-top: 7vmin;
+    font-size: clamp(11px, 1.5vmin, 13px);
+    letter-spacing: 0.42em; text-indent: 0.42em;
+    text-transform: uppercase; color: var(--ink-dim);
+    animation: breathe 3.4s ease-in-out infinite;
+    max-width: 34em; line-height: 2.2;
+  }
+  @keyframes breathe { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hint { animation: none; opacity: 0.8; }
+    .overlay { transition-duration: 0.35s; }
+  }
+
+  .chapter-card .title { font-size: clamp(24px, 5.6vmin, 50px); font-weight: 300; }
+
+  .dedication {
+    max-width: 34em; margin-top: 1.8em;
+    font-size: clamp(13px, 1.9vmin, 16px); font-weight: 300;
+    letter-spacing: 0.14em; line-height: 2.1;
+    color: var(--ink-dim); padding: 0 24px;
+  }
+  .pill {
+    margin-top: 5vmin;
+    padding: 14px 38px;
+    border: 1px solid rgba(247, 242, 233, 0.45);
+    border-radius: 999px;
+    background: transparent; color: var(--ink);
+    font-family: var(--display); font-size: 12px;
+    letter-spacing: 0.4em; text-indent: 0.4em; text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.4s ease, border-color 0.4s ease;
+  }
+  .pill:hover, .pill:focus-visible { background: rgba(247, 242, 233, 0.12); border-color: var(--ink); }
+  .pill:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+  /* blessing choice */
+  #blessRow { display: flex; gap: 22px; margin-top: 5vmin; flex-wrap: wrap; justify-content: center; padding: 0 16px; }
+  .bless {
+    width: min(240px, 42vw);
+    padding: 26px 20px 22px;
+    border: 1px solid rgba(247, 242, 233, 0.35);
+    border-radius: 18px;
+    background: rgba(16, 12, 36, 0.55);
+    color: var(--ink);
+    font-family: var(--display);
+    cursor: pointer;
+    transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+  }
+  .bless:hover, .bless:focus-visible { transform: translateY(-4px); border-color: #f2c879; background: rgba(24, 18, 50, 0.7); }
+  .bless:focus-visible { outline: 2px solid #f2c879; outline-offset: 4px; }
+  .bless .glyph { font-size: 26px; color: #f2c879; letter-spacing: 0; text-shadow: 0 0 18px rgba(242, 200, 121, 0.6); }
+  .bless .name {
+    margin-top: 12px; font-size: 15px; font-weight: 400;
+    letter-spacing: 0.24em; text-indent: 0.24em; text-transform: uppercase;
+  }
+  .bless .desc { margin-top: 10px; font-size: 12.5px; letter-spacing: 0.08em; line-height: 1.8; color: var(--ink-dim); }
+  @media (prefers-reduced-motion: reduce) { .bless { transition: border-color 0.2s ease; } .bless:hover { transform: none; } }
+
+  /* HUD */
+  #hud {
+    position: fixed; right: 18px; bottom: 18px;
+    display: flex; gap: 10px;
+    opacity: 0; transition: opacity 1s ease;
+  }
+  #hud.visible { opacity: 1; }
+  #hud button {
+    width: 42px; height: 42px;
+    border: 1px solid rgba(247, 242, 233, 0.3);
+    border-radius: 50%;
+    background: rgba(14, 10, 32, 0.25);
+    color: var(--ink); cursor: pointer;
+    display: grid; place-items: center;
+    transition: border-color 0.3s ease;
+  }
+  #hud button:hover, #hud button:focus-visible { border-color: rgba(247, 242, 233, 0.85); }
+  #hud button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  #hud svg { width: 18px; height: 18px; display: block; }
+
+  #hearts {
+    position: fixed; top: 22px; left: 24px;
+    display: flex; gap: 9px;
+    opacity: 0; transition: opacity 1s ease;
+  }
+  #hearts.visible { opacity: 1; }
+  .heart {
+    width: 13px; height: 13px;
+    transform: rotate(45deg);
+    background: #f2c879;
+    box-shadow: 0 0 10px rgba(242, 200, 121, 0.55);
+    border-radius: 2px;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+  }
+  .heart.empty { background: rgba(247, 242, 233, 0.16); box-shadow: none; }
+
+  #chamberTag {
+    position: fixed; top: 26px; left: 50%;
+    transform: translateX(-50%);
+    color: var(--ink-dim);
+    font-size: 11px; letter-spacing: 0.5em; text-indent: 0.5em;
+    text-transform: uppercase; white-space: nowrap;
+    opacity: 0; transition: opacity 1.2s ease;
+    pointer-events: none;
+    text-shadow: 0 1px 10px rgba(10, 6, 25, 0.6);
+  }
+  #chamberTag.visible { opacity: 1; }
+
+  #bossBar {
+    position: fixed; top: 54px; left: 50%;
+    transform: translateX(-50%);
+    width: min(420px, 70vw);
+    opacity: 0; transition: opacity 0.8s ease;
+    pointer-events: none;
+  }
+  #bossBar.visible { opacity: 1; }
+  #bossBar .label {
+    text-align: center; color: var(--ink-dim);
+    font-size: 10px; letter-spacing: 0.5em; text-indent: 0.5em;
+    text-transform: uppercase; margin-bottom: 7px;
+    text-shadow: 0 1px 10px rgba(10, 6, 25, 0.6);
+  }
+  #bossBar .track { height: 3px; background: rgba(247, 242, 233, 0.16); border-radius: 2px; overflow: hidden; }
+  #bossBar .fill { height: 100%; width: 100%; background: #f2c879; box-shadow: 0 0 12px rgba(242, 200, 121, 0.7); transition: width 0.25s ease; }
+
+  #winScreen { background: linear-gradient(160deg, #f6d8c3, #c39ac0); }
+  #winScreen .eyebrow, #winScreen .subtitle, #winScreen .dedication { color: rgba(70, 45, 80, 0.75); text-shadow: none; }
+  #winScreen .title { color: #5a3c58; text-shadow: none; }
+  #winScreen .pill { border-color: rgba(90, 60, 88, 0.55); color: #5a3c58; }
+  #winScreen .pill:hover, #winScreen .pill:focus-visible { background: rgba(90, 60, 88, 0.12); border-color: #5a3c58; }
+</style>
+
+<canvas id="stage" aria-label="Nocturne, an isometric arena game. Move with WASD, arrow keys, or by dragging. Stand still to fire bolts of light. Clear each chamber and walk through the door."></canvas>
+
+<div id="titleScreen" class="overlay scrim visible">
+  <div class="eyebrow">a vesper trial</div>
+  <h1 class="title">Nocturne</h1>
+  <div class="subtitle">fight through the night, toward morning</div>
+  <div class="hint">move — drag, or W A S D<br>stand still — the light fires itself<br><br>touch anywhere to begin</div>
+</div>
+
+<div id="chapterCard" class="overlay chapter-card">
+  <div class="eyebrow" id="cardEyebrow">Chamber I</div>
+  <h2 class="title" id="cardTitle">Dusk</h2>
+</div>
+
+<div id="blessScreen" class="overlay scrim">
+  <div class="eyebrow">the chamber is quiet</div>
+  <h2 class="title" style="font-size:clamp(22px,4.6vmin,40px)">Choose a blessing</h2>
+  <div id="blessRow"></div>
+</div>
+
+<div id="deadScreen" class="overlay scrim">
+  <div class="eyebrow">the night keeps you</div>
+  <h2 class="title" style="font-size:clamp(26px,6vmin,54px)">Rest</h2>
+  <p class="dedication">the shadows forget as quickly as they gather.<br>your blessings remain.</p>
+  <button class="pill" id="riseBtn" type="button">rise again</button>
+</div>
+
+<div id="winScreen" class="overlay">
+  <div class="eyebrow">the warden yields</div>
+  <h2 class="title">Morning<br>Comes</h2>
+  <p class="dedication">you walked into every shadow and stood very still —<br>and the light, unhurried, did the rest.</p>
+  <button class="pill" id="againBtn" type="button">face the night again</button>
+</div>
+
+<div id="chamberTag"></div>
+<div id="bossBar"><div class="label">The Warden</div><div class="track"><div class="fill" id="bossFill"></div></div></div>
+<div id="hearts"></div>
+
+<div id="hud">
+  <button id="soundBtn" type="button" aria-label="Toggle sound" title="Sound">
+    <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+    <svg id="soundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M11 5 6 9H3v6h3l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>
+  </button>
+  <button id="restartBtn" type="button" aria-label="Restart chamber" title="Restart chamber">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 4 3 9 8 9"/></svg>
+  </button>
+</div>
+
+<script>
+'use strict';
+
+/* ============================================================
+   NOCTURNE — a vesper trial
+   Archero-style arena mechanics in the Vesper visual language.
+   ============================================================ */
+
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- palettes: the descent through night ---------- */
+
+const PALETTES = [
+  { // I — Dusk
+    name: 'Dusk', numeral: 'Chamber I',
+    skyTop: '#efb7c0', skyBottom: '#7d6b9e',
+    top: '#f4dbd6', topAlt: '#eeccc9', left: '#d38ba0', right: '#a06a94',
+    accent: '#f2c879', accentGlow: 'rgba(242,200,121,0.6)',
+    enemy: '#5c4066', enemyEye: '#f7d9a0', orb: '#e26d8f',
+    figure: '#faf5ea', particle: 'rgba(250,225,232,0.8)',
+    cloud: 'rgba(255,235,240,0.4)', tagInk: 'rgba(80,55,90,0.85)',
+  },
+  { // II — Twilight
+    name: 'Twilight', numeral: 'Chamber II',
+    skyTop: '#9ad7ce', skyBottom: '#31606e',
+    top: '#e9f0e2', topAlt: '#dbe8d6', left: '#5f9e95', right: '#3f7a7c',
+    accent: '#f0a35e', accentGlow: 'rgba(240,163,94,0.6)',
+    enemy: '#274b52', enemyEye: '#ffe9b8', orb: '#8fd5c5',
+    figure: '#faf5ea', particle: 'rgba(230,248,240,0.7)',
+    cloud: 'rgba(235,250,245,0.3)', tagInk: 'rgba(230,246,240,0.85)',
+  },
+  { // III — Night
+    name: 'Night', numeral: 'Chamber III',
+    skyTop: '#2b2d5c', skyBottom: '#0e1030',
+    top: '#8b8fc4', topAlt: '#7d81b8', left: '#4a4e8c', right: '#343768',
+    accent: '#f2c879', accentGlow: 'rgba(242,200,121,0.6)',
+    enemy: '#1d1e44', enemyEye: '#f2c879', orb: '#9a86e8',
+    figure: '#faf5ea', particle: 'rgba(242,220,160,0.55)',
+    cloud: 'rgba(120,125,190,0.22)', tagInk: 'rgba(220,220,245,0.8)',
+    stars: true,
+  },
+  { // IV — Deep Night
+    name: 'Deep Night', numeral: 'Chamber IV',
+    skyTop: '#1b1638', skyBottom: '#070613',
+    top: '#6f6aa8', topAlt: '#635e9c', left: '#3a3670', right: '#2a2757',
+    accent: '#f2c879', accentGlow: 'rgba(242,200,121,0.65)',
+    enemy: '#141031', enemyEye: '#f6b26a', orb: '#c96fae',
+    figure: '#faf5ea', particle: 'rgba(242,220,160,0.5)',
+    cloud: 'rgba(90,90,150,0.18)', tagInk: 'rgba(220,220,245,0.8)',
+    stars: true,
+  },
+  { // V — The Warden's Hall
+    name: 'The Warden', numeral: 'Chamber V',
+    skyTop: '#241233', skyBottom: '#0a0512',
+    top: '#7a6198', topAlt: '#6d568c', left: '#453061', right: '#33234c',
+    accent: '#f2c879', accentGlow: 'rgba(242,200,121,0.7)',
+    enemy: '#170c26', enemyEye: '#f2c879', orb: '#e2698a',
+    figure: '#faf5ea', particle: 'rgba(242,200,140,0.5)',
+    cloud: 'rgba(120,80,140,0.16)', tagInk: 'rgba(235,220,240,0.8)',
+    stars: true, boss: true,
+  },
+];
+
+/* ---------- arena + chamber data ---------- */
+
+const AW = 9, AH = 9;           // arena size in tiles
+const DOOR = { x: 4.5, y: 0.32 }; // door center on the far edge
+
+const CHAMBERS = [
+  {
+    pillars: [[2, 3], [6, 5]],
+    spawns: [
+      { t: 'drifter', x: 2.5, y: 1.5, d: 0.6 },
+      { t: 'drifter', x: 6.5, y: 1.5, d: 1.1 },
+      { t: 'drifter', x: 4.5, y: 2.5, d: 1.7 },
+    ],
+  },
+  {
+    pillars: [[2, 2], [6, 2], [4, 5]],
+    spawns: [
+      { t: 'drifter', x: 1.5, y: 2.5, d: 0.6 },
+      { t: 'drifter', x: 7.5, y: 2.5, d: 1.0 },
+      { t: 'watcher', x: 4.5, y: 1.5, d: 1.5 },
+      { t: 'drifter', x: 4.5, y: 4.0, d: 4.5 },
+    ],
+  },
+  {
+    pillars: [[2, 3], [6, 3], [2, 6], [6, 6]],
+    spawns: [
+      { t: 'drifter', x: 1.5, y: 1.5, d: 0.6 },
+      { t: 'drifter', x: 7.5, y: 1.5, d: 0.9 },
+      { t: 'watcher', x: 3.0, y: 2.0, d: 1.4 },
+      { t: 'watcher', x: 6.0, y: 2.0, d: 1.8 },
+      { t: 'drifter', x: 1.5, y: 5.5, d: 5.0 },
+      { t: 'drifter', x: 7.5, y: 5.5, d: 5.4 },
+    ],
+  },
+  {
+    pillars: [[3, 2], [5, 6], [1, 5], [7, 2]],
+    spawns: [
+      { t: 'husk', x: 3.5, y: 1.5, d: 0.6 },
+      { t: 'husk', x: 5.5, y: 1.5, d: 1.0 },
+      { t: 'watcher', x: 1.5, y: 3.5, d: 1.5 },
+      { t: 'watcher', x: 7.5, y: 3.5, d: 1.9 },
+      { t: 'drifter', x: 1.5, y: 1.5, d: 5.2 },
+      { t: 'drifter', x: 7.5, y: 1.5, d: 5.6 },
+    ],
+  },
+  {
+    pillars: [[1, 1], [7, 1], [1, 7], [7, 7]],
+    spawns: [
+      { t: 'warden', x: 4.5, y: 2.5, d: 1.0 },
+    ],
+  },
+];
+
+const ETYPES = {
+  drifter: { hp: 3, speed: 1.75, r: 0.30, bodyH: 20, wide: 6.5 },
+  watcher: { hp: 4, speed: 1.25, r: 0.32, bodyH: 17, wide: 7.5, shooter: true, cd: 2.3 },
+  husk:    { hp: 9, speed: 0.85, r: 0.44, bodyH: 24, wide: 11 },
+  warden:  { hp: 60, speed: 0.55, r: 0.62, bodyH: 40, wide: 15, boss: true },
+};
+
+const BLESSINGS = [
+  { id: 'keen', glyph: '◆', name: 'Keen Light', desc: 'Your bolts strike one point harder.', apply: p => p.dmg += 1 },
+  { id: 'swift', glyph: '≋', name: 'Swift Prayer', desc: 'The light answers a third faster.', apply: p => p.fireRate *= 1.35 },
+  { id: 'twin', glyph: '⟡', name: 'Twin Light', desc: 'Each prayer looses one more bolt.', apply: p => p.multishot += 1 },
+  { id: 'pierce', glyph: '↟', name: 'Piercing Light', desc: 'Bolts pass through one more shadow.', apply: p => p.pierce += 1 },
+  { id: 'mercy', glyph: '❁', name: 'Mercy', desc: 'A new heart, and all wounds closed.', apply: p => { p.maxHp += 1; p.hp = p.maxHp; } },
+  { id: 'fleet', glyph: '∴', name: 'Fleet Step', desc: 'You move a quarter faster.', apply: p => p.speed *= 1.25 },
+];
+
+/* ---------- projection (shared visual language with Vesper) ---------- */
+
+const TILE_W = 27, TILE_H = 13.5, Z_H = 21;
+let view = { scale: 1, ox: 0, oy: 0, bob: 0, shakeX: 0, shakeY: 0 };
+
+function proj(x, y, z) {
+  return [
+    (x - y) * TILE_W * view.scale + view.ox + view.shakeX,
+    ((x + y) * TILE_H - z * Z_H) * view.scale + view.oy + view.bob + view.shakeY,
+  ];
+}
+// inverse of the screen direction -> world direction (for input)
+function screenDirToWorld(ux, uy) {
+  const x = ux / TILE_W + uy / TILE_H;
+  const y = uy / TILE_H - ux / TILE_W;
+  const len = Math.hypot(x, y);
+  return len > 0.0001 ? [x / len, y / len] : [0, 0];
+}
+
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16);
+  let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  if (f >= 0) { r += (255 - r) * f; g += (255 - g) * f; b += (255 - b) * f; }
+  else { r *= 1 + f; g *= 1 + f; b *= 1 + f; }
+  return `rgb(${r | 0},${g | 0},${b | 0})`;
+}
+function poly(pts, fill) {
+  ctx.beginPath();
+  ctx.moveTo(pts[0][0], pts[0][1]);
+  for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+  ctx.closePath();
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+/* ---------- game state ---------- */
+
+let phase = 'title'; // title | card | play | bless | dead | won
+let chamberIx = 0;
+let pal = PALETTES[0];
+let chamber = null;
+let player = null;
+let enemies = [], bolts = [], orbs = [], telegraphs = [], particles = [];
+let pending = [];
+let doorOpen = false, doorChimed = false;
+let clock = 0, shakeT = 0;
+let stars = [];
+let joystick = null; // {ax, ay, dx, dy}
+const keys = new Set();
+
+function newPlayer() {
+  return {
+    x: 4.5, y: 7.5, hp: 6, maxHp: 6,
+    dmg: 1, fireRate: 2.2, multishot: 1, pierce: 0, speed: 2.6,
+    fireT: 0, invT: 0, moving: false, faceX: 0, faceY: -1, r: 0.28,
+    blessings: [],
+  };
+}
+
+function loadChamber(i, keepPlayer) {
+  chamberIx = i;
+  pal = PALETTES[i];
+  chamber = CHAMBERS[i];
+  if (!keepPlayer || !player) player = newPlayer();
+  player.x = 4.5; player.y = 7.5;
+  player.invT = 1.2; player.fireT = 0;
+  enemies = []; bolts = []; orbs = []; telegraphs = []; particles = [];
+  pending = chamber.spawns.map(s => ({ ...s, timer: s.d }));
+  doorOpen = false; doorChimed = false;
+  stars = pal.stars
+    ? Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random() * 0.7, r: Math.random() * 1.3 + 0.4, p: Math.random() * Math.PI * 2 }))
+    : [];
+  fitView();
+  const tag = document.getElementById('chamberTag');
+  tag.textContent = `${pal.numeral} · ${pal.name}`;
+  tag.style.color = pal.tagInk;
+  document.getElementById('bossBar').classList.toggle('visible', false);
+  renderHearts();
+}
+
+function fitView() {
+  view.scale = 1; view.ox = 0; view.oy = 0; view.bob = 0; view.shakeX = 0; view.shakeY = 0;
+  const pts = [[0, 0, 2.4], [AW, 0, 2.4], [AW, AH, -2.6], [0, AH, -2.6]];
+  let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+  for (const [x, y, z] of pts) {
+    const sx = (x - y) * TILE_W, sy = (x + y) * TILE_H - z * Z_H;
+    minX = Math.min(minX, sx); maxX = Math.max(maxX, sx);
+    minY = Math.min(minY, sy); maxY = Math.max(maxY, sy);
+  }
+  const W = window.innerWidth, H = window.innerHeight;
+  const pad = Math.min(W, H) * 0.10;
+  view.scale = Math.min((W - pad * 2) / (maxX - minX), (H - pad * 2) / (maxY - minY), 2.4);
+  view.ox = W / 2 - (minX + maxX) / 2 * view.scale;
+  view.oy = H / 2 - (minY + maxY) / 2 * view.scale;
+}
+
+/* ---------- audio (Vesper's pentatonic language) ---------- */
+
+const SCALE = [523.25, 587.33, 659.25, 783.99, 880.0];
+let audio = { ctx: null, on: true, pad: null };
+
+function audioInit() {
+  if (!audio.on) return;
+  if (audio.ctx) { if (audio.ctx.state === 'suspended') audio.ctx.resume(); return; }
+  try { audio.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audio.on = false; return; }
+  padStart();
+}
+function padStart() {
+  if (!audio.ctx || audio.pad || !audio.on) return;
+  const c = audio.ctx, g = c.createGain();
+  g.gain.value = 0.013;
+  g.connect(c.destination);
+  const oscs = [110, 164.81].map(f => {
+    const o = c.createOscillator();
+    o.type = 'sine'; o.frequency.value = f; o.connect(g); o.start();
+    return o;
+  });
+  audio.pad = { gain: g, oscs };
+}
+function padStop() {
+  if (!audio.pad) return;
+  audio.pad.oscs.forEach(o => { try { o.stop(); } catch (e) {} });
+  audio.pad = null;
+}
+function tone(freq, gain, dur, type) {
+  if (!audio.ctx || !audio.on) return;
+  const c = audio.ctx, t = c.currentTime;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'triangle'; o.frequency.value = freq;
+  g.gain.setValueAtTime(gain, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(c.destination);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+const shotSound  = () => tone(SCALE[4] * 2, 0.010, 0.07, 'sine');
+const hitSound   = () => tone(SCALE[Math.floor(Math.random() * 3)], 0.03, 0.16);
+const dieSound   = () => tone(SCALE[0] / 2, 0.045, 0.5);
+const hurtSound  = () => tone(98, 0.07, 0.35, 'sine');
+const clearSound = () => [523.25, 659.25, 783.99].forEach((f, i) => setTimeout(() => tone(f, 0.05, 1.1, 'sine'), i * 120));
+const blessSound = () => [659.25, 783.99, 1046.5].forEach((f, i) => setTimeout(() => tone(f, 0.05, 0.9, 'sine'), i * 90));
+
+/* ---------- collision ---------- */
+
+function pillarAt(tx, ty) {
+  return chamber.pillars.some(p => p[0] === tx && p[1] === ty);
+}
+function collideCircle(e) {
+  // arena bounds
+  e.x = Math.max(e.r + 0.05, Math.min(AW - e.r - 0.05, e.x));
+  e.y = Math.max(e.r + 0.05, Math.min(AH - e.r - 0.05, e.y));
+  // pillars (AABB per tile)
+  for (const [px, py] of chamber.pillars) {
+    const cx = Math.max(px, Math.min(px + 1, e.x));
+    const cy = Math.max(py, Math.min(py + 1, e.y));
+    const dx = e.x - cx, dy = e.y - cy;
+    const d = Math.hypot(dx, dy);
+    if (d < e.r && d > 0.0001) {
+      e.x = cx + dx / d * e.r;
+      e.y = cy + dy / d * e.r;
+    } else if (d <= 0.0001) {
+      e.y = py + (e.y < py + 0.5 ? -e.r : 1 + e.r);
+    }
+  }
+}
+function boltHitsPillar(b) {
+  const tx = Math.floor(b.x), ty = Math.floor(b.y);
+  return pillarAt(tx, ty);
+}
+
+/* ---------- combat ---------- */
+
+function spawnEnemy(s) {
+  const def = ETYPES[s.t];
+  const e = {
+    type: s.t, ...def, hp: def.hp,
+    x: s.x, y: s.y, cdT: 1 + Math.random(),
+    strafe: Math.random() < 0.5 ? 1 : -1, strafeT: 2 + Math.random() * 2,
+    hitT: 0, patT: 2.2, pattern: 0, summoned: [],
+  };
+  enemies.push(e);
+  if (def.boss) document.getElementById('bossBar').classList.add('visible');
+}
+
+function hasLineOfSight(x0, y0, x1, y1) {
+  const d = Math.hypot(x1 - x0, y1 - y0);
+  const steps = Math.ceil(d / 0.15);
+  for (let i = 1; i < steps; i++) {
+    const f = i / steps;
+    if (pillarAt(Math.floor(x0 + (x1 - x0) * f), Math.floor(y0 + (y1 - y0) * f))) return false;
+  }
+  return true;
+}
+
+function fireBolts() {
+  // aim only at enemies in clear sight — hold the shot until one steps out
+  let best = null, bd = 1e9;
+  for (const e of enemies) {
+    const d = Math.hypot(e.x - player.x, e.y - player.y);
+    if (d < bd && hasLineOfSight(player.x, player.y, e.x, e.y)) { bd = d; best = e; }
+  }
+  if (!best) return false;
+  const ang = Math.atan2(best.y - player.y, best.x - player.x);
+  const n = player.multishot;
+  for (let i = 0; i < n; i++) {
+    const off = n === 1 ? 0 : (i - (n - 1) / 2) * 0.16;
+    bolts.push({
+      x: player.x, y: player.y, r: 0.1,
+      vx: Math.cos(ang + off) * 5.2, vy: Math.sin(ang + off) * 5.2,
+      pierce: player.pierce, hit: new Set(),
+    });
+  }
+  player.faceX = Math.cos(ang); player.faceY = Math.sin(ang);
+  shotSound();
+  return true;
+}
+
+function damagePlayer(amount, fromX, fromY) {
+  if (player.invT > 0 || phase !== 'play') return;
+  player.hp -= amount;
+  player.invT = 0.9;
+  hurtSound();
+  shakeT = reducedMotion ? 0 : 0.22;
+  const d = Math.hypot(player.x - fromX, player.y - fromY) || 1;
+  player.x += (player.x - fromX) / d * 0.45;
+  player.y += (player.y - fromY) / d * 0.45;
+  collideCircle(player);
+  renderHearts();
+  if (player.hp <= 0) {
+    phase = 'dead';
+    document.getElementById('deadScreen').classList.add('visible');
+    document.getElementById('riseBtn').focus();
+  }
+}
+
+function burst(x, y, color, count) {
+  if (reducedMotion) return;
+  for (let i = 0; i < count; i++) {
+    const a = Math.random() * Math.PI * 2, s = 0.8 + Math.random() * 1.6;
+    particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: 0.7, color, r: 1.5 + Math.random() * 2 });
+  }
+}
+
+/* ---------- enemy behavior ---------- */
+
+// Chase with pillar awareness. When the direct line is blocked, sweep the
+// heading outward in both directions and take the smallest turn that is
+// clear — always a step around the pillar, never a step back from it. The
+// chosen side is held briefly so the mover commits instead of dithering at
+// a corner.
+function chaseMove(e, dt) {
+  const step = e.speed * dt;
+  const rr = e.r * 0.95;
+  const blocked = (x, y) => {
+    for (const p of chamber.pillars) {
+      const cx = Math.max(p[0], Math.min(p[0] + 1, x));
+      const cy = Math.max(p[1], Math.min(p[1] + 1, y));
+      if (Math.hypot(x - cx, y - cy) < rr) return true;
+    }
+    return x < rr || x > AW - rr || y < rr || y > AH - rr;
+  };
+  const goal = Math.atan2(player.y - e.y, player.x - e.x);
+  // probe far enough ahead that a corner is seen before it is reached
+  const probe = Math.max(step, e.r + 0.22);
+  const free = (a) => !blocked(e.x + Math.cos(a) * probe, e.y + Math.sin(a) * probe);
+  const go = (a) => { e.x += Math.cos(a) * step; e.y += Math.sin(a) * step; };
+
+  if (free(goal)) { e.detourSide = 0; go(goal); return; }
+
+  const sweep = [0.4, 0.8, 1.2, 1.6, 2.0];
+  // prefer the side already committed to, so detours carry through
+  const sides = e.detourSide ? [e.detourSide, -e.detourSide] : [1, -1];
+  for (const off of sweep) {
+    for (const s of sides) {
+      const a = goal + s * off;
+      if (free(a)) { e.detourSide = s; go(a); return; }
+    }
+  }
+  e.detourSide = -(e.detourSide || 1); // fully boxed in: try the other way next frame
+}
+
+function updateEnemy(e, dt) {
+  const px = player.x, py = player.y;
+  const dx = px - e.x, dy = py - e.y;
+  const dist = Math.hypot(dx, dy) || 1;
+  e.hitT = Math.max(0, e.hitT - dt);
+
+  if (e.type === 'warden') {
+    // slow pursuit + patterned volleys + summons at thresholds
+    chaseMove(e, dt);
+    e.patT -= dt;
+    if (e.patT <= 0) {
+      e.pattern = (e.pattern + 1) % 2;
+      e.patT = 2.6;
+      if (e.pattern === 0) {
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * Math.PI * 2 + clock;
+          orbs.push({ x: e.x, y: e.y, vx: Math.cos(a) * 1.9, vy: Math.sin(a) * 1.9, r: 0.15 });
+        }
+      } else {
+        const base = Math.atan2(dy, dx);
+        for (const off of [-0.3, 0, 0.3]) {
+          orbs.push({ x: e.x, y: e.y, vx: Math.cos(base + off) * 2.6, vy: Math.sin(base + off) * 2.6, r: 0.15 });
+        }
+      }
+    }
+    const thresholds = [40, 20];
+    for (const th of thresholds) {
+      if (e.hp <= th && !e.summoned.includes(th)) {
+        e.summoned.push(th);
+        pending.push({ t: 'drifter', x: 1.5, y: 1.5, timer: 0.2 });
+        pending.push({ t: 'drifter', x: 7.5, y: 1.5, timer: 0.4 });
+      }
+    }
+  } else if (e.shooter) {
+    // keep mid distance and strafe — but if a pillar hides the player,
+    // close in around it (no cowering in cover; ends standoffs)
+    e.strafeT -= dt;
+    if (e.strafeT <= 0) { e.strafe *= -1; e.strafeT = 2 + Math.random() * 2; }
+    const los = hasLineOfSight(e.x, e.y, px, py);
+    if (!los) {
+      chaseMove(e, dt);
+    } else {
+      let mx = 0, my = 0;
+      if (dist > 4.6) { mx = dx / dist; my = dy / dist; }
+      else if (dist < 3.0) { mx = -dx / dist; my = -dy / dist; }
+      mx += -dy / dist * 0.6 * e.strafe;
+      my += dx / dist * 0.6 * e.strafe;
+      const ml = Math.hypot(mx, my) || 1;
+      e.x += mx / ml * e.speed * dt;
+      e.y += my / ml * e.speed * dt;
+    }
+    e.cdT -= dt;
+    if (e.cdT <= 0 && dist < 6.5 && los) {
+      e.cdT = e.cd;
+      orbs.push({ x: e.x, y: e.y, vx: dx / dist * 2.3, vy: dy / dist * 2.3, r: 0.14 });
+    }
+  } else {
+    chaseMove(e, dt);
+  }
+
+  // gentle separation
+  for (const o of enemies) {
+    if (o === e) continue;
+    const sx = e.x - o.x, sy = e.y - o.y;
+    const sd = Math.hypot(sx, sy);
+    const min = e.r + o.r;
+    if (sd > 0.001 && sd < min) {
+      e.x += sx / sd * (min - sd) * 0.5;
+      e.y += sy / sd * (min - sd) * 0.5;
+    }
+  }
+  collideCircle(e);
+
+  if (Math.hypot(e.x - px, e.y - py) < e.r + player.r) {
+    damagePlayer(1, e.x, e.y);
+  }
+}
+
+/* ---------- update ---------- */
+
+function inputVector() {
+  let sx = 0, sy = 0;
+  if (keys.has('ArrowLeft') || keys.has('a')) sx -= 1;
+  if (keys.has('ArrowRight') || keys.has('d')) sx += 1;
+  if (keys.has('ArrowUp') || keys.has('w')) sy -= 1;
+  if (keys.has('ArrowDown') || keys.has('s')) sy += 1;
+  if (joystick) {
+    const jx = joystick.dx, jy = joystick.dy;
+    if (Math.hypot(jx, jy) > 10) { sx = jx; sy = jy; }
+  }
+  if (sx === 0 && sy === 0) return [0, 0];
+  return screenDirToWorld(sx, sy);
+}
+
+function update(dt) {
+  clock += dt;
+  if (shakeT > 0) {
+    shakeT -= dt;
+    view.shakeX = (Math.random() - 0.5) * 7 * (shakeT / 0.22);
+    view.shakeY = (Math.random() - 0.5) * 7 * (shakeT / 0.22);
+  } else { view.shakeX = 0; view.shakeY = 0; }
+
+  if (!reducedMotion) {
+    for (const p of particles) {
+      p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+    }
+    particles = particles.filter(p => p.life > 0);
+  }
+
+  if (phase !== 'play') return;
+
+  // spawns
+  for (const s of pending) {
+    s.timer -= dt;
+    if (s.timer <= 0 && !s.shown) {
+      s.shown = true;
+      telegraphs.push({ x: s.x, y: s.y, t: 0.9, spawn: s });
+    }
+  }
+  pending = pending.filter(s => !s.shown);
+  for (const tg of telegraphs) {
+    tg.t -= dt;
+    if (tg.t <= 0) spawnEnemy(tg.spawn);
+  }
+  telegraphs = telegraphs.filter(tg => tg.t > 0);
+
+  // player
+  const [vx, vy] = inputVector();
+  player.moving = vx !== 0 || vy !== 0;
+  if (player.moving) {
+    player.x += vx * player.speed * dt;
+    player.y += vy * player.speed * dt;
+    player.faceX = vx; player.faceY = vy;
+    collideCircle(player);
+    player.fireT = Math.min(player.fireT, 0.35); // brief wind-up after moving
+  } else {
+    player.fireT += dt * player.fireRate;
+    if (player.fireT >= 1 && enemies.length) {
+      player.fireT = fireBolts() ? 0 : 1; // stay primed while nothing is in sight
+    }
+  }
+  player.invT = Math.max(0, player.invT - dt);
+
+  // bolts
+  for (const b of bolts) {
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    if (b.x < 0 || b.x > AW || b.y < 0 || b.y > AH || boltHitsPillar(b)) { b.dead = true; continue; }
+    for (const e of enemies) {
+      if (b.hit.has(e)) continue;
+      if (Math.hypot(e.x - b.x, e.y - b.y) < e.r + b.r) {
+        b.hit.add(e);
+        e.hp -= player.dmg;
+        e.hitT = 0.18;
+        hitSound();
+        burst(e.x, e.y, pal.accent, 5);
+        if (b.hit.size > b.pierce) b.dead = true;
+        if (b.dead) break;
+      }
+    }
+  }
+  bolts = bolts.filter(b => !b.dead);
+
+  // enemy deaths
+  const dead = enemies.filter(e => e.hp <= 0);
+  for (const e of dead) {
+    burst(e.x, e.y, pal.particle, 14);
+    dieSound();
+  }
+  if (dead.length) enemies = enemies.filter(e => e.hp > 0);
+
+  // enemies + orbs
+  for (const e of enemies) updateEnemy(e, dt);
+  for (const o of orbs) {
+    o.x += o.vx * dt; o.y += o.vy * dt;
+    if (o.x < -0.5 || o.x > AW + 0.5 || o.y < -0.5 || o.y > AH + 0.5 || boltHitsPillar(o)) { o.dead = true; continue; }
+    if (Math.hypot(o.x - player.x, o.y - player.y) < o.r + player.r) {
+      o.dead = true;
+      damagePlayer(1, o.x, o.y);
+    }
+  }
+  orbs = orbs.filter(o => !o.dead);
+
+  // boss bar
+  const boss = enemies.find(e => e.boss);
+  if (boss) {
+    document.getElementById('bossFill').style.width = `${Math.max(0, boss.hp / ETYPES.warden.hp * 100)}%`;
+  } else if (pal.boss && doorOpen) {
+    document.getElementById('bossBar').classList.remove('visible');
+  }
+
+  // chamber cleared?
+  if (!enemies.length && !pending.length && !telegraphs.length && !doorOpen) {
+    doorOpen = true;
+    if (!doorChimed) { doorChimed = true; clearSound(); }
+    if (pal.boss) {
+      // final chamber: victory
+      phase = 'won';
+      document.getElementById('winScreen').classList.add('visible');
+      document.getElementById('chamberTag').classList.remove('visible');
+      document.getElementById('bossBar').classList.remove('visible');
+      document.getElementById('againBtn').focus();
+      return;
+    }
+  }
+
+  // door passage
+  if (doorOpen && Math.hypot(player.x - DOOR.x, player.y - DOOR.y) < 0.75) {
+    offerBlessings();
+  }
+}
+
+/* ---------- flow ---------- */
+
+const titleScreen = document.getElementById('titleScreen');
+const chapterCard = document.getElementById('chapterCard');
+const blessScreen = document.getElementById('blessScreen');
+const chamberTag = document.getElementById('chamberTag');
+const hud = document.getElementById('hud');
+const heartsEl = document.getElementById('hearts');
+
+function renderHearts() {
+  let html = '';
+  for (let i = 0; i < player.maxHp; i++) {
+    html += `<div class="heart${i < player.hp ? '' : ' empty'}"></div>`;
+  }
+  heartsEl.innerHTML = html;
+}
+
+function showChamberCard(i) {
+  document.getElementById('cardEyebrow').textContent = PALETTES[i].numeral;
+  document.getElementById('cardTitle').textContent = PALETTES[i].name;
+  chapterCard.classList.add('visible');
+  chamberTag.classList.remove('visible');
+  phase = 'card';
+  setTimeout(() => {
+    chapterCard.classList.remove('visible');
+    setTimeout(() => {
+      phase = 'play';
+      chamberTag.classList.add('visible');
+    }, 400);
+  }, reducedMotion ? 800 : 1900);
+}
+
+function beginGame() {
+  titleScreen.classList.remove('visible');
+  hud.classList.add('visible');
+  heartsEl.classList.add('visible');
+  audioInit();
+  loadChamber(0, false);
+  showChamberCard(0);
+}
+
+function offerBlessings() {
+  phase = 'bless';
+  blessSound();
+  const pool = BLESSINGS.filter(b =>
+    !(b.id === 'twin' && player.multishot >= 3) &&
+    !(b.id === 'pierce' && player.pierce >= 2));
+  const picks = [];
+  while (picks.length < 2 && pool.length) {
+    const p = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+    picks.push(p);
+  }
+  const row = document.getElementById('blessRow');
+  row.innerHTML = '';
+  picks.forEach((b, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'bless';
+    btn.type = 'button';
+    btn.innerHTML = `<div class="glyph">${b.glyph}</div><div class="name">${b.name}</div><div class="desc">${b.desc}</div>`;
+    btn.addEventListener('click', () => chooseBlessing(b));
+    row.appendChild(btn);
+    if (i === 0) setTimeout(() => btn.focus(), 350);
+  });
+  row.dataset.keys = JSON.stringify(picks.map(p => p.id));
+  blessScreen.classList.add('visible');
+}
+
+function chooseBlessing(b) {
+  b.apply(player);
+  player.blessings.push(b.id);
+  renderHearts();
+  blessScreen.classList.remove('visible');
+  loadChamber(chamberIx + 1, true);
+  showChamberCard(chamberIx);
+}
+
+document.getElementById('riseBtn').addEventListener('click', () => {
+  document.getElementById('deadScreen').classList.remove('visible');
+  player.hp = player.maxHp;
+  loadChamber(chamberIx, true);
+  showChamberCard(chamberIx);
+});
+document.getElementById('againBtn').addEventListener('click', () => {
+  document.getElementById('winScreen').classList.remove('visible');
+  loadChamber(0, false);
+  showChamberCard(0);
+});
+document.getElementById('restartBtn').addEventListener('click', () => {
+  if (phase === 'play') {
+    player.hp = player.maxHp;
+    loadChamber(chamberIx, true);
+    showChamberCard(chamberIx);
+  }
+});
+const soundBtn = document.getElementById('soundBtn');
+soundBtn.addEventListener('click', () => {
+  audio.on = !audio.on;
+  document.getElementById('soundOnIcon').style.display = audio.on ? 'block' : 'none';
+  document.getElementById('soundOffIcon').style.display = audio.on ? 'none' : 'block';
+  if (audio.on) { audioInit(); padStart(); } else padStop();
+});
+
+/* ---------- input ---------- */
+
+canvas.addEventListener('pointerdown', (e) => {
+  if (phase === 'title') { beginGame(); return; }
+  audioInit();
+  joystick = { ax: e.clientX, ay: e.clientY, dx: 0, dy: 0 };
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (!joystick) return;
+  joystick.dx = e.clientX - joystick.ax;
+  joystick.dy = e.clientY - joystick.ay;
+  const len = Math.hypot(joystick.dx, joystick.dy);
+  if (len > 70) { // drag the anchor along so direction stays responsive
+    joystick.ax = e.clientX - joystick.dx / len * 70;
+    joystick.ay = e.clientY - joystick.dy / len * 70;
+    joystick.dx = joystick.dx / len * 70;
+    joystick.dy = joystick.dy / len * 70;
+  }
+});
+const endJoy = () => { joystick = null; };
+canvas.addEventListener('pointerup', endJoy);
+canvas.addEventListener('pointercancel', endJoy);
+titleScreen.addEventListener('pointerdown', () => { if (phase === 'title') beginGame(); });
+
+window.addEventListener('keydown', (e) => {
+  if (phase === 'title' && (e.key === 'Enter' || e.key === ' ')) { beginGame(); return; }
+  if (phase === 'bless' && (e.key === '1' || e.key === '2')) {
+    const btns = document.querySelectorAll('#blessRow .bless');
+    const ix = e.key === '1' ? 0 : 1;
+    if (btns[ix]) btns[ix].click();
+    return;
+  }
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'a', 'd', 'w', 's'].includes(k)) {
+    e.preventDefault();
+    audioInit();
+    keys.add(k);
+  }
+});
+window.addEventListener('keyup', (e) => {
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  keys.delete(k);
+});
+window.addEventListener('blur', () => keys.clear());
+
+/* ---------- drawing ---------- */
+
+function drawSky() {
+  const W = canvas.clientWidth, H = canvas.clientHeight;
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, pal.skyTop);
+  g.addColorStop(1, pal.skyBottom);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  if (pal.stars) {
+    for (const st of stars) {
+      const tw = reducedMotion ? 0.7 : (Math.sin(clock * 1.5 + st.p) * 0.35 + 0.65);
+      ctx.globalAlpha = tw;
+      ctx.beginPath();
+      ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2);
+      ctx.fillStyle = '#e8e6f5';
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+  const t = reducedMotion ? 0 : clock;
+  for (let i = 0; i < 3; i++) {
+    const cx = ((t * 5 + i * 430) % (W + 360)) - 180;
+    const cy = H * (0.12 + i * 0.09);
+    const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, 120);
+    cg.addColorStop(0, pal.cloud);
+    cg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = cg;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 130, 32, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawArena() {
+  view.bob = reducedMotion ? 0 : Math.sin(clock * 0.7) * 3;
+  const depth = 2.4;
+  const c00 = proj(0, 0, 0), c10 = proj(AW, 0, 0), c11 = proj(AW, AH, 0), c01 = proj(0, AH, 0);
+  const b10 = proj(AW, 0, -depth), b11 = proj(AW, AH, -depth), b01 = proj(0, AH, -depth);
+  poly([c01, c11, b11, b01], shade(pal.left, 0));
+  poly([c11, c10, b10, b11], shade(pal.right, 0));
+  // checker floor
+  for (let x = 0; x < AW; x++) {
+    for (let y = 0; y < AH; y++) {
+      const p00 = proj(x, y, 0), p10 = proj(x + 1, y, 0), p11 = proj(x + 1, y + 1, 0), p01 = proj(x, y + 1, 0);
+      poly([p00, p10, p11, p01], (x + y) % 2 === 0 ? pal.top : pal.topAlt);
+    }
+  }
+  ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(c01[0], c01[1]); ctx.lineTo(c00[0], c00[1]); ctx.lineTo(c10[0], c10[1]);
+  ctx.stroke();
+}
+
+function drawPillar(px, py) {
+  const zTop = 1.15;
+  const c00 = proj(px, py, zTop), c10 = proj(px + 1, py, zTop), c11 = proj(px + 1, py + 1, zTop), c01 = proj(px, py + 1, zTop);
+  const b10 = proj(px + 1, py, 0), b11 = proj(px + 1, py + 1, 0), b01 = proj(px, py + 1, 0);
+  poly([c01, c11, b11, b01], shade(pal.left, -0.08));
+  poly([c11, c10, b10, b11], shade(pal.right, -0.08));
+  poly([c00, c10, c11, c01], shade(pal.top, -0.05));
+  ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(c01[0], c01[1]); ctx.lineTo(c00[0], c00[1]); ctx.lineTo(c10[0], c10[1]);
+  ctx.stroke();
+}
+
+function drawDoorThreshold() {
+  // floor cue: the tile you walk onto to leave
+  if (!doorOpen) return;
+  const s = view.scale;
+  const pulse = reducedMotion ? 0.5 : Math.sin(clock * 2.2) * 0.5 + 0.5;
+  const p00 = proj(DOOR.x - 0.5, 0, 0), p10 = proj(DOOR.x + 0.5, 0, 0);
+  const p11 = proj(DOOR.x + 0.5, 1, 0), p01 = proj(DOOR.x - 0.5, 1, 0);
+  ctx.save();
+  ctx.globalAlpha = 0.30 + pulse * 0.25;
+  poly([p00, p10, p11, p01], pal.accent);
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = pal.accent;
+  ctx.lineWidth = 1.4 * s;
+  ctx.shadowColor = pal.accentGlow;
+  ctx.shadowBlur = 10 * s;
+  ctx.beginPath();
+  ctx.moveTo(p00[0], p00[1]);
+  ctx.lineTo(p10[0], p10[1]); ctx.lineTo(p11[0], p11[1]);
+  ctx.lineTo(p01[0], p01[1]); ctx.closePath();
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawDoor() {
+  const s = view.scale;
+  const [sx, sy] = proj(DOOR.x, 0, 0);
+  const w = TILE_W * 0.62 * s, h = Z_H * 1.9 * s;
+  const skew = TILE_H / TILE_W; // lie the arch onto the north-east wall plane
+  const pulse = reducedMotion ? 0.5 : Math.sin(clock * 1.8) * 0.5 + 0.5;
+
+  const arch = (halfW, height) => {
+    ctx.beginPath();
+    ctx.moveTo(-halfW, 0);
+    ctx.lineTo(-halfW, -height * 0.55);
+    ctx.arc(0, -height * 0.55, halfW, Math.PI, 0);
+    ctx.lineTo(halfW, 0);
+    ctx.closePath();
+  };
+
+  ctx.save();
+  ctx.translate(sx, sy);
+  ctx.transform(1, skew, 0, 1, 0, 0); // match the tilt of the far edge
+  // stone surround, so the gate belongs to the architecture
+  arch(w / 2 + 4 * s, h + 5 * s);
+  ctx.fillStyle = shade(pal.right, -0.25);
+  ctx.fill();
+  // the opening itself
+  arch(w / 2, h);
+  if (doorOpen) {
+    ctx.shadowColor = pal.accentGlow;
+    ctx.shadowBlur = (12 + pulse * 16) * s;
+    const g = ctx.createLinearGradient(0, -h, 0, 0);
+    g.addColorStop(0, shade(pal.accent, 0.35));
+    g.addColorStop(1, pal.accent);
+    ctx.fillStyle = g;
+  } else {
+    ctx.fillStyle = 'rgba(14,10,30,0.72)';
+  }
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawShadowBlob(x, y, r) {
+  const [sx, sy] = proj(x, y, 0);
+  ctx.beginPath();
+  ctx.ellipse(sx, sy, r * TILE_W * view.scale * 0.9, r * TILE_H * view.scale * 0.9, 0, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(20,12,40,0.25)';
+  ctx.fill();
+}
+
+function drawPlayerFig() {
+  const s = view.scale;
+  const flick = player.invT > 0 && Math.floor(clock * 14) % 2 === 0;
+  if (flick) return;
+  const [sx, sy] = proj(player.x, player.y, 0);
+  const bob = player.moving && !reducedMotion ? Math.abs(Math.sin(clock * 11)) * 2.2 : 0;
+  const by = sy - bob * s;
+  ctx.beginPath();
+  ctx.moveTo(sx, by - 21 * s);
+  ctx.quadraticCurveTo(sx + 7.5 * s, by - 9 * s, sx + 5.5 * s, by);
+  ctx.lineTo(sx - 5.5 * s, by);
+  ctx.quadraticCurveTo(sx - 7.5 * s, by - 9 * s, sx, by - 21 * s);
+  ctx.fillStyle = pal.figure;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(60,40,70,0.18)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(sx, by - 23.5 * s, 3.6 * s, 0, Math.PI * 2);
+  ctx.fillStyle = pal.figure;
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(sx - 3.4 * s, by - 24.6 * s);
+  ctx.lineTo(sx, by - 31 * s);
+  ctx.lineTo(sx + 3.4 * s, by - 24.6 * s);
+  ctx.closePath();
+  ctx.fillStyle = pal.accent;
+  ctx.fill();
+  // charging halo while standing ground
+  if (!player.moving && enemies.length) {
+    ctx.beginPath();
+    ctx.arc(sx, by - 34 * s, 2 * s + player.fireT * 1.6 * s, 0, Math.PI * 2);
+    ctx.fillStyle = pal.accentGlow;
+    ctx.fill();
+  }
+}
+
+function drawEnemyFig(e) {
+  const s = view.scale;
+  const [sx, sy] = proj(e.x, e.y, 0);
+  const h = e.bodyH * s, w = e.wide * s;
+  const flash = e.hitT > 0;
+  const hover = e.type === 'watcher' && !reducedMotion ? Math.sin(clock * 3 + e.x) * 2.5 : 0;
+  const by = sy - hover * s;
+  ctx.beginPath();
+  ctx.moveTo(sx, by - h);
+  ctx.quadraticCurveTo(sx + w, by - h * 0.4, sx + w * 0.72, by);
+  ctx.lineTo(sx - w * 0.72, by);
+  ctx.quadraticCurveTo(sx - w, by - h * 0.4, sx, by - h);
+  ctx.fillStyle = flash ? '#f2e7ff' : e.boss ? shade(pal.enemy, -0.1) : pal.enemy;
+  ctx.fill();
+  // eyes
+  const ey = by - h * 0.55;
+  ctx.fillStyle = flash ? '#443' : pal.enemyEye;
+  ctx.beginPath();
+  ctx.arc(sx - w * 0.22, ey, 1.6 * s, 0, Math.PI * 2);
+  ctx.arc(sx + w * 0.22, ey, 1.6 * s, 0, Math.PI * 2);
+  ctx.fill();
+  if (e.boss) {
+    // the Warden's halo crown
+    ctx.strokeStyle = pal.accent;
+    ctx.lineWidth = 1.6 * s;
+    ctx.shadowColor = pal.accentGlow;
+    ctx.shadowBlur = 10 * s;
+    ctx.beginPath();
+    ctx.arc(sx, by - h - 9 * s, 7 * s, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+}
+
+function drawScene() {
+  drawSky();
+  drawArena();
+
+  // spawn telegraphs on the floor
+  for (const tg of telegraphs) {
+    const [sx, sy] = proj(tg.x, tg.y, 0);
+    const f = 1 - tg.t / 0.9;
+    ctx.strokeStyle = pal.accentGlow;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.ellipse(sx, sy, (1 - f * 0.5) * TILE_W * 0.5 * view.scale, (1 - f * 0.5) * TILE_H * 0.5 * view.scale, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  drawDoorThreshold();
+  drawDoor();
+
+  // ground shadows
+  drawShadowBlob(player.x, player.y, player.r + 0.1);
+  for (const e of enemies) drawShadowBlob(e.x, e.y, e.r);
+
+  // entities, painter-sorted
+  const items = [];
+  for (const [px, py] of chamber.pillars) items.push({ k: px + py + 1, draw: () => drawPillar(px, py) });
+  items.push({ k: player.x + player.y, draw: drawPlayerFig });
+  for (const e of enemies) items.push({ k: e.x + e.y, draw: () => drawEnemyFig(e) });
+  items.sort((a, b) => a.k - b.k);
+  for (const it of items) it.draw();
+
+  // bolts + orbs above
+  const s = view.scale;
+  for (const b of bolts) {
+    const [sx, sy] = proj(b.x, b.y, 0);
+    ctx.save();
+    ctx.translate(sx, sy - 14 * s);
+    ctx.rotate(Math.atan2(b.vy + b.vx, (b.vx - b.vy) * 0.5));
+    ctx.shadowColor = pal.accentGlow;
+    ctx.shadowBlur = 8 * s;
+    ctx.fillStyle = pal.accent;
+    ctx.fillRect(-5 * s, -1.6 * s, 10 * s, 3.2 * s);
+    ctx.restore();
+  }
+  for (const o of orbs) {
+    const [sx, sy] = proj(o.x, o.y, 0);
+    ctx.save();
+    ctx.shadowColor = o.hue || pal.orb;
+    ctx.shadowBlur = 9 * s;
+    ctx.beginPath();
+    ctx.arc(sx, sy - 12 * s, 3.6 * s, 0, Math.PI * 2);
+    ctx.fillStyle = pal.orb;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // particles
+  for (const p of particles) {
+    const [sx, sy] = proj(p.x, p.y, 0);
+    ctx.globalAlpha = Math.max(0, p.life / 0.7);
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.arc(sx, sy - 10 * s, p.r * s, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+
+  // joystick ghost
+  if (joystick && phase === 'play') {
+    ctx.strokeStyle = 'rgba(247,242,233,0.35)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.arc(joystick.ax, joystick.ay, 34, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(247,242,233,0.5)';
+    ctx.beginPath();
+    ctx.arc(joystick.ax + joystick.dx * 0.45, joystick.ay + joystick.dy * 0.45, 10, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+/* ---------- boot ---------- */
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = window.innerWidth * dpr;
+  canvas.height = window.innerHeight * dpr;
+  canvas.style.width = window.innerWidth + 'px';
+  canvas.style.height = window.innerHeight + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (chamber) fitView();
+}
+window.addEventListener('resize', resize);
+
+loadChamber(0, false);
+phase = 'title';
+resize();
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, 0.05);
+  last = now;
+  update(dt);
+  drawScene();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
