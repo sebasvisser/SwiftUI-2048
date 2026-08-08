@@ -103,15 +103,46 @@ def nearest(colour):
 # 1. Magenta key-out
 # ---------------------------------------------------------------------------
 
-def key_out(img, tolerance=60):
-    """Drop the magenta ground, then unspill the fringe it leaves behind.
+def detect_key_colour(img, fallback=KEY_COLOUR):
+    """Find the actual background colour by sampling the border.
+
+    Asking for #FF00FF does not get you #FF00FF. A model told to paint on flat
+    magenta returns something in the neighbourhood — (219, 61, 132) in practice —
+    and keying against the literal hex misses it by a hair and cuts nothing. So
+    take the most common border colour instead, and only trust it if it really is
+    magenta-ish: red and blue both clearly above green.
+    """
+    rgb = img.convert("RGB")
+    w, h = rgb.size
+    px = rgb.load()
+
+    border = []
+    for x in range(0, w, max(1, w // 128)):
+        border.append(px[x, 0])
+        border.append(px[x, h - 1])
+    for y in range(0, h, max(1, h // 128)):
+        border.append(px[0, y])
+        border.append(px[w - 1, y])
+
+    from collections import Counter
+    candidate, count = Counter(border).most_common(1)[0]
+    r, g, b = candidate
+
+    is_magenta = r > g + 40 and b > g + 40
+    dominates = count > len(border) * 0.5
+    return candidate if (is_magenta and dominates) else fallback
+
+
+def key_out(img, tolerance=72, key=None):
+    """Drop the background, then unspill the fringe it leaves behind.
 
     Keying alone leaves a magenta-tinted halo one or two pixels wide where the
     subject was anti-aliased against the background. That halo is what makes
     keyed sprites read as cheap, so any pixel that survives with a magenta cast
-    has its red and blue pulled down to its green.
+    has its red and blue pulled down toward its green.
     """
     img = img.convert("RGBA")
+    key = key or detect_key_colour(img)
     px = img.load()
     w, h = img.size
 
@@ -120,10 +151,9 @@ def key_out(img, tolerance=60):
             r, g, b, a = px[x, y]
             if a == 0:
                 continue
-            if distance2((r, g, b), KEY_COLOUR) < tolerance * tolerance:
+            if distance2((r, g, b), key) < tolerance * tolerance:
                 px[x, y] = (0, 0, 0, 0)
                 continue
-            # Unspill: magenta contamination shows as r and b both well above g.
             if r > g and b > g:
                 spill = min(r, b) - g
                 if spill > 12:

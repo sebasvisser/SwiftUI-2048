@@ -122,6 +122,63 @@ final class SaltAndRustArtTests: XCTestCase {
         #endif
     }
 
+    /// Renders a node scene the way the game composes it and writes it out, so a
+    /// human can check the art actually looks right rather than merely existing.
+    /// The path is printed; the assertion is only that it drew something.
+    @MainActor
+    func testRendersASceneForVisualReview() throws {
+        let content = try shippedContent()
+        let node = try XCTUnwrap(content.nodes.first { SRArtCatalog.image($0.art, in: .locations) != nil })
+        let npcs = node.npcIDs.compactMap { content.npc($0) }
+
+        let scene = VStack(alignment: .leading, spacing: .Compass.lg) {
+            SRLocationBanner(node: node)
+            Text(node.area.uppercased()).compassEyebrow()
+            Text(node.name)
+                .font(.Compass.sectionTitle)
+                .foregroundStyle(Color.Compass.textPrimary)
+            Text(node.body)
+                .font(.Compass.body)
+                .foregroundStyle(Color.Compass.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+            ForEach(npcs) { npc in
+                HStack(spacing: .Compass.md) {
+                    SRPortrait(npc: npc)
+                    VStack(alignment: .leading, spacing: .Compass.xxs) {
+                        Text(npc.name)
+                            .font(.Compass.cardSubtitle)
+                            .foregroundStyle(Color.Compass.textPrimary)
+                        Text(npc.blurb)
+                            .font(.Compass.caption)
+                            .foregroundStyle(Color.Compass.textSecondary)
+                    }
+                    Spacer(minLength: 0)
+                }
+            }
+        }
+        .padding(.Compass.xl)
+        .frame(width: 393)
+        .background(Color.Compass.surfacePrimary)
+
+        let renderer = ImageRenderer(content: scene)
+        renderer.scale = 2
+
+        let url = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("sr_scene_\(node.id).png")
+
+        #if canImport(UIKit)
+        let image = try XCTUnwrap(renderer.uiImage)
+        try XCTUnwrap(image.pngData()).write(to: url)
+        #else
+        let image = try XCTUnwrap(renderer.nsImage)
+        let rep = try XCTUnwrap(NSBitmapImageRep(data: image.tiffRepresentation ?? Data()))
+        try XCTUnwrap(rep.representation(using: .png, properties: [:])).write(to: url)
+        #endif
+
+        print("SCENE RENDERED: \(url.path)")
+        XCTAssertGreaterThan(image.size.height, 200, "the scene collapsed to nothing")
+    }
+
     @MainActor
     func testPortraitFallsBackToItsSymbolWhenArtIsMissing() throws {
         let npc = SRNPC(id: "ghost", name: "Ghost", blurb: "",

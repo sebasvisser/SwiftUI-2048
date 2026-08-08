@@ -34,6 +34,18 @@ def run(cmd):
     return result.returncode == 0
 
 
+def transparency_ok(path, minimum=0.10):
+    """Did the key-out actually cut anything?"""
+    try:
+        from PIL import Image
+    except ImportError:
+        return True
+    image = Image.open(path).convert("RGBA")
+    pixels = list(image.get_flattened_data())
+    clear = sum(1 for p in pixels if p[3] == 0)
+    return clear >= len(pixels) * minimum
+
+
 def build(manifest_path, only, force, dry_run, keep_raw):
     manifest = json.loads(Path(manifest_path).read_text())
     style = manifest["style"]
@@ -43,6 +55,7 @@ def build(manifest_path, only, force, dry_run, keep_raw):
 
     wanted = set(only.split(",")) if only else None
     built = skipped = failed = 0
+    suspect = []
 
     for asset in manifest["assets"]:
         asset_id = asset["id"]
@@ -118,12 +131,25 @@ def build(manifest_path, only, force, dry_run, keep_raw):
             failed += 1
             continue
 
+        # An asset that was meant to be keyed but came back opaque is the silent
+        # failure this pipeline is most prone to: the model substitutes a palette
+        # colour for the magenta, the key-out finds nothing to cut, and a sprite
+        # ships with a solid block behind it. Worse, if it happens to an anchor,
+        # every asset chained from it inherits the same background. Say so.
+        if template.get("key_out") and not transparency_ok(final, template.get("min_clear", 0.10)):
+            print(f"  WARNING: {asset_id} was not keyed — its background is not magenta. "
+                  f"If this is an anchor, regenerate it before building what chains from it.",
+                  file=sys.stderr)
+            suspect.append(asset_id)
+
         if not keep_raw:
             raw.unlink(missing_ok=True)
         built += 1
 
     print(f"\nbuilt {built}, skipped {skipped} (already present), failed {failed}")
-    return 1 if failed else 0
+    if suspect:
+        print(f"NOT KEYED ({len(suspect)}): {', '.join(suspect)}")
+    return 1 if (failed or suspect) else 0
 
 
 def main():

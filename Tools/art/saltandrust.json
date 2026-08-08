@@ -31,7 +31,8 @@
       "size": "128x128",
       "grade": 0.35,
       "key_out": true,
-      "prompt": "SINGLE OBJECT, isolated, filling most of the square, seen three-quarter from slightly above. Painted on a FLAT PURE MAGENTA #FF00FF background with nothing else in the picture \u2014 no surface, no shadow cast onto the background, no props. The object itself is fully shaded and reads clearly at small size."
+      "prompt": "SINGLE OBJECT, isolated, filling most of the square, seen three-quarter from slightly above. The object itself is fully shaded and reads clearly at small size.\n\nBACKGROUND OVERRIDE \u2014 THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255, 0, 255). A single solid uniform rectangle of that exact colour, edge to edge, behind the subject. Magenta is deliberately NOT in the palette \u2014 it is a keying colour that gets removed automatically afterwards. Do NOT substitute terracotta, rust, red, orange, brown or any palette colour for the background. The palette restriction applies ONLY to the subject itself. No ground plane, no cast shadow on the background, no scenery, no props, no vignette, no gradient \u2014 the background is one flat magenta colour and nothing else.",
+      "min_clear": 0.3
     },
     "enemy": {
       "category": "enemies",
@@ -40,7 +41,18 @@
       "size": "192x192",
       "grade": 0.35,
       "key_out": true,
-      "prompt": "SINGLE FIGURE, full body, standing, facing the viewer, filling most of the square. Painted on a FLAT PURE MAGENTA #FF00FF background with nothing else \u2014 no ground, no cast shadow on the background, no scenery. Strong readable silhouette. Threatening but not gory, no blood, no wounds."
+      "prompt": "SINGLE FIGURE, full body, standing, facing the viewer, filling most of the square. Strong readable silhouette. Threatening but not gory \u2014 no blood, no wounds. NOTHING in the picture except the figure itself.\n\nBACKGROUND OVERRIDE \u2014 THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255, 0, 255). A single solid uniform rectangle of that exact colour, edge to edge, behind the subject. Magenta is deliberately NOT in the palette \u2014 it is a keying colour that gets removed automatically afterwards. Do NOT substitute terracotta, rust, red, orange, brown or any palette colour for the background. The palette restriction applies ONLY to the subject itself. No ground plane, no cast shadow on the background, no scenery, no props, no vignette, no gradient \u2014 the background is one flat magenta colour and nothing else.",
+      "min_clear": 0.25
+    },
+    "interior": {
+      "category": "locations",
+      "aspect": "16:9",
+      "resolution": "2K",
+      "size": "1536x864",
+      "grade": 0.35,
+      "trim_border": true,
+      "format": "jpg",
+      "prompt": "INTERIOR VIEW. The camera is INSIDE the room. Walls, floor and ceiling are visible and enclose the frame. NO exterior landscape, NO sky, NO sea, NO view out to a coastline, NO doorway seen from outside. If there is a window or opening it is small and seen from within. No people. No readable text. One strong light source, deep shadow, quiet and empty."
     }
   },
   "assets": [
@@ -112,7 +124,7 @@
       "reference": [
         "grove_road"
       ],
-      "subject": "SUBJECT: Ancient agricultural terraces: dry-stone retaining steps holding up thin soil on a steep hillside, planted with old olive trees. Some walls have collapsed and spilled their soil downhill. A hoe left leaning against a wall. Long evening light raking across the steps."
+      "subject": "SUBJECT: a steep hillside built into a staircase of agricultural terraces \u2014 a dozen dry-stone retaining walls stacked one above another up the slope, each holding a narrow strip of soil planted with old olive trees. The stepped structure of the hillside is the subject and dominates the frame. Two walls have burst and spilled their soil down onto the terrace below. A hoe leans where somebody left it. Long evening light raking across the steps."
     },
     {
       "id": "farmhouse",
@@ -128,7 +140,7 @@
       "reference": [
         "terraces"
       ],
-      "subject": "SUBJECT: A stone well-ring at the corner of the highest terrace, with a bucket still hanging on a sound rope. Everything about it is maintained and correct. The ground around it is stained white with dried salt. Bleak, high, exposed, wind-scoured."
+      "subject": "SUBJECT: a single round stone well-head standing alone at the corner of the highest terrace, close to the camera and dominating the frame. A wooden bucket hangs on a sound rope over the mouth. The stonework and rope are carefully maintained and entirely correct. The ground all around the well is crusted white with dried salt. High, bleak, wind-scoured, empty hillside falling away behind. No village, no houses."
     },
     {
       "id": "shrine",
@@ -156,11 +168,11 @@
     },
     {
       "id": "wreck_cabin",
-      "template": "location",
+      "template": "interior",
       "reference": [
-        "wreck_beach"
+        "pump_hall"
       ],
-      "subject": "SUBJECT: A small ship's cabin, preserved by having been sealed: a bunk made up tight, a desk bolted to the floor, a cup still in its bracket. Somebody has lived here a long time and has arranged everything with obsessive care. Warm lamplight, tilted floor."
+      "subject": "SUBJECT: the inside of a small ship's cabin on a wrecked ferry, seen from within the room. The floor is tilted at an angle. A narrow bunk made up tight, a steel desk bolted down, a tin cup still in its bracket, a single small porthole. Somebody has lived here a long time and has arranged every object with obsessive care. Warm lamplight, close and enclosed."
     },
     {
       "id": "blast_door",
@@ -172,11 +184,11 @@
     },
     {
       "id": "dormitory",
-      "template": "location",
+      "template": "interior",
       "reference": [
-        "blast_door"
+        "pump_hall"
       ],
-      "subject": "SUBJECT: An underground dormitory: twelve steel bunks, eleven stripped to bare frames, one still made up with sheets squared off as though its owner meant to be back before dinner. Concrete walls, dry cold air, dim emergency lighting. Perfectly preserved, deeply abandoned."
+      "subject": "SUBJECT: a long underground dormitory room, seen from inside. Twelve steel bunk frames in two rows against concrete walls, eleven stripped to bare springs, one still made up with sheets squared off as though its owner meant to be back before dinner. A low concrete ceiling with conduit runs. Dry cold air, dim failing strip lights. Perfectly preserved and completely abandoned."
     },
     {
       "id": "pump_hall",
@@ -204,11 +216,11 @@
     },
     {
       "id": "vela_core",
-      "template": "location",
+      "template": "interior",
       "reference": [
-        "blast_door"
+        "pump_hall"
       ],
-      "subject": "SUBJECT: A round underground chamber with a column of glass and copper standing in the centre, faintly warm and faintly lit from within. Concentric floor rings, cable runs into the walls. Every lamp in the room is turned up one step brighter than it needs to be. Uncanny violet and aegean light, absolutely still."
+      "subject": "SUBJECT: a round underground chamber seen from inside, curved windowless walls all around. In the exact centre stands a tall column of glass and polished copper, faintly lit from within with a soft violet glow. Concentric rings inlaid in the floor, heavy cable runs disappearing into the curved walls. Every lamp is turned up one step brighter than it needs to be. Uncanny violet and aegean light, absolutely still, no sky and no exterior anywhere."
     },
     {
       "id": "mira",
@@ -340,7 +352,7 @@
       "id": "feral_dog",
       "template": "enemy",
       "reference": [],
-      "subject": "SUBJECT: A starved feral dog, ribs clearly countable, matted coat, head low, hackles up. Long-legged Mediterranean street dog. Wary and dangerous rather than monstrous."
+      "subject": "SUBJECT: a single starved feral dog, isolated with nothing around it. Ribs clearly countable, matted coat, head low, hackles up, standing in profile-three-quarter. A long-legged Mediterranean street dog. Wary and dangerous rather than monstrous. No street, no buildings, no ground, no scenery of any kind \u2014 the dog alone."
     },
     {
       "id": "scavenger",

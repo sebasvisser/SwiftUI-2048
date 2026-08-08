@@ -103,12 +103,27 @@ Never scale by a non-integer factor. Generate large, downsample once, ship exact
 
 ## 3. Transparency
 
-Image models produce unreliable alpha. **Generate on flat magenta `#FF00FF`** and
-key it out with `Tools/art_postprocess.py --key-out`. The post-processor also
-de-fringes the halo that keying leaves behind.
+Image models produce unreliable alpha. **Generate on flat magenta** and key it
+out with `Tools/art_postprocess.py --key-out`, which also de-fringes the halo
+that keying leaves behind.
 
-Locations are full-bleed and need no keying. Portraits, items, enemies, tiles
-and sprites all do.
+Two things that cost a full regeneration to learn:
+
+- **The palette line silently eats the magenta.** "Restrict every colour to this
+  palette" is obeyed literally, and `#FF00FF` is not in the palette — so the
+  model substitutes terracotta and there is nothing to key. Any prompt asking
+  for a keyed background *must* carry an explicit override stating that the
+  palette restriction applies to the subject only, and that magenta is
+  deliberately outside it. See the `item` and `enemy` templates in
+  `Tools/art/saltandrust.json`.
+- **You never get the exact hex.** Asking for `#FF00FF` returns something in the
+  neighbourhood — `(219, 61, 132)` in practice — which is far enough away to
+  miss a tolerance tuned to the literal colour. `key_out` therefore samples the
+  border, takes the dominant colour, and keys against *that*, falling back to
+  `#FF00FF` only when the border is not convincingly magenta.
+
+Locations and portraits are full-bleed and need no keying; portraits are clipped
+to a circle in SwiftUI instead. Items, enemies, tiles and sprites all need it.
 
 ---
 
@@ -168,6 +183,17 @@ so the two games share a world.
 **Sheets, not singles.** Ask for a four-direction walk cycle as one image and
 slice it programmatically. Consistency inside one generation beats consistency
 across four.
+
+**Chain like with like.** A reference image outweighs the words next to it. Three
+interiors chained from an exterior anchor came back as exteriors — a room seen
+from the doorway with sea behind it — no matter how firmly the prompt said
+"interior". Interiors need an interior anchor. The same will apply to any strong
+compositional split: indoor/outdoor, close-up/wide, day/night.
+
+**Never put a character's proper name in a prompt.** The API refuses those with
+`finishReason: IMAGE_OTHER`, and refuses them *deterministically* — four
+attempts, four refusals. Describe the role and the face instead; the name lives
+in the content JSON where it belongs.
 
 ---
 
