@@ -589,14 +589,6 @@ final class ThalassaRenderTests: XCTestCase {
 
     private func bundle() -> Bundle { Bundle(for: type(of: self)) }
 
-    func testTilesetLoadsAndIsIndexAddressable() throws {
-        let tileset = try XCTUnwrap(TMTileset(name: "thalassa_overworld", bundle: bundle()),
-                                    "the packed tileset is not in the bundle")
-        XCTAssertNil(tileset.tile(0), "index 0 is reserved for empty")
-        XCTAssertNotNil(tileset.tile(1), "index 1 must be the first packed tile")
-        XCTAssertNotNil(tileset.tile(15), "every tile the map legend uses must exist")
-        XCTAssertNil(tileset.tile(999))
-    }
 
     func testSpriteAtlasResolvesTheFramesTheMapsAskFor() throws {
         let atlas = try XCTUnwrap(TMSpriteAtlas(name: "thalassa_sprites", bundle: bundle()))
@@ -613,28 +605,13 @@ final class ThalassaRenderTests: XCTestCase {
                         "the player has no sprite, so the map would show a placeholder")
     }
 
-    func testEveryTileIndexUsedByAMapExistsInTheTileset() throws {
-        let tileset = try XCTUnwrap(TMTileset(name: "thalassa_overworld", bundle: bundle()))
-        let maps = try TMMapLoader.loadAll(in: "Maps/Thalassa", bundle: bundle())
-
-        for map in maps.values {
-            let used = Set(map.ground + (map.decor ?? []) + (map.overlay ?? [])).subtracting([0])
-            for index in used {
-                XCTAssertNotNil(tileset.tile(index),
-                                "\(map.id) uses tile \(index), which the tileset does not have")
-            }
-        }
-    }
 
     @MainActor
     func testTheWorldRendersActualPixels() throws {
         let maps = try TMMapLoader.loadAll(in: "Maps/Thalassa", bundle: bundle())
         let world = TMWorld(maps: maps, startMap: "harbour_town")
 
-        let view = TilemapCanvasView(world: world,
-                                     tileset: TMTileset(name: "thalassa_overworld", bundle: bundle()),
-                                     sprites: TMSpriteAtlas(name: "thalassa_sprites", bundle: bundle()),
-                                     tileSide: 32)
+        let view = ISOWorldView(scene: ISOScene(map: world.map), world: world)
             .frame(width: 384, height: 384)
 
         let renderer = ImageRenderer(content: view)
