@@ -7,56 +7,64 @@
       "name": "Brass Key",
       "blurb": "Small, worn smooth. Opens the cistern house.",
       "icon": "key",
-      "kind": "keyItem"
+      "kind": "keyItem",
+      "art": "brass_key"
     },
     {
       "id": "codebook",
       "name": "Signals Codebook",
       "blurb": "Pre-Quiet navy issue. Three pages survive.",
       "icon": "book.closed",
-      "kind": "keyItem"
+      "kind": "keyItem",
+      "art": "codebook"
     },
     {
       "id": "theo_tape",
       "name": "Theo's Recording",
       "blurb": "A spool of tape in a rusted tin.",
       "icon": "recordingtape",
-      "kind": "keyItem"
+      "kind": "keyItem",
+      "art": "theo_tape"
     },
     {
       "id": "valve_handle",
       "name": "Valve Handle",
       "blurb": "Cast iron, heavier than it looks.",
       "icon": "gearshape.2",
-      "kind": "keyItem"
+      "kind": "keyItem",
+      "art": "valve_handle"
     },
     {
       "id": "dive_weights",
       "name": "Diver's Weights",
       "blurb": "Lead, on a canvas belt.",
       "icon": "scalemass",
-      "kind": "keyItem"
+      "kind": "keyItem",
+      "art": "dive_weights"
     },
     {
       "id": "charge",
       "name": "Cutting Charge",
       "blurb": "Salvage explosive. Mira says it is stable. Mira says a lot of things.",
       "icon": "flame.fill",
-      "kind": "keyItem"
+      "kind": "keyItem",
+      "art": "charge"
     },
     {
       "id": "seal_ring",
       "name": "Mayor's Seal",
       "blurb": "The town's authority, in a ring of dull silver.",
       "icon": "seal",
-      "kind": "keyItem"
+      "kind": "keyItem",
+      "art": "seal_ring"
     },
     {
       "id": "ledger",
       "name": "Petros's Ledger",
       "blurb": "Two sets of numbers, in the same hand.",
       "icon": "list.bullet.rectangle",
-      "kind": "keyItem"
+      "kind": "keyItem",
+      "art": "ledger"
     },
     {
       "id": "tincture",
@@ -65,7 +73,8 @@
       "icon": "cross.vial",
       "kind": "consumable",
       "value": 14,
-      "heal": 12
+      "heal": 12,
+      "art": "tincture"
     },
     {
       "id": "bandages",
@@ -74,7 +83,8 @@
       "icon": "bandage",
       "kind": "consumable",
       "value": 8,
-      "heal": 8
+      "heal": 8,
+      "art": "bandages"
     },
     {
       "id": "raki",
@@ -83,7 +93,8 @@
       "icon": "wineglass",
       "kind": "consumable",
       "value": 5,
-      "heal": 4
+      "heal": 4,
+      "art": "raki"
     },
     {
       "id": "gaff_hook",
@@ -92,7 +103,8 @@
       "icon": "arrow.up.left",
       "kind": "weapon",
       "value": 10,
-      "power": 3
+      "power": 3,
+      "art": "gaff_hook"
     },
     {
       "id": "pry_bar",
@@ -101,7 +113,8 @@
       "icon": "wrench.adjustable",
       "kind": "weapon",
       "value": 16,
-      "power": 4
+      "power": 4,
+      "art": "pry_bar"
     },
     {
       "id": "service_pistol",
@@ -110,7 +123,8 @@
       "icon": "scope",
       "kind": "weapon",
       "value": 40,
-      "power": 6
+      "power": 6,
+      "art": "service_pistol"
     },
     {
       "id": "diving_vest",
@@ -119,7 +133,8 @@
       "icon": "vest",
       "kind": "armour",
       "value": 14,
-      "power": 2
+      "power": 2,
+      "art": "diving_vest"
     },
     {
       "id": "plate_apron",
@@ -128,7 +143,8 @@
       "icon": "shield.lefthalf.filled",
       "kind": "armour",
       "value": 26,
-      "power": 3
+      "power": 3,
+      "art": "plate_apron"
     },
     {
       "id": "copper_wire",
@@ -136,7 +152,8 @@
       "blurb": "Salvage. Everyone wants it.",
       "icon": "cable.connector",
       "kind": "trade",
-      "value": 9
+      "value": 9,
+      "art": "copper_wire"
     },
     {
       "id": "glass_float",
@@ -144,7 +161,8 @@
       "blurb": "Green, unbroken, older than anyone alive.",
       "icon": "circle.circle",
       "kind": "trade",
-      "value": 7
+      "value": 7,
+      "art": "glass_float"
     },
     {
       "id": "olive_oil",
@@ -152,7 +170,8 @@
       "blurb": "Last year's pressing. There will not be another.",
       "icon": "drop",
       "kind": "trade",
-      "value": 11
+      "value": 11,
+      "art": "olive_oil"
     }
   ],
   "enemies": [
@@ -162,7 +181,8 @@
       "icon": "pawprint.fill",
       "health": 5,
       "damage": 3,
-      "blurb": "Ribs like a xylophone."
+      "blurb": "Ribs like a xylophone.",
+      "art": "feral_dog"
     },
     {
       "id": "scavenger",
@@ -170,7 +190,8 @@
       "icon": "figure.walk",
       "health": 8,
       "damage": 3,
-      "blurb": "Come down the coast for what is left."
+      "blurb": "Come down the coast for what is left.",
+      "art": "scavenger"
     },
     {
       "id": "thug",
@@ -179,7 +200,8 @@
       "health": 10,
       "damage": 4,
       "armour": 1,
-      "blurb": "Paid in water, not coin."
+      "blurb": "Paid in water, not coin.",
+      "art": "thug"
     },
     {
       "id": "stavros_boss",
@@ -188,7 +210,8 @@
       "health": 16,
       "damage": 5,
       "armour": 2,
-      "blurb": "He was a fisherman once, and is still built like one."
+      "blurb": "He was a fisherman once, and is still built like one.",
+      "art": "stavros_boss"
     },
     {
       "id": "crawler",
@@ -196,7 +219,8 @@
       "icon": "ant.fill",
       "health": 12,
       "damage": 5,
-      "blurb": "Whatever lives in forty years of standing water."
+      "blurb": "Whatever lives in forty years of standing water.",
+      "art": "crawler"
     },
     {
       "id": "drone",
@@ -205,7 +229,8 @@
       "health": 14,
       "damage": 4,
       "armour": 3,
-      "blurb": "Still performing its duties. Its duties include you."
+      "blurb": "Still performing its duties. Its duties include you.",
+      "art": "drone"
     },
     {
       "id": "guardian",
@@ -214,7 +239,8 @@
       "health": 24,
       "damage": 6,
       "armour": 3,
-      "blurb": "The last thing the old world built here."
+      "blurb": "The last thing the old world built here.",
+      "art": "guardian"
     }
   ],
   "encounters": [
@@ -641,7 +667,8 @@
             }
           ]
         }
-      ]
+      ],
+      "art": "harbour"
     },
     {
       "id": "square",
@@ -698,7 +725,8 @@
             }
           ]
         }
-      ]
+      ],
+      "art": "square"
     },
     {
       "id": "cistern",
@@ -752,7 +780,8 @@
           "to": "harbour",
           "label": "Back out into the light"
         }
-      ]
+      ],
+      "art": "cistern"
     },
     {
       "id": "taverna",
@@ -784,7 +813,8 @@
           "to": "square",
           "label": "Back into the square"
         }
-      ]
+      ],
+      "art": "taverna"
     },
     {
       "id": "chapel",
@@ -801,7 +831,8 @@
           "to": "square",
           "label": "Out into the heat"
         }
-      ]
+      ],
+      "art": "chapel"
     },
     {
       "id": "workshop",
@@ -832,7 +863,8 @@
           "to": "square",
           "label": "Back to the square"
         }
-      ]
+      ],
+      "art": "workshop"
     },
     {
       "id": "mayor_house",
@@ -848,7 +880,8 @@
           "to": "square",
           "label": "Back down to the square"
         }
-      ]
+      ],
+      "art": "mayor_house"
     },
     {
       "id": "grove_road",
@@ -886,7 +919,8 @@
             }
           ]
         }
-      ]
+      ],
+      "art": "grove_road"
     },
     {
       "id": "terraces",
@@ -926,7 +960,8 @@
             }
           ]
         }
-      ]
+      ],
+      "art": "terraces"
     },
     {
       "id": "farmhouse",
@@ -942,7 +977,8 @@
           "to": "terraces",
           "label": "Out to the terraces"
         }
-      ]
+      ],
+      "art": "farmhouse"
     },
     {
       "id": "dry_well",
@@ -965,7 +1001,8 @@
           "to": "terraces",
           "label": "Back down the terrace"
         }
-      ]
+      ],
+      "art": "dry_well"
     },
     {
       "id": "shrine",
@@ -991,7 +1028,8 @@
             }
           ]
         }
-      ]
+      ],
+      "art": "shrine"
     },
     {
       "id": "wreck_beach",
@@ -1031,7 +1069,8 @@
             }
           ]
         }
-      ]
+      ],
+      "art": "wreck_beach"
     },
     {
       "id": "wreck_hull",
@@ -1064,7 +1103,8 @@
           "to": "wreck_cabin",
           "label": "Forward to the captain's cabin"
         }
-      ]
+      ],
+      "art": "wreck_hull"
     },
     {
       "id": "wreck_cabin",
@@ -1080,7 +1120,8 @@
           "to": "wreck_hull",
           "label": "Back into the hull"
         }
-      ]
+      ],
+      "art": "wreck_cabin"
     },
     {
       "id": "blast_door",
@@ -1182,7 +1223,8 @@
             }
           ]
         }
-      ]
+      ],
+      "art": "blast_door"
     },
     {
       "id": "dormitory",
@@ -1223,7 +1265,8 @@
             }
           ]
         }
-      ]
+      ],
+      "art": "dormitory"
     },
     {
       "id": "pump_hall",
@@ -1299,7 +1342,8 @@
           "to": "dormitory",
           "label": "Back up the stair"
         }
-      ]
+      ],
+      "art": "pump_hall"
     },
     {
       "id": "archive",
@@ -1336,7 +1380,8 @@
           "to": "dormitory",
           "label": "Back along the corridor"
         }
-      ]
+      ],
+      "art": "archive"
     },
     {
       "id": "control_room",
@@ -1393,7 +1438,8 @@
             }
           ]
         }
-      ]
+      ],
+      "art": "control_room"
     },
     {
       "id": "vela_core",
@@ -1409,7 +1455,8 @@
           "to": "control_room",
           "label": "Back to the consoles"
         }
-      ]
+      ],
+      "art": "vela_core"
     }
   ],
   "npcs": [
@@ -1418,14 +1465,16 @@
       "name": "Zoe",
       "blurb": "A girl of about nine, sunburnt, entirely unafraid.",
       "icon": "figure.child",
-      "dialogue": "d_zoe"
+      "dialogue": "d_zoe",
+      "art": "zoe"
     },
     {
       "id": "andreas",
       "name": "Andreas",
       "blurb": "Harbourmaster of a harbour with nothing to master.",
       "icon": "figure.stand",
-      "dialogue": "d_andreas"
+      "dialogue": "d_andreas",
+      "art": "andreas"
     },
     {
       "id": "mira",
@@ -1438,7 +1487,8 @@
         "diving_vest",
         "glass_float",
         "copper_wire"
-      ]
+      ],
+      "art": "mira"
     },
     {
       "id": "petros",
@@ -1450,14 +1500,16 @@
         "raki",
         "bandages",
         "olive_oil"
-      ]
+      ],
+      "art": "petros"
     },
     {
       "id": "stavros",
       "name": "Stavros",
       "blurb": "Sits with his back to the wall and his eye on the door.",
       "icon": "figure.stand",
-      "dialogue": "d_stavros"
+      "dialogue": "d_stavros",
+      "art": "stavros"
     },
     {
       "id": "elena",
@@ -1468,14 +1520,16 @@
       "shop": [
         "bandages",
         "tincture"
-      ]
+      ],
+      "art": "elena"
     },
     {
       "id": "father_nikos",
       "name": "Father Nikos",
       "blurb": "Keeps a chapel with no congregation and four patients.",
       "icon": "person.fill",
-      "dialogue": "d_nikos"
+      "dialogue": "d_nikos",
+      "art": "father_nikos"
     },
     {
       "id": "kostas",
@@ -1487,63 +1541,72 @@
         "pry_bar",
         "plate_apron",
         "copper_wire"
-      ]
+      ],
+      "art": "kostas"
     },
     {
       "id": "sofia",
       "name": "Sofia Kallas",
       "blurb": "Mayor. Tired in a way that sleep does not fix.",
       "icon": "person.crop.square",
-      "dialogue": "d_sofia"
+      "dialogue": "d_sofia",
+      "art": "sofia"
     },
     {
       "id": "dimitra",
       "name": "Dimitra",
       "blurb": "Yannis's daughter, holding a hoe she was not raised to hold.",
       "icon": "figure.stand",
-      "dialogue": "d_dimitra"
+      "dialogue": "d_dimitra",
+      "art": "dimitra"
     },
     {
       "id": "yannis",
       "name": "Old Yannis",
       "blurb": "The Grove, in the shape of a man.",
       "icon": "figure.seated.side",
-      "dialogue": "d_yannis"
+      "dialogue": "d_yannis",
+      "art": "yannis"
     },
     {
       "id": "old_maria",
       "name": "Old Maria",
       "blurb": "Lives at the shrine. Has done since before anyone asked.",
       "icon": "figure.stand.dress",
-      "dialogue": "d_maria"
+      "dialogue": "d_maria",
+      "art": "old_maria"
     },
     {
       "id": "nikos_diver",
       "name": "Nikos",
       "blurb": "Mira's cousin. Fewer opinions, more rope.",
       "icon": "figure.stand",
-      "dialogue": "d_nikos_diver"
+      "dialogue": "d_nikos_diver",
+      "art": "nikos_diver"
     },
     {
       "id": "ilias",
       "name": "Captain Ilias",
       "blurb": "Very old, very clean, entirely at home in a shipwreck.",
       "icon": "person.bust",
-      "dialogue": "d_ilias"
+      "dialogue": "d_ilias",
+      "art": "ilias"
     },
     {
       "id": "theo",
       "name": "Theo's Machine",
       "blurb": "A tape player, and the man who is left on the tape.",
       "icon": "recordingtape",
-      "dialogue": "d_theo"
+      "dialogue": "d_theo",
+      "art": "theo"
     },
     {
       "id": "vela",
       "name": "VELA",
       "blurb": "The station, awake, and polite about it.",
       "icon": "cpu",
-      "dialogue": "d_vela"
+      "dialogue": "d_vela",
+      "art": "vela"
     }
   ],
   "dialogues": [

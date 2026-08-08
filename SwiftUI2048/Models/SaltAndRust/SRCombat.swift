@@ -26,6 +26,8 @@ struct SRCombatant: Identifiable, Equatable, Sendable {
     let id: String
     let name: String
     let icon: String
+    /// Purely for drawing. Nothing in this file reads it.
+    var art: String?
     var health: Int
     let maxHealth: Int
     let damage: Int
@@ -97,6 +99,7 @@ final class SRCombat {
                 SRCombatant(id: "\(enemy.id)#\(index)",
                             name: enemy.name,
                             icon: enemy.icon,
+                            art: enemy.art,
                             health: enemy.health,
                             maxHealth: enemy.health,
                             damage: enemy.damage,

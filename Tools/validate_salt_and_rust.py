@@ -246,6 +246,47 @@ for a, b in itertools.combinations_with_replacement(sorted(SKILLS), 2):
 if not viable:
     errors.append("NO starting build can finish the game")
 
+# ---------- art ----------
+# The art ships as a folder reference, so a misspelt or missing name produces no
+# build error at all — the view just quietly falls back to its SF Symbol forever.
+# This is the only thing that catches it.
+import os
+ART_ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        'SwiftUI2048', 'Resources', 'Art')
+ART_CATEGORIES = {
+    'nodes': ('locations', ('.jpg', '.png')),
+    'npcs': ('portraits', ('.jpg', '.png')),
+    'items': ('items', ('.png', '.jpg')),
+    'enemies': ('enemies', ('.png', '.jpg')),
+}
+
+art_found = art_missing = art_untagged = 0
+for collection, (folder, exts) in ART_CATEGORIES.items():
+    for entry in d.get(collection, []):
+        name = entry.get('art')
+        if not name:
+            art_untagged += 1
+            continue
+        if any(os.path.isfile(os.path.join(ART_ROOT, folder, name + e)) for e in exts):
+            art_found += 1
+        else:
+            art_missing += 1
+            warnings.append(f"{collection}/{entry['id']}: art '{name}' has no file in Art/{folder}")
+
+# Art nobody references is dead weight in the bundle.
+referenced = {
+    folder: {e['art'] for e in d.get(coll, []) if e.get('art')}
+    for coll, (folder, _) in ART_CATEGORIES.items()
+}
+for folder, names in referenced.items():
+    directory = os.path.join(ART_ROOT, folder)
+    if not os.path.isdir(directory):
+        continue
+    for filename in sorted(os.listdir(directory)):
+        stem, ext = os.path.splitext(filename)
+        if ext.lower() in ('.jpg', '.png') and stem not in names:
+            warnings.append(f"Art/{folder}/{filename} is not referenced by any content entry")
+
 # ---------- report ----------
 print(f"content v{d['version']}: {len(nodes)} nodes, {len(npcs)} NPCs, {len(dlgs)} dialogues, "
       f"{len(quests)} quests, {len(items)} items, {len(enemies)} enemies, "
@@ -255,6 +296,7 @@ opts = sum(len(l['options']) for x in dlgs.values() for l in x['lines'])
 print(f"writing: {lines} lines, {opts} options")
 print(f"reachable nodes: {len(reach)}/{len(nodes)}")
 print(f"viable 2-point starting builds: {len(viable)} -> {viable[:6]}")
+print(f"art: {art_found} present, {art_missing} missing, {art_untagged} untagged")
 
 if warnings:
     print("\nWARNINGS")

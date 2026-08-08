@@ -194,6 +194,9 @@ struct SRItem: Codable, Equatable, Sendable, Identifiable {
     let name: String
     let blurb: String
     let icon: String
+    /// Painted artwork, resolved by `SRArtCatalog`. Sits alongside `icon` rather
+    /// than replacing it, so the game still runs with no art bundled at all.
+    var art: String?
     let kind: Kind
     /// Barter price. Absent means it cannot be sold.
     let value: Int?
@@ -235,6 +238,7 @@ struct SREnemy: Codable, Equatable, Sendable, Identifiable {
     let id: String
     let name: String
     let icon: String
+    var art: String?
     let health: Int
     let damage: Int
     let armour: Int?
@@ -321,6 +325,7 @@ struct SRNPC: Codable, Equatable, Sendable, Identifiable {
     let name: String
     let blurb: String
     let icon: String
+    var art: String?
     let dialogue: String
     /// Items this character will barter, if any.
     let shop: [String]?
@@ -337,6 +342,7 @@ struct SRNode: Codable, Equatable, Sendable, Identifiable {
     let area: String
     let body: String
     let icon: String
+    var art: String?
     let npcs: [String]?
     let exits: [SRExit]?
     let actions: [SRAction]?

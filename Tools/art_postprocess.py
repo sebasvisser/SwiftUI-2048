@@ -160,6 +160,55 @@ def apply_palette(img, strength):
 
 
 # ---------------------------------------------------------------------------
+# Border trimming
+# ---------------------------------------------------------------------------
+
+def trim_border(img, flatness=10, max_fraction=0.15):
+    """Cut a painted frame or matte off the edges of an illustration.
+
+    Image models add mounts and frames to anything that looks like a painting,
+    however firmly the prompt says not to. A framed asset cannot be used as a
+    full-bleed header, so any edge band that is close to a single flat colour
+    gets trimmed. Bounded to `max_fraction` per side so a legitimately calm
+    edge — an empty sky, a still sea — is never eaten.
+    """
+    rgb = img.convert("RGB")
+    w, h = rgb.size
+    px = rgb.load()
+
+    def row_is_flat(y):
+        first = px[0, y]
+        return all(distance2(px[x, y], first) < flatness * flatness for x in range(0, w, 3))
+
+    def col_is_flat(x):
+        first = px[x, 0]
+        return all(distance2(px[x, y], first) < flatness * flatness for y in range(0, h, 3))
+
+    top, bottom, left, right = 0, h - 1, 0, w - 1
+    limit_v, limit_h = int(h * max_fraction), int(w * max_fraction)
+
+    while top < limit_v and row_is_flat(top):
+        top += 1
+    while bottom > h - 1 - limit_v and row_is_flat(bottom):
+        bottom -= 1
+    while left < limit_h and col_is_flat(left):
+        left += 1
+    while right > w - 1 - limit_h and col_is_flat(right):
+        right -= 1
+
+    if (top, left, right, bottom) == (0, 0, w - 1, h - 1):
+        return img
+    return img.crop((left, top, right + 1, bottom + 1))
+
+
+def crop_fraction(img, top=0.0, bottom=0.0, left=0.0, right=0.0):
+    """Shave a proportion off each edge — for cropping out a stray signature."""
+    w, h = img.size
+    box = (round(w * left), round(h * top), w - round(w * right), h - round(h * bottom))
+    return img.crop(box)
+
+
+# ---------------------------------------------------------------------------
 # 3. Resize
 # ---------------------------------------------------------------------------
 
@@ -267,6 +316,10 @@ def main():
                     help="Snap to the palette. Pixel art only — it posterises painterly work.")
     ap.add_argument("--grade", type=float, metavar="STRENGTH",
                     help="Nudge toward the palette by 0..1. Use ~0.35 for painterly art.")
+    ap.add_argument("--trim-border", action="store_true",
+                    help="Cut a painted frame or matte off the edges")
+    ap.add_argument("--crop", metavar="T,B,L,R", default=None,
+                    help="Shave fractions off each edge, e.g. 0,0.04,0,0 to lose a signature")
     ap.add_argument("--pack", metavar="DIR", help="Pack a directory of PNGs into an atlas")
     args = ap.parse_args()
 
@@ -280,6 +333,16 @@ def main():
         raise SystemExit("--quantise and --grade are alternatives; pick one")
 
     img = Image.open(args.source).convert("RGBA")
+
+    # Framing first: everything downstream should see only the real picture.
+    if args.trim_border:
+        img = trim_border(img)
+    if args.crop:
+        try:
+            top, bottom, left, right = (float(v) for v in args.crop.split(","))
+        except ValueError:
+            raise SystemExit("--crop takes four fractions: TOP,BOTTOM,LEFT,RIGHT")
+        img = crop_fraction(img, top, bottom, left, right)
 
     if args.key_out:
         img = key_out(img)
@@ -296,8 +359,17 @@ def main():
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    img.save(out)
-    print(f"wrote {out} ({img.width}x{img.height})")
+
+    if out.suffix.lower() in (".jpg", ".jpeg"):
+        # Painterly full-bleed art carries no alpha, and a 1536x864 gouache PNG is
+        # around 3 MB — twenty-one of those would put 60 MB of locations into the
+        # app bundle. JPEG at this quality is visually indistinguishable here and
+        # roughly a tenth the size. Anything that needs transparency stays PNG.
+        img.convert("RGB").save(out, quality=88, optimize=True, progressive=True)
+    else:
+        img.save(out, optimize=True)
+
+    print(f"wrote {out} ({img.width}x{img.height}, {out.stat().st_size // 1024} KB)")
 
 
 if __name__ == "__main__":

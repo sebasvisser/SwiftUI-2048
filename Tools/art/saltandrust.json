@@ -1,0 +1,544 @@
+{
+  "_comment": "Art manifest for Salt and Rust. Assets build in order, so an anchor is always finished before anything that references it. Never put a character's proper name in a subject - the image API refuses those prompts with IMAGE_OTHER.",
+  "output": "SwiftUI2048/Resources/Art",
+  "style": "Mediterranean gouache illustration, painterly, visible brush texture, matte.\n\nCRITICAL FRAMING: full-bleed edge-to-edge composition. Paint reaches all four edges of the canvas. NO painted frame, NO mount, NO matte, NO border, NO vignette, NO soft or faded edges, NO unpainted margin, NO visible paper. NO signature, NO initials, NO artist mark, NO text or lettering of any kind anywhere.\n\nWORLD: a Greek coastal town forty years after \"the Quiet\" \u2014 every system failed at once and nothing has been manufactured or properly maintained since. Everything is hand-patched with salvage: mismatched timber, rusted sheet metal, rope, wire. Plaster has fallen away to bare stone. Paint is gone, not faded. Salt has eaten every metal fitting to rust. Vegetation is taking back the edges. A place kept alive by hand, badly, and losing.\n\nTONE: not grimy, not rubble, not generic post-apocalyptic concept art. The decay is specific, domestic and quiet. Warm raking Mediterranean light, long shadows, generous saturated colour \u2014 the light is beautiful even where the subject is not.\n\nRestrict every colour to this palette: #0D2D42 #1B4965 #2D6A8F #0077B6 #48CAE4 #6AD8F0 #CAF0F8 #E8F8FD #A04820 #C45B28 #E07848 #D95B43 #F4B942 #FAD87A #4A6B28 #6B8F3C #92B85A #1A1A1A #546978 #8B95A2 #C8CDD3 #E2E6EA #F4F5F6 #FAFBFC #F5F5F0 #FFF8F0 #FFFFFF #0F1923 #121D27 #182430 #1E2D3A #243340 #2D3F4E #7B4FA2",
+  "chain_instruction": "MATCH THE REFERENCE IMAGE EXACTLY: same painterly gouache technique, same brush texture, same palette, same lighting direction and strength, same level of detail, same framing and crop, same background treatment. This must look like it was painted by the same hand in the same sitting as the reference.",
+  "templates": {
+    "location": {
+      "category": "locations",
+      "aspect": "16:9",
+      "resolution": "2K",
+      "size": "1536x864",
+      "grade": 0.35,
+      "trim_border": true,
+      "prompt": "WIDE ESTABLISHING VIEW of a place. No people anywhere. No signage, no readable text. Mid-distance framing, one strong light source, deep shadow. The composition is quiet and empty \u2014 this is a place, not an event.",
+      "format": "jpg"
+    },
+    "portrait": {
+      "category": "portraits",
+      "aspect": "1:1",
+      "resolution": "1K",
+      "size": "512x512",
+      "grade": 0.35,
+      "trim_border": true,
+      "prompt": "PORTRAIT: head and shoulders, three-quarter view, eye level, the figure filling most of the square. Flat plain painted background in a single mid-tone, extending to all four edges \u2014 no vignette, no soft edge, no unpainted margin. Neutral expression. The face is specific and lived-in: real bone structure, sun damage, age, the marks of physical work. Not heroic, not idealised, not a fashion illustration. This is a fictional character, invented for a game.",
+      "format": "jpg"
+    },
+    "item": {
+      "category": "items",
+      "aspect": "1:1",
+      "resolution": "1K",
+      "size": "128x128",
+      "grade": 0.35,
+      "key_out": true,
+      "prompt": "SINGLE OBJECT, isolated, filling most of the square, seen three-quarter from slightly above. Painted on a FLAT PURE MAGENTA #FF00FF background with nothing else in the picture \u2014 no surface, no shadow cast onto the background, no props. The object itself is fully shaded and reads clearly at small size."
+    },
+    "enemy": {
+      "category": "enemies",
+      "aspect": "1:1",
+      "resolution": "1K",
+      "size": "192x192",
+      "grade": 0.35,
+      "key_out": true,
+      "prompt": "SINGLE FIGURE, full body, standing, facing the viewer, filling most of the square. Painted on a FLAT PURE MAGENTA #FF00FF background with nothing else \u2014 no ground, no cast shadow on the background, no scenery. Strong readable silhouette. Threatening but not gory, no blood, no wounds."
+    }
+  },
+  "assets": [
+    {
+      "id": "harbour",
+      "template": "location",
+      "reference": [],
+      "subject": "SUBJECT: A small fishing harbour, late afternoon. Nine wooden boats: four still afloat at a stone quay, patched and mismatched; five broken on their sides in the shallows, hulls stove in, ribs showing. Iron bollards eaten to rust lace. Behind, whitewashed houses climb the slope, terracotta roofs missing tiles, windows boarded with salvaged wood. Low sun from the left."
+    },
+    {
+      "id": "square",
+      "template": "location",
+      "reference": [
+        "harbour"
+      ],
+      "subject": "SUBJECT: A small town square under one enormous old plane tree that holds up most of the shade. Three empty chairs and a table with a backgammon board nobody has moved in a long while. A stone fountain in the middle, bone dry, its basin cracked and full of dead leaves. Shuttered houses around the edges."
+    },
+    {
+      "id": "cistern",
+      "template": "location",
+      "reference": [
+        "harbour"
+      ],
+      "subject": "SUBJECT: Interior: a low vaulted chamber cut directly into rock, far older than anything above it. Black water below, absolutely still, reaching to the walls. A brass pressure gauge set into old stone. One shaft of hard light from a hatch above striking the water. Cold, ancient, wrong."
+    },
+    {
+      "id": "taverna",
+      "template": "location",
+      "reference": [
+        "harbour"
+      ],
+      "subject": "SUBJECT: Interior of a small taverna: six tables, five bare, one with a glass on it. Shutters half closed against hard sun, cutting bright bars across a stone floor. A plain bar at the back kept obsessively tidy, bottles mostly empty. Warm dim interior, blinding light outside."
+    },
+    {
+      "id": "chapel",
+      "template": "location",
+      "reference": [
+        "harbour"
+      ],
+      "subject": "SUBJECT: Interior of a tiny whitewashed chapel, cool stone, no congregation. Four iron cots set up where the pews used to be, three empty and made, one with blankets disturbed. A smoke-blackened icon on the far wall. Candle stubs long dead. Light from a high window."
+    },
+    {
+      "id": "workshop",
+      "template": "location",
+      "reference": [
+        "harbour"
+      ],
+      "subject": "SUBJECT: A mechanic's workshop where every surface holds a machine in a state of partial resurrection. A belt-driven lathe connected to nothing. Parts sorted into salvaged tins. On the far wall, pinned flat, a hand-drawn chart of a headland with a rectangle marked on it. Dusty light through a doorway."
+    },
+    {
+      "id": "mayor_house",
+      "template": "location",
+      "reference": [
+        "harbour"
+      ],
+      "subject": "SUBJECT: A plain room with the only full bookcase in town, the books visibly read and re-read. A long dark table set for a meeting of maybe six, though it seats twelve. Shuttered window, one chair pushed back. Austere, orderly, tired."
+    },
+    {
+      "id": "grove_road",
+      "template": "location",
+      "reference": [
+        "harbour"
+      ],
+      "subject": "SUBJECT: A white dirt track climbing away from the sea between dry-stone walls. Ancient olive trees on both sides, trunks split and hollow with age, still fruiting. Sea visible far below and behind. Hard midday light, short black shadows, dust."
+    },
+    {
+      "id": "terraces",
+      "template": "location",
+      "reference": [
+        "grove_road"
+      ],
+      "subject": "SUBJECT: Ancient agricultural terraces: dry-stone retaining steps holding up thin soil on a steep hillside, planted with old olive trees. Some walls have collapsed and spilled their soil downhill. A hoe left leaning against a wall. Long evening light raking across the steps."
+    },
+    {
+      "id": "farmhouse",
+      "template": "location",
+      "reference": [
+        "terraces"
+      ],
+      "subject": "SUBJECT: Interior of an old stone farmhouse: walls a metre thick, windows small and deep-set, a flagstone floor worn into shallow dips along the three routes four generations walked. One chair placed exactly where the light falls. Almost empty, deeply inhabited."
+    },
+    {
+      "id": "dry_well",
+      "template": "location",
+      "reference": [
+        "terraces"
+      ],
+      "subject": "SUBJECT: A stone well-ring at the corner of the highest terrace, with a bucket still hanging on a sound rope. Everything about it is maintained and correct. The ground around it is stained white with dried salt. Bleak, high, exposed, wind-scoured."
+    },
+    {
+      "id": "shrine",
+      "template": "location",
+      "reference": [
+        "terraces"
+      ],
+      "subject": "SUBJECT: Barely a building: three rough stone walls and a roof of laid branches. Inside, an icon so smoke-darkened only the painted hands are still legible. Bedding, a cooking tin, and small objects arranged with care by someone living here. Dim, close, sheltered."
+    },
+    {
+      "id": "wreck_beach",
+      "template": "location",
+      "reference": [
+        "harbour"
+      ],
+      "subject": "SUBJECT: A grey shingle beach with a full-sized passenger ferry lying across the end of it, bow driven up onto the land, listing hard. Forty years of weather have stripped it to red rust and bare steel. Overcast flat light, cold sea, no people."
+    },
+    {
+      "id": "wreck_hull",
+      "template": "location",
+      "reference": [
+        "wreck_beach"
+      ],
+      "subject": "SUBJECT: Interior of a capsized ferry: a corridor lying on its side so the wall is now the floor. Rows of passenger seats hang sideways overhead, still bolted in place, upholstery rotted to frames. Holes cut by salvagers let hard shafts of daylight in. Disorienting, rusted, quiet."
+    },
+    {
+      "id": "wreck_cabin",
+      "template": "location",
+      "reference": [
+        "wreck_beach"
+      ],
+      "subject": "SUBJECT: A small ship's cabin, preserved by having been sealed: a bunk made up tight, a desk bolted to the floor, a cup still in its bracket. Somebody has lived here a long time and has arranged everything with obsessive care. Warm lamplight, tilted floor."
+    },
+    {
+      "id": "blast_door",
+      "template": "location",
+      "reference": [
+        "harbour"
+      ],
+      "subject": "SUBJECT: A rectangle of poured concrete set flush into a rocky headland, weathered but untouched by forty years of storms. A heavy steel door in the middle. Beside it a keypad under a cracked glass cover and a small brass plate. Scrub and salt grass growing right up to the concrete. Overcast."
+    },
+    {
+      "id": "dormitory",
+      "template": "location",
+      "reference": [
+        "blast_door"
+      ],
+      "subject": "SUBJECT: An underground dormitory: twelve steel bunks, eleven stripped to bare frames, one still made up with sheets squared off as though its owner meant to be back before dinner. Concrete walls, dry cold air, dim emergency lighting. Perfectly preserved, deeply abandoned."
+    },
+    {
+      "id": "pump_hall",
+      "template": "location",
+      "reference": [
+        "blast_door"
+      ],
+      "subject": "SUBJECT: A vast underground machine hall the size of a church, the lower half flooded with black standing water. Pipes as thick as a man run out through the rock. A great iron valve wheel with its handle missing. Cold blue-green light from failing strip lamps, reflections on black water."
+    },
+    {
+      "id": "archive",
+      "template": "location",
+      "reference": [
+        "blast_door"
+      ],
+      "subject": "SUBJECT: An underground archive: steel shelving floor to ceiling holding forty years of paper nobody ever needed. At the far end a steel desk with a reel-to-reel tape machine on it. A single word scratched into the desktop. One working lamp, deep shadow beyond."
+    },
+    {
+      "id": "control_room",
+      "template": "location",
+      "reference": [
+        "blast_door"
+      ],
+      "subject": "SUBJECT: An underground control room: consoles arranged in a horseshoe, most dark, three still lit. A thick glass observation window looking down into a flooded machine hall below. On the largest screen a slow green cursor blinking on black, waiting. Cold green and blue light."
+    },
+    {
+      "id": "vela_core",
+      "template": "location",
+      "reference": [
+        "blast_door"
+      ],
+      "subject": "SUBJECT: A round underground chamber with a column of glass and copper standing in the centre, faintly warm and faintly lit from within. Concentric floor rings, cable runs into the walls. Every lamp in the room is turned up one step brighter than it needs to be. Uncanny violet and aegean light, absolutely still."
+    },
+    {
+      "id": "mira",
+      "template": "portrait",
+      "reference": [],
+      "subject": "SUBJECT: A woman in her late twenties, a free-diver. Greek, deeply sun-darkened, salt-scoured skin. Black hair cropped short and roughly, bleached at the ends. Heavy shoulders, corded neck. Faint white scars on one cheekbone. A sleeveless top of sun-rotted canvas over an old wetsuit, a length of knotted line at her throat. Watchful, unimpressed, self-possessed. Background: flat dull aegean blue."
+    },
+    {
+      "id": "sofia",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: The town's elected leader, a woman in her mid-fifties. Grey hair pulled back hard and pinned. A face that has spent twenty years refusing people it is fond of. Deep vertical lines between the brows, thin mouth, tired but unbroken. A mended wool jacket over a collarless shirt with a darned collar. Background: flat dull stone grey."
+    },
+    {
+      "id": "kostas",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: A mechanic in his forties, heavy through the shoulders, thinning dark hair, three days of grey stubble. Permanent grease worked into the creases of his hands and the lines around his eyes. A burn scar across one forearm. A filthy canvas work coat with the sleeves cut off, a wire loop of salvaged keys at the throat. Amiable, exhausted. Background: flat dull olive green."
+    },
+    {
+      "id": "zoe",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: A girl of about nine, badly sunburnt across the nose and cheeks, hair sun-bleached and hacked short. Entirely unafraid, looking straight at the viewer with frank interest. A faded oversized shirt, obviously an adult's, cut down. Background: flat pale sky blue."
+    },
+    {
+      "id": "andreas",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: A harbourmaster in his sixties with nothing left to master. Weather-ruined face, white stubble, eyes permanently narrowed from fifty years of glare off water. A peaked cap so old the shape has gone soft. A heavy jumper unravelling at one shoulder. Dignified and entirely idle. Background: flat dull navy."
+    },
+    {
+      "id": "petros",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: A taverna keeper in his fifties, thickset, careful, with the flat pleasant face of a man who has learned never to show what he knows. Hair oiled back. A clean apron over a clean shirt \u2014 the cleanest person in this world. Watchful eyes. Background: flat warm cream."
+    },
+    {
+      "id": "stavros",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: A hard man in his forties who sits with his back to the wall. Broad, scarred across one eyebrow, hair shaved close. Built like a fisherman gone to muscle and menace. A leather jerkin over a rough shirt. Utterly still, watching. Background: flat dark terracotta."
+    },
+    {
+      "id": "elena",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: A woman in her fifties, the nearest thing this town has to a doctor. Dark hair going grey, tied back out of the way. Steady, unsentimental eyes and very clean hands. A worn cardigan over an apron with small tools in the pocket. Background: flat pale grey-green."
+    },
+    {
+      "id": "father_nikos",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: An Orthodox priest in his sixties keeping a chapel with no congregation. Long grey beard, black cassock gone green with age and mended at the elbows, a simple wooden cross. A gentle, badly worried face. Background: flat deep ink blue."
+    },
+    {
+      "id": "dimitra",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: A woman in her thirties holding a hoe she was not raised to hold. Strong, sunburnt, hair tied back under a cloth. New blisters and old resentment. A man's work shirt with the sleeves rolled past the elbow. Background: flat olive green."
+    },
+    {
+      "id": "yannis",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: A very old man, eighty or more, the patriarch of an olive grove. Enormous white moustache, deep-set dark eyes, skin like the bark of the trees he tends. Sitting upright. Both hands resting on a stick he clearly does not need. Immovable. Background: flat deep olive."
+    },
+    {
+      "id": "old_maria",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: A hermit woman of indeterminate great age living in a roadside shrine. Wild white hair, a face burnt to leather, extraordinarily sharp eyes. Layers of shapeless mended cloth. Amused by something. Background: flat smoke-dark brown."
+    },
+    {
+      "id": "nikos_diver",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: A young man in his early twenties, a diver, lean and rope-burned. Wet dark hair pushed back. Fewer opinions than the people around him and comfortable with that. A rubber vest over bare shoulders, coils of rope. Background: flat mid aegean blue."
+    },
+    {
+      "id": "ilias",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: A very old ship's captain, immaculately clean and shaved despite living in a wreck. White hair combed flat, a pressed and repeatedly mended uniform jacket with the insignia gone. Perfect posture, courteous, entirely at home. Background: flat deep navy."
+    },
+    {
+      "id": "theo",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: NOT A PERSON. A reel-to-reel tape machine in a rusted tin housing, three-quarter view, spools loaded, one small red indicator lit. Painted with the same weight and dignity as a portrait, as though the machine were the sitter. Background: flat dull steel grey."
+    },
+    {
+      "id": "vela",
+      "template": "portrait",
+      "reference": [
+        "mira"
+      ],
+      "subject": "SUBJECT: NOT A PERSON. A column of glass and polished copper, faintly lit from within with a soft violet glow, standing against a flat dark background. Utterly still and symmetrical. It should read as a presence, patient and attentive, without any face or human feature. Background: flat near-black ink."
+    },
+    {
+      "id": "feral_dog",
+      "template": "enemy",
+      "reference": [],
+      "subject": "SUBJECT: A starved feral dog, ribs clearly countable, matted coat, head low, hackles up. Long-legged Mediterranean street dog. Wary and dangerous rather than monstrous."
+    },
+    {
+      "id": "scavenger",
+      "template": "enemy",
+      "reference": [
+        "feral_dog"
+      ],
+      "subject": "SUBJECT: A lean human scavenger come down the coast, face wrapped against dust so only the eyes show. Layered scavenged clothing, a length of pipe held low in one hand. Wiry, opportunistic."
+    },
+    {
+      "id": "thug",
+      "template": "enemy",
+      "reference": [
+        "feral_dog"
+      ],
+      "subject": "SUBJECT: A heavy-set human enforcer paid in water rather than coin. Rough clothes, a leather jerkin, a gaff hook. Thick-necked, unhurried, entirely willing."
+    },
+    {
+      "id": "stavros_boss",
+      "template": "enemy",
+      "reference": [
+        "feral_dog"
+      ],
+      "subject": "SUBJECT: A powerfully built human man in his forties, a former fisherman gone to muscle and menace, scar through one eyebrow, head shaved close. Leather jerkin, a heavy gaff hook held across the body. Absolutely still, absolutely certain."
+    },
+    {
+      "id": "crawler",
+      "template": "enemy",
+      "reference": [
+        "feral_dog"
+      ],
+      "subject": "SUBJECT: A pale blind aquatic creature the size of a large dog, evolved in forty years of standing water in the dark. Long limbs, translucent skin showing the shapes beneath, no eyes, wide flat feet. Unsettling rather than gory."
+    },
+    {
+      "id": "drone",
+      "template": "enemy",
+      "reference": [
+        "feral_dog"
+      ],
+      "subject": "SUBJECT: A pre-collapse maintenance robot still performing its duties: a squat armoured chassis on four articulated legs, one manipulator arm, a single amber sensor lens. Institutional grey-green paint, decades of corrosion, a faded stencil. Machine, not creature."
+    },
+    {
+      "id": "guardian",
+      "template": "enemy",
+      "reference": [
+        "feral_dog"
+      ],
+      "subject": "SUBJECT: The last automated security unit the old world built here: a tall bipedal machine, matte plated armour over exposed cabling, a narrow horizontal sensor bar glowing violet. Heavy, deliberate, quietly terrifying. Machine, not creature. No weapons visible."
+    },
+    {
+      "id": "brass_key",
+      "template": "item",
+      "reference": [],
+      "subject": "SUBJECT: A small brass door key, worn smooth by decades of use, on a short loop of string."
+    },
+    {
+      "id": "codebook",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A slim water-damaged naval signals codebook, canvas covers, most pages missing, the spine broken."
+    },
+    {
+      "id": "theo_tape",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A spool of magnetic recording tape in a rusted circular tin, the lid resting slightly askew."
+    },
+    {
+      "id": "valve_handle",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A heavy cast-iron valve handle, a four-spoked wheel, painted red long ago, now mostly rust."
+    },
+    {
+      "id": "dive_weights",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A diver's weight belt: rectangular lead blocks threaded onto a salt-stiffened canvas strap."
+    },
+    {
+      "id": "charge",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: An improvised cutting charge: a wrapped cylinder bound with tape and wire, with a short fuse and a scavenged detonator."
+    },
+    {
+      "id": "seal_ring",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A heavy signet ring of dull tarnished silver with a worn engraved face, on its side."
+    },
+    {
+      "id": "ledger",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A thick hand-ruled account ledger, cloth-bound, swollen with damp, a pencil pushed into the spine."
+    },
+    {
+      "id": "tincture",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A small dark glass medicine bottle with a cork stopper and a hand-written paper label, no readable text."
+    },
+    {
+      "id": "bandages",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A tight roll of boiled linen bandage, clean and very slightly yellowed, tied with thread."
+    },
+    {
+      "id": "raki",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A dented pewter hip flask with a screw cap on a chain, the finish rubbed through at the edges."
+    },
+    {
+      "id": "gaff_hook",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A fisherman's gaff: a long steel hook on a worn wooden handle bound with cord at the grip."
+    },
+    {
+      "id": "pry_bar",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A heavy steel pry bar, chisel at one end, curved claw at the other, paint worn to bare metal at the grip."
+    },
+    {
+      "id": "service_pistol",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: An old service revolver, blued steel gone grey, worn wooden grips, clearly decades unmaintained."
+    },
+    {
+      "id": "diving_vest",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A sleeveless diving vest of cracked black rubber over canvas, laid flat, obviously repaired many times."
+    },
+    {
+      "id": "plate_apron",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A heavy workshop leather apron with rectangular steel plates crudely sewn into the front."
+    },
+    {
+      "id": "copper_wire",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A neat coil of bright salvaged copper wire, bound with twine."
+    },
+    {
+      "id": "glass_float",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A fishing net float: a sphere of thick green glass in a knotted rope net, unbroken, beautiful."
+    },
+    {
+      "id": "olive_oil",
+      "template": "item",
+      "reference": [
+        "brass_key"
+      ],
+      "subject": "SUBJECT: A squat earthenware jar of olive oil, glazed at the neck, sealed with cloth and string."
+    }
+  ]
+}

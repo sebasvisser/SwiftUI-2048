@@ -64,7 +64,7 @@ def image_part(path):
     return {"inline_data": {"mime_type": mime, "data": data}}
 
 
-def generate(prompt, references, model, aspect_ratio, resolution, api_key, retries=3):
+def generate(prompt, references, model, aspect_ratio, resolution, api_key, retries=4):
     # References go first: the model reads them as the thing to match, and the
     # prompt that follows as what to change.
     parts = [image_part(p) for p in references]
@@ -86,16 +86,15 @@ def generate(prompt, references, model, aspect_ratio, resolution, api_key, retri
             headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
         )
 
-    result = None
+    last_problem = "unknown"
+
     for attempt in range(retries):
         try:
             with urllib.request.urlopen(request(), timeout=180) as resp:
                 result = json.loads(resp.read().decode("utf-8"))
-            break
         except urllib.error.HTTPError as e:
             detail = e.read().decode("utf-8") if e.fp else ""
-            transient = e.code in (429, 500, 502, 503, 504)
-            if transient and attempt < retries - 1:
+            if e.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
                 wait = 2 ** (attempt + 1)
                 print(f"  retry {attempt + 1}/{retries - 1} after {wait}s (HTTP {e.code})",
                       file=sys.stderr)
@@ -108,21 +107,26 @@ def generate(prompt, references, model, aspect_ratio, resolution, api_key, retri
                 continue
             raise SystemExit(f"Network error: {e.reason}")
 
-    if result is None:
-        raise SystemExit("Max retries exceeded")
+        candidates = result.get("candidates", [])
+        if candidates:
+            for part in candidates[0].get("content", {}).get("parts", []):
+                if "inlineData" in part:
+                    return base64.b64decode(part["inlineData"]["data"])
+            last_problem = f"finishReason {candidates[0].get('finishReason', 'UNKNOWN')}"
+        else:
+            last_problem = "blockReason " + result.get("promptFeedback", {}).get(
+                "blockReason", "UNKNOWN")
 
-    candidates = result.get("candidates", [])
-    if not candidates:
-        reason = result.get("promptFeedback", {}).get("blockReason", "UNKNOWN")
-        raise SystemExit(f"No candidates returned (blockReason: {reason})")
+        # A 200 that carries no image — IMAGE_OTHER and friends. These are not
+        # deterministic: the same prompt usually succeeds on a later attempt, so
+        # a batch of a few hundred assets must not die on the first one.
+        if attempt < retries - 1:
+            wait = 2 ** (attempt + 1)
+            print(f"  no image ({last_problem}); retry {attempt + 1}/{retries - 1} after {wait}s",
+                  file=sys.stderr)
+            time.sleep(wait)
 
-    for part in candidates[0].get("content", {}).get("parts", []):
-        if "inlineData" in part:
-            return base64.b64decode(part["inlineData"]["data"])
-
-    raise SystemExit(
-        f"No image in response (finishReason: {candidates[0].get('finishReason', 'UNKNOWN')})"
-    )
+    raise SystemExit(f"No image after {retries} attempts (last: {last_problem})")
 
 
 def main():

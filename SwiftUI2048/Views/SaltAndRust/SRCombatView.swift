@@ -120,11 +120,7 @@ struct SRCombatView: View {
 
                 if let occupant = occupant {
                     VStack(spacing: 1) {
-                        Image(systemName: occupant.icon)
-                            .font(.Compass.bodySmall)
-                            .foregroundStyle(occupant.isPlayer
-                                             ? Color.Compass.interactivePrimary
-                                             : Color.Compass.terracotta)
+                        SRCombatSprite(combatant: occupant)
                         Text("\(max(occupant.health, 0))")
                             .font(.Compass.tag)
                             .foregroundStyle(Color.Compass.textSecondary)
@@ -134,6 +130,22 @@ struct SRCombatView: View {
         }
         .buttonStyle(.plain)
         .disabled(!(isTarget || (occupant == nil && isReachable)))
+        .accessibilityLabel(cellLabel(cell, occupant: occupant))
+        .accessibilityHint(cellHint(occupant: occupant, isReachable: isReachable, isTarget: isTarget))
+    }
+
+    /// The grid says everything with colour and a sprite, neither of which
+    /// survives VoiceOver, so each cell states its position and what stands on it.
+    private func cellLabel(_ cell: SRCombatCell, occupant: SRCombatant?) -> String {
+        let position = "Column \(cell.col + 1), row \(cell.row + 1)"
+        guard let occupant else { return "\(position), empty" }
+        return "\(position), \(occupant.name), \(max(occupant.health, 0)) health"
+    }
+
+    private func cellHint(occupant: SRCombatant?, isReachable: Bool, isTarget: Bool) -> String {
+        if isTarget { return "Attack" }
+        if occupant == nil && isReachable { return "Move here" }
+        return ""
     }
 
     private func fill(isReachable: Bool, isTarget: Bool) -> Color {

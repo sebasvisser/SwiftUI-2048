@@ -204,6 +204,8 @@ struct SaltAndRustView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: .Compass.lg) {
                     if let node = game.currentNode {
+                        SRLocationBanner(node: node)
+
                         VStack(alignment: .leading, spacing: .Compass.xs) {
                             Text(node.area.uppercased())
                                 .compassEyebrow()
@@ -278,10 +280,7 @@ struct SaltAndRustView: View {
                 game.talk(to: npc)
             } label: {
                 HStack(spacing: .Compass.md) {
-                    Image(systemName: npc.icon)
-                        .font(.Compass.cardTitle)
-                        .foregroundStyle(Color.Compass.terracotta)
-                        .frame(width: 30)
+                    SRPortrait(npc: npc)
 
                     VStack(alignment: .leading, spacing: .Compass.xxs) {
                         Text(npc.name)

@@ -141,10 +141,7 @@ struct SRInventoryView: View {
             || game.state?.equippedArmour == item.id
 
         return HStack(spacing: .Compass.md) {
-            Image(systemName: item.icon)
-                .font(.Compass.cardTitle)
-                .foregroundStyle(isEquipped ? Color.Compass.gold : Color.Compass.textSecondary)
-                .frame(width: 30)
+            SRItemIcon(item: item)
 
             VStack(alignment: .leading, spacing: .Compass.xxs) {
                 HStack(spacing: .Compass.xs) {
@@ -238,10 +235,7 @@ struct SRShopView: View {
         let affordable = (game.state?.coin ?? 0) >= price
 
         return HStack(spacing: .Compass.md) {
-            Image(systemName: item.icon)
-                .font(.Compass.cardTitle)
-                .foregroundStyle(Color.Compass.textSecondary)
-                .frame(width: 30)
+            SRItemIcon(item: item)
 
             VStack(alignment: .leading, spacing: .Compass.xxs) {
                 Text(item.name)
