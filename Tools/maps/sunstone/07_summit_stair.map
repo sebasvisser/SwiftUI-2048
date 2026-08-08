@@ -1,0 +1,32 @@
+id: summit_stair
+name: The Summit Stair
+tileset: overworld
+spawn: 7,18
+---
+###############
+#######,#######
+######,,,######
+#####,,,,,#####
+####,,,,,,,####
+###,,,,,,,,,###
+##,,,,,,,,,,,##
+#,,,,,,,,,,,,,#
+#,^^,,,,,,,^^,#
+#,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,#
+#,^^,,,,,,,^^,#
+#,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,#
+##,,,,,,,,,,,##
+###,,,,,,,,,###
+####,,,,,,,####
+#######,#######
+###############
+---
+warp 7,18 -> gale_terrace 7,1
+warp 7,1 -> sunstone_chamber 7,16
+warp 1,14 -> stone_deep 8,13
+object s_door summit_door none at 7,2 sprite o_door_shut
+object s_gap gap none at 7,10 sprite o_gap
+object s_sign sign "Three sockets, three fires. The stair remembers." at 9,13 sprite o_sign

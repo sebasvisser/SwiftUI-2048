@@ -1,0 +1,223 @@
+{
+  "_comment": "Sunstone pixel art. Object sprites take their names from the state table in sunstone_content.json — a sprite name here must match a state's sprite there, and SunstoneTests checks the maps against both.",
+  "output": "SwiftUI2048/Resources/Art",
+  "style": "16-bit era pixel art, crisp hard pixel edges, NO anti-aliasing, NO soft gradients, NO blur. Limited flat colour with simple two-step shading. Readable at very small size.\n\nSETTING: a Greek archipelago forty years after every system failed at once. Sun-bleached, salt-eaten, hand-patched with salvage. Warm Mediterranean light.\n\nNO text, NO lettering, NO watermark, NO border, NO frame, NO drop shadow, NO ground plane.\n\nRestrict every colour of the SUBJECT to this palette: #0D2D42 #1B4965 #2D6A8F #0077B6 #48CAE4 #6AD8F0 #CAF0F8 #E8F8FD #A04820 #C45B28 #E07848 #D95B43 #F4B942 #FAD87A #4A6B28 #6B8F3C #92B85A #1A1A1A #546978 #8B95A2 #C8CDD3 #E2E6EA #F4F5F6 #FAFBFC #F5F5F0 #FFF8F0 #FFFFFF #0F1923 #121D27 #182430 #1E2D3A #243340 #2D3F4E #7B4FA2",
+  "chain_instruction": "MATCH THE REFERENCE IMAGE EXACTLY: same pixel-art technique, same pixel density and apparent resolution, same palette, same shading style and light direction, same level of detail, same framing and scale within the square. It must look like the same artist drew both in the same sheet.",
+  "templates": {
+    "object": {
+      "category": "sunstone",
+      "aspect": "1:1",
+      "resolution": "1K",
+      "size": "32x48",
+      "quantise": true,
+      "key_out": true,
+      "min_clear": 0.35,
+      "format": "png",
+      "prompt": "A SINGLE SMALL OBJECT seen from a three-quarter overhead angle, tiny 16-bit overworld scale, sitting on nothing. Strong readable silhouette at 32 pixels wide.\n\nBACKGROUND OVERRIDE — THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255, 0, 255), a single solid uniform rectangle edge to edge behind the subject. Magenta is deliberately NOT in the palette — it is a keying colour removed automatically afterwards. Do NOT substitute terracotta, rust, red, orange, brown or any palette colour. The palette restriction applies ONLY to the subject. No ground, no cast shadow, no scenery.",
+      "output": "Tools/art/src"
+    },
+    "fighter": {
+      "category": "sunstone",
+      "aspect": "1:1",
+      "resolution": "1K",
+      "size": "32x48",
+      "quantise": true,
+      "key_out": true,
+      "min_clear": 0.35,
+      "format": "png",
+      "prompt": "A SINGLE HUMAN CHARACTER SPRITE, full body, facing the viewer, standing, tiny 16-bit overworld scale, head slightly large for the body. Simple readable clothing shapes.\n\nBACKGROUND OVERRIDE — THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255, 0, 255), a single solid uniform rectangle edge to edge behind the subject. Magenta is deliberately NOT in the palette — it is a keying colour removed automatically afterwards. Do NOT substitute terracotta, rust, red, orange, brown or any palette colour. The palette restriction applies ONLY to the subject. No ground, no cast shadow, no scenery.",
+      "output": "Tools/art/src"
+    },
+    "battler": {
+      "category": "battlers",
+      "aspect": "1:1",
+      "resolution": "1K",
+      "size": "96x96",
+      "quantise": true,
+      "key_out": true,
+      "min_clear": 0.3,
+      "format": "png",
+      "prompt": "A SINGLE CREATURE, full body, side-on three-quarter view, facing left, standing, filling most of the square. Strong readable silhouette. An invented animal — not a real species, not cute-mascot, not a monster of gore. It should look like something that survived here.\n\nBACKGROUND OVERRIDE — THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255, 0, 255), a single solid uniform rectangle edge to edge behind the subject. Magenta is deliberately NOT in the palette — it is a keying colour removed automatically afterwards. Do NOT substitute terracotta, rust, red, orange, brown or any palette colour. The palette restriction applies ONLY to the subject. No ground, no cast shadow, no scenery."
+    }
+  },
+  "assets": [
+    {
+      "id": "o_boulder",
+      "template": "object",
+      "reference": [],
+      "subject": "SUBJECT: a single fallen square-cut stone block, mossy at the base."
+    },
+    {
+      "id": "o_barrier",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a dense packed wall of dead brown thorn branches."
+    },
+    {
+      "id": "o_ash",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a low pile of grey ash and charred stubs."
+    },
+    {
+      "id": "o_gap",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a dry stone channel cut across the ground, with a small seed pod at its lip."
+    },
+    {
+      "id": "o_vine",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a thick green vine grown across a gap like a bridge."
+    },
+    {
+      "id": "o_platform",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a flat stone slab floating on still water, seen at a distance."
+    },
+    {
+      "id": "o_platform_near",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a flat stone slab floating on still water, close and reachable."
+    },
+    {
+      "id": "o_brazier",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a cold stone brazier bowl on a short pillar, unlit."
+    },
+    {
+      "id": "o_brazier_lit",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a stone brazier bowl on a short pillar with a bright flame burning in it."
+    },
+    {
+      "id": "o_door_shut",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a heavy closed stone door with three empty round sockets set into it."
+    },
+    {
+      "id": "o_door_open",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a heavy stone door standing open, three sockets glowing."
+    },
+    {
+      "id": "o_altar",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a low carved stone altar with a shallow bowl on top."
+    },
+    {
+      "id": "o_sign",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a weathered wooden signpost on a stake, no writing on it."
+    },
+    {
+      "id": "o_bed",
+      "template": "object",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a low bed with a folded blanket, seen from the side."
+    },
+    {
+      "id": "f_sela",
+      "template": "fighter",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a young woman traveller in a dust-coloured cloak with a short staff, standing, facing the viewer."
+    },
+    {
+      "id": "f_orin",
+      "template": "fighter",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a broad older man in a heavy work coat with a round shield on his back, standing, facing the viewer."
+    },
+    {
+      "id": "f_tessa",
+      "template": "fighter",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a woman in a blue-green robe carrying a water skin, standing, facing the viewer."
+    },
+    {
+      "id": "f_brann",
+      "template": "fighter",
+      "reference": [
+        "o_boulder"
+      ],
+      "subject": "SUBJECT: a lean young man in loose wind-torn clothes, hair blown sideways, standing, facing the viewer."
+    },
+    {
+      "id": "e_husk",
+      "template": "battler",
+      "reference": [],
+      "subject": "SUBJECT: a dried-out humanoid creature of cracked bark and straw, hollow-eyed."
+    },
+    {
+      "id": "e_cinder",
+      "template": "battler",
+      "reference": [],
+      "subject": "SUBJECT: a small hopping creature made of glowing embers and black char."
+    },
+    {
+      "id": "e_shard",
+      "template": "battler",
+      "reference": [],
+      "subject": "SUBJECT: a jagged walking chunk of grey stone with stubby limbs."
+    },
+    {
+      "id": "e_gust",
+      "template": "battler",
+      "reference": [],
+      "subject": "SUBJECT: a thin spiralling wind creature with a pale open mouth."
+    },
+    {
+      "id": "e_drowned",
+      "template": "battler",
+      "reference": [],
+      "subject": "SUBJECT: a bloated pale creature dripping with dark cistern water."
+    },
+    {
+      "id": "e_keeper",
+      "template": "battler",
+      "reference": [],
+      "subject": "SUBJECT: a tall robed figure holding a burning lantern, face in shadow, imposing."
+    }
+  ]
+}

@@ -37,6 +37,7 @@ struct ScoreboardView: View {
                     minesweeperCard.compassReveal(index: 14)
                     saltAndRustCard.compassReveal(index: 15)
                     thalassaCard.compassReveal(index: 16)
+                    sunstoneCard.compassReveal(index: 17)
 
                     Spacer(minLength: .Compass.xxxl)
                 }
@@ -354,6 +355,21 @@ struct ScoreboardView: View {
                 ("Caught", "\(PKGameLogic.creaturesCaught) / 24"),
                 ("Battles Won", "\(PKGameLogic.battlesWon)"),
                 ("Runs Begun", "\(PKGameLogic.gamesPlayed)")
+            ]
+        )
+    }
+
+    // MARK: - Sunstone Card
+
+    private var sunstoneCard: some View {
+        GameScoreCard(
+            title: "Sunstone",
+            icon: "sun.max.fill",
+            accentColor: Color.Compass.gold,
+            stats: [
+                ("Abilities", "\(GSGameLogic.abilitiesFound) / 4"),
+                ("Puzzles Solved", "\(GSGameLogic.puzzlesSolved)"),
+                ("Runs Begun", "\(GSGameLogic.gamesPlayed)")
             ]
         )
     }

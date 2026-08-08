@@ -167,6 +167,22 @@
 		SR30000000000000000101 /* SRArtCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000020 /* SRArtCatalog.swift */; };
 		SR30000000000000000102 /* SRArtViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000021 /* SRArtViews.swift */; };
 		SR1000000000000000A003 /* Art in Resources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000022 /* Art */; };
+		GS1A00000000000G01 /* GSModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G01 /* GSModels.swift */; };
+		GS1B00000000000G01 /* GSModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G01 /* GSModels.swift */; };
+		GS1C00000000000G01 /* GSModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G01 /* GSModels.swift */; };
+		GS1A00000000000G02 /* GSBattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G02 /* GSBattle.swift */; };
+		GS1B00000000000G02 /* GSBattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G02 /* GSBattle.swift */; };
+		GS1C00000000000G02 /* GSBattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G02 /* GSBattle.swift */; };
+		GS1A00000000000G03 /* GSGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G03 /* GSGameLogic.swift */; };
+		GS1B00000000000G03 /* GSGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G03 /* GSGameLogic.swift */; };
+		GS1C00000000000G03 /* GSGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G03 /* GSGameLogic.swift */; };
+		GS1A00000000000G04 /* SunstoneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G04 /* SunstoneView.swift */; };
+		GS1B00000000000G04 /* SunstoneView.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G04 /* SunstoneView.swift */; };
+		GS1A00000000000G05 /* GSBattleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G05 /* GSBattleView.swift */; };
+		GS1B00000000000G05 /* GSBattleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G05 /* GSBattleView.swift */; };
+		GS1A00000000000R01 /* sunstone_content.json in Resources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000R01 /* sunstone_content.json */; };
+		GS1B00000000000R01 /* sunstone_content.json in Resources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000R01 /* sunstone_content.json */; };
+		GS1C00000000000R01 /* sunstone_content.json in Resources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000R01 /* sunstone_content.json */; };
 		PK1A00000000000P01 /* PKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P01 /* PKModels.swift */; };
 		PK1B00000000000P01 /* PKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P01 /* PKModels.swift */; };
 		PK1C00000000000P01 /* PKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P01 /* PKModels.swift */; };
@@ -217,6 +233,7 @@
 		SR2000000000000000B005 /* CompassDesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP00000000000000000011 /* CompassDesignTokens.swift */; };
 		TM2000000000000000T001 /* TilemapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM2000000000000000F001 /* TilemapTests.swift */; };
 		PK2000000000000000T001 /* ThalassaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK2000000000000000F001 /* ThalassaTests.swift */; };
+		GS2000000000000000T001 /* SunstoneTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS2000000000000000F001 /* SunstoneTests.swift */; };
 		TM2000000000000000T002 /* GameProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000011 /* GameProtocols.swift */; };
 		SR30000000000000000103 /* Art in Resources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000022 /* Art */; };
 		SR20000000000000000011 /* SRCombat.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR0000000000000000000011 /* SRCombat.swift */; };
@@ -344,7 +361,14 @@
 		SR2000000000000000C001 /* SaltAndRustArtTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaltAndRustArtTests.swift; sourceTree = "<group>"; };
 		TM2000000000000000F001 /* TilemapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TilemapTests.swift; sourceTree = "<group>"; };
 		PK2000000000000000F001 /* ThalassaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThalassaTests.swift; sourceTree = "<group>"; };
+		GS2000000000000000F001 /* SunstoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunstoneTests.swift; sourceTree = "<group>"; };
 		SR00000000000000000022 /* Art */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Art; sourceTree = "<group>"; };
+		GS0000000000000000G01 /* GSModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSModels.swift; sourceTree = "<group>"; };
+		GS0000000000000000G02 /* GSBattle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSBattle.swift; sourceTree = "<group>"; };
+		GS0000000000000000G03 /* GSGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSGameLogic.swift; sourceTree = "<group>"; };
+		GS0000000000000000G04 /* SunstoneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunstoneView.swift; sourceTree = "<group>"; };
+		GS0000000000000000G05 /* GSBattleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSBattleView.swift; sourceTree = "<group>"; };
+		GS0000000000000000R01 /* sunstone_content.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sunstone_content.json; sourceTree = "<group>"; };
 		PK0000000000000000P01 /* PKModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKModels.swift; sourceTree = "<group>"; };
 		PK0000000000000000P02 /* PKSaveState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKSaveState.swift; sourceTree = "<group>"; };
 		PK0000000000000000P03 /* PKSaveStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKSaveStore.swift; sourceTree = "<group>"; };
@@ -455,6 +479,7 @@
 		FA633E3222A77D3400DE6288 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				GS9000000000000000V01 /* Sunstone */,
 				PK9000000000000000V01 /* Thalassa */,
 				TM9000000000000000V001 /* Tilemap */,
 				SH00000000000000000031 /* Shared */,
@@ -517,6 +542,7 @@
 		FA633E3522A7926200DE6288 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				GS9000000000000000M01 /* Sunstone */,
 				PK9000000000000000M01 /* Thalassa */,
 				TM9000000000000000M001 /* Tilemap */,
 				SH00000000000000000030 /* Shared */,
@@ -801,6 +827,7 @@
 				SR2000000000000000C001 /* SaltAndRustArtTests.swift */,
 				TM2000000000000000F001 /* TilemapTests.swift */,
 				PK2000000000000000F001 /* ThalassaTests.swift */,
+				GS2000000000000000F001 /* SunstoneTests.swift */,
 			);
 			path = SwiftUI2048Tests;
 			sourceTree = "<group>";
@@ -836,6 +863,7 @@
 			children = (
 				SR0000000000000000000009 /* salt_and_rust_content.json */,
 				PK0000000000000000R01 /* thalassa_content.json */,
+				GS0000000000000000R01 /* sunstone_content.json */,
 				PK0000000000000000R02 /* Maps */,
 				SR00000000000000000022 /* Art */,
 			);
@@ -882,6 +910,25 @@
 				PK0000000000000000P09 /* PKPartyView.swift */,
 			);
 			path = Thalassa;
+			sourceTree = "<group>";
+		};
+		GS9000000000000000M01 /* Sunstone */ = {
+			isa = PBXGroup;
+			children = (
+				GS0000000000000000G01 /* GSModels.swift */,
+				GS0000000000000000G02 /* GSBattle.swift */,
+				GS0000000000000000G03 /* GSGameLogic.swift */,
+			);
+			path = Sunstone;
+			sourceTree = "<group>";
+		};
+		GS9000000000000000V01 /* Sunstone */ = {
+			isa = PBXGroup;
+			children = (
+				GS0000000000000000G04 /* SunstoneView.swift */,
+				GS0000000000000000G05 /* GSBattleView.swift */,
+			);
+			path = Sunstone;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -990,6 +1037,7 @@
 				SR10000000000000000010 /* salt_and_rust_content.json in Resources */,
 				SR1000000000000000A003 /* Art in Resources */,
 				PK1A00000000000R01 /* thalassa_content.json in Resources */,
+				GS1A00000000000R01 /* sunstone_content.json in Resources */,
 				PK1A00000000000R02 /* Maps in Resources */,
 				FA633E2822A77D1D00DE6288 /* Preview Assets.xcassets in Resources */,
 				FA633E2522A77D1D00DE6288 /* Assets.xcassets in Resources */,
@@ -1010,6 +1058,7 @@
 				SR30000000000000000100 /* salt_and_rust_content.json in Resources */,
 				SR30000000000000000103 /* Art in Resources */,
 				PK1B00000000000R01 /* thalassa_content.json in Resources */,
+				GS1B00000000000R01 /* sunstone_content.json in Resources */,
 				PK1B00000000000R02 /* Maps in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1021,6 +1070,7 @@
 				SR20000000000000000010 /* salt_and_rust_content.json in Resources */,
 				SR2000000000000000B003 /* Art in Resources */,
 				PK1C00000000000R01 /* thalassa_content.json in Resources */,
+				GS1C00000000000R01 /* sunstone_content.json in Resources */,
 				PK1C00000000000R02 /* Maps in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1044,6 +1094,11 @@
 				SR10000000000000000012 /* SRCombatView.swift in Sources */,
 				SR10000000000000000013 /* SRPanelViews.swift in Sources */,
 				SR1000000000000000A001 /* SRArtCatalog.swift in Sources */,
+				GS1A00000000000G01 /* GSModels.swift in Sources */,
+				GS1A00000000000G02 /* GSBattle.swift in Sources */,
+				GS1A00000000000G03 /* GSGameLogic.swift in Sources */,
+				GS1A00000000000G04 /* SunstoneView.swift in Sources */,
+				GS1A00000000000G05 /* GSBattleView.swift in Sources */,
 				PK1A00000000000P01 /* PKModels.swift in Sources */,
 				PK1A00000000000P02 /* PKSaveState.swift in Sources */,
 				PK1A00000000000P03 /* PKSaveStore.swift in Sources */,
@@ -1196,6 +1251,11 @@
 				SR30000000000000000010 /* SRCombatView.swift in Sources */,
 				SR30000000000000000011 /* SRPanelViews.swift in Sources */,
 				SR30000000000000000101 /* SRArtCatalog.swift in Sources */,
+				GS1B00000000000G01 /* GSModels.swift in Sources */,
+				GS1B00000000000G02 /* GSBattle.swift in Sources */,
+				GS1B00000000000G03 /* GSGameLogic.swift in Sources */,
+				GS1B00000000000G04 /* SunstoneView.swift in Sources */,
+				GS1B00000000000G05 /* GSBattleView.swift in Sources */,
 				PK1B00000000000P01 /* PKModels.swift in Sources */,
 				PK1B00000000000P02 /* PKSaveState.swift in Sources */,
 				PK1B00000000000P03 /* PKSaveStore.swift in Sources */,
@@ -1233,6 +1293,9 @@
 				SR10000000000000000014 /* SaltAndRustCombatTests.swift in Sources */,
 				SR2000000000000000B004 /* SaltAndRustArtTests.swift in Sources */,
 				SR2000000000000000B001 /* SRArtCatalog.swift in Sources */,
+				GS1C00000000000G01 /* GSModels.swift in Sources */,
+				GS1C00000000000G02 /* GSBattle.swift in Sources */,
+				GS1C00000000000G03 /* GSGameLogic.swift in Sources */,
 				PK1C00000000000P01 /* PKModels.swift in Sources */,
 				PK1C00000000000P02 /* PKSaveState.swift in Sources */,
 				PK1C00000000000P03 /* PKSaveStore.swift in Sources */,
@@ -1246,6 +1309,7 @@
 				SR2000000000000000B005 /* CompassDesignTokens.swift in Sources */,
 				TM2000000000000000T001 /* TilemapTests.swift in Sources */,
 				PK2000000000000000T001 /* ThalassaTests.swift in Sources */,
+				GS2000000000000000T001 /* SunstoneTests.swift in Sources */,
 				TM2000000000000000T002 /* GameProtocols.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

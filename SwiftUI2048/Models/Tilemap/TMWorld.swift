@@ -40,6 +40,16 @@ final class TMWorld {
     /// Flags the owning game has set. Warps and objects can require them.
     var flags: Set<String> = []
 
+    /// Per-run object state, keyed by object id. The map ships the initial value
+    /// and the run owns everything after that — a boulder that has been lifted
+    /// stays lifted without the map being rewritten.
+    var objectStates: [String: String] = [:]
+
+    /// Supplied by the owning game: given an object and its current state, does
+    /// it block movement? Sunstone's puzzles turn solid things passable, which
+    /// the engine has no opinion about. Nil falls back to the object's own flag.
+    var isSolid: ((TMObject, String?) -> Bool)?
+
     /// Blocks input while a script, battle or transition owns the screen.
     var isInputLocked = false
 
@@ -83,8 +93,18 @@ final class TMWorld {
 
     func canEnter(_ point: TMPoint) -> Bool {
         guard map.contains(point), !map.isBlocked(point) else { return false }
-        if let object = map.object(at: point), object.blocks, isPresent(object) { return false }
+        if let object = map.object(at: point), isPresent(object), blocks(object) { return false }
         return true
+    }
+
+    /// The object's current state: the run's value if it has one, otherwise
+    /// whatever the map shipped.
+    func state(of object: TMObject) -> String? {
+        objectStates[object.id] ?? object.state
+    }
+
+    func blocks(_ object: TMObject) -> Bool {
+        isSolid?(object, state(of: object)) ?? object.blocks
     }
 
     /// An object gated behind a flag the player does not have is not there yet.

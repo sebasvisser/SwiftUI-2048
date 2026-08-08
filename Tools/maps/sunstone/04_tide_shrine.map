@@ -1,0 +1,24 @@
+id: tide_shrine
+name: The Tide Shrine
+tileset: overworld
+spawn: 12,10
+---
+##############
+#============#
+#=ffffffffff=#
+#=ff~~~~~~ff=#
+#=f~~~~~~~~f=#
+#=f~~ffff~~f=#
+#=f~~ffff~~f=#
+#=f~~~~~~~~f=#
+#=ff~~~~~~ff=#
+#=ffffffffff=#
+#=fffffffff,,#
+#=ffffffffff=#
+##############
+---
+warp 12,10 -> sun_road 2,10
+warp 11,10 -> sun_road 2,10
+object t_fight fight enc_tide at 6,6 sprite o_altar
+object t_brazier brazier_b none at 3,9 sprite o_brazier
+object t_sign sign "It held water once. It remembers how." at 8,9 sprite o_sign

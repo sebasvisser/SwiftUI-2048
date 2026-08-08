@@ -1,0 +1,29 @@
+id: gale_terrace
+name: The Gale Terrace
+tileset: overworld
+spawn: 7,16
+---
+###############
+#,,,,,,,,,,,,,#
+#,^^,,,,,,,^^,#
+#,^^,,,,,,,^^,#
+#,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,#
+#,^^,,,,,,,^^,#
+#,^^,,,,,,,^^,#
+#,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,#
+#,^^,,,,,,,^^,#
+#,,,,,,,,,,,,,#
+#######,#######
+#######,#######
+###############
+---
+warp 7,16 -> ember_shrine 6,4
+warp 7,1 -> summit_stair 7,18
+object g_fight fight enc_gale at 7,6 sprite o_altar
+object g_barrier barrier none at 7,11 sprite o_barrier
+object g_brazier brazier_c none at 11,4 sprite o_brazier

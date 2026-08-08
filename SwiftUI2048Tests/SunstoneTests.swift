@@ -1,0 +1,441 @@
+//
+//  SunstoneTests.swift
+//  SwiftUI2048Tests
+//
+//  The failure this game is uniquely prone to is an unwinnable run: an ability
+//  locked behind a door that needs that ability. It is invisible to the
+//  compiler, invisible to a map validator, and only shows up when somebody
+//  plays for an hour and gets stuck. The reachability test at the bottom
+//  simulates a whole playthrough to prove it cannot happen.
+//
+
+import XCTest
+import SwiftUI
+
+final class SunstoneTests: XCTestCase {
+
+    private func shipped() throws -> GSContent {
+        try GSContentLoader.loadBundled(Bundle(for: type(of: self)))
+    }
+
+    private func maps() throws -> [String: TMMap] {
+        try TMMapLoader.loadAll(in: "Maps/Sunstone", bundle: Bundle(for: type(of: self)))
+    }
+
+    // MARK: - Puzzle rules
+
+    func testAnAbilityMovesAnObjectToItsNextState() throws {
+        let content = try shipped()
+        let boulder = try XCTUnwrap(content.objectKind("boulder"))
+
+        XCTAssertTrue(boulder.isSolid(in: nil), "it starts in the way")
+        XCTAssertEqual(boulder.result(of: .lift, from: nil), "cleared")
+        XCTAssertNil(boulder.result(of: .scorch, from: nil), "only one ability answers")
+        XCTAssertFalse(boulder.isSolid(in: "cleared"))
+    }
+
+    /// An obstacle should teach exactly one ability. The single exception is the
+    /// summit door, which is deliberately opened by lighting three braziers
+    /// rather than by an ability — the game's one puzzle about searching.
+    func testEachBlockingKindAnswersToExactlyOneAbility() throws {
+        let content = try shipped()
+        let flagOpened: Set<String> = ["summit_door"]
+
+        for kind in content.objectKinds where kind.isSolid(in: nil) {
+            let answers = kind.responders(from: nil)
+            if flagOpened.contains(kind.id) {
+                XCTAssertTrue(answers.isEmpty,
+                              "\(kind.id) is meant to open on flags, not on an ability")
+                XCTAssertTrue(kind.states.keys.contains { !kind.isSolid(in: $0) },
+                              "\(kind.id) has no passable state, so it can never open at all")
+            } else {
+                XCTAssertEqual(answers.count, 1,
+                               "\(kind.id) is blocked by \(answers.count) abilities; an obstacle "
+                               + "should teach exactly one")
+            }
+        }
+    }
+
+    func testAnObjectCannotBeSolvedTwice() throws {
+        let content = try shipped()
+        let boulder = try XCTUnwrap(content.objectKind("boulder"))
+        XCTAssertNil(boulder.result(of: .lift, from: "cleared"),
+                     "a cleared boulder must not re-trigger and inflate the puzzle count")
+    }
+
+    func testBraziersSetTheirFlagsAndAreAllDistinct() throws {
+        let content = try shipped()
+        let braziers = content.objectKinds.filter { $0.id.hasPrefix("brazier") }
+        XCTAssertEqual(braziers.count, 3)
+
+        var flags: Set<String> = []
+        for brazier in braziers {
+            let lit = try XCTUnwrap(brazier.result(of: .scorch, from: nil))
+            let flag = try XCTUnwrap(brazier.states[lit]?.flag, "\(brazier.id) sets no flag")
+            XCTAssertFalse(brazier.isSolid(in: nil), "a brazier never blocks the way")
+            flags.insert(flag)
+        }
+        XCTAssertEqual(flags.count, 3, "three braziers sharing a flag would open the door early")
+    }
+
+    func testEveryStateNamedByATransitionExists() throws {
+        let content = try shipped()
+        for kind in content.objectKinds {
+            XCTAssertNotNil(kind.states[kind.initial], "\(kind.id) starts in an undefined state")
+            for (from, byAbility) in kind.transitions {
+                XCTAssertNotNil(kind.states[from], "\(kind.id) transitions from undefined '\(from)'")
+                for (ability, to) in byAbility {
+                    XCTAssertNotNil(kind.states[to],
+                                    "\(kind.id): \(ability) leads to undefined state '\(to)'")
+                    XCTAssertNotNil(GSAbility(rawValue: ability),
+                                    "\(kind.id) names unknown ability '\(ability)'")
+                }
+            }
+        }
+    }
+
+    // MARK: - Combat rules
+
+    func testWeaknessDoublesAndResistanceHalves() {
+        let plain = GSRules.damage(power: 30, attack: 24, defence: 16,
+                                   weak: false, resisted: false, variance: 100)
+        let weak = GSRules.damage(power: 30, attack: 24, defence: 16,
+                                  weak: true, resisted: false, variance: 100)
+        let resisted = GSRules.damage(power: 30, attack: 24, defence: 16,
+                                      weak: false, resisted: true, variance: 100)
+        XCTAssertEqual(weak, plain * 2, accuracy: 1)
+        XCTAssertEqual(resisted, plain / 2, accuracy: 1)
+    }
+
+    func testAPlainAttackIsNeverWeakOrResisted() throws {
+        let content = try shipped()
+        let strike = try XCTUnwrap(content.move("strike"))
+        let cinder = try XCTUnwrap(content.enemy("cinder"))
+        let result = GSRules.multiplier(of: strike, against: cinder)
+        XCTAssertFalse(result.weak)
+        XCTAssertFalse(result.resisted, "a free attack stays useful when ether runs out")
+    }
+
+    func testAHitAlwaysDoesSomethingAndZeroPowerDoesNot() {
+        XCTAssertGreaterThanOrEqual(
+            GSRules.damage(power: 1, attack: 1, defence: 999, weak: false, resisted: true, variance: 90), 1)
+        XCTAssertEqual(
+            GSRules.damage(power: 0, attack: 50, defence: 10, weak: true, resisted: false, variance: 100), 0)
+    }
+
+    // MARK: - Battle
+
+    private func battle(seed: UInt64 = 3, encounter: String = "enc_road") throws -> GSBattle {
+        let content = try shipped()
+        return try XCTUnwrap(GSBattle(party: [content.fighter("sela")!],
+                                      encounter: content.encounter(encounter)!,
+                                      content: content,
+                                      random: TMSeededRandom(seed: seed)))
+    }
+
+    func testTheSameSeedPlaysOutIdentically() throws {
+        func run() throws -> ([Int], [String]) {
+            let b = try battle()
+            b.use(b.availableMoves.first!, on: b.livingEnemies.first?.id)
+            return (b.enemies.map(\.health), b.log)
+        }
+        let first = try run()
+        let second = try run()
+        XCTAssertEqual(first.0, second.0)
+        XCTAssertEqual(first.1, second.1)
+    }
+
+    func testUsingAnAbilitySpendsEther() throws {
+        let b = try battle()
+        let move = try XCTUnwrap(b.availableMoves.first { $0.cost > 0 })
+        let before = try XCTUnwrap(b.activeAlly?.ether)
+        b.use(move, on: b.livingEnemies.first?.id)
+        XCTAssertEqual(b.allies[0].ether, before - move.cost)
+    }
+
+    func testAMoveYouCannotAffordDoesNothing() throws {
+        let b = try battle()
+        let move = try XCTUnwrap(b.availableMoves.first { $0.cost > 0 })
+        // Drain the pool by repeatedly casting.
+        var guard_ = 0
+        while b.canAfford(move), b.outcome == .ongoing, guard_ < 20 {
+            b.use(move, on: b.livingEnemies.first?.id)
+            guard_ += 1
+        }
+        if b.outcome == .ongoing {
+            let health = b.enemies.map(\.health)
+            b.use(move, on: b.livingEnemies.first?.id)
+            XCTAssertEqual(b.enemies.map(\.health), health, "an unaffordable move must be inert")
+        }
+    }
+
+    func testHoldingRestoresEtherWithoutExceedingTheMaximum() throws {
+        let b = try battle()
+        let move = try XCTUnwrap(b.availableMoves.first { $0.cost > 0 })
+        b.use(move, on: b.livingEnemies.first?.id)
+        let spent = b.allies[0].ether
+        b.defend()
+        XCTAssertGreaterThan(b.allies[0].ether, spent)
+        XCTAssertLessThanOrEqual(b.allies[0].ether, b.allies[0].maxEther)
+    }
+
+    func testASweepHitsEveryLivingEnemy() throws {
+        let content = try shipped()
+        let b = try XCTUnwrap(GSBattle(party: [content.fighter("sela")!],
+                                       encounter: content.encounter("enc_road")!,
+                                       content: content, random: TMSeededRandom(seed: 5)))
+        let sweep = try XCTUnwrap(b.availableMoves.first { $0.isSweep })
+        let before = b.enemies.map(\.health)
+        b.use(sweep, on: nil)
+        for (index, health) in b.enemies.enumerated() where before[index] > 0 {
+            XCTAssertLessThan(health.health, before[index], "enemy \(index) was not hit")
+        }
+    }
+
+    func testKillingEverythingWinsAndLosingEveryoneLoses() throws {
+        let content = try shipped()
+
+        let winnable = try XCTUnwrap(GSBattle(party: content.fighters,
+                                              encounter: content.encounter("enc_road")!,
+                                              content: content, random: TMSeededRandom(seed: 11)))
+        var guard_ = 0
+        while winnable.outcome == .ongoing, guard_ < 200 {
+            winnable.use(winnable.availableMoves.first!, on: winnable.livingEnemies.first?.id)
+            guard_ += 1
+        }
+        XCTAssertEqual(winnable.outcome, .won)
+
+        let doomed = try XCTUnwrap(GSBattle(party: [content.fighter("tessa")!],
+                                            encounter: content.encounter("enc_summit")!,
+                                            content: content, random: TMSeededRandom(seed: 2)))
+        guard_ = 0
+        while doomed.outcome == .ongoing, guard_ < 400 {
+            doomed.use(doomed.availableMoves.first!, on: doomed.livingEnemies.first?.id)
+            guard_ += 1
+        }
+        XCTAssertEqual(doomed.outcome, .lost, "one fighter should not beat the finale")
+    }
+
+    func testAnEmptyPartyOrEmptyEncounterCannotStartAFight() throws {
+        let content = try shipped()
+        XCTAssertNil(GSBattle(party: [], encounter: content.encounter("enc_road")!,
+                              content: content, random: TMSeededRandom(seed: 1)))
+    }
+
+    func testAWoundCarriedInIsNeverFatalBeforeTheFightStarts() throws {
+        let b = try battle()
+        b.setHealth(of: 0, to: -50)
+        XCTAssertEqual(b.allies[0].health, 1,
+                       "starting a fight already down would be unwinnable through no choice made")
+        b.setHealth(of: 0, to: 9_999)
+        XCTAssertEqual(b.allies[0].health, b.allies[0].maxHealth)
+    }
+
+    // MARK: - Save
+
+    func testASaveRoundTripsLosslessly() throws {
+        var state = GSSaveState(startMap: "village", at: TMPoint(x: 4, y: 5), seed: 88)
+        state.abilities = [.lift, .scorch]
+        state.flags = ["beat_road", "lit_a"]
+        state.objectStates[GSSaveState.key(map: "village", object: "v_gap")] = "bridged"
+        state.puzzlesSolved = 3
+        state.facingDirection = .right
+
+        let restored = try JSONDecoder().decode(
+            GSSaveState.self, from: try JSONEncoder().encode(state))
+        XCTAssertEqual(restored, state)
+        XCTAssertEqual(restored.abilities, [.lift, .scorch])
+        XCTAssertEqual(restored.facingDirection, .right)
+    }
+
+    func testObjectStateIsScopedToItsMap() {
+        var state = GSSaveState(startMap: "village", at: TMPoint(x: 0, y: 0), seed: 1)
+        state.objectStates[GSSaveState.key(map: "village", object: "boulder")] = "cleared"
+        state.objectStates[GSSaveState.key(map: "stone_deep", object: "boulder")] = "idle"
+        XCTAssertEqual(state.objectStates["village/boulder"], "cleared")
+        XCTAssertEqual(state.objectStates["stone_deep/boulder"], "idle",
+                       "two maps must be able to reuse an object id")
+    }
+
+    func testAnOlderSaveIsDiscarded() throws {
+        let directory = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("GSStoreTest-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        let store = GSSaveStore(directory: directory)
+        var state = GSSaveState(startMap: "village", at: TMPoint(x: 1, y: 1), seed: 2)
+        state.version = GSSaveState.currentVersion + 1
+        XCTAssertTrue(store.save(state))
+        XCTAssertNil(store.load())
+    }
+
+    // MARK: - Shipped content
+
+    func testEveryEncounterFieldsRealEnemies() throws {
+        let content = try shipped()
+        for encounter in content.encounters {
+            XCTAssertFalse(encounter.enemies.isEmpty, "\(encounter.id) has no enemies")
+            for id in encounter.enemies {
+                XCTAssertNotNil(content.enemy(id), "\(encounter.id) fields unknown enemy '\(id)'")
+            }
+        }
+    }
+
+    func testEveryFighterAndEnemyKnowsRealMoves() throws {
+        let content = try shipped()
+        for fighter in content.fighters {
+            XCTAssertFalse(fighter.moves.isEmpty, "\(fighter.id) has no moves")
+            XCTAssertTrue(fighter.moves.contains { content.move($0)?.cost == 0 },
+                          "\(fighter.id) has no free move and would be useless without ether")
+            for id in fighter.moves {
+                XCTAssertNotNil(content.move(id), "\(fighter.id) knows unknown move '\(id)'")
+            }
+        }
+        for enemy in content.enemies {
+            for id in enemy.moves {
+                XCTAssertNotNil(content.move(id), "\(enemy.id) knows unknown move '\(id)'")
+            }
+        }
+    }
+
+    func testEveryAbilityIsGrantedExactlyOnce() throws {
+        let content = try shipped()
+        let granted = content.encounters.compactMap(\.grants)
+        XCTAssertEqual(Set(granted).count, GSAbility.allCases.count,
+                       "missing: \(Set(GSAbility.allCases).subtracting(granted))")
+        XCTAssertEqual(granted.count, Set(granted).count, "an ability is granted twice")
+    }
+
+    func testEveryEndingIsReachableInPrinciple() throws {
+        let content = try shipped()
+        XCTAssertFalse(content.endings.isEmpty)
+        let obtainable = Set(content.encounters.compactMap(\.flag))
+            .union(content.encounters.compactMap(\.reward))
+            .union(content.objectKinds.flatMap { $0.states.values.compactMap(\.flag) })
+        for ending in content.endings {
+            for flag in ending.requires {
+                XCTAssertTrue(obtainable.contains(flag),
+                              "ending \(ending.id) needs '\(flag)', which nothing grants")
+            }
+        }
+    }
+
+    // MARK: - Maps
+
+    func testShippedMapsAreStructurallySound() throws {
+        let all = try maps()
+        XCTAssertFalse(all.isEmpty)
+        var problems: [String] = []
+        for map in all.values {
+            problems.append(contentsOf: map.integrityProblems(knownMaps: Set(all.keys)))
+        }
+        XCTAssertEqual(problems, [], "\(problems)")
+    }
+
+    func testEveryPlacedObjectAndEncounterIsReal() throws {
+        let content = try shipped()
+        for map in try maps().values {
+            for object in map.allObjects {
+                switch object.kind {
+                case "sign", "rest":
+                    continue
+                case "fight":
+                    XCTAssertNotNil(object.script.flatMap { content.encounter($0) },
+                                    "\(map.id) places unknown encounter '\(object.script ?? "nil")'")
+                default:
+                    XCTAssertNotNil(content.objectKind(object.kind),
+                                    "\(map.id) places object of unknown kind '\(object.kind)'")
+                }
+            }
+        }
+    }
+
+    // MARK: - The run is finishable
+
+    /// Walks the whole game the way a player would: from the start map, keep
+    /// taking every route currently open and every fight currently reachable,
+    /// gaining abilities as they are granted, until nothing new opens. If the
+    /// finale is not reached, an ability is locked behind itself.
+    func testTheGameCanActuallyBeFinished() throws {
+        let content = try shipped()
+        let all = try maps()
+
+        var abilities: Set<GSAbility> = []
+        var flags: Set<String> = []
+        var reachedMaps: Set<String> = [content.startMap]
+        var solved: Set<String> = []          // "map/object"
+        var progressed = true
+
+        while progressed {
+            progressed = false
+
+            // Everything reachable right now, walking through cleared obstacles.
+            for mapID in reachedMaps.sorted() {
+                guard let map = all[mapID] else { continue }
+
+                // Clear whatever the current abilities can clear.
+                for object in map.allObjects {
+                    let key = "\(mapID)/\(object.id)"
+                    guard !solved.contains(key),
+                          let kind = content.objectKind(object.kind) else { continue }
+                    for ability in abilities {
+                        guard let next = kind.result(of: ability, from: object.state) else { continue }
+                        solved.insert(key)
+                        if let flag = kind.states[next]?.flag { flags.insert(flag) }
+                        progressed = true
+                        break
+                    }
+                }
+
+                // The summit door opens on three flags rather than an ability.
+                if flags.isSuperset(of: ["lit_a", "lit_b", "lit_c"]) {
+                    for object in map.allObjects where object.kind == "summit_door" {
+                        let key = "\(mapID)/\(object.id)"
+                        if solved.insert(key).inserted { progressed = true }
+                    }
+                }
+
+                // Fight whatever is here and take what it gives.
+                for object in map.allObjects where object.kind == "fight" {
+                    guard let id = object.script, let encounter = content.encounter(id) else { continue }
+                    guard !(encounter.flag.map { flags.contains($0) } ?? false) else { continue }
+                    if let flag = encounter.flag { flags.insert(flag) }
+                    if let granted = encounter.grants { abilities.insert(granted) }
+                    if let reward = encounter.reward { flags.insert(reward) }
+                    progressed = true
+                }
+                for zone in map.allZones where zone.kind == .trigger {
+                    guard let encounter = content.encounter(zone.key) else { continue }
+                    guard !(encounter.flag.map { flags.contains($0) } ?? false) else { continue }
+                    if let flag = encounter.flag { flags.insert(flag) }
+                    if let granted = encounter.grants { abilities.insert(granted) }
+                    if let reward = encounter.reward { flags.insert(reward) }
+                    progressed = true
+                }
+
+                // Take every warp that is not flag-locked or blocked by an
+                // obstacle still standing on it.
+                for warp in map.allWarps {
+                    if let required = warp.requires, !flags.contains(required) { continue }
+                    if let blocker = map.object(at: warp.at),
+                       let kind = content.objectKind(blocker.kind),
+                       kind.isSolid(in: blocker.state),
+                       !solved.contains("\(mapID)/\(blocker.id)") { continue }
+                    if reachedMaps.insert(warp.to).inserted { progressed = true }
+                }
+            }
+        }
+
+        XCTAssertEqual(abilities.count, GSAbility.allCases.count,
+                       "unobtainable abilities: \(Set(GSAbility.allCases).subtracting(abilities))")
+        XCTAssertEqual(reachedMaps, Set(all.keys),
+                       "unreachable maps: \(Set(all.keys).subtracting(reachedMaps))")
+        XCTAssertTrue(flags.contains("beat_keeper"), "the finale is not reachable")
+
+        // And the best ending, which needs all three braziers as well.
+        let best = try XCTUnwrap(content.endings.first)
+        XCTAssertTrue(flags.isSuperset(of: best.requires),
+                      "the best ending needs \(Set(best.requires).subtracting(flags)), "
+                      + "which a complete playthrough never obtains")
+    }
+}

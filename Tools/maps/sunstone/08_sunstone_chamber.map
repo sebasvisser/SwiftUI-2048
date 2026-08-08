@@ -1,0 +1,26 @@
+id: sunstone_chamber
+name: The Sunstone Chamber
+tileset: overworld
+spawn: 7,16
+---
+###############
+#=============#
+#=fffffffffff=#
+#=fffffffffff=#
+#=ffff,,,ffff=#
+#=fff,,,,,fff=#
+#=fff,,,,,fff=#
+#=fff,,,,,fff=#
+#=ffff,,,ffff=#
+#=fffffffffff=#
+#=fffffffffff=#
+#=fffffffffff=#
+#=====fff=====#
+#======f======#
+#======f======#
+#======f======#
+#======f======#
+###############
+---
+warp 7,16 -> summit_stair 7,1
+object c_fight fight enc_summit at 7,6 sprite o_altar

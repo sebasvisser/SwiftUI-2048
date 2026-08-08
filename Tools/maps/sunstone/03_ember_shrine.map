@@ -1,0 +1,29 @@
+id: ember_shrine
+name: The Ember Shrine
+tileset: overworld
+spawn: 6,15
+---
+##############
+#============#
+#=ffffffffff=#
+#=ffffffffff=#
+#=fff,,,,fff=#
+#=ff,,,,,,ff=#
+#=ff,,,,,,ff=#
+#=ff,,,,,,ff=#
+#=fff,,,,fff=#
+#=ffffffffff=#
+#=ffffffffff=#
+#=fff,,,,fff=#
+#=ffffffffff=#
+#====ffff====#
+#=====ff=====#
+#=====ff=====#
+##############
+---
+warp 6,15 -> sun_road 6,1
+warp 6,4 -> gale_terrace 7,16
+object e_fight fight enc_ember at 6,6 sprite o_altar
+object e_boulder boulder none at 6,5 sprite o_boulder
+object e_brazier brazier_a none at 3,11 sprite o_brazier
+object e_sign sign "Fire was the first thing anyone here learned to keep." at 9,11 sprite o_sign

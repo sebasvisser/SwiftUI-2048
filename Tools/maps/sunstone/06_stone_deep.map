@@ -1,0 +1,26 @@
+id: stone_deep
+name: The Stone Deep
+tileset: overworld
+spawn: 8,1
+---
+#################
+#=======,=======#
+#=fffffffffffff=#
+#=fff=====fffff=#
+#=fff=====fffff=#
+#=fffffffffffff=#
+#=ffff~~~~~ffff=#
+#=fff~~~~~~~fff=#
+#=fff~~~~~~~fff=#
+#=ffff~~~~~ffff=#
+#=fffffffffffff=#
+#=fff=====fffff=#
+#=fffffffffffff=#
+#=======,=======#
+#################
+---
+warp 8,1 -> village 13,16
+warp 8,13 -> summit_stair 1,14
+object d_fight fight enc_deep at 8,7 sprite o_altar
+object d_boulder boulder none at 8,12 sprite o_boulder
+object d_sign sign "The old cistern. Whatever lived here did not leave." at 4,10 sprite o_sign
