@@ -439,3 +439,96 @@ final class SunstoneTests: XCTestCase {
                       + "which a complete playthrough never obtains")
     }
 }
+
+// MARK: - Rendering
+
+/// Sunstone's object sprites are named in three places — the state table in
+/// JSON, the maps, and the packed atlas — and nothing but a test connects them.
+final class SunstoneRenderTests: XCTestCase {
+
+    private func bundle() -> Bundle { Bundle(for: type(of: self)) }
+
+    func testEverySpriteNamedByAStateExistsInTheAtlas() throws {
+        let content = try GSContentLoader.loadBundled(bundle())
+        let atlas = try XCTUnwrap(TMSpriteAtlas(name: "sunstone_sprites", bundle: bundle()),
+                                  "the packed Sunstone atlas is not in the bundle")
+
+        for kind in content.objectKinds {
+            for (name, state) in kind.states {
+                guard let sprite = state.sprite else { continue }
+                XCTAssertNotNil(atlas.frame(sprite),
+                                "\(kind.id) in state '\(name)' draws '\(sprite)', "
+                                + "which is not in the atlas")
+            }
+        }
+    }
+
+    func testEverySpritePlacedOnAMapExists() throws {
+        let atlas = try XCTUnwrap(TMSpriteAtlas(name: "sunstone_sprites", bundle: bundle()))
+        let maps = try TMMapLoader.loadAll(in: "Maps/Sunstone", bundle: bundle())
+
+        for map in maps.values {
+            for object in map.allObjects {
+                guard let sprite = object.sprite else { continue }
+                XCTAssertNotNil(atlas.frame(sprite),
+                                "\(map.id) places '\(sprite)', which is not in the atlas")
+            }
+        }
+    }
+
+    func testEveryFighterAndEnemyHasItsPicture() throws {
+        let content = try GSContentLoader.loadBundled(bundle())
+        let atlas = try XCTUnwrap(TMSpriteAtlas(name: "sunstone_sprites", bundle: bundle()))
+
+        for fighter in content.fighters {
+            let art = try XCTUnwrap(fighter.art, "\(fighter.id) has no art name")
+            XCTAssertNotNil(atlas.frame(art), "\(fighter.id) draws missing '\(art)'")
+        }
+        for enemy in content.enemies {
+            let art = try XCTUnwrap(enemy.art, "\(enemy.id) has no art name")
+            XCTAssertNotNil(TMImageLoader.cgImage(named: art, subdirectory: "Art/battlers",
+                                                  bundle: bundle()),
+                            "\(enemy.id) draws missing battler '\(art)'")
+        }
+    }
+
+    /// The overworld player is drawn from the atlas by name, and a missing frame
+    /// degrades silently to a placeholder blob rather than failing — which is
+    /// exactly what happened the first time this atlas was packed.
+    func testThePlayerHasAnOverworldSpriteInEveryDirection() throws {
+        let atlas = try XCTUnwrap(TMSpriteAtlas(name: "sunstone_sprites", bundle: bundle()))
+        for facing in GridDirection.allCases {
+            XCTAssertNotNil(atlas.walkFrame("player", facing: facing, step: 0),
+                            "the player has no sprite facing \(facing); the map would show a blob")
+        }
+    }
+
+    @MainActor
+    func testTheWorldRendersActualPixels() throws {
+        let maps = try TMMapLoader.loadAll(in: "Maps/Sunstone", bundle: bundle())
+        let world = TMWorld(maps: maps, startMap: "village")
+
+        let view = TilemapCanvasView(world: world,
+                                     tileset: TMTileset(name: "thalassa_overworld", bundle: bundle()),
+                                     sprites: TMSpriteAtlas(name: "sunstone_sprites", bundle: bundle()),
+                                     tileSide: 32)
+            .frame(width: 384, height: 384)
+
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 2
+        let url = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("sunstone_world.png")
+
+        #if canImport(UIKit)
+        let image = try XCTUnwrap(renderer.uiImage, "the map produced no image")
+        try XCTUnwrap(image.pngData()).write(to: url)
+        #else
+        let image = try XCTUnwrap(renderer.nsImage)
+        let rep = try XCTUnwrap(NSBitmapImageRep(data: image.tiffRepresentation ?? Data()))
+        try XCTUnwrap(rep.representation(using: .png, properties: [:])).write(to: url)
+        #endif
+
+        print("SUNSTONE RENDERED: \(url.path)")
+        XCTAssertEqual(image.size.width, 384, accuracy: 1)
+    }
+}

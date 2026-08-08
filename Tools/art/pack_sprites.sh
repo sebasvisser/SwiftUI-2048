@@ -22,3 +22,8 @@ python3 Tools/art_postprocess.py \
 python3 Tools/art_postprocess.py \
   --pack "$SRC/sprites" \
   --out "$ART/atlases/thalassa_sprites.png"
+
+# Sunstone shares the tileset; only its object and party sprites need atlasing.
+python3 Tools/art_postprocess.py \
+  --pack "$SRC/sunstone" \
+  --out "$ART/atlases/sunstone_sprites.png"

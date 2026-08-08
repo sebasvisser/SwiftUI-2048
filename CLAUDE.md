@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-A SwiftUI multi-game iOS/macOS app with 16 games. Navigation: two tabs — a **Games** library (card grid in a `NavigationStack`, defined in `MainTabView.swift` via the `Game` enum) and a **Scores** tab with the unified scoreboard. Game views are pushed from the library and hide the tab bar while playing.
+A SwiftUI multi-game iOS/macOS app with 18 games. Navigation: two tabs — a **Games** library (card grid in a `NavigationStack`, defined in `MainTabView.swift` via the `Game` enum) and a **Scores** tab with the unified scoreboard. Game views are pushed from the library and hide the tab bar while playing.
 
 All UI uses the **Compass Design System** tokens in `CompassDesignTokens.swift` (`Color.Compass.*`, `Font.Compass.*`, `CGFloat.Compass.*`, `CGFloat.CompassRadius.*`, `.compassShadow()`, `Animation.Compass.*`). Never hardcode colors, fonts, spacing, or radii.
 
@@ -31,6 +31,8 @@ xcodebuild -project SwiftUI2048.xcodeproj -scheme "2048" -destination 'platform=
 | Snake | `Models/Snake/*.swift` | `Views/Snake/*.swift` | `@Observable` |
 | Minesweeper | `Models/Minesweeper/*.swift` | `Views/Minesweeper/*.swift` | `@Observable` |
 | Salt and Rust | `Models/SaltAndRust/*.swift` | `Views/SaltAndRust/*.swift` | `@Observable` |
+| Thalassa | `Models/Thalassa/*.swift` | `Views/Thalassa/*.swift` | `@Observable` |
+| Sunstone | `Models/Sunstone/*.swift` | `Views/Sunstone/*.swift` | `@Observable` |
 
 ## Adding a New Game - Quick Reference
 
@@ -303,6 +305,7 @@ the scoreboard reads `gameLogic.gamesPlayed` and updates live.
 - `CF` - ConnectFour, `RV` - Reversi, `MM` - Mastermind, `MC` - Mancala
 - `NM` - NineMensMorris, `QR` - Quoridor, `RR` - RicochetRobots, `LB` - Labyrinth
 - `SH` - Shared, `SN` - Snake, `MW` - Minesweeper, `SR` - Salt and Rust, `TS` - Tests
+- `TM` - Tilemap engine, `PK` - Thalassa, `GS` - Sunstone, `CP` - Compass tokens
 - Available: any unused two-letter prefix (check the list above and project.pbxproj first)
 
 ## Salt and Rust (the RPG)
@@ -321,6 +324,38 @@ Two rules hold throughout it:
   autosave is just writing what we have, and a save round-trip is lossless.
 
 Design doc: `docs/salt-and-rust.md`.
+
+## The tilemap engine
+
+`Models/Tilemap/` + `Views/Tilemap/` is shared by Thalassa and Sunstone and is
+the thing to reuse for any future game you walk around in.
+
+- **Maps are JSON** in `Resources/Maps/<Game>/`, authored as ASCII pictures in
+  `Tools/maps/<game>/*.map` and compiled with `python3 Tools/maps/build_maps.py
+  <game>`. Edit the `.map`, never the JSON. The compiler checks warp targets,
+  warps on solid tiles, spawns inside walls and warps with no return.
+- **No timers.** `TMWorld.advance(by:)` is called from `TimelineView(.animation)`,
+  so nothing on the run loop retains the world.
+- **Randomness is injected.** Everything takes a `TMRandomSource`; tests use
+  `TMSeededRandom`. Never call `Int.random` or `shuffled()` in game logic.
+- Tilesets are index-addressed grids and need no manifest; sprite atlases are
+  packed and carry the JSON manifest `art_postprocess.py --pack` writes.
+
+## The art pipeline
+
+`docs/art-bible.md` is the source of truth. In short:
+
+```bash
+python3 Tools/art_build.py Tools/art/<game>.json      # generate, resumable
+./Tools/art/pack_sprites.sh                           # tileset grid + atlases
+python3 Tools/test_art_postprocess.py                 # 15 tests
+```
+
+Three things that cost a regeneration to learn, all recorded in the art bible:
+a **reference image beats the words next to it** (chain like with like — an
+interior anchored on an exterior comes back an exterior); the palette line
+**silently eats the magenta** unless the prompt exempts the background; and the
+API **refuses prompts containing a character's proper name**.
 
 ## Notes
 
