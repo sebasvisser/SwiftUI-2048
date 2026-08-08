@@ -136,7 +136,7 @@ struct WordleView: View {
                         RoundedRectangle(cornerRadius: .CompassRadius.sm)
                             .stroke(Color.Compass.borderDefault, lineWidth: 1)
                     )
-                    .textInputAutocapitalization(.characters)
+                    .uppercaseTextEntry()
                     .autocorrectionDisabled()
                     .disabled(gameLogic.gameStatus.isGameOver)
                     .focused($isInputFocused)

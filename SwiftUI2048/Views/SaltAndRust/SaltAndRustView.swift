@@ -52,7 +52,7 @@ struct SaltAndRustView: View {
             SRShopView(game: game, npc: npc)
         }
         .navigationTitle("Salt and Rust")
-        .navigationBarTitleDisplayMode(.inline)
+        .inlineNavigationTitle()
     }
 
     // MARK: - Title

@@ -45,10 +45,7 @@ struct GameOverOverlayView: View {
                         .font(.Compass.captionStrong)
                         .foregroundStyle(Color.Compass.gold)
                         .compassShadow(.md)
-                        .onAppear {
-                            let generator = UINotificationFeedbackGenerator()
-                            generator.notificationOccurred(.success)
-                        }
+                        .onAppear { Haptics.notify(.success) }
                 } else {
                     HStack(spacing: .Compass.sm) {
                         Text("BEST")
@@ -62,8 +59,7 @@ struct GameOverOverlayView: View {
 
                 // Restart button
                 Button(action: {
-                    let generator = UIImpactFeedbackGenerator(style: .medium)
-                    generator.impactOccurred()
+                    Haptics.impact(.medium)
                     onRestart()
                 }) {
                     HStack(spacing: .Compass.sm) {
@@ -101,10 +97,7 @@ struct GameOverOverlayView: View {
             .compassShadow(.xl)
         }
         .transition(.opacity.animation(.Compass.expressive))
-        .onAppear {
-            let generator = UINotificationFeedbackGenerator()
-            generator.notificationOccurred(.error)
-        }
+        .onAppear { Haptics.notify(.error) }
     }
 }
 

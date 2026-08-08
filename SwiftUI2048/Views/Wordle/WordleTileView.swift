@@ -46,8 +46,7 @@ struct WordleTileView: View {
                 }
                 // Switch to back side at midpoint; add haptic
                 DispatchQueue.main.asyncAfter(deadline: .now() + revealDelay + 0.125) {
-                    let haptic = UIImpactFeedbackGenerator(style: .light)
-                    haptic.impactOccurred()
+                    Haptics.impact(.light)
                     withAnimation(.Compass.expressive) {
                         showBack = true
                     }

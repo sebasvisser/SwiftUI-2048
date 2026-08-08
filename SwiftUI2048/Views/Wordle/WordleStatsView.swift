@@ -145,8 +145,7 @@ struct WordleStatsView: View {
                 // Play again button
                 if gameResult != nil {
                     Button(action: {
-                        let haptic = UIImpactFeedbackGenerator(style: .medium)
-                        haptic.impactOccurred()
+                        Haptics.impact(.medium)
                         onPlayAgain()
                         isPresented = false
                     }) {

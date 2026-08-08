@@ -29,7 +29,14 @@ final class FlappyBirdGameLogic: ObservableObject {
 
     // MARK: - Game Loop
 
+    // A frame clock. `CADisplayLink(target:selector:)` is unavailable on macOS,
+    // where the native target is AppKit rather than Catalyst, so that platform
+    // drives the same tick from a timer instead.
+    #if canImport(UIKit)
     private var displayLink: CADisplayLink?
+    #else
+    private var loopTimer: Timer?
+    #endif
     private var gameAreaHeight: CGFloat = 600
     private var gameAreaWidth: CGFloat = 400
 
@@ -96,13 +103,27 @@ final class FlappyBirdGameLogic: ObservableObject {
     }
 
     private func startGameLoop() {
+        #if canImport(UIKit)
         displayLink = CADisplayLink(target: self, selector: #selector(gameLoopTick))
         displayLink?.add(to: .main, forMode: .common)
+        #else
+        // Weak self here for the same reason pauseGame() exists: the run loop
+        // would otherwise keep the logic alive after the view is gone.
+        loopTimer = Timer.scheduledTimer(withTimeInterval: 1.0 / 60.0, repeats: true) { [weak self] _ in
+            self?.gameLoopTick()
+        }
+        RunLoop.main.add(loopTimer!, forMode: .common)
+        #endif
     }
 
     private func stopGameLoop() {
+        #if canImport(UIKit)
         displayLink?.invalidate()
         displayLink = nil
+        #else
+        loopTimer?.invalidate()
+        loopTimer = nil
+        #endif
     }
 
     @objc private func gameLoopTick() {

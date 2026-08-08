@@ -205,7 +205,7 @@ final class SaltAndRustTests: XCTestCase {
 
     func testShippedContentDecodes() throws {
         let content = try loadShippedContent()
-        XCTAssertEqual(content.version, 1)
+        XCTAssertEqual(content.version, 2)
         XCTAssertFalse(content.nodes.isEmpty)
         XCTAssertNotNil(content.node(content.startNode), "the start node must exist")
     }

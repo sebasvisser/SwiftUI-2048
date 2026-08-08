@@ -37,8 +37,7 @@ struct ToastModifier: ViewModifier {
                     .zIndex(100)
                     .onAppear {
                         if toast.isError {
-                            let haptic = UINotificationFeedbackGenerator()
-                            haptic.notificationOccurred(.warning)
+                            Haptics.notify(.warning)
                         }
                     }
             }

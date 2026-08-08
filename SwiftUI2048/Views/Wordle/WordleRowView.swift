@@ -48,8 +48,7 @@ struct WordleRowView: View {
         let shakeDuration = 0.08
         let shakeDistance: CGFloat = 10
 
-        let haptic = UIImpactFeedbackGenerator(style: .medium)
-        haptic.impactOccurred()
+        Haptics.impact(.medium)
 
         withAnimation(.Compass.snappy) {
             shakeOffset = shakeDistance

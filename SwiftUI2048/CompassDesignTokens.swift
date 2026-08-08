@@ -11,6 +11,12 @@
 
 import SwiftUI
 
+#if canImport(UIKit)
+import UIKit
+#elseif canImport(AppKit)
+import AppKit
+#endif
+
 // MARK: - Primitive Colors (Tier 1 — internal only)
 
 private enum ColorPrimitive {
@@ -206,12 +212,25 @@ extension Color {
 // MARK: - Adaptive Color Helper
 
 extension Color {
+    /// Resolves per appearance rather than per launch, so a token follows the
+    /// system when the user flips light/dark mid-session. UIKit and AppKit each
+    /// need their own dynamic colour; the macOS target is native, not Catalyst.
     static func adaptive(light: Color, dark: Color) -> Color {
-        Color(UIColor { traits in
+        #if canImport(UIKit)
+        return Color(UIColor { traits in
             traits.userInterfaceStyle == .dark
                 ? UIColor(dark)
                 : UIColor(light)
         })
+        #elseif canImport(AppKit)
+        return Color(NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+                ? NSColor(dark)
+                : NSColor(light)
+        })
+        #else
+        return light
+        #endif
     }
 }
 

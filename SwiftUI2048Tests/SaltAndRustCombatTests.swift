@@ -122,8 +122,11 @@ final class SaltAndRustCombatTests: XCTestCase {
         let before = combat.player?.health ?? 0
         combat.endTurn()                                // let the enemy swing
 
-        XCTAssertEqual(combat.player?.health, before - 1,
-                       "a blow always lands for at least one")
+        // The enemy has 2 AP and starts adjacent, so it swings twice — see
+        // docs/salt-and-rust.md, "2 AP per turn (move + act, or act twice)".
+        // Each blow is soaked to zero and then floored at one, so two land.
+        XCTAssertEqual(combat.player?.health, before - 2,
+                       "a blow always lands for at least one, twice over")
     }
 
     // MARK: - Movement
@@ -131,10 +134,12 @@ final class SaltAndRustCombatTests: XCTestCase {
     func testMovementIsLimitedToActionPointsAndBlockedByBodies() {
         let (combat, _) = duel(col: 2)
         let reachable = Set(combat.reachableCells)
+        // The player starts at (0, 2) with 2 AP, so reach is Manhattan distance 2.
 
-        XCTAssertTrue(reachable.contains(SRCombatCell(col: 1, row: 2)))
-        XCTAssertTrue(reachable.contains(SRCombatCell(col: 2, row: 1)))
-        XCTAssertFalse(reachable.contains(SRCombatCell(col: 3, row: 2)), "three steps away")
+        XCTAssertTrue(reachable.contains(SRCombatCell(col: 1, row: 2)), "one step")
+        XCTAssertTrue(reachable.contains(SRCombatCell(col: 1, row: 1)), "two steps, around a corner")
+        XCTAssertFalse(reachable.contains(SRCombatCell(col: 2, row: 1)), "three steps away")
+        XCTAssertFalse(reachable.contains(SRCombatCell(col: 3, row: 2)), "four steps away")
         XCTAssertFalse(reachable.contains(SRCombatCell(col: 2, row: 2)), "occupied by the enemy")
         XCTAssertFalse(reachable.contains(SRCombatCell(col: -1, row: 2)), "off the board")
     }

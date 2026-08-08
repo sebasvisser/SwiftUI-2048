@@ -171,8 +171,7 @@ struct FlappyBirdView: View {
             }
             .contentShape(Rectangle())
             .onTapGesture {
-                let generator = UIImpactFeedbackGenerator(style: .light)
-                generator.impactOccurred()
+                Haptics.impact(.light)
                 gameLogic.flap()
             }
             .onAppear {

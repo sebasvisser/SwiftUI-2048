@@ -157,7 +157,7 @@ struct MainTabView: View {
                 Text("Scores")
             }
         }
-        .tabBarMinimizeBehavior(.onScrollDown)
+        .minimizingTabBarOnScroll()
         .tint(Color.Compass.interactivePrimary)
     }
 }
@@ -180,7 +180,7 @@ struct GameLibraryView: View {
                         CompassSectionHeader(
                             eyebrow: "Arcade",
                             title: "Game Library",
-                            description: "Fifteen games, one scoreboard. Pick your next match."
+                            description: "Sixteen games, one scoreboard. Pick your next match."
                         )
                         .accessibilityAddTraits(.isHeader)
 
@@ -204,10 +204,10 @@ struct GameLibraryView: View {
             .navigationDestination(for: Game.self) { game in
                 game.destination
                     .navigationTitle(game.title)
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar(.hidden, for: .tabBar)
+                    .inlineNavigationTitle()
+                    .hidingTabBar()
             }
-            .toolbar(.hidden, for: .navigationBar)
+            .hidingNavigationBar()
         }
     }
 }
