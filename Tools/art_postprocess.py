@@ -243,16 +243,23 @@ def crop_fraction(img, top=0.0, bottom=0.0, left=0.0, right=0.0):
 # ---------------------------------------------------------------------------
 
 def resize(img, size, pixel_art):
-    """Nearest-neighbour for pixel art so edges stay hard; Lanczos otherwise.
+    """Resample, choosing the filter by direction rather than by style.
 
-    Lanczos on straight alpha pulls the colour of fully-transparent pixels —
+    Nearest-neighbour is right for *enlarging* pixel art and catastrophic for
+    shrinking it: point-sampling a 1024px painting down to 32px picks one pixel
+    in a thousand and returns confetti. Shrinking always averages, whatever the
+    style; only enlargement keeps edges hard.
+
+    Lanczos on straight alpha also pulls the colour of fully-transparent pixels —
     black, once keying has zeroed them — into the edge of the subject, which
     composites as a dark halo. Resampling in premultiplied space and undoing it
     afterwards keeps keyed edges clean.
     """
     if img.size == size:
         return img
-    if pixel_art:
+
+    enlarging = size[0] >= img.width and size[1] >= img.height
+    if pixel_art and enlarging:
         return img.resize(size, Image.NEAREST)
 
     premultiplied = Image.new("RGBA", img.size)
@@ -328,6 +335,54 @@ def pack(directory, out_path, padding=1):
 
 # ---------------------------------------------------------------------------
 
+def pack_tileset(directory, out_path, order, tile_size=32, columns=4):
+    """Pack named tiles into a strict grid, in a given order.
+
+    A tileset is index-addressed rather than name-addressed, so the order is the
+    contract: index 1 is the first name in the list. There is no padding, because
+    the engine computes a tile's rect arithmetically.
+    """
+    directory = Path(directory)
+    tiles = []
+    for name in order:
+        candidates = [directory / f"{name}.png", directory / f"{name}.jpg"]
+        found = next((p for p in candidates if p.is_file()), None)
+        if found is None:
+            raise SystemExit(f"tileset is missing '{name}' in {directory}")
+        image = Image.open(found).convert("RGBA")
+        if image.size != (tile_size, tile_size):
+            image = image.resize((tile_size, tile_size), Image.NEAREST)
+        tiles.append(image)
+
+    rows = math.ceil(len(tiles) / columns)
+    sheet = Image.new("RGBA", (columns * tile_size, rows * tile_size), (0, 0, 0, 0))
+    for index, image in enumerate(tiles):
+        sheet.paste(image,
+                    ((index % columns) * tile_size, (index // columns) * tile_size))
+
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out_path)
+    print(f"packed {len(tiles)} tiles -> {out_path} ({sheet.width}x{sheet.height}), "
+          f"index 1 = {order[0]}")
+
+
+def harden_alpha(img, threshold=128):
+    """Snap alpha to fully on or fully off.
+
+    Averaging a sprite down leaves soft edges, which is right for a painting and
+    wrong for pixel art — a 32px sprite with a two-pixel translucent fringe reads
+    as blurry no matter how crisp its colours are.
+    """
+    img = img.convert("RGBA")
+    px = img.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            r, g, b, a = px[x, y]
+            px[x, y] = (r, g, b, 255) if a >= threshold else (0, 0, 0, 0)
+    return img
+
+
 def parse_size(text):
     m = re.fullmatch(r"(\d+)x(\d+)", text)
     if not m:
@@ -351,10 +406,22 @@ def main():
     ap.add_argument("--crop", metavar="T,B,L,R", default=None,
                     help="Shave fractions off each edge, e.g. 0,0.04,0,0 to lose a signature")
     ap.add_argument("--pack", metavar="DIR", help="Pack a directory of PNGs into an atlas")
+    ap.add_argument("--pack-tileset", metavar="DIR",
+                    help="Pack named tiles into an index-addressed grid")
+    ap.add_argument("--order", help="Comma-separated tile names; index 1 is the first")
+    ap.add_argument("--tile-size", type=int, default=32)
+    ap.add_argument("--columns", type=int, default=4)
     args = ap.parse_args()
 
     if args.pack:
         pack(args.pack, args.out)
+        return
+
+    if args.pack_tileset:
+        if not args.order:
+            raise SystemExit("--pack-tileset needs --order, since a tileset is addressed by index")
+        pack_tileset(args.pack_tileset, args.out, args.order.split(","),
+                     tile_size=args.tile_size, columns=args.columns)
         return
 
     if not args.source:
@@ -377,15 +444,22 @@ def main():
     if args.key_out:
         img = key_out(img)
 
+    # Order matters for pixel art. Quantising at full size and then shrinking
+    # re-averages the palette colours back off the palette; shrinking first and
+    # then snapping gives flat, exact, readable pixels. Painterly art grades
+    # first so the grade sees the full-resolution brushwork.
     if args.quantise:
+        if args.size:
+            img = resize(img, parse_size(args.size), pixel_art=True)
+            img = harden_alpha(img)
         img = apply_palette(img, 1.0)
-    elif args.grade is not None:
-        if not 0.0 <= args.grade <= 1.0:
-            raise SystemExit("--grade takes a strength between 0 and 1")
-        img = apply_palette(img, args.grade)
-
-    if args.size:
-        img = resize(img, parse_size(args.size), pixel_art=args.quantise)
+    else:
+        if args.grade is not None:
+            if not 0.0 <= args.grade <= 1.0:
+                raise SystemExit("--grade takes a strength between 0 and 1")
+            img = apply_palette(img, args.grade)
+        if args.size:
+            img = resize(img, parse_size(args.size), pixel_art=False)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

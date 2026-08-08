@@ -1,0 +1,460 @@
+{
+  "_comment": "Thalassa pixel art. Tiles land in tiles_src and are packed into an index-addressed grid afterwards; index order is fixed by Tools/maps/build_maps.py LEGEND. Never put a real person's name in a subject — the API refuses those.",
+  "output": "SwiftUI2048/Resources/Art",
+  "style": "16-bit era pixel art, crisp hard pixel edges, NO anti-aliasing, NO soft gradients, NO blur. Limited flat colour with simple two-step shading. Readable at very small size.\n\nSETTING: a Greek archipelago forty years after every system failed at once. Sun-bleached, salt-eaten, hand-patched with salvage. Warm Mediterranean light.\n\nNO text, NO lettering, NO watermark, NO border, NO frame, NO drop shadow, NO ground plane.\n\nRestrict every colour of the SUBJECT to this palette: #0D2D42 #1B4965 #2D6A8F #0077B6 #48CAE4 #6AD8F0 #CAF0F8 #E8F8FD #A04820 #C45B28 #E07848 #D95B43 #F4B942 #FAD87A #4A6B28 #6B8F3C #92B85A #1A1A1A #546978 #8B95A2 #C8CDD3 #E2E6EA #F4F5F6 #FAFBFC #F5F5F0 #FFF8F0 #FFFFFF #0F1923 #121D27 #182430 #1E2D3A #243340 #2D3F4E #7B4FA2",
+  "chain_instruction": "MATCH THE REFERENCE IMAGE EXACTLY: same pixel-art technique, same pixel density and apparent resolution, same palette, same shading style and light direction, same level of detail, same framing and scale within the square. It must look like the same artist drew both in the same sheet.",
+  "templates": {
+    "tile": {
+      "category": "tiles",
+      "aspect": "1:1",
+      "resolution": "1K",
+      "size": "32x32",
+      "quantise": true,
+      "trim_border": true,
+      "format": "png",
+      "prompt": "A SINGLE SEAMLESSLY TILEABLE TERRAIN TILE seen from directly overhead, top-down, flat orthographic. The texture fills the whole square edge to edge and repeats seamlessly on all four sides. No objects, no border, no vignette, no perspective, no horizon.",
+      "output": "Tools/art/src"
+    },
+    "creature": {
+      "category": "creatures",
+      "aspect": "1:1",
+      "resolution": "1K",
+      "size": "96x96",
+      "quantise": true,
+      "key_out": true,
+      "min_clear": 0.3,
+      "format": "png",
+      "prompt": "A SINGLE CREATURE, full body, side-on three-quarter view, facing left, standing, filling most of the square. Strong readable silhouette. An invented animal — not a real species, not cute-mascot, not a monster of gore. It should look like something that survived here.\n\nBACKGROUND OVERRIDE — THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255, 0, 255), a single solid uniform rectangle edge to edge behind the subject. Magenta is deliberately NOT in the palette — it is a keying colour removed automatically afterwards. Do NOT substitute terracotta, rust, red, orange, brown or any palette colour. The palette restriction applies ONLY to the subject. No ground, no cast shadow, no scenery."
+    },
+    "npc": {
+      "category": "sprites",
+      "aspect": "1:1",
+      "resolution": "1K",
+      "size": "32x48",
+      "quantise": true,
+      "key_out": true,
+      "min_clear": 0.35,
+      "format": "png",
+      "prompt": "A SINGLE HUMAN CHARACTER SPRITE, full body, facing the viewer, standing, tiny 16-bit overworld scale, head slightly large for the body. Simple readable clothing shapes.\n\nBACKGROUND OVERRIDE — THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255, 0, 255), a single solid uniform rectangle edge to edge behind the subject. Magenta is deliberately NOT in the palette — it is a keying colour removed automatically afterwards. Do NOT substitute terracotta, rust, red, orange, brown or any palette colour. The palette restriction applies ONLY to the subject. No ground, no cast shadow, no scenery.",
+      "output": "Tools/art/src"
+    }
+  },
+  "assets": [
+    {
+      "id": "t_dirt",
+      "template": "tile",
+      "reference": [],
+      "subject": "SUBJECT: Dry pale dirt path, compacted, a few small stones."
+    },
+    {
+      "id": "t_paving",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Old worn stone paving slabs with grass in the cracks."
+    },
+    {
+      "id": "t_grass",
+      "template": "tile",
+      "reference": [],
+      "subject": "SUBJECT: A dense field of tall dry grass seen from directly overhead. Olive-green and straw-gold blades, uniform texture, no soil visible, no flowers, no path. It must read clearly as GRASS and nothing else."
+    },
+    {
+      "id": "t_sand",
+      "template": "tile",
+      "reference": [],
+      "subject": "SUBJECT: Fine pale beach sand seen from directly overhead. Almost uniform cream and pale grey, very low contrast, faint ripple lines. No plants, no stones, no dirt, no orange."
+    },
+    {
+      "id": "t_water",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Deep aegean sea water with gentle darker ripples."
+    },
+    {
+      "id": "t_wall",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Rough grey stone cliff face seen from above, unwalkable."
+    },
+    {
+      "id": "t_tree",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: The canopy of a single old olive tree seen from directly above, round and silver-green, on flat pale dirt."
+    },
+    {
+      "id": "t_rock",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: A single large grey boulder seen from above, on flat pale dirt."
+    },
+    {
+      "id": "t_house",
+      "template": "tile",
+      "reference": [],
+      "subject": "SUBJECT: The roof of a house seen from directly overhead: rows of curved terracotta roof tiles in deep orange-red, running in neat parallel lines, a few tiles missing. It must read clearly as a TILED ROOF."
+    },
+    {
+      "id": "t_door",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: A dark timber doorway set in a whitewashed wall, seen from above at the base of a building."
+    },
+    {
+      "id": "t_floor",
+      "template": "tile",
+      "reference": [],
+      "subject": "SUBJECT: Worn indoor timber floorboards seen from directly overhead: long parallel grey-brown planks with visible joins. It must read clearly as a WOODEN FLOOR, not as earth."
+    },
+    {
+      "id": "t_intwall",
+      "template": "tile",
+      "reference": [],
+      "subject": "SUBJECT: A pale whitewashed interior plaster wall seen from directly overhead, almost flat cream and grey, hairline cracks. Very low contrast, no soil, no orange, no vegetation."
+    },
+    {
+      "id": "t_shallow",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Shallow clear turquoise water over pale sand, seen from above."
+    },
+    {
+      "id": "t_crag",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Jagged dark rock outcrop seen from above, unwalkable."
+    },
+    {
+      "id": "t_boardwalk",
+      "template": "tile",
+      "reference": [
+        "t_dirt"
+      ],
+      "subject": "SUBJECT: Weathered grey timber boardwalk planks seen from above."
+    },
+    {
+      "id": "kymatis",
+      "template": "creature",
+      "reference": [],
+      "subject": "SUBJECT: a small creature made of moving seawater that refuses to disperse, hand-sized, with two dark eyes."
+    },
+    {
+      "id": "kymatra",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a tall wave-shaped water creature the height of a person, moving the wrong way up a beach."
+    },
+    {
+      "id": "nerid",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a slender pale sea creature with long fins like torn cloth and a wide singing mouth."
+    },
+    {
+      "id": "thalassin",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a squat armoured creature carrying its own tidepool on its back like a shell."
+    },
+    {
+      "id": "kalder",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a small round boulder creature with stubby stone legs and a heavy brow."
+    },
+    {
+      "id": "marmara",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a large quarried-marble creature with sharp broken edges and a resentful stance."
+    },
+    {
+      "id": "petrion",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a stone creature with glowing orange cracks running through it, warm even in shade."
+    },
+    {
+      "id": "kalymna",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a boulder with a small fig tree growing out of its top, walking on root legs."
+    },
+    {
+      "id": "elaia",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a small gnarled olive-tree sprite with silver-green leaves for hair."
+    },
+    {
+      "id": "dendron",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a tall walking olive tree with a trunk body and heavy root feet."
+    },
+    {
+      "id": "myrtia",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a quick leafy creature like a bundle of myrtle branches, mid-leap."
+    },
+    {
+      "id": "sykia",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a squat fig-tree creature with a thick salt-crusted trunk and heavy fruit."
+    },
+    {
+      "id": "pyrsos",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a small creature made of signal-fire flame with a dark ember core."
+    },
+    {
+      "id": "kaminos",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a large kiln-shaped creature of fired clay with fire visible inside its openings."
+    },
+    {
+      "id": "anthaki",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a small drifting creature of travelling embers with thin wings."
+    },
+    {
+      "id": "lampas",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a lantern-like creature burning with a green-edged flame, leaving white residue."
+    },
+    {
+      "id": "anemos",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a small creature of visible moving air, a spiral with two eyes."
+    },
+    {
+      "id": "zephyra",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a larger swirling wind creature with long trailing streamers."
+    },
+    {
+      "id": "boreas",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a heavy cold-wind creature, broad and grey, scouring like sandpaper."
+    },
+    {
+      "id": "aithra",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a creature of sea spray suspended in air, bright and scattered."
+    },
+    {
+      "id": "halites",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a small blocky creature of white salt crystals grown in a pan."
+    },
+    {
+      "id": "almyra",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a large salt-crystal creature with a deliberate geometric shape."
+    },
+    {
+      "id": "kryon",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a faceted crystal creature with sharp cutting edges like a broken window."
+    },
+    {
+      "id": "psathyra",
+      "template": "creature",
+      "reference": [
+        "kymatis"
+      ],
+      "subject": "SUBJECT: a delicate translucent salt creature, half dissolved, keeping to the shore."
+    },
+    {
+      "id": "npc_kid",
+      "template": "npc",
+      "reference": [],
+      "subject": "SUBJECT: a sunburnt child of about nine in a cut-down adult shirt, hair hacked short."
+    },
+    {
+      "id": "npc_old",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: an old man in a soft peaked cap and unravelling jumper."
+    },
+    {
+      "id": "npc_farmer",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a woman in a work shirt with sleeves rolled up, a cloth tied over her hair."
+    },
+    {
+      "id": "npc_climber",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a lean young man with coils of rope over one shoulder."
+    },
+    {
+      "id": "npc_diver",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a woman with cropped bleached hair in a sleeveless wetsuit top."
+    },
+    {
+      "id": "npc_keeper",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a very old lighthouse keeper in a long mended coat."
+    },
+    {
+      "id": "npc_shop",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a thickset shopkeeper in a clean apron."
+    },
+    {
+      "id": "npc_sign",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a weathered wooden signpost on a single stake, no writing on it."
+    },
+    {
+      "id": "npc_bed",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a low iron-framed bed with a folded blanket, seen from the side."
+    },
+    {
+      "id": "item_ball",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a small woven reed snare, a round hand-sized trap."
+    },
+    {
+      "id": "item_potion",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a small dark glass bottle with a cork and a blank paper label."
+    },
+    {
+      "id": "player_down_0",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a young traveller in a sun-faded sleeveless shirt, canvas trousers and a satchel, short dark hair, facing the viewer, seen from the front."
+    },
+    {
+      "id": "player_up_0",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a young traveller in a sun-faded sleeveless shirt, canvas trousers and a satchel, short dark hair, seen from directly behind, back of the head, no face visible."
+    },
+    {
+      "id": "player_left_0",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a young traveller in a sun-faded sleeveless shirt, canvas trousers and a satchel, short dark hair, seen from the side, facing left."
+    },
+    {
+      "id": "player_right_0",
+      "template": "npc",
+      "reference": [
+        "npc_kid"
+      ],
+      "subject": "SUBJECT: a young traveller in a sun-faded sleeveless shirt, canvas trousers and a satchel, short dark hair, seen from the side, facing right."
+    }
+  ]
+}

@@ -8,6 +8,7 @@
 //
 
 import XCTest
+import SwiftUI
 
 final class ThalassaTests: XCTestCase {
 
@@ -576,5 +577,82 @@ final class ThalassaTests: XCTestCase {
                                 "\(map.id) places unknown item '\(object.script ?? "nil")'")
             }
         }
+    }
+}
+
+// MARK: - Rendering
+
+/// The canvas renderer is where a correct model can still show nothing at all:
+/// a wrong tile index, a missing atlas, a camera off the map. These render the
+/// real view and write it out so it can be looked at.
+final class ThalassaRenderTests: XCTestCase {
+
+    private func bundle() -> Bundle { Bundle(for: type(of: self)) }
+
+    func testTilesetLoadsAndIsIndexAddressable() throws {
+        let tileset = try XCTUnwrap(TMTileset(name: "thalassa_overworld", bundle: bundle()),
+                                    "the packed tileset is not in the bundle")
+        XCTAssertNil(tileset.tile(0), "index 0 is reserved for empty")
+        XCTAssertNotNil(tileset.tile(1), "index 1 must be the first packed tile")
+        XCTAssertNotNil(tileset.tile(15), "every tile the map legend uses must exist")
+        XCTAssertNil(tileset.tile(999))
+    }
+
+    func testSpriteAtlasResolvesTheFramesTheMapsAskFor() throws {
+        let atlas = try XCTUnwrap(TMSpriteAtlas(name: "thalassa_sprites", bundle: bundle()))
+        let maps = try TMMapLoader.loadAll(in: "Maps/Thalassa", bundle: bundle())
+
+        for map in maps.values {
+            for object in map.allObjects {
+                guard let sprite = object.sprite else { continue }
+                XCTAssertNotNil(atlas.frame(sprite),
+                                "\(map.id) places sprite '\(sprite)', which is not in the atlas")
+            }
+        }
+        XCTAssertNotNil(atlas.walkFrame("player", facing: .down, step: 0),
+                        "the player has no sprite, so the map would show a placeholder")
+    }
+
+    func testEveryTileIndexUsedByAMapExistsInTheTileset() throws {
+        let tileset = try XCTUnwrap(TMTileset(name: "thalassa_overworld", bundle: bundle()))
+        let maps = try TMMapLoader.loadAll(in: "Maps/Thalassa", bundle: bundle())
+
+        for map in maps.values {
+            let used = Set(map.ground + (map.decor ?? []) + (map.overlay ?? [])).subtracting([0])
+            for index in used {
+                XCTAssertNotNil(tileset.tile(index),
+                                "\(map.id) uses tile \(index), which the tileset does not have")
+            }
+        }
+    }
+
+    @MainActor
+    func testTheWorldRendersActualPixels() throws {
+        let maps = try TMMapLoader.loadAll(in: "Maps/Thalassa", bundle: bundle())
+        let world = TMWorld(maps: maps, startMap: "harbour_town")
+
+        let view = TilemapCanvasView(world: world,
+                                     tileset: TMTileset(name: "thalassa_overworld", bundle: bundle()),
+                                     sprites: TMSpriteAtlas(name: "thalassa_sprites", bundle: bundle()),
+                                     tileSide: 32)
+            .frame(width: 384, height: 384)
+
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 2
+
+        let url = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("thalassa_world.png")
+
+        #if canImport(UIKit)
+        let image = try XCTUnwrap(renderer.uiImage, "the map produced no image at all")
+        try XCTUnwrap(image.pngData()).write(to: url)
+        #else
+        let image = try XCTUnwrap(renderer.nsImage)
+        let rep = try XCTUnwrap(NSBitmapImageRep(data: image.tiffRepresentation ?? Data()))
+        try XCTUnwrap(rep.representation(using: .png, properties: [:])).write(to: url)
+        #endif
+
+        print("WORLD RENDERED: \(url.path)")
+        XCTAssertEqual(image.size.width, 384, accuracy: 1)
     }
 }

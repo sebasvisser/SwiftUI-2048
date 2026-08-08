@@ -105,11 +105,35 @@ class Resize(unittest.TestCase):
         halo = [p for p in small.get_flattened_data() if 32 < p[3] < 255 and max(p[:3]) < 40]
         self.assertEqual(halo, [], "Lanczos on straight alpha would drag black into the edge")
 
-    def test_pixel_art_resize_keeps_edges_hard(self):
+    def test_enlarging_pixel_art_uses_nearest_and_keeps_alpha_binary(self):
+        keyed = ap.key_out(sprite((255, 0, 255), size=32, radius=10).convert("RGBA"))
+        big = ap.resize(keyed, (128, 128), pixel_art=True)
+        alphas = {p[3] for p in big.get_flattened_data()}
+        self.assertTrue(alphas <= {0, 255}, f"enlargement must not soften edges: {alphas}")
+
+    def test_shrinking_pixel_art_averages_rather_than_point_sampling(self):
+        # Point-sampling a large detailed image down to a tile picks one pixel in
+        # a thousand and returns confetti. This was a real bug: the first batch of
+        # Thalassa tiles came out as noise.
+        detailed = Image.new("RGB", (512, 512))
+        px = detailed.load()
+        for y in range(512):
+            for x in range(512):
+                px[x, y] = (255, 255, 255) if (x + y) % 2 == 0 else (0, 0, 0)
+
+        small = ap.resize(detailed.convert("RGBA"), (32, 32), pixel_art=True)
+        greys = [p[0] for p in small.get_flattened_data()]
+        # An averaged checkerboard is uniformly mid-grey; a point-sampled one is
+        # pure black and white.
+        self.assertTrue(all(60 < g < 195 for g in greys),
+                        "shrinking must average, not point-sample")
+
+    def test_harden_alpha_restores_crisp_edges(self):
         keyed = ap.key_out(sprite((255, 0, 255), size=128, radius=40).convert("RGBA"))
-        small = ap.resize(keyed, (32, 32), pixel_art=True)
+        small = ap.harden_alpha(ap.resize(keyed, (32, 32), pixel_art=True))
         alphas = {p[3] for p in small.get_flattened_data()}
-        self.assertTrue(alphas <= {0, 255}, f"nearest-neighbour must not introduce partial alpha: {alphas}")
+        self.assertTrue(alphas <= {0, 255}, f"hardening must leave alpha binary: {alphas}")
+        self.assertEqual(small.getpixel((16, 16))[3], 255, "the subject must survive")
 
 
 class BorderTrim(unittest.TestCase):

@@ -63,9 +63,11 @@ def build(manifest_path, only, force, dry_run, keep_raw):
             continue
 
         template = templates[asset["template"]]
-        category = template["category"]
         extension = template.get("format", "png")
-        final = out_root / category / f"{asset_id}.{extension}"
+        # Intermediates — tiles before packing, sprites before atlasing — set
+        # their own root so they do not ship in the app bundle.
+        root = ROOT / template["output"] if "output" in template else out_root
+        final = root / template["category"] / f"{asset_id}.{extension}"
 
         if final.exists() and not force:
             skipped += 1
@@ -82,7 +84,9 @@ def build(manifest_path, only, force, dry_run, keep_raw):
                 if ref_asset is None:
                     raise SystemExit(f"{asset_id}: unknown reference {ref!r}")
                 ref_template = templates[ref_asset["template"]]
-                ref_path = (out_root / ref_template["category"] /
+                ref_root = (ROOT / ref_template["output"]
+                            if "output" in ref_template else out_root)
+                ref_path = (ref_root / ref_template["category"] /
                             f"{ref}.{ref_template.get('format', 'png')}")
             if not ref_path.exists() and not dry_run:
                 raise SystemExit(
