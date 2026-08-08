@@ -35,6 +35,14 @@ struct PKBattleView: View {
             }
         }
         .padding(.Compass.base)
+        // The fight is lit by the place it happens in: the same sky gradient the
+        // world outside is drawn against, so stepping into a battle is a change
+        // of framing rather than a change of world.
+        .background {
+            LinearGradient(colors: [game.scenePalette.skyTop, game.scenePalette.skyBottom],
+                           startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+        }
     }
 
     // MARK: - Combatants

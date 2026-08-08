@@ -404,6 +404,15 @@ final class PKGameLogic {
         notice = nil
     }
 
+    /// The palette of wherever the player is standing.
+    ///
+    /// A battle is not a separate place: it happens here, and it should be lit
+    /// by here. Falls back to the map's own declaration when there is no world
+    /// yet — the title screen, or a run that has not started.
+    var scenePalette: ISOPalette {
+        ISOPalette.named(world?.map.palette)
+    }
+
     // MARK: Persistence
 
     func save() {
