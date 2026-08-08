@@ -1,0 +1,33 @@
+id: cliff_steps
+name: The Cliff Steps
+tileset: overworld
+spawn: 6,20
+---
+##############
+####,,,,,,####
+###,ggggg,,###
+##^^,gggg,^^##
+##^^,,gg,,^^##
+#,,,,,gg,,,,,#
+#,ggg,,,,ggg,#
+#,ggg,^^,ggg,#
+#,,,,,^^,,,,,#
+#^^,,,,,,,,^^#
+#^^,,gggg,,^^#
+#,,,,gggg,,,,#
+#,ggg,,,,ggg,#
+#,ggg,^^,ggg,#
+#,,,,,^^,,,,,#
+##^^,,,,,,^^##
+##^^,,gg,,^^##
+###,,,gg,,,###
+###,,,,,,,,###
+####,,,,,,####
+#####,,,,#####
+##############
+---
+zone g = encounter cliff_steps
+warp 6,20 -> salt_flats 9,19
+warp 6,1 -> cistern_caves 8,16
+object t5 trainer t_diver at 7,9 sprite npc_diver
+object it4 item poultice at 2,12 sprite item_potion

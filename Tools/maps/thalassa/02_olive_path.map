@@ -1,0 +1,33 @@
+id: olive_path
+name: Olive Path
+tileset: overworld
+spawn: 9,1
+---
+####################
+#########,##########
+#####,,,,,,,,,######
+###,,,gggggg,,,,####
+##,,gggggggggg,,,###
+#,TTgggggggggggTT,,#
+#,TTgggggggggggTT,,#
+#,,,ggggggggggg,,,,#
+#,,,,gggggggg,,,,,,#
+#,RR,,,,,,,,,,,RR,,#
+#,RR,,,,,,,,,,,RR,,#
+#,,,,ggggggggg,,,,,#
+#,,,gggggggggggg,,,#
+#,TTgggggggggggTT,,#
+#,TTgggggggggggTT,,#
+#,,,,ggggggggg,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+###,,,,,,,,,,,,,####
+#####,,,,,,,,,######
+##########,#########
+####################
+---
+zone g = encounter olive_path
+warp 9,1 -> harbour_town 9,18
+warp 10,19 -> salt_flats 10,1
+object t3 trainer t_farmer at 6,9 sprite npc_farmer
+object sign2 sign "Every tree here was planted by somebody whose name is still known." at 13,9 sprite npc_sign
+object it2 item salve at 2,17 sprite item_potion

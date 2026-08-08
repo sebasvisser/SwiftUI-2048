@@ -1,0 +1,31 @@
+id: cistern_caves
+name: The Cistern Caves
+tileset: overworld
+spawn: 8,16
+---
+##################
+#================#
+#=ffffff==ffffff=#
+#=fggggf==fggggf=#
+#=fgg~~ff~~~ggff=#
+#=fgg~~~~~~~ggff=#
+#=ffg~~~~~~~gfff=#
+#==fff~~~~~fff===#
+#===ff~~~~~ff====#
+#=ffff~~~~~ffff==#
+#=fggg~~~~~gggf==#
+#=fgggg~~~ggggf==#
+#=ffggg~~~gggff==#
+#==fffffffffff===#
+#===fffffffff====#
+#=====fffff======#
+#=======ff=======#
+#=======ff=======#
+##################
+---
+zone g = encounter cistern_caves
+warp 8,16 -> cliff_steps 6,1
+warp 8,17 -> cliff_steps 6,1
+warp 3,2 -> lighthouse 8,18
+object sign4 sign "The water below is black and very still, and smells wrongly of the sea." at 9,13 sprite npc_sign
+object it5 item poultice at 14,10 sprite item_potion

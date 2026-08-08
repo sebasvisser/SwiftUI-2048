@@ -1,0 +1,30 @@
+id: lighthouse
+name: The Lighthouse
+tileset: overworld
+spawn: 8,18
+---
+##################
+#================#
+#===ffffffffff===#
+#==ffffffffffff==#
+#==ff,,,,,,,,ff==#
+#==f,,gggggg,,f==#
+#==f,ggggggggf===#
+#==f,gggggggg,f==#
+#==f,,gggggg,,f==#
+#==ff,,,,,,,,ff==#
+#===ffffffffff===#
+#====ffffffff====#
+#=====ffffff=====#
+#======ffff======#
+#======ffff======#
+#=======ff=======#
+#=======ff=======#
+#=======ff=======#
+#=======ff=======#
+##################
+---
+zone g = encounter lighthouse
+warp 8,18 -> cistern_caves 3,2
+object t6 trainer t_keeper at 8,5 sprite npc_keeper
+object sign5 sign "The lamp has been lit for forty years." at 6,11 sprite npc_sign

@@ -26,6 +26,7 @@ enum Game: String, CaseIterable, Identifiable {
     case snake
     case minesweeper
     case saltAndRust
+    case thalassa
 
     var id: String { rawValue }
 
@@ -47,6 +48,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .snake:       return "Snake"
         case .minesweeper: return "Minesweeper"
         case .saltAndRust: return "Salt and Rust"
+        case .thalassa:    return "Thalassa"
         }
     }
 
@@ -68,6 +70,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .snake:       return "Eat, grow, don't crash"
         case .minesweeper: return "Clear the field, dodge mines"
         case .saltAndRust: return "Find the water, choose who drinks"
+        case .thalassa:    return "Tame the beasts of the archipelago"
         }
     }
 
@@ -89,6 +92,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .snake:       return "point.topleft.down.curvedto.point.bottomright.up.fill"
         case .minesweeper: return "flag.fill"
         case .saltAndRust: return "drop.triangle"
+        case .thalassa:    return "tortoise.fill"
         }
     }
 
@@ -110,6 +114,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .snake:       return Color.Compass.olive
         case .minesweeper: return Color.Compass.coral
         case .saltAndRust: return Color.Compass.aegean
+        case .thalassa:    return Color.Compass.aegeanLight
         }
     }
 
@@ -132,6 +137,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .snake:       SnakeView()
         case .minesweeper: MinesweeperView()
         case .saltAndRust: SaltAndRustView()
+        case .thalassa:    ThalassaView()
         }
     }
 }
@@ -180,7 +186,7 @@ struct GameLibraryView: View {
                         CompassSectionHeader(
                             eyebrow: "Arcade",
                             title: "Game Library",
-                            description: "Sixteen games, one scoreboard. Pick your next match."
+                            description: "Seventeen games, one scoreboard. Pick your next match."
                         )
                         .accessibilityAddTraits(.isHeader)
 

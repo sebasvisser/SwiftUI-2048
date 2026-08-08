@@ -1,0 +1,35 @@
+id: harbour_town
+name: Harbour Town
+tileset: overworld
+spawn: 9,13
+---
+####################
+#wwwwwwwwwwwwwwwwww#
+#wwww~~~~~~~~~~wwww#
+#w~~~ssssssssss~~~w#
+#~ssssbbbbbbssssss~#
+#ssbbb,,,,,,bbbbss,#
+#sb,,,,,,,,,,,,,b,,#
+#,,,HHHH,,,HHHH,,,,#
+#,,,HDHH,,,HHDH,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#,TT,,,HHHHHH,,,TT,#
+#,TT,,,HHHDHH,,,TT,#
+#,,,,,,,,,,,,,,,,,,#
+#,,,,,,,,,,,,,,,,,,#
+#gg,,,,,,,,,,,,,,gg#
+#ggg,,,,,,,,,,,,ggg#
+#gggg,,,,,,,,,,gggg#
+#####gggggggggg#####
+####################
+---
+zone g = encounter shore
+warp 9,18 -> olive_path 9,1
+warp 5,8 -> shop 4,7
+warp 13,8 -> healer 4,7
+warp 10,12 -> lab 5,8
+object sign1 sign "The sea gave up on us before we gave up on it." at 8,10 sprite npc_sign
+object t1 trainer t_kid at 15,10 sprite npc_kid
+object t2 trainer t_saltman at 3,6 sprite npc_old
+object it1 item snare at 17,16 sprite item_ball

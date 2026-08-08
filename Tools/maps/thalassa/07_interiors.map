@@ -1,0 +1,18 @@
+id: shop
+name: The Store
+tileset: overworld
+spawn: 4,7
+---
+=========
+=fffffff=
+=fffffff=
+=fffffff=
+=fffffff=
+=fffffff=
+=fffffff=
+=fff,fff=
+====,====
+---
+warp 4,7 -> harbour_town 5,8
+warp 4,8 -> harbour_town 5,8
+object shopkeep sign "Nothing to sell that you cannot find yourself." at 4,2 sprite npc_shop

@@ -36,6 +36,7 @@ struct ScoreboardView: View {
                     snakeCard.compassReveal(index: 13)
                     minesweeperCard.compassReveal(index: 14)
                     saltAndRustCard.compassReveal(index: 15)
+                    thalassaCard.compassReveal(index: 16)
 
                     Spacer(minLength: .Compass.xxxl)
                 }
@@ -338,6 +339,21 @@ struct ScoreboardView: View {
             stats: [
                 ("Runs Begun", "\(SRGameLogic.gamesPlayed)"),
                 ("Endings Seen", "\(SRGameLogic.endingsSeen)")
+            ]
+        )
+    }
+
+    // MARK: - Thalassa Card
+
+    private var thalassaCard: some View {
+        GameScoreCard(
+            title: "Thalassa",
+            icon: "tortoise.fill",
+            accentColor: Color.Compass.aegeanLight,
+            stats: [
+                ("Caught", "\(PKGameLogic.creaturesCaught) / 24"),
+                ("Battles Won", "\(PKGameLogic.battlesWon)"),
+                ("Runs Begun", "\(PKGameLogic.gamesPlayed)")
             ]
         )
     }

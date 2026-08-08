@@ -1,0 +1,17 @@
+id: lab
+name: The Old Workshop
+tileset: overworld
+spawn: 5,8
+---
+===========
+=fffffffff=
+=fffffffff=
+=fffffffff=
+=fffffffff=
+=fffffffff=
+=fffffffff=
+=ffff,ffff=
+=====,=====
+---
+warp 5,8 -> harbour_town 10,12
+object keeper sign "Take one. They are not mine to keep." at 5,2 sprite npc_old

@@ -1,0 +1,1419 @@
+{
+  "version": 1,
+  "startMap": "harbour_town",
+  "typeChart": {
+    "multipliers": {
+      "sea": {
+        "ember": 200,
+        "wind": 50,
+        "salt": 50
+      },
+      "ember": {
+        "grove": 200,
+        "sea": 50,
+        "salt": 100
+      },
+      "grove": {
+        "stone": 200,
+        "ember": 50,
+        "salt": 100
+      },
+      "stone": {
+        "wind": 200,
+        "grove": 50,
+        "salt": 100
+      },
+      "wind": {
+        "sea": 200,
+        "stone": 50,
+        "salt": 200
+      },
+      "salt": {
+        "sea": 200,
+        "grove": 200,
+        "stone": 50,
+        "salt": 50
+      }
+    }
+  },
+  "species": [
+    {
+      "id": "kymatis",
+      "name": "Kymatis",
+      "types": [
+        "sea"
+      ],
+      "blurb": "A hand's-breadth of moving water that refuses to disperse.",
+      "baseHP": 38,
+      "baseAttack": 42,
+      "baseDefence": 32,
+      "baseSpeed": 56,
+      "catchRate": 190,
+      "moves": [
+        {
+          "move": "splash",
+          "level": 1
+        },
+        {
+          "move": "erode",
+          "level": 6
+        },
+        {
+          "move": "surge",
+          "level": 12
+        },
+        {
+          "move": "undertow",
+          "level": 22
+        }
+      ],
+      "art": "kymatis",
+      "evolvesTo": "kymatra",
+      "evolvesAt": 16
+    },
+    {
+      "id": "kymatra",
+      "name": "Kymatra",
+      "types": [
+        "sea"
+      ],
+      "blurb": "Taller than a man and moving the wrong way up the beach.",
+      "baseHP": 52,
+      "baseAttack": 57,
+      "baseDefence": 44,
+      "baseSpeed": 77,
+      "catchRate": 70,
+      "moves": [
+        {
+          "move": "splash",
+          "level": 1
+        },
+        {
+          "move": "erode",
+          "level": 6
+        },
+        {
+          "move": "surge",
+          "level": 12
+        },
+        {
+          "move": "undertow",
+          "level": 20
+        },
+        {
+          "move": "gale",
+          "level": 30
+        }
+      ],
+      "art": "kymatra"
+    },
+    {
+      "id": "nerid",
+      "name": "Nerid",
+      "types": [
+        "sea"
+      ],
+      "blurb": "Sings on the intake of breath. Nobody has learned the words.",
+      "baseHP": 54,
+      "baseAttack": 49,
+      "baseDefence": 49,
+      "baseSpeed": 47,
+      "catchRate": 120,
+      "moves": [
+        {
+          "move": "splash",
+          "level": 1
+        },
+        {
+          "move": "gust",
+          "level": 8
+        },
+        {
+          "move": "surge",
+          "level": 15
+        },
+        {
+          "move": "squall",
+          "level": 24
+        }
+      ],
+      "art": "nerid"
+    },
+    {
+      "id": "thalassin",
+      "name": "Thalassin",
+      "types": [
+        "sea",
+        "salt"
+      ],
+      "blurb": "Carries its own tidepool. Will not be hurried.",
+      "baseHP": 66,
+      "baseAttack": 40,
+      "baseDefence": 63,
+      "baseSpeed": 30,
+      "catchRate": 80,
+      "moves": [
+        {
+          "move": "splash",
+          "level": 1
+        },
+        {
+          "move": "grit",
+          "level": 7
+        },
+        {
+          "move": "harden",
+          "level": 13
+        },
+        {
+          "move": "brine",
+          "level": 21
+        }
+      ],
+      "art": "thalassin"
+    },
+    {
+      "id": "kalder",
+      "name": "Kalder",
+      "types": [
+        "stone"
+      ],
+      "blurb": "A stone that has decided which way is downhill.",
+      "baseHP": 56,
+      "baseAttack": 34,
+      "baseDefence": 54,
+      "baseSpeed": 26,
+      "catchRate": 180,
+      "moves": [
+        {
+          "move": "tackle",
+          "level": 1
+        },
+        {
+          "move": "harden",
+          "level": 5
+        },
+        {
+          "move": "pebble",
+          "level": 11
+        },
+        {
+          "move": "gravel",
+          "level": 20
+        }
+      ],
+      "art": "kalder",
+      "evolvesTo": "marmara",
+      "evolvesAt": 18
+    },
+    {
+      "id": "marmara",
+      "name": "Marmara",
+      "types": [
+        "stone"
+      ],
+      "blurb": "Quarried once, and has not forgiven it.",
+      "baseHP": 77,
+      "baseAttack": 46,
+      "baseDefence": 74,
+      "baseSpeed": 35,
+      "catchRate": 65,
+      "moves": [
+        {
+          "move": "tackle",
+          "level": 1
+        },
+        {
+          "move": "harden",
+          "level": 5
+        },
+        {
+          "move": "pebble",
+          "level": 11
+        },
+        {
+          "move": "gravel",
+          "level": 18
+        },
+        {
+          "move": "slab",
+          "level": 28
+        }
+      ],
+      "art": "marmara"
+    },
+    {
+      "id": "petrion",
+      "name": "Petrion",
+      "types": [
+        "stone",
+        "ember"
+      ],
+      "blurb": "Warm to the touch, always, on the shaded side too.",
+      "baseHP": 51,
+      "baseAttack": 61,
+      "baseDefence": 40,
+      "baseSpeed": 44,
+      "catchRate": 90,
+      "moves": [
+        {
+          "move": "tackle",
+          "level": 1
+        },
+        {
+          "move": "spark",
+          "level": 9
+        },
+        {
+          "move": "pebble",
+          "level": 16
+        },
+        {
+          "move": "scorch",
+          "level": 25
+        }
+      ],
+      "art": "petrion"
+    },
+    {
+      "id": "kalymna",
+      "name": "Kalymna",
+      "types": [
+        "stone",
+        "grove"
+      ],
+      "blurb": "A boulder that grew a fig tree and now goes where the roots go.",
+      "baseHP": 54,
+      "baseAttack": 49,
+      "baseDefence": 49,
+      "baseSpeed": 47,
+      "catchRate": 110,
+      "moves": [
+        {
+          "move": "tackle",
+          "level": 1
+        },
+        {
+          "move": "scratch",
+          "level": 6
+        },
+        {
+          "move": "root",
+          "level": 14
+        },
+        {
+          "move": "slab",
+          "level": 26
+        }
+      ],
+      "art": "kalymna"
+    },
+    {
+      "id": "elaia",
+      "name": "Elaia",
+      "types": [
+        "grove"
+      ],
+      "blurb": "Older than it looks, which is already very old.",
+      "baseHP": 46,
+      "baseAttack": 42,
+      "baseDefence": 42,
+      "baseSpeed": 40,
+      "catchRate": 190,
+      "moves": [
+        {
+          "move": "scratch",
+          "level": 1
+        },
+        {
+          "move": "wither",
+          "level": 7
+        },
+        {
+          "move": "thorn",
+          "level": 12
+        },
+        {
+          "move": "root",
+          "level": 21
+        }
+      ],
+      "art": "elaia",
+      "evolvesTo": "dendron",
+      "evolvesAt": 17
+    },
+    {
+      "id": "dendron",
+      "name": "Dendron",
+      "types": [
+        "grove"
+      ],
+      "blurb": "Walks between terraces at night and is back before dawn.",
+      "baseHP": 63,
+      "baseAttack": 57,
+      "baseDefence": 57,
+      "baseSpeed": 55,
+      "catchRate": 70,
+      "moves": [
+        {
+          "move": "scratch",
+          "level": 1
+        },
+        {
+          "move": "wither",
+          "level": 7
+        },
+        {
+          "move": "thorn",
+          "level": 12
+        },
+        {
+          "move": "root",
+          "level": 19
+        },
+        {
+          "move": "bloom",
+          "level": 29
+        }
+      ],
+      "art": "dendron"
+    },
+    {
+      "id": "myrtia",
+      "name": "Myrtia",
+      "types": [
+        "grove",
+        "wind"
+      ],
+      "blurb": "Smells of crushed leaves. Never quite where you looked.",
+      "baseHP": 44,
+      "baseAttack": 49,
+      "baseDefence": 37,
+      "baseSpeed": 66,
+      "catchRate": 130,
+      "moves": [
+        {
+          "move": "scratch",
+          "level": 1
+        },
+        {
+          "move": "gust",
+          "level": 8
+        },
+        {
+          "move": "thorn",
+          "level": 15
+        },
+        {
+          "move": "squall",
+          "level": 23
+        }
+      ],
+      "art": "myrtia"
+    },
+    {
+      "id": "sykia",
+      "name": "Sykia",
+      "types": [
+        "grove",
+        "salt"
+      ],
+      "blurb": "Fruits out of season, and only near the shore.",
+      "baseHP": 66,
+      "baseAttack": 40,
+      "baseDefence": 63,
+      "baseSpeed": 30,
+      "catchRate": 95,
+      "moves": [
+        {
+          "move": "scratch",
+          "level": 1
+        },
+        {
+          "move": "grit",
+          "level": 9
+        },
+        {
+          "move": "harden",
+          "level": 15
+        },
+        {
+          "move": "bloom",
+          "level": 27
+        }
+      ],
+      "art": "sykia"
+    },
+    {
+      "id": "pyrsos",
+      "name": "Pyrsos",
+      "types": [
+        "ember"
+      ],
+      "blurb": "A signal fire that outlived the war it was lit for.",
+      "baseHP": 44,
+      "baseAttack": 52,
+      "baseDefence": 34,
+      "baseSpeed": 38,
+      "catchRate": 175,
+      "moves": [
+        {
+          "move": "spark",
+          "level": 1
+        },
+        {
+          "move": "sharpen",
+          "level": 6
+        },
+        {
+          "move": "scorch",
+          "level": 13
+        },
+        {
+          "move": "kiln",
+          "level": 24
+        }
+      ],
+      "art": "pyrsos",
+      "evolvesTo": "kaminos",
+      "evolvesAt": 18
+    },
+    {
+      "id": "kaminos",
+      "name": "Kaminos",
+      "types": [
+        "ember"
+      ],
+      "blurb": "Kiln-shaped, kiln-tempered, and entirely awake.",
+      "baseHP": 60,
+      "baseAttack": 71,
+      "baseDefence": 46,
+      "baseSpeed": 52,
+      "catchRate": 60,
+      "moves": [
+        {
+          "move": "spark",
+          "level": 1
+        },
+        {
+          "move": "sharpen",
+          "level": 6
+        },
+        {
+          "move": "scorch",
+          "level": 13
+        },
+        {
+          "move": "kiln",
+          "level": 22
+        },
+        {
+          "move": "slab",
+          "level": 31
+        }
+      ],
+      "art": "kaminos"
+    },
+    {
+      "id": "anthaki",
+      "name": "Anthaki",
+      "types": [
+        "ember",
+        "wind"
+      ],
+      "blurb": "Embers that travel. The reason the far terrace burned.",
+      "baseHP": 44,
+      "baseAttack": 49,
+      "baseDefence": 37,
+      "baseSpeed": 66,
+      "catchRate": 115,
+      "moves": [
+        {
+          "move": "spark",
+          "level": 1
+        },
+        {
+          "move": "gust",
+          "level": 7
+        },
+        {
+          "move": "squall",
+          "level": 16
+        },
+        {
+          "move": "scorch",
+          "level": 25
+        }
+      ],
+      "art": "anthaki"
+    },
+    {
+      "id": "lampas",
+      "name": "Lampas",
+      "types": [
+        "ember",
+        "salt"
+      ],
+      "blurb": "Burns with a green edge and leaves a white residue.",
+      "baseHP": 54,
+      "baseAttack": 49,
+      "baseDefence": 49,
+      "baseSpeed": 47,
+      "catchRate": 100,
+      "moves": [
+        {
+          "move": "spark",
+          "level": 1
+        },
+        {
+          "move": "grit",
+          "level": 8
+        },
+        {
+          "move": "brine",
+          "level": 17
+        },
+        {
+          "move": "kiln",
+          "level": 26
+        }
+      ],
+      "art": "lampas"
+    },
+    {
+      "id": "anemos",
+      "name": "Anemos",
+      "types": [
+        "wind"
+      ],
+      "blurb": "The draught under a door that was bricked up years ago.",
+      "baseHP": 38,
+      "baseAttack": 42,
+      "baseDefence": 32,
+      "baseSpeed": 56,
+      "catchRate": 185,
+      "moves": [
+        {
+          "move": "gust",
+          "level": 1
+        },
+        {
+          "move": "sharpen",
+          "level": 6
+        },
+        {
+          "move": "squall",
+          "level": 12
+        },
+        {
+          "move": "gale",
+          "level": 23
+        }
+      ],
+      "art": "anemos",
+      "evolvesTo": "zephyra",
+      "evolvesAt": 16
+    },
+    {
+      "id": "zephyra",
+      "name": "Zephyra",
+      "types": [
+        "wind"
+      ],
+      "blurb": "Arrives before the weather does, and is blamed for it.",
+      "baseHP": 52,
+      "baseAttack": 57,
+      "baseDefence": 44,
+      "baseSpeed": 77,
+      "catchRate": 65,
+      "moves": [
+        {
+          "move": "gust",
+          "level": 1
+        },
+        {
+          "move": "sharpen",
+          "level": 6
+        },
+        {
+          "move": "squall",
+          "level": 12
+        },
+        {
+          "move": "gale",
+          "level": 21
+        },
+        {
+          "move": "bloom",
+          "level": 30
+        }
+      ],
+      "art": "zephyra"
+    },
+    {
+      "id": "boreas",
+      "name": "Boreas",
+      "types": [
+        "wind",
+        "stone"
+      ],
+      "blurb": "Cold off the headland. Scours paint to bare wood.",
+      "baseHP": 66,
+      "baseAttack": 40,
+      "baseDefence": 63,
+      "baseSpeed": 30,
+      "catchRate": 85,
+      "moves": [
+        {
+          "move": "gust",
+          "level": 1
+        },
+        {
+          "move": "harden",
+          "level": 8
+        },
+        {
+          "move": "pebble",
+          "level": 16
+        },
+        {
+          "move": "gale",
+          "level": 27
+        }
+      ],
+      "art": "boreas"
+    },
+    {
+      "id": "aithra",
+      "name": "Aithra",
+      "types": [
+        "wind",
+        "sea"
+      ],
+      "blurb": "Spray held up in air, going where it likes.",
+      "baseHP": 54,
+      "baseAttack": 49,
+      "baseDefence": 49,
+      "baseSpeed": 47,
+      "catchRate": 105,
+      "moves": [
+        {
+          "move": "gust",
+          "level": 1
+        },
+        {
+          "move": "splash",
+          "level": 7
+        },
+        {
+          "move": "surge",
+          "level": 15
+        },
+        {
+          "move": "squall",
+          "level": 24
+        }
+      ],
+      "art": "aithra"
+    },
+    {
+      "id": "halites",
+      "name": "Halites",
+      "types": [
+        "salt"
+      ],
+      "blurb": "Grew in the bottom of a pan nobody washed for forty years.",
+      "baseHP": 56,
+      "baseAttack": 34,
+      "baseDefence": 54,
+      "baseSpeed": 26,
+      "catchRate": 180,
+      "moves": [
+        {
+          "move": "grit",
+          "level": 1
+        },
+        {
+          "move": "harden",
+          "level": 6
+        },
+        {
+          "move": "brine",
+          "level": 14
+        },
+        {
+          "move": "crust",
+          "level": 25
+        }
+      ],
+      "art": "halites",
+      "evolvesTo": "almyra",
+      "evolvesAt": 19
+    },
+    {
+      "id": "almyra",
+      "name": "Almyra",
+      "types": [
+        "salt"
+      ],
+      "blurb": "A shape the cistern made on purpose. Probably.",
+      "baseHP": 77,
+      "baseAttack": 46,
+      "baseDefence": 74,
+      "baseSpeed": 35,
+      "catchRate": 60,
+      "moves": [
+        {
+          "move": "grit",
+          "level": 1
+        },
+        {
+          "move": "harden",
+          "level": 6
+        },
+        {
+          "move": "brine",
+          "level": 14
+        },
+        {
+          "move": "crust",
+          "level": 23
+        },
+        {
+          "move": "slab",
+          "level": 32
+        }
+      ],
+      "art": "almyra"
+    },
+    {
+      "id": "kryon",
+      "name": "Kryon",
+      "types": [
+        "salt",
+        "stone"
+      ],
+      "blurb": "Facets like a broken window. Cuts on the way past.",
+      "baseHP": 51,
+      "baseAttack": 61,
+      "baseDefence": 40,
+      "baseSpeed": 44,
+      "catchRate": 90,
+      "moves": [
+        {
+          "move": "grit",
+          "level": 1
+        },
+        {
+          "move": "tackle",
+          "level": 7
+        },
+        {
+          "move": "gravel",
+          "level": 16
+        },
+        {
+          "move": "crust",
+          "level": 26
+        }
+      ],
+      "art": "kryon"
+    },
+    {
+      "id": "psathyra",
+      "name": "Psathyra",
+      "types": [
+        "salt",
+        "sea"
+      ],
+      "blurb": "Dissolves in fresh water and knows it. Stays near the shore.",
+      "baseHP": 44,
+      "baseAttack": 49,
+      "baseDefence": 37,
+      "baseSpeed": 66,
+      "catchRate": 125,
+      "moves": [
+        {
+          "move": "grit",
+          "level": 1
+        },
+        {
+          "move": "splash",
+          "level": 8
+        },
+        {
+          "move": "erode",
+          "level": 15
+        },
+        {
+          "move": "brine",
+          "level": 24
+        }
+      ],
+      "art": "psathyra"
+    }
+  ],
+  "moves": [
+    {
+      "id": "tackle",
+      "name": "Tackle",
+      "type": "stone",
+      "power": 35,
+      "accuracy": 100,
+      "uses": 30,
+      "blurb": "A plain shoulder charge."
+    },
+    {
+      "id": "scratch",
+      "name": "Rake",
+      "type": "grove",
+      "power": 35,
+      "accuracy": 100,
+      "uses": 30,
+      "blurb": "Quick and shallow."
+    },
+    {
+      "id": "splash",
+      "name": "Douse",
+      "type": "sea",
+      "power": 40,
+      "accuracy": 95,
+      "uses": 25,
+      "blurb": "A slap of cold water."
+    },
+    {
+      "id": "surge",
+      "name": "Surge",
+      "type": "sea",
+      "power": 65,
+      "accuracy": 90,
+      "uses": 12,
+      "blurb": "The sea arrives all at once."
+    },
+    {
+      "id": "undertow",
+      "name": "Undertow",
+      "type": "sea",
+      "power": 80,
+      "accuracy": 80,
+      "uses": 8,
+      "blurb": "Something pulls you under."
+    },
+    {
+      "id": "pebble",
+      "name": "Pebbledash",
+      "type": "stone",
+      "power": 45,
+      "accuracy": 95,
+      "uses": 20,
+      "blurb": "Small stones, thrown hard."
+    },
+    {
+      "id": "slab",
+      "name": "Slabfall",
+      "type": "stone",
+      "power": 75,
+      "accuracy": 80,
+      "uses": 10,
+      "blurb": "A slab comes loose."
+    },
+    {
+      "id": "gravel",
+      "name": "Gravel Bite",
+      "type": "stone",
+      "power": 55,
+      "accuracy": 95,
+      "uses": 15,
+      "blurb": "Grinding and patient."
+    },
+    {
+      "id": "thorn",
+      "name": "Thornlash",
+      "type": "grove",
+      "power": 50,
+      "accuracy": 95,
+      "uses": 20,
+      "blurb": "Old wood, sharp ends."
+    },
+    {
+      "id": "root",
+      "name": "Rootgrip",
+      "type": "grove",
+      "power": 70,
+      "accuracy": 85,
+      "uses": 10,
+      "blurb": "The ground takes hold."
+    },
+    {
+      "id": "bloom",
+      "name": "Bloomburst",
+      "type": "grove",
+      "power": 85,
+      "accuracy": 80,
+      "uses": 6,
+      "blurb": "Everything opens at once."
+    },
+    {
+      "id": "spark",
+      "name": "Cinder",
+      "type": "ember",
+      "power": 45,
+      "accuracy": 100,
+      "uses": 20,
+      "blurb": "A handful of sparks."
+    },
+    {
+      "id": "scorch",
+      "name": "Scorch",
+      "type": "ember",
+      "power": 70,
+      "accuracy": 85,
+      "uses": 10,
+      "blurb": "Paint blisters."
+    },
+    {
+      "id": "kiln",
+      "name": "Kilnbreath",
+      "type": "ember",
+      "power": 90,
+      "accuracy": 75,
+      "uses": 6,
+      "blurb": "Dry heat with weight behind it."
+    },
+    {
+      "id": "gust",
+      "name": "Gust",
+      "type": "wind",
+      "power": 40,
+      "accuracy": 100,
+      "uses": 25,
+      "blurb": "Enough to lean into."
+    },
+    {
+      "id": "squall",
+      "name": "Squall",
+      "type": "wind",
+      "power": 65,
+      "accuracy": 90,
+      "uses": 12,
+      "blurb": "Sideways rain."
+    },
+    {
+      "id": "gale",
+      "name": "Gale",
+      "type": "wind",
+      "power": 85,
+      "accuracy": 80,
+      "uses": 7,
+      "blurb": "The kind that takes roofs."
+    },
+    {
+      "id": "grit",
+      "name": "Saltgrit",
+      "type": "salt",
+      "power": 50,
+      "accuracy": 95,
+      "uses": 18,
+      "blurb": "It gets into everything."
+    },
+    {
+      "id": "brine",
+      "name": "Brine",
+      "type": "salt",
+      "power": 70,
+      "accuracy": 85,
+      "uses": 10,
+      "blurb": "Slow, thorough, unkind."
+    },
+    {
+      "id": "crust",
+      "name": "Salt Crust",
+      "type": "salt",
+      "power": 85,
+      "accuracy": 80,
+      "uses": 6,
+      "blurb": "Everything stiffens."
+    },
+    {
+      "id": "harden",
+      "name": "Harden",
+      "type": "stone",
+      "power": 0,
+      "accuracy": 100,
+      "uses": 15,
+      "blurb": "Set your feet.",
+      "effect": {
+        "kind": "raiseDefence",
+        "amount": 25
+      }
+    },
+    {
+      "id": "sharpen",
+      "name": "Whet",
+      "type": "salt",
+      "power": 0,
+      "accuracy": 100,
+      "uses": 15,
+      "blurb": "Ready yourself.",
+      "effect": {
+        "kind": "raiseAttack",
+        "amount": 25
+      }
+    },
+    {
+      "id": "wither",
+      "name": "Wither",
+      "type": "grove",
+      "power": 0,
+      "accuracy": 90,
+      "uses": 12,
+      "blurb": "Take the strength out of it.",
+      "effect": {
+        "kind": "lowerAttack",
+        "amount": 25
+      }
+    },
+    {
+      "id": "erode",
+      "name": "Erode",
+      "type": "sea",
+      "power": 0,
+      "accuracy": 90,
+      "uses": 12,
+      "blurb": "Wear the edges off.",
+      "effect": {
+        "kind": "lowerDefence",
+        "amount": 25
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "snare",
+      "name": "Reed Snare",
+      "kind": "snare",
+      "price": 40,
+      "power": 100,
+      "blurb": "Woven wet, dried hard. Holds most things once.",
+      "icon": "circle.hexagongrid"
+    },
+    {
+      "id": "good_snare",
+      "name": "Wire Snare",
+      "kind": "snare",
+      "price": 140,
+      "power": 175,
+      "blurb": "Salvaged wire. Holds most things twice.",
+      "icon": "circle.hexagongrid.fill"
+    },
+    {
+      "id": "salve",
+      "name": "Olive Salve",
+      "kind": "potion",
+      "price": 30,
+      "power": 30,
+      "blurb": "Oil, wax and something bitter.",
+      "icon": "cross.vial"
+    },
+    {
+      "id": "poultice",
+      "name": "Poultice",
+      "kind": "potion",
+      "price": 90,
+      "power": 80,
+      "blurb": "Boiled linen and herbs. Smells worse than it works.",
+      "icon": "cross.case"
+    }
+  ],
+  "encounters": [
+    {
+      "id": "shore",
+      "minLevel": 3,
+      "maxLevel": 6,
+      "entries": [
+        {
+          "species": "kymatis",
+          "weight": 40
+        },
+        {
+          "species": "psathyra",
+          "weight": 25
+        },
+        {
+          "species": "halites",
+          "weight": 20
+        },
+        {
+          "species": "aithra",
+          "weight": 15
+        }
+      ]
+    },
+    {
+      "id": "olive_path",
+      "minLevel": 5,
+      "maxLevel": 9,
+      "entries": [
+        {
+          "species": "elaia",
+          "weight": 40
+        },
+        {
+          "species": "myrtia",
+          "weight": 25
+        },
+        {
+          "species": "kalder",
+          "weight": 20
+        },
+        {
+          "species": "anemos",
+          "weight": 15
+        }
+      ]
+    },
+    {
+      "id": "salt_flats",
+      "minLevel": 8,
+      "maxLevel": 13,
+      "entries": [
+        {
+          "species": "halites",
+          "weight": 35
+        },
+        {
+          "species": "kryon",
+          "weight": 25
+        },
+        {
+          "species": "sykia",
+          "weight": 20
+        },
+        {
+          "species": "lampas",
+          "weight": 20
+        }
+      ]
+    },
+    {
+      "id": "cliff_steps",
+      "minLevel": 11,
+      "maxLevel": 16,
+      "entries": [
+        {
+          "species": "boreas",
+          "weight": 30
+        },
+        {
+          "species": "anemos",
+          "weight": 25
+        },
+        {
+          "species": "kalymna",
+          "weight": 25
+        },
+        {
+          "species": "anthaki",
+          "weight": 20
+        }
+      ]
+    },
+    {
+      "id": "cistern_caves",
+      "minLevel": 14,
+      "maxLevel": 20,
+      "entries": [
+        {
+          "species": "thalassin",
+          "weight": 30
+        },
+        {
+          "species": "marmara",
+          "weight": 20
+        },
+        {
+          "species": "nerid",
+          "weight": 25
+        },
+        {
+          "species": "kryon",
+          "weight": 25
+        }
+      ]
+    },
+    {
+      "id": "lighthouse",
+      "minLevel": 18,
+      "maxLevel": 24,
+      "entries": [
+        {
+          "species": "petrion",
+          "weight": 30
+        },
+        {
+          "species": "kaminos",
+          "weight": 20
+        },
+        {
+          "species": "zephyra",
+          "weight": 25
+        },
+        {
+          "species": "almyra",
+          "weight": 25
+        }
+      ]
+    }
+  ],
+  "trainers": [
+    {
+      "id": "t_kid",
+      "name": "Zoe",
+      "blurb": "Nine, and entirely unafraid.",
+      "intro": "\"I've got two. Bet you can't beat both.\"",
+      "defeat": "\"Fine. FINE.\"",
+      "flag": "beat_kid",
+      "reward": 60,
+      "art": "t_kid",
+      "team": [
+        {
+          "species": "kymatis",
+          "level": 5
+        },
+        {
+          "species": "elaia",
+          "level": 6
+        }
+      ]
+    },
+    {
+      "id": "t_farmer",
+      "name": "Dimitra",
+      "blurb": "Holding a hoe she was not raised to hold.",
+      "intro": "\"Mind the terraces. And me.\"",
+      "defeat": "\"Go on, then.\"",
+      "flag": "beat_farmer",
+      "reward": 110,
+      "art": "t_farmer",
+      "team": [
+        {
+          "species": "elaia",
+          "level": 9
+        },
+        {
+          "species": "kalder",
+          "level": 10
+        },
+        {
+          "species": "myrtia",
+          "level": 9
+        }
+      ]
+    },
+    {
+      "id": "t_saltman",
+      "name": "Andreas",
+      "blurb": "Harbourmaster of a harbour with nothing to master.",
+      "intro": "\"Nothing comes in. Nothing goes out. Including you.\"",
+      "defeat": "\"Hm. Tide turns.\"",
+      "flag": "beat_saltman",
+      "reward": 170,
+      "art": "t_saltman",
+      "team": [
+        {
+          "species": "halites",
+          "level": 13
+        },
+        {
+          "species": "kryon",
+          "level": 14
+        },
+        {
+          "species": "psathyra",
+          "level": 13
+        }
+      ]
+    },
+    {
+      "id": "t_climber",
+      "name": "Nikos",
+      "blurb": "Fewer opinions, more rope.",
+      "intro": "\"Steps are mine. Have been for years.\"",
+      "defeat": "\"Take them, then.\"",
+      "flag": "beat_climber",
+      "reward": 230,
+      "art": "t_climber",
+      "team": [
+        {
+          "species": "boreas",
+          "level": 17
+        },
+        {
+          "species": "anemos",
+          "level": 16
+        },
+        {
+          "species": "kalymna",
+          "level": 17
+        }
+      ]
+    },
+    {
+      "id": "t_diver",
+      "name": "Mira",
+      "blurb": "Salt-bleached and quick.",
+      "intro": "\"You came down here on purpose. That's something.\"",
+      "defeat": "\"Alright. You're not useless.\"",
+      "flag": "beat_diver",
+      "reward": 300,
+      "art": "t_diver",
+      "team": [
+        {
+          "species": "thalassin",
+          "level": 20
+        },
+        {
+          "species": "nerid",
+          "level": 20
+        },
+        {
+          "species": "kymatra",
+          "level": 21
+        }
+      ]
+    },
+    {
+      "id": "t_keeper",
+      "name": "The Keeper",
+      "blurb": "Has kept the light burning with nothing to burn.",
+      "intro": "\"The lamp has been lit for forty years. Show me why it should stay lit.\"",
+      "defeat": "\"Then it stays lit. Go on up.\"",
+      "flag": "beat_keeper",
+      "reward": 500,
+      "art": "t_keeper",
+      "team": [
+        {
+          "species": "kaminos",
+          "level": 24
+        },
+        {
+          "species": "almyra",
+          "level": 24
+        },
+        {
+          "species": "zephyra",
+          "level": 25
+        },
+        {
+          "species": "petrion",
+          "level": 26
+        }
+      ]
+    }
+  ],
+  "starters": [
+    "kymatis",
+    "elaia",
+    "pyrsos"
+  ]
+}
