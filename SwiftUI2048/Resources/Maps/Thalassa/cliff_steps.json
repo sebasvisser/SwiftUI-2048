@@ -4,6 +4,8 @@
  "width": 14,
  "height": 22,
  "tileset": "overworld",
+ "palette": "night",
+ "interior": null,
  "spawn": {
   "x": 6,
   "y": 20

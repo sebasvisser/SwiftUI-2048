@@ -2,6 +2,7 @@ id: lighthouse
 name: The Lighthouse
 tileset: overworld
 spawn: 8,18
+palette: wardens_hall
 ---
 ##################
 #================#

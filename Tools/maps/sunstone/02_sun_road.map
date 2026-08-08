@@ -2,6 +2,7 @@ id: sun_road
 name: The Sun Road
 tileset: overworld
 spawn: 6,18
+palette: rose
 ---
 ################
 #####ddddd######
@@ -28,6 +29,6 @@ zone g = trigger enc_road
 warp 6,18 -> village 6,16
 warp 7,18 -> village 6,16
 warp 6,1 -> ember_shrine 6,15
-warp 2,10 -> tide_shrine 12,10
+warp 2,11 -> tide_shrine 12,10
 object r_platform platform none at 2,11 sprite o_platform
 object r_sign sign "Three shrines, then the stair. That was the old way up." at 8,13 sprite o_sign

@@ -2,6 +2,8 @@ id: cistern_caves
 name: The Cistern Caves
 tileset: overworld
 spawn: 8,16
+palette: deep_night
+interior: true
 ---
 ##################
 #================#

@@ -2,6 +2,8 @@ id: shop
 name: The Store
 tileset: overworld
 spawn: 4,7
+palette: dawn
+interior: true
 ---
 =========
 =fffffff=

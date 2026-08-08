@@ -4,6 +4,8 @@
  "width": 16,
  "height": 20,
  "tileset": "overworld",
+ "palette": "rose",
+ "interior": null,
  "spawn": {
   "x": 6,
   "y": 18
@@ -998,7 +1000,7 @@
   },
   {
    "x": 2,
-   "y": 10,
+   "y": 11,
    "to": "tide_shrine",
    "tx": 12,
    "ty": 10

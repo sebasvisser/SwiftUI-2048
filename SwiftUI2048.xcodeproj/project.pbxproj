@@ -167,6 +167,18 @@
 		SR30000000000000000101 /* SRArtCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000020 /* SRArtCatalog.swift */; };
 		SR30000000000000000102 /* SRArtViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000021 /* SRArtViews.swift */; };
 		SR1000000000000000A003 /* Art in Resources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000022 /* Art */; };
+		IS1A00000000000I01 /* ISOPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I01 /* ISOPalette.swift */; };
+		IS1B00000000000I01 /* ISOPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I01 /* ISOPalette.swift */; };
+		IS1C00000000000I01 /* ISOPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I01 /* ISOPalette.swift */; };
+		IS1A00000000000I02 /* ISOScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I02 /* ISOScene.swift */; };
+		IS1B00000000000I02 /* ISOScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I02 /* ISOScene.swift */; };
+		IS1C00000000000I02 /* ISOScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I02 /* ISOScene.swift */; };
+		IS1A00000000000I03 /* ISOProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I03 /* ISOProjection.swift */; };
+		IS1B00000000000I03 /* ISOProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I03 /* ISOProjection.swift */; };
+		IS1C00000000000I03 /* ISOProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I03 /* ISOProjection.swift */; };
+		IS1A00000000000I04 /* ISOWorldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I04 /* ISOWorldView.swift */; };
+		IS1B00000000000I04 /* ISOWorldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I04 /* ISOWorldView.swift */; };
+		IS1C00000000000I04 /* ISOWorldView.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I04 /* ISOWorldView.swift */; };
 		GS1A00000000000G01 /* GSModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G01 /* GSModels.swift */; };
 		GS1B00000000000G01 /* GSModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G01 /* GSModels.swift */; };
 		GS1C00000000000G01 /* GSModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000G01 /* GSModels.swift */; };
@@ -363,6 +375,10 @@
 		PK2000000000000000F001 /* ThalassaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThalassaTests.swift; sourceTree = "<group>"; };
 		GS2000000000000000F001 /* SunstoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunstoneTests.swift; sourceTree = "<group>"; };
 		SR00000000000000000022 /* Art */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Art; sourceTree = "<group>"; };
+		IS0000000000000000I01 /* ISOPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISOPalette.swift; sourceTree = "<group>"; };
+		IS0000000000000000I02 /* ISOScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISOScene.swift; sourceTree = "<group>"; };
+		IS0000000000000000I03 /* ISOProjection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISOProjection.swift; sourceTree = "<group>"; };
+		IS0000000000000000I04 /* ISOWorldView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISOWorldView.swift; sourceTree = "<group>"; };
 		GS0000000000000000G01 /* GSModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSModels.swift; sourceTree = "<group>"; };
 		GS0000000000000000G02 /* GSBattle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSBattle.swift; sourceTree = "<group>"; };
 		GS0000000000000000G03 /* GSGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSGameLogic.swift; sourceTree = "<group>"; };
@@ -479,6 +495,7 @@
 		FA633E3222A77D3400DE6288 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				IS9000000000000000V01 /* Iso */,
 				GS9000000000000000V01 /* Sunstone */,
 				PK9000000000000000V01 /* Thalassa */,
 				TM9000000000000000V001 /* Tilemap */,
@@ -542,6 +559,7 @@
 		FA633E3522A7926200DE6288 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				IS9000000000000000M01 /* Iso */,
 				GS9000000000000000M01 /* Sunstone */,
 				PK9000000000000000M01 /* Thalassa */,
 				TM9000000000000000M001 /* Tilemap */,
@@ -931,6 +949,24 @@
 			path = Sunstone;
 			sourceTree = "<group>";
 		};
+		IS9000000000000000M01 /* Iso */ = {
+			isa = PBXGroup;
+			children = (
+				IS0000000000000000I01 /* ISOPalette.swift */,
+				IS0000000000000000I02 /* ISOScene.swift */,
+				IS0000000000000000I03 /* ISOProjection.swift */,
+			);
+			path = Iso;
+			sourceTree = "<group>";
+		};
+		IS9000000000000000V01 /* Iso */ = {
+			isa = PBXGroup;
+			children = (
+				IS0000000000000000I04 /* ISOWorldView.swift */,
+			);
+			path = Iso;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -1094,6 +1130,10 @@
 				SR10000000000000000012 /* SRCombatView.swift in Sources */,
 				SR10000000000000000013 /* SRPanelViews.swift in Sources */,
 				SR1000000000000000A001 /* SRArtCatalog.swift in Sources */,
+				IS1A00000000000I01 /* ISOPalette.swift in Sources */,
+				IS1A00000000000I02 /* ISOScene.swift in Sources */,
+				IS1A00000000000I03 /* ISOProjection.swift in Sources */,
+				IS1A00000000000I04 /* ISOWorldView.swift in Sources */,
 				GS1A00000000000G01 /* GSModels.swift in Sources */,
 				GS1A00000000000G02 /* GSBattle.swift in Sources */,
 				GS1A00000000000G03 /* GSGameLogic.swift in Sources */,
@@ -1251,6 +1291,10 @@
 				SR30000000000000000010 /* SRCombatView.swift in Sources */,
 				SR30000000000000000011 /* SRPanelViews.swift in Sources */,
 				SR30000000000000000101 /* SRArtCatalog.swift in Sources */,
+				IS1B00000000000I01 /* ISOPalette.swift in Sources */,
+				IS1B00000000000I02 /* ISOScene.swift in Sources */,
+				IS1B00000000000I03 /* ISOProjection.swift in Sources */,
+				IS1B00000000000I04 /* ISOWorldView.swift in Sources */,
 				GS1B00000000000G01 /* GSModels.swift in Sources */,
 				GS1B00000000000G02 /* GSBattle.swift in Sources */,
 				GS1B00000000000G03 /* GSGameLogic.swift in Sources */,
@@ -1293,6 +1337,10 @@
 				SR10000000000000000014 /* SaltAndRustCombatTests.swift in Sources */,
 				SR2000000000000000B004 /* SaltAndRustArtTests.swift in Sources */,
 				SR2000000000000000B001 /* SRArtCatalog.swift in Sources */,
+				IS1C00000000000I01 /* ISOPalette.swift in Sources */,
+				IS1C00000000000I02 /* ISOScene.swift in Sources */,
+				IS1C00000000000I03 /* ISOProjection.swift in Sources */,
+				IS1C00000000000I04 /* ISOWorldView.swift in Sources */,
 				GS1C00000000000G01 /* GSModels.swift in Sources */,
 				GS1C00000000000G02 /* GSBattle.swift in Sources */,
 				GS1C00000000000G03 /* GSGameLogic.swift in Sources */,

@@ -127,8 +127,20 @@ struct TMMap: Codable, Equatable, Sendable, Identifiable {
     let name: String
     let width: Int
     let height: Int
-    /// Tileset image stem under Resources/Art/tiles.
+    /// Tileset image stem. Retained for the flat renderer; the isometric one
+    /// draws everything and ignores it.
     let tileset: String
+    /// Which scene palette this place uses — see ISOPalette and art-bible §2.
+    /// A map picks one set and stays inside it; that is what makes seventeen
+    /// independently-authored maps read as one world.
+    ///
+    /// `var` rather than `let` so Swift gives it a nil default in the memberwise
+    /// init and existing fixtures keep compiling — the same reason SRNode.art is
+    /// a var.
+    var palette: String?
+    /// Interiors take their set with the sky subtracted: a flat field of
+    /// skyBottom, and no clouds, stars or moon. Nothing new is introduced.
+    var interior: Bool?
     /// Where a new game starts, if this is the starting map.
     let spawn: TMPoint?
 
@@ -145,6 +157,8 @@ struct TMMap: Codable, Equatable, Sendable, Identifiable {
     let warps: [TMWarp]?
     let zones: [TMZone]?
     let objects: [TMObject]?
+
+    var isInterior: Bool { interior ?? false }
 
     var allWarps: [TMWarp] { warps ?? [] }
     var allZones: [TMZone] { zones ?? [] }

@@ -2,6 +2,7 @@ id: harbour_town
 name: Harbour Town
 tileset: overworld
 spawn: 9,13
+palette: dawn
 ---
 ####################
 #wwwwwwwwwwwwwwwwww#

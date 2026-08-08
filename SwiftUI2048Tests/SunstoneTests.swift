@@ -352,6 +352,40 @@ final class SunstoneTests: XCTestCase {
 
     // MARK: - The run is finishable
 
+
+    /// Every tile you could walk to on this map, given which puzzles are solved.
+    ///
+    /// Objects that are still solid block the flood fill, which is what makes
+    /// this a real reachability check rather than a per-tile spot check.
+    private func reachableTiles(on map: TMMap, content: GSContent,
+                                solved: Set<String>, mapID: String) -> Set<TMPoint> {
+        func blocked(_ point: TMPoint) -> Bool {
+            if map.isBlocked(point) { return true }
+            guard let object = map.object(at: point),
+                  let kind = content.objectKind(object.kind) else { return false }
+            if solved.contains("\(mapID)/\(object.id)") { return false }
+            return kind.isSolid(in: object.state)
+        }
+
+        // Start from every warp and every spawn: a map is entered through one of
+        // them, and which one depends on the route taken.
+        var frontier = map.allWarps.map(\.at)
+        if let spawn = map.spawn { frontier.append(spawn) }
+        frontier = frontier.filter { !blocked($0) }
+
+        var seen = Set(frontier)
+        while let current = frontier.popLast() {
+            for direction in GridDirection.allCases {
+                let next = current.stepped(direction)
+                guard map.contains(next), !seen.contains(next), !blocked(next) else { continue }
+                seen.insert(next)
+                frontier.append(next)
+            }
+        }
+        return seen
+    }
+
+    /// Walking to a shrine's door is not the same as walking onto its altar.
     /// Walks the whole game the way a player would: from the start map, keep
     /// taking every route currently open and every fight currently reachable,
     /// gaining abilities as they are granted, until nothing new opens. If the
@@ -361,6 +395,7 @@ final class SunstoneTests: XCTestCase {
         let all = try maps()
 
         var abilities: Set<GSAbility> = []
+        var acquisitionOrder: [GSAbility] = []
         var flags: Set<String> = []
         var reachedMaps: Set<String> = [content.startMap]
         var solved: Set<String> = []          // "map/object"
@@ -395,12 +430,21 @@ final class SunstoneTests: XCTestCase {
                     }
                 }
 
-                // Fight whatever is here and take what it gives.
+                // Fight whatever is here and take what it gives. Reachability
+                // matters here too — an encounter behind a wall grants nothing.
+                let fightable = reachableTiles(on: map, content: content,
+                                               solved: solved, mapID: mapID)
                 for object in map.allObjects where object.kind == "fight" {
+                    guard fightable.contains(where: { $0.stepped(.up) == object.at
+                        || $0.stepped(.down) == object.at
+                        || $0.stepped(.left) == object.at
+                        || $0.stepped(.right) == object.at || $0 == object.at }) else { continue }
                     guard let id = object.script, let encounter = content.encounter(id) else { continue }
                     guard !(encounter.flag.map { flags.contains($0) } ?? false) else { continue }
                     if let flag = encounter.flag { flags.insert(flag) }
-                    if let granted = encounter.grants { abilities.insert(granted) }
+                    if let granted = encounter.grants, abilities.insert(granted).inserted {
+                        acquisitionOrder.append(granted)
+                    }
                     if let reward = encounter.reward { flags.insert(reward) }
                     progressed = true
                 }
@@ -408,23 +452,40 @@ final class SunstoneTests: XCTestCase {
                     guard let encounter = content.encounter(zone.key) else { continue }
                     guard !(encounter.flag.map { flags.contains($0) } ?? false) else { continue }
                     if let flag = encounter.flag { flags.insert(flag) }
-                    if let granted = encounter.grants { abilities.insert(granted) }
+                    if let granted = encounter.grants, abilities.insert(granted).inserted {
+                        acquisitionOrder.append(granted)
+                    }
                     if let reward = encounter.reward { flags.insert(reward) }
                     progressed = true
                 }
 
-                // Take every warp that is not flag-locked or blocked by an
-                // obstacle still standing on it.
+                // Take every warp that is flag-open AND actually walkable to.
+                //
+                // Checking only for a blocker sitting on the warp tile is not
+                // enough, and this is not hypothetical: the Tide Shrine's door
+                // was gated by a platform standing beside it rather than on it,
+                // so the shrine that grants Douse could be walked into with no
+                // abilities at all. A spot check passed; a flood fill does not.
+                let walkable = reachableTiles(on: map, content: content,
+                                              solved: solved, mapID: mapID)
                 for warp in map.allWarps {
                     if let required = warp.requires, !flags.contains(required) { continue }
-                    if let blocker = map.object(at: warp.at),
-                       let kind = content.objectKind(blocker.kind),
-                       kind.isSolid(in: blocker.state),
-                       !solved.contains("\(mapID)/\(blocker.id)") { continue }
+                    guard walkable.contains(warp.at) else { continue }
                     if reachedMaps.insert(warp.to).inserted { progressed = true }
                 }
             }
         }
+
+        // The designed progression. A gate that does not gate shows up here as
+        // an ability arriving early — which is exactly how the Tide Shrine bug
+        // presented: its door sat beside the platform meant to block it rather
+        // than behind it, so Douse was available from the first minute.
+        //
+        // Asserting only "the game is finishable" cannot catch that: removing a
+        // gate makes a game MORE finishable, not less. The order is the property
+        // that actually encodes the design.
+        XCTAssertEqual(acquisitionOrder, [.lift, .scorch, .gale, .douse],
+                       "abilities came in the wrong order — a gate is not gating")
 
         XCTAssertEqual(abilities.count, GSAbility.allCases.count,
                        "unobtainable abilities: \(Set(GSAbility.allCases).subtracting(abilities))")

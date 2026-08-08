@@ -138,13 +138,8 @@ struct ThalassaView: View {
     private var worldScreen: some View {
         VStack(spacing: 0) {
             if let world = game.world {
-                GeometryReader { proxy in
-                    TilemapCanvasView(world: world,
-                                      tileset: tileset,
-                                      sprites: sprites,
-                                      tileSide: tileSide(for: proxy.size))
-                        .frame(width: proxy.size.width, height: proxy.size.height)
-                }
+                // The world is drawn, not tiled: see docs/art-bible.md §5.
+                ISOWorldView(scene: ISOScene(map: world.map), world: world)
 
                 PKWorldControls(game: game, world: world)
             } else {

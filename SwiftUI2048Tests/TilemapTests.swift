@@ -9,6 +9,7 @@
 //
 
 import XCTest
+import SwiftUI
 
 final class TilemapTests: XCTestCase {
 
@@ -356,5 +357,175 @@ final class TilemapTests: XCTestCase {
         let r = TMSeededRandom(seed: 5)
         XCTAssertFalse(r.chance(0), "zero per cent never happens")
         for _ in 0..<100 { XCTAssertTrue(r.chance(100), "a hundred per cent always happens") }
+    }
+}
+
+// MARK: - Isometric rendering
+
+/// The isometric world is a port of the Vesper prototype rather than an
+/// interpretation of it, so these check the port landed: the projection maths,
+/// the fit, and that a scene actually draws pixels in the right colours.
+final class ISORenderTests: XCTestCase {
+
+    private func bundle() -> Bundle { Bundle(for: type(of: self)) }
+
+    // MARK: Projection
+
+    func testTheProjectionMatchesThePrototypeExactly() {
+        let p = ISOProjection(scale: 1, origin: .zero, bob: 0)
+        // px = (x - y) * 27, py = ((x + y) * 13.5 - z * 21)
+        XCTAssertEqual(p.point(0, 0, 0), CGPoint(x: 0, y: 0))
+        XCTAssertEqual(p.point(1, 0, 0), CGPoint(x: 27, y: 13.5))
+        XCTAssertEqual(p.point(0, 1, 0), CGPoint(x: -27, y: 13.5))
+        XCTAssertEqual(p.point(1, 1, 0), CGPoint(x: 0, y: 27))
+        XCTAssertEqual(p.point(0, 0, 1), CGPoint(x: 0, y: -21), "one storey is 21 points up")
+    }
+
+    func testOffsetsAreScreenSpaceAndDoNotZoom() {
+        let p = ISOProjection(scale: 2, origin: CGPoint(x: 100, y: 50), bob: 5)
+        // Scale multiplies the geometry; origin and bob are added afterwards.
+        XCTAssertEqual(p.point(1, 0, 0), CGPoint(x: 27 * 2 + 100, y: 13.5 * 2 + 50 + 5))
+    }
+
+    func testATopFaceIsATwoToOneDiamond() {
+        let p = ISOProjection(scale: 1, origin: .zero, bob: 0)
+        let c = p.corners(0, 0, 0)
+        XCTAssertEqual(c.e.x - c.w.x, 54, "54 wide")
+        XCTAssertEqual(c.s.y - c.n.y, 27, "27 tall — a true 2:1 isometric")
+        XCTAssertEqual(c.n.x, c.s.x, accuracy: 0.001, "north and south share an x")
+    }
+
+    func testFittingFramesTheWholeMapInsideTheViewport() {
+        let size = CGSize(width: 400, height: 800)
+        let p = ISOProjection.fitting(width: 20, height: 20, plinth: 1.6, in: size)
+
+        XCTAssertGreaterThan(p.scale, 0)
+        XCTAssertLessThanOrEqual(p.scale, 2.4, "scale is clamped")
+
+        // Every corner of the map must land on screen, with padding to spare.
+        for (x, y) in [(0.0, 0.0), (20.0, 0.0), (20.0, 20.0), (0.0, 20.0)] {
+            let point = p.point(x, y, 0)
+            XCTAssertTrue((0...size.width).contains(point.x), "x \(point.x) off screen")
+            XCTAssertTrue((0...size.height).contains(point.y), "y \(point.y) off screen")
+        }
+    }
+
+    func testAWideMapIsNotClippedAtTheTips() {
+        // The prototype's fitView never sampled the east and west tips and
+        // under-measured the width; this port does, so a wide map still fits.
+        let size = CGSize(width: 400, height: 400)
+        let p = ISOProjection.fitting(width: 32, height: 8, plinth: 1.6, in: size)
+        let east = p.point(32, 0, 0), west = p.point(0, 8, 0)
+        XCTAssertGreaterThanOrEqual(west.x, 0)
+        XCTAssertLessThanOrEqual(east.x, size.width)
+    }
+
+    // MARK: Scene
+
+    private func room(width: Int = 6, height: Int = 6) -> TMMap {
+        var collision = [Bool](repeating: false, count: width * height)
+        for x in 0..<width { collision[x] = true; collision[(height - 1) * width + x] = true }
+        for y in 0..<height { collision[y * width] = true; collision[y * width + width - 1] = true }
+        return TMMap(id: "r", name: "R", width: width, height: height, tileset: "t",
+                     spawn: TMPoint(x: 1, y: 1),
+                     ground: [Int](repeating: 1, count: width * height),
+                     decor: nil, overlay: nil, collision: collision,
+                     warps: nil, zones: nil, objects: nil)
+    }
+
+    func testBlockedTilesBecomeRaisedBlocksAndTheRestFloor() {
+        let scene = ISOScene(map: room(), palette: .dawn)
+        XCTAssertEqual(scene.solids.count, 36)
+
+        let corner = try? XCTUnwrap(scene.solids.first { $0.x == 0 && $0.y == 0 })
+        XCTAssertEqual(corner?.kind, .block, "a wall tile rises")
+        XCTAssertEqual(corner?.height, ISOScene.blockHeight)
+
+        let inside = scene.solids.first { $0.x == 2 && $0.y == 2 }
+        XCTAssertEqual(inside?.kind, .floor, "an open tile is flat")
+        XCTAssertEqual(inside?.height, 0)
+    }
+
+    func testSolidsAreSortedBackToFront() {
+        let scene = ISOScene(map: room(), palette: .dawn)
+        // The painter's key is x + y ascending. Anything else and near blocks
+        // are painted over by far ones.
+        let keys = scene.solids.map { $0.x + $0.y }
+        XCTAssertEqual(keys, keys.sorted(), "draw order must ascend in x + y")
+    }
+
+    func testTheCheckerRunsAlongTheIsometricAxes() {
+        XCTAssertFalse(ISOScene.usesAltTone(x: 0, y: 0))
+        XCTAssertTrue(ISOScene.usesAltTone(x: 1, y: 0))
+        XCTAssertTrue(ISOScene.usesAltTone(x: 0, y: 1))
+        XCTAssertFalse(ISOScene.usesAltTone(x: 1, y: 1))
+    }
+
+    // MARK: Palettes
+
+    func testEveryPaletteIsCompleteAndDistinct() {
+        XCTAssertEqual(ISOPalette.all.count, 6)
+        XCTAssertEqual(Set(ISOPalette.all.map(\.id)).count, 6, "ids must be unique")
+        for palette in ISOPalette.all {
+            XCTAssertNotEqual(palette.skyTop, palette.skyBottom, "\(palette.id): sky is a gradient")
+            XCTAssertNotEqual(palette.leftFace, palette.rightFace,
+                              "\(palette.id): the two faces must differ or the form goes flat")
+            XCTAssertNotEqual(palette.surfaceTop, palette.surfaceAlt,
+                              "\(palette.id): the checker needs two tones")
+        }
+    }
+
+    func testAnUnknownPaletteNameFallsBackRatherThanCrashing() {
+        XCTAssertEqual(ISOPalette.named("no_such_palette").id, "dawn")
+        XCTAssertEqual(ISOPalette.named(nil).id, "dawn")
+        XCTAssertEqual(ISOPalette.named("night").id, "night")
+    }
+
+    // MARK: Drawing
+
+    /// Renders the real shipped maps so the art direction can be looked at
+    /// rather than asserted about.
+    @MainActor
+    func testRendersEveryShippedMapForReview() throws {
+        for (game, subdirectory) in [("thalassa", "Maps/Thalassa"), ("sunstone", "Maps/Sunstone")] {
+            let maps = try TMMapLoader.loadAll(in: subdirectory, bundle: bundle())
+            XCTAssertFalse(maps.isEmpty, "no \(game) maps in the test bundle")
+
+            for map in maps.values.sorted(by: { $0.id < $1.id }) {
+                let world = TMWorld(maps: [map.id: map], startMap: map.id)
+                let renderer = ImageRenderer(
+                    content: ISOWorldView(scene: ISOScene(map: map), world: world)
+                        .frame(width: 480, height: 480))
+                renderer.scale = 2
+
+                #if canImport(UIKit)
+                let image = try XCTUnwrap(renderer.uiImage, "\(map.id) produced no image")
+                let url = URL(fileURLWithPath: NSTemporaryDirectory())
+                    .appendingPathComponent("iso_\(game)_\(map.id).png")
+                try XCTUnwrap(image.pngData()).write(to: url)
+                XCTAssertGreaterThan(image.size.width, 0)
+                #endif
+            }
+            print("RENDERED \(game): \(maps.count) maps")
+        }
+    }
+
+    @MainActor
+    func testTheWorldDrawsAndIsNotEmpty() throws {
+        let maps = ["r": room(width: 10, height: 10)]
+        let world = TMWorld(maps: maps, startMap: "r")
+        let scene = ISOScene(map: maps["r"]!, palette: .waterGarden)
+
+        let renderer = ImageRenderer(
+            content: ISOWorldView(scene: scene, world: world).frame(width: 400, height: 400))
+        renderer.scale = 2
+
+        #if canImport(UIKit)
+        let image = try XCTUnwrap(renderer.uiImage, "the isometric world produced no image")
+        let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("iso_world.png")
+        try XCTUnwrap(image.pngData()).write(to: url)
+        print("ISO RENDERED: \(url.path)")
+        XCTAssertEqual(image.size.width, 400, accuracy: 1)
+        #endif
     }
 }

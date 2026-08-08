@@ -4,6 +4,8 @@
  "width": 15,
  "height": 18,
  "tileset": "overworld",
+ "palette": "water_garden",
+ "interior": null,
  "spawn": {
   "x": 7,
   "y": 16

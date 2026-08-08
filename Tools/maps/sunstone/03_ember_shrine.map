@@ -2,6 +2,8 @@ id: ember_shrine
 name: The Ember Shrine
 tileset: overworld
 spawn: 6,15
+palette: water_garden
+interior: true
 ---
 ##############
 #============#

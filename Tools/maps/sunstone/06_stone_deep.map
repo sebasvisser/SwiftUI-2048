@@ -2,6 +2,8 @@ id: stone_deep
 name: The Stone Deep
 tileset: overworld
 spawn: 8,1
+palette: deep_night
+interior: true
 ---
 #################
 #=======,=======#

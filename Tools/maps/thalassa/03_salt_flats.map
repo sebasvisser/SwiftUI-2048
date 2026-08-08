@@ -2,6 +2,7 @@ id: salt_flats
 name: The Salt Flats
 tileset: overworld
 spawn: 10,1
+palette: water_garden
 ---
 ######################
 ##########,###########

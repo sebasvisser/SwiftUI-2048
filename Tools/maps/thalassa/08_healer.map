@@ -2,6 +2,8 @@ id: healer
 name: The Rest House
 tileset: overworld
 spawn: 4,7
+palette: dawn
+interior: true
 ---
 =========
 =fffffff=

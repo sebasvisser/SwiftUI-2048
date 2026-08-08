@@ -2,6 +2,7 @@ id: olive_path
 name: Olive Path
 tileset: overworld
 spawn: 9,1
+palette: rose
 ---
 ####################
 #########,##########

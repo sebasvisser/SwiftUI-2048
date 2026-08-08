@@ -2,6 +2,8 @@ id: lab
 name: The Old Workshop
 tileset: overworld
 spawn: 5,8
+palette: dawn
+interior: true
 ---
 ===========
 =fffffffff=

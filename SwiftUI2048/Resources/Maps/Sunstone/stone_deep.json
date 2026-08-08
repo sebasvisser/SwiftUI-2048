@@ -4,6 +4,8 @@
  "width": 17,
  "height": 15,
  "tileset": "overworld",
+ "palette": "deep_night",
+ "interior": true,
  "spawn": {
   "x": 8,
   "y": 1

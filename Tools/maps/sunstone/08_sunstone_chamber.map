@@ -2,6 +2,8 @@ id: sunstone_chamber
 name: The Sunstone Chamber
 tileset: overworld
 spawn: 7,16
+palette: wardens_hall
+interior: true
 ---
 ###############
 #=============#

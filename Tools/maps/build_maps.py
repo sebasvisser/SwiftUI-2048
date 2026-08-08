@@ -192,6 +192,8 @@ def build(path, known_ids):
         "width": width,
         "height": height,
         "tileset": header.get("tileset", "overworld"),
+        "palette": header.get("palette"),
+        "interior": header.get("interior", "").lower() == "true" or None,
         "spawn": spawn,
         "ground": ground,
         "decor": decor,

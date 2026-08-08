@@ -4,6 +4,8 @@
  "width": 14,
  "height": 13,
  "tileset": "overworld",
+ "palette": "water_garden",
+ "interior": true,
  "spawn": {
   "x": 12,
   "y": 10
@@ -566,14 +568,14 @@
    "y": 10,
    "to": "sun_road",
    "tx": 2,
-   "ty": 10
+   "ty": 11
   },
   {
    "x": 11,
    "y": 10,
    "to": "sun_road",
    "tx": 2,
-   "ty": 10
+   "ty": 11
   }
  ],
  "zones": [],

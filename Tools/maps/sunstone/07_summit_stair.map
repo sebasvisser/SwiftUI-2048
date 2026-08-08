@@ -2,6 +2,7 @@ id: summit_stair
 name: The Summit Stair
 tileset: overworld
 spawn: 7,18
+palette: night
 ---
 ###############
 #######'#######

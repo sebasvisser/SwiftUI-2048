@@ -2,6 +2,7 @@ id: village
 name: The Village
 tileset: overworld
 spawn: 8,14
+palette: dawn
 ---
 ################
 #,,,,,'',,,,,,,#

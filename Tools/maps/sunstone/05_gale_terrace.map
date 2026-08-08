@@ -2,6 +2,7 @@ id: gale_terrace
 name: The Gale Terrace
 tileset: overworld
 spawn: 7,16
+palette: water_garden
 ---
 ###############
 #,,,,,,',,,,,,#
