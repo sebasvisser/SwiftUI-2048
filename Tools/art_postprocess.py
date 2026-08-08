@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Make independently-generated art look like one game.
+
+Three jobs, in the order they are applied:
+
+  1. --key-out    cut the flat magenta background the models are asked to draw
+                  on, and de-fringe the halo that keying leaves behind
+  2. --grade / --quantise
+                  pull every pixel onto the locked Compass palette
+  3. --size       resample once, to the exact shipping size
+
+Plus --pack, which packs a directory of same-purpose sprites into one atlas PNG
+and a JSON manifest of frame rects, so the app ships a handful of images rather
+than hundreds of asset-catalog entries.
+
+Two palette modes, because one size does not fit both styles:
+
+  --quantise      snap each pixel to its nearest palette colour. Correct for
+                  pixel art, where flat colour is the point.
+  --grade S       move each pixel a fraction S toward its nearest palette
+                  colour. Correct for painterly art, where hard quantisation
+                  posterises the brushwork into garbage. S=0.3-0.4 is enough to
+                  unify a set without flattening it.
+
+Distance is measured in a luma-weighted space rather than raw RGB, so a colour
+matches the palette entry a human would call closest rather than the one that
+happens to be nearest in a cube where green counts as much as blue.
+
+Pillow only — numpy is not installed on this machine.
+
+    python3 Tools/art_postprocess.py in.png --out out.png --size 512x512 --key-out --grade 0.35
+    python3 Tools/art_postprocess.py in.png --out tile.png --size 32x32 --key-out --quantise
+    python3 Tools/art_postprocess.py --pack art/creatures --out art/creatures.png
+"""
+
+import argparse
+import json
+import math
+import re
+from pathlib import Path
+
+from PIL import Image
+
+# ---------------------------------------------------------------------------
+# The locked palette. Mirrors docs/art-bible.md, which mirrors
+# SwiftUI2048/CompassDesignTokens.swift. Change all three together.
+# ---------------------------------------------------------------------------
+
+PALETTE_HEX = [
+    # Sea
+    "#0D2D42", "#1B4965", "#2D6A8F", "#0077B6", "#48CAE4", "#6AD8F0", "#CAF0F8", "#E8F8FD",
+    # Earth
+    "#A04820", "#C45B28", "#E07848", "#D95B43",
+    # Sun
+    "#F4B942", "#FAD87A",
+    # Grove
+    "#4A6B28", "#6B8F3C", "#92B85A",
+    # Stone
+    "#1A1A1A", "#546978", "#8B95A2", "#C8CDD3", "#E2E6EA", "#F4F5F6",
+    # Warm neutrals
+    "#FAFBFC", "#F5F5F0", "#FFF8F0", "#FFFFFF",
+    # Ink
+    "#0F1923", "#121D27", "#182430", "#1E2D3A", "#243340", "#2D3F4E",
+    # Accent
+    "#7B4FA2",
+]
+
+KEY_COLOUR = (255, 0, 255)      # the magenta every sprite is generated on
+
+
+def hex_to_rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+PALETTE = [hex_to_rgb(h) for h in PALETTE_HEX]
+
+# Luma weights. Perceived distance is not Euclidean in RGB: the eye is far more
+# sensitive to green than to blue, so an unweighted nearest-neighbour picks
+# visibly wrong palette entries in the blues this palette is full of.
+W_R, W_G, W_B = 0.299, 0.587, 0.114
+
+
+def distance2(c1, c2):
+    dr = c1[0] - c2[0]
+    dg = c1[1] - c2[1]
+    db = c1[2] - c2[2]
+    return W_R * dr * dr + W_G * dg * dg + W_B * db * db
+
+
+_NEAREST_CACHE = {}
+
+
+def nearest(colour):
+    hit = _NEAREST_CACHE.get(colour)
+    if hit is None:
+        hit = min(PALETTE, key=lambda p: distance2(colour, p))
+        _NEAREST_CACHE[colour] = hit
+    return hit
+
+
+# ---------------------------------------------------------------------------
+# 1. Magenta key-out
+# ---------------------------------------------------------------------------
+
+def key_out(img, tolerance=60):
+    """Drop the magenta ground, then unspill the fringe it leaves behind.
+
+    Keying alone leaves a magenta-tinted halo one or two pixels wide where the
+    subject was anti-aliased against the background. That halo is what makes
+    keyed sprites read as cheap, so any pixel that survives with a magenta cast
+    has its red and blue pulled down to its green.
+    """
+    img = img.convert("RGBA")
+    px = img.load()
+    w, h = img.size
+
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a == 0:
+                continue
+            if distance2((r, g, b), KEY_COLOUR) < tolerance * tolerance:
+                px[x, y] = (0, 0, 0, 0)
+                continue
+            # Unspill: magenta contamination shows as r and b both well above g.
+            if r > g and b > g:
+                spill = min(r, b) - g
+                if spill > 12:
+                    px[x, y] = (max(0, r - spill), g, max(0, b - spill), a)
+    return img
+
+
+# ---------------------------------------------------------------------------
+# 2. Palette enforcement
+# ---------------------------------------------------------------------------
+
+def apply_palette(img, strength):
+    """strength 1.0 snaps to the palette; 0 < strength < 1 nudges toward it."""
+    img = img.convert("RGBA")
+    px = img.load()
+    w, h = img.size
+
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a == 0:
+                continue
+            tr, tg, tb = nearest((r, g, b))
+            if strength >= 1.0:
+                px[x, y] = (tr, tg, tb, a)
+            else:
+                px[x, y] = (
+                    round(r + (tr - r) * strength),
+                    round(g + (tg - g) * strength),
+                    round(b + (tb - b) * strength),
+                    a,
+                )
+    return img
+
+
+# ---------------------------------------------------------------------------
+# 3. Resize
+# ---------------------------------------------------------------------------
+
+def resize(img, size, pixel_art):
+    """Nearest-neighbour for pixel art so edges stay hard; Lanczos otherwise.
+
+    Lanczos on straight alpha pulls the colour of fully-transparent pixels —
+    black, once keying has zeroed them — into the edge of the subject, which
+    composites as a dark halo. Resampling in premultiplied space and undoing it
+    afterwards keeps keyed edges clean.
+    """
+    if img.size == size:
+        return img
+    if pixel_art:
+        return img.resize(size, Image.NEAREST)
+
+    premultiplied = Image.new("RGBA", img.size)
+    src, dst = img.load(), premultiplied.load()
+    for y in range(img.height):
+        for x in range(img.width):
+            r, g, b, a = src[x, y]
+            dst[x, y] = (r * a // 255, g * a // 255, b * a // 255, a)
+
+    scaled = premultiplied.resize(size, Image.LANCZOS)
+
+    out = Image.new("RGBA", size)
+    src, dst = scaled.load(), out.load()
+    for y in range(size[1]):
+        for x in range(size[0]):
+            r, g, b, a = src[x, y]
+            if a == 0:
+                dst[x, y] = (0, 0, 0, 0)
+            else:
+                dst[x, y] = (min(255, r * 255 // a), min(255, g * 255 // a),
+                             min(255, b * 255 // a), a)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Atlas packing
+# ---------------------------------------------------------------------------
+
+def pack(directory, out_path, padding=1):
+    """Pack every PNG in a directory into a grid atlas plus a frame manifest.
+
+    A grid rather than a tight bin-pack: these are fixed-size sprites, so a grid
+    wastes nothing and keeps the manifest trivial to read and to eyeball.
+    """
+    files = sorted(p for p in Path(directory).glob("*.png"))
+    if not files:
+        raise SystemExit(f"No PNGs in {directory}")
+
+    images = [(p.stem, Image.open(p).convert("RGBA")) for p in files]
+    cell_w = max(im.width for _, im in images)
+    cell_h = max(im.height for _, im in images)
+
+    columns = math.ceil(math.sqrt(len(images)))
+    rows = math.ceil(len(images) / columns)
+
+    atlas_w = columns * (cell_w + padding) + padding
+    atlas_h = rows * (cell_h + padding) + padding
+    atlas = Image.new("RGBA", (atlas_w, atlas_h), (0, 0, 0, 0))
+
+    frames = {}
+    for index, (name, im) in enumerate(images):
+        col, row = index % columns, index // columns
+        x = padding + col * (cell_w + padding)
+        y = padding + row * (cell_h + padding)
+        # Centre within the cell so mixed-size sprites stay aligned.
+        ox = x + (cell_w - im.width) // 2
+        oy = y + (cell_h - im.height) // 2
+        atlas.paste(im, (ox, oy))
+        frames[name] = {"x": ox, "y": oy, "w": im.width, "h": im.height}
+
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    atlas.save(out_path)
+
+    manifest = out_path.with_suffix(".json")
+    manifest.write_text(json.dumps(
+        {"image": out_path.name, "cell": {"w": cell_w, "h": cell_h}, "frames": frames},
+        indent=2, sort_keys=True,
+    ) + "\n")
+
+    print(f"packed {len(images)} sprites -> {out_path} ({atlas_w}x{atlas_h}) + {manifest.name}")
+
+
+# ---------------------------------------------------------------------------
+
+def parse_size(text):
+    m = re.fullmatch(r"(\d+)x(\d+)", text)
+    if not m:
+        raise SystemExit(f"--size must look like 512x512, got {text!r}")
+    return int(m.group(1)), int(m.group(2))
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("source", nargs="?", help="Input PNG")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--size", help="Exact output size, e.g. 512x512")
+    ap.add_argument("--key-out", action="store_true", help="Cut the magenta background")
+    ap.add_argument("--quantise", action="store_true",
+                    help="Snap to the palette. Pixel art only — it posterises painterly work.")
+    ap.add_argument("--grade", type=float, metavar="STRENGTH",
+                    help="Nudge toward the palette by 0..1. Use ~0.35 for painterly art.")
+    ap.add_argument("--pack", metavar="DIR", help="Pack a directory of PNGs into an atlas")
+    args = ap.parse_args()
+
+    if args.pack:
+        pack(args.pack, args.out)
+        return
+
+    if not args.source:
+        raise SystemExit("Provide an input PNG, or use --pack")
+    if args.quantise and args.grade is not None:
+        raise SystemExit("--quantise and --grade are alternatives; pick one")
+
+    img = Image.open(args.source).convert("RGBA")
+
+    if args.key_out:
+        img = key_out(img)
+
+    if args.quantise:
+        img = apply_palette(img, 1.0)
+    elif args.grade is not None:
+        if not 0.0 <= args.grade <= 1.0:
+            raise SystemExit("--grade takes a strength between 0 and 1")
+        img = apply_palette(img, args.grade)
+
+    if args.size:
+        img = resize(img, parse_size(args.size), pixel_art=args.quantise)
+
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out)
+    print(f"wrote {out} ({img.width}x{img.height})")
+
+
+if __name__ == "__main__":
+    main()
