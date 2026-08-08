@@ -32,6 +32,9 @@ struct ISOSolid: Equatable, Sendable {
         case block          // a wall, cliff or building mass
         case water          // sits slightly below floor, its own colours
         case accentFloor    // the one tile the eye should go to
+        /// A tall thin silhouette rather than a box — Vesper's cypress. Drawn
+        /// in `deep`, which is why a grove reads as shadow mass at a glance.
+        case spire
     }
 }
 
@@ -52,6 +55,32 @@ struct ISOScene: Equatable, Sendable {
     /// Blocks are one tile tall by default: enough to read as mass, low enough
     /// that a wall never hides the tile behind it.
     static let blockHeight: Double = 1.0
+
+    /// Height by material, in storeys.
+    ///
+    /// A single height for everything made buildings read as kerbs — the thing
+    /// that most separated the first isometric pass from the reference, where
+    /// massing is doing most of the work. A house is now taller than a wall,
+    /// a crag taller than a cliff, and the skyline of a town has a shape.
+    static func height(ground: Int?, decor: Int?) -> Double {
+        // Decor wins: a tree standing on a paved square is a tree, not paving.
+        switch decor {
+        case 18: return 1.5      // olive tree
+        case 19: return 2.4      // cypress — the tallest thing in the world
+        case 20: return 0.7      // boulder, low enough to see over
+        default: break
+        }
+        switch ground {
+        case 14: return 1.3      // cliff
+        case 15: return 2.0      // crag
+        case 16: return 1.5      // interior wall
+        case 17: return 2.6      // house roof — a building, not a doorstep
+        default: return blockHeight
+        }
+    }
+
+    /// Cypresses are drawn as a silhouette rather than a box.
+    static func isSpire(decor: Int?) -> Bool { decor == 19 }
     /// Water sits just below the floor so its edge catches the floor's side.
     static let waterDrop: Double = 0.18
 
@@ -72,37 +101,29 @@ struct ISOScene: Equatable, Sendable {
         for y in 0..<map.height {
             for x in 0..<map.width {
                 let point = TMPoint(x: x, y: y)
+                let ground = map.groundTile(at: point)
+                let decor = map.tile(map.decor, at: point)
                 let blocked = map.isBlocked(point)
-                let isWater = ISOScene.isWater(map.groundTile(at: point))
+                let isWater = ISOScene.isWater(ground)
 
-                let kind: ISOSolid.Kind
-                if isWater && !blocked {
-                    kind = .water
-                } else if blocked {
-                    kind = .block
-                } else if point == accentAt {
-                    kind = .accentFloor
-                } else {
-                    kind = .floor
-                }
-
-                switch kind {
-                case .water:
+                // Water is a hole in the slab, never a tower — drawing deep sea
+                // as a raised block would wall the coast off from its own beach.
+                if isWater {
                     built.append(ISOSolid(x: x, y: y, base: -ISOScene.waterDrop,
                                           height: 0, kind: .water))
-                case .block:
-                    // Deep water reads as a hole rather than a wall: it is
-                    // blocked, but drawing it as a tower would wall the sea off.
-                    if isWater {
-                        built.append(ISOSolid(x: x, y: y, base: -ISOScene.waterDrop,
-                                              height: 0, kind: .water))
-                    } else {
-                        built.append(ISOSolid(x: x, y: y, base: 0,
-                                              height: ISOScene.blockHeight, kind: .block))
-                    }
-                case .floor, .accentFloor:
-                    built.append(ISOSolid(x: x, y: y, base: 0, height: 0, kind: kind))
+                    continue
                 }
+
+                if blocked {
+                    built.append(ISOSolid(
+                        x: x, y: y, base: 0,
+                        height: ISOScene.height(ground: ground, decor: decor),
+                        kind: ISOScene.isSpire(decor: decor) ? .spire : .block))
+                    continue
+                }
+
+                built.append(ISOSolid(x: x, y: y, base: 0, height: 0,
+                                      kind: point == accentAt ? .accentFloor : .floor))
             }
         }
 

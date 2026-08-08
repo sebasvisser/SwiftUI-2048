@@ -139,6 +139,30 @@ struct ISOWorldView: View {
     private func draw(_ solid: ISOSolid, in context: inout GraphicsContext,
                       projection: ISOProjection, palette: ISOPalette) {
 
+        // A cypress is a silhouette, not a box: a symmetric almond in the
+        // scene's deep tone, standing on the floor beneath it. It is the one
+        // shape in the whole language that is not a solid, and a grove of them
+        // is what tells you at a glance which parts of a map are planted.
+        if solid.kind == .spire {
+            let floor = projection.corners(solid.x, solid.y, 0)
+            context.fill(quad(floor.n, floor.e, floor.s, floor.w),
+                         with: .color(ISOScene.usesAltTone(x: solid.x, y: solid.y)
+                                      ? palette.surfaceAlt : palette.surfaceTop))
+
+            let centre = projection.point(Double(solid.x) + 0.5, Double(solid.y) + 0.5, 0)
+            let tall = solid.height * ISOProjection.zH * projection.scale
+            let wide = ISOProjection.tileW * 0.34 * projection.scale
+
+            var almond = Path()
+            almond.move(to: CGPoint(x: centre.x, y: centre.y - tall))
+            almond.addQuadCurve(to: centre,
+                                control: CGPoint(x: centre.x + wide, y: centre.y - tall * 0.45))
+            almond.addQuadCurve(to: CGPoint(x: centre.x, y: centre.y - tall),
+                                control: CGPoint(x: centre.x - wide, y: centre.y - tall * 0.45))
+            context.fill(almond, with: .color(palette.deep))
+            return
+        }
+
         // Every column runs down to one shared floor, so the map reads as a
         // single slab with things standing on it rather than as loose blocks.
         // Interior sides are covered by their neighbours; only the rim shows.
@@ -157,7 +181,7 @@ struct ISOWorldView: View {
             topColour = palette.surfaceTop
         case .accentFloor:
             topColour = palette.accent
-        case .floor:
+        case .floor, .spire:
             topColour = ISOScene.usesAltTone(x: solid.x, y: solid.y)
                 ? palette.surfaceAlt : palette.surfaceTop
         }
