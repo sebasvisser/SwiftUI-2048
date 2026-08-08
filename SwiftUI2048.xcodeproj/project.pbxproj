@@ -167,11 +167,28 @@
 		SR30000000000000000101 /* SRArtCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000020 /* SRArtCatalog.swift */; };
 		SR30000000000000000102 /* SRArtViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000021 /* SRArtViews.swift */; };
 		SR1000000000000000A003 /* Art in Resources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000022 /* Art */; };
+		TM1A00000000000TM01 /* TMRandom.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM01 /* TMRandom.swift */; };
+		TM1B00000000000TM01 /* TMRandom.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM01 /* TMRandom.swift */; };
+		TM1C00000000000TM01 /* TMRandom.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM01 /* TMRandom.swift */; };
+		TM1A00000000000TM02 /* TMMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM02 /* TMMap.swift */; };
+		TM1B00000000000TM02 /* TMMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM02 /* TMMap.swift */; };
+		TM1C00000000000TM02 /* TMMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM02 /* TMMap.swift */; };
+		TM1A00000000000TM03 /* TMAtlas.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM03 /* TMAtlas.swift */; };
+		TM1B00000000000TM03 /* TMAtlas.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM03 /* TMAtlas.swift */; };
+		TM1C00000000000TM03 /* TMAtlas.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM03 /* TMAtlas.swift */; };
+		TM1A00000000000TM04 /* TMWorld.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM04 /* TMWorld.swift */; };
+		TM1B00000000000TM04 /* TMWorld.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM04 /* TMWorld.swift */; };
+		TM1C00000000000TM04 /* TMWorld.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM04 /* TMWorld.swift */; };
+		TM1A00000000000TM05 /* TilemapCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM05 /* TilemapCanvasView.swift */; };
+		TM1B00000000000TM05 /* TilemapCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM05 /* TilemapCanvasView.swift */; };
+		TM1C00000000000TM05 /* TilemapCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM0000000000000000TM05 /* TilemapCanvasView.swift */; };
 		SR2000000000000000B001 /* SRArtCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000020 /* SRArtCatalog.swift */; };
 		SR2000000000000000B002 /* SRArtViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000021 /* SRArtViews.swift */; };
 		SR2000000000000000B003 /* Art in Resources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000022 /* Art */; };
 		SR2000000000000000B004 /* SaltAndRustArtTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR2000000000000000C001 /* SaltAndRustArtTests.swift */; };
 		SR2000000000000000B005 /* CompassDesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP00000000000000000011 /* CompassDesignTokens.swift */; };
+		TM2000000000000000T001 /* TilemapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TM2000000000000000F001 /* TilemapTests.swift */; };
+		TM2000000000000000T002 /* GameProtocols.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000011 /* GameProtocols.swift */; };
 		SR30000000000000000103 /* Art in Resources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000022 /* Art */; };
 		SR20000000000000000011 /* SRCombat.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR0000000000000000000011 /* SRCombat.swift */; };
 		SR10000000000000000014 /* SaltAndRustCombatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000014 /* SaltAndRustCombatTests.swift */; };
@@ -296,7 +313,13 @@
 		SR00000000000000000020 /* SRArtCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRArtCatalog.swift; sourceTree = "<group>"; };
 		SR00000000000000000021 /* SRArtViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRArtViews.swift; sourceTree = "<group>"; };
 		SR2000000000000000C001 /* SaltAndRustArtTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SaltAndRustArtTests.swift; sourceTree = "<group>"; };
+		TM2000000000000000F001 /* TilemapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TilemapTests.swift; sourceTree = "<group>"; };
 		SR00000000000000000022 /* Art */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Art; sourceTree = "<group>"; };
+		TM0000000000000000TM01 /* TMRandom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMRandom.swift; sourceTree = "<group>"; };
+		TM0000000000000000TM02 /* TMMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMMap.swift; sourceTree = "<group>"; };
+		TM0000000000000000TM03 /* TMAtlas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMAtlas.swift; sourceTree = "<group>"; };
+		TM0000000000000000TM04 /* TMWorld.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMWorld.swift; sourceTree = "<group>"; };
+		TM0000000000000000TM05 /* TilemapCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TilemapCanvasView.swift; sourceTree = "<group>"; };
 		SR0000000000000000000011 /* SRCombat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRCombat.swift; sourceTree = "<group>"; };
 		SR0000000000000000000012 /* SRCombatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRCombatView.swift; sourceTree = "<group>"; };
 		SR0000000000000000000013 /* SRPanelViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRPanelViews.swift; sourceTree = "<group>"; };
@@ -391,6 +414,7 @@
 		FA633E3222A77D3400DE6288 /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				TM9000000000000000V001 /* Tilemap */,
 				SH00000000000000000031 /* Shared */,
 				SR300000000000000000002 /* SaltAndRust */,
 				FA633E3322A77D5700DE6288 /* BlockView.swift */,
@@ -451,6 +475,7 @@
 		FA633E3522A7926200DE6288 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				TM9000000000000000M001 /* Tilemap */,
 				SH00000000000000000030 /* Shared */,
 				FA633E3622A7928400DE6288 /* BlockMatrix.swift */,
 				FA633E3822A79AFA00DE6288 /* GameLogic.swift */,
@@ -731,6 +756,7 @@
 				SR0000000000000000000008 /* SaltAndRustTests.swift */,
 				SR00000000000000000014 /* SaltAndRustCombatTests.swift */,
 				SR2000000000000000C001 /* SaltAndRustArtTests.swift */,
+				TM2000000000000000F001 /* TilemapTests.swift */,
 			);
 			path = SwiftUI2048Tests;
 			sourceTree = "<group>";
@@ -768,6 +794,25 @@
 				SR00000000000000000022 /* Art */,
 			);
 			path = Resources;
+			sourceTree = "<group>";
+		};
+		TM9000000000000000M001 /* Tilemap */ = {
+			isa = PBXGroup;
+			children = (
+				TM0000000000000000TM01 /* TMRandom.swift */,
+				TM0000000000000000TM02 /* TMMap.swift */,
+				TM0000000000000000TM03 /* TMAtlas.swift */,
+				TM0000000000000000TM04 /* TMWorld.swift */,
+			);
+			path = Tilemap;
+			sourceTree = "<group>";
+		};
+		TM9000000000000000V001 /* Tilemap */ = {
+			isa = PBXGroup;
+			children = (
+				TM0000000000000000TM05 /* TilemapCanvasView.swift */,
+			);
+			path = Tilemap;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -924,6 +969,11 @@
 				SR10000000000000000012 /* SRCombatView.swift in Sources */,
 				SR10000000000000000013 /* SRPanelViews.swift in Sources */,
 				SR1000000000000000A001 /* SRArtCatalog.swift in Sources */,
+				TM1A00000000000TM01 /* TMRandom.swift in Sources */,
+				TM1A00000000000TM02 /* TMMap.swift in Sources */,
+				TM1A00000000000TM03 /* TMAtlas.swift in Sources */,
+				TM1A00000000000TM04 /* TMWorld.swift in Sources */,
+				TM1A00000000000TM05 /* TilemapCanvasView.swift in Sources */,
 				SR1000000000000000A002 /* SRArtViews.swift in Sources */,
 				FA633E3922A79AFA00DE6288 /* GameLogic.swift in Sources */,
 				FA633E3422A77D5700DE6288 /* BlockView.swift in Sources */,
@@ -1062,6 +1112,11 @@
 				SR30000000000000000010 /* SRCombatView.swift in Sources */,
 				SR30000000000000000011 /* SRPanelViews.swift in Sources */,
 				SR30000000000000000101 /* SRArtCatalog.swift in Sources */,
+				TM1B00000000000TM01 /* TMRandom.swift in Sources */,
+				TM1B00000000000TM02 /* TMMap.swift in Sources */,
+				TM1B00000000000TM03 /* TMAtlas.swift in Sources */,
+				TM1B00000000000TM04 /* TMWorld.swift in Sources */,
+				TM1B00000000000TM05 /* TilemapCanvasView.swift in Sources */,
 				SR30000000000000000102 /* SRArtViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1085,8 +1140,15 @@
 				SR10000000000000000014 /* SaltAndRustCombatTests.swift in Sources */,
 				SR2000000000000000B004 /* SaltAndRustArtTests.swift in Sources */,
 				SR2000000000000000B001 /* SRArtCatalog.swift in Sources */,
+				TM1C00000000000TM01 /* TMRandom.swift in Sources */,
+				TM1C00000000000TM02 /* TMMap.swift in Sources */,
+				TM1C00000000000TM03 /* TMAtlas.swift in Sources */,
+				TM1C00000000000TM04 /* TMWorld.swift in Sources */,
+				TM1C00000000000TM05 /* TilemapCanvasView.swift in Sources */,
 				SR2000000000000000B002 /* SRArtViews.swift in Sources */,
 				SR2000000000000000B005 /* CompassDesignTokens.swift in Sources */,
+				TM2000000000000000T001 /* TilemapTests.swift in Sources */,
+				TM2000000000000000T002 /* GameProtocols.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

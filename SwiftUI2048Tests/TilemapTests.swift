@@ -1,0 +1,360 @@
+//
+//  TilemapTests.swift
+//  SwiftUI2048Tests
+//
+//  Two games are going to be built on this engine, so the failures worth
+//  catching are the ones that would be indistinguishable from a content bug
+//  later: walking through walls, a warp that drops you somewhere wrong, a
+//  camera that shows the void, a "seeded" generator that is not reproducible.
+//
+
+import XCTest
+
+final class TilemapTests: XCTestCase {
+
+    // MARK: - Fixtures
+
+    /// A room with a solid border, open inside.
+    private func room(width: Int = 8, height: Int = 6,
+                      warps: [TMWarp] = [], zones: [TMZone] = [],
+                      objects: [TMObject] = [],
+                      id: String = "room") -> TMMap {
+        var collision = [Bool](repeating: false, count: width * height)
+        for x in 0..<width {
+            collision[x] = true
+            collision[(height - 1) * width + x] = true
+        }
+        for y in 0..<height {
+            collision[y * width] = true
+            collision[y * width + width - 1] = true
+        }
+        return TMMap(id: id, name: id.capitalized, width: width, height: height,
+                     tileset: "overworld", spawn: TMPoint(x: 1, y: 1),
+                     ground: [Int](repeating: 1, count: width * height),
+                     decor: nil, overlay: nil, collision: collision,
+                     warps: warps.isEmpty ? nil : warps,
+                     zones: zones.isEmpty ? nil : zones,
+                     objects: objects.isEmpty ? nil : objects)
+    }
+
+    private func world(_ maps: [TMMap], start: String = "room", at: TMPoint? = nil) -> TMWorld {
+        TMWorld(maps: Dictionary(uniqueKeysWithValues: maps.map { ($0.id, $0) }),
+                startMap: start, start: at)
+    }
+
+    /// Walks a step to completion. The engine is driven by elapsed time, so a
+    /// test has to supply it rather than wait for a run loop.
+    private func completeStep(_ world: TMWorld) {
+        world.advance(by: TMWorld.stepDuration)
+    }
+
+    // MARK: - Movement
+
+    func testWalkingMovesOneTileAndSetsFacing() {
+        let w = world([room()], at: TMPoint(x: 3, y: 3))
+        XCTAssertTrue(w.walk(.right))
+        XCTAssertEqual(w.position, TMPoint(x: 4, y: 3))
+        XCTAssertEqual(w.facing, .right)
+    }
+
+    func testWalkingIntoAWallTurnsButDoesNotMove() {
+        let w = world([room()], at: TMPoint(x: 1, y: 1))
+        XCTAssertFalse(w.walk(.up), "the top row is solid")
+        XCTAssertEqual(w.position, TMPoint(x: 1, y: 1))
+        XCTAssertEqual(w.facing, .up, "turning is how you line up on a door")
+    }
+
+    func testAStepInProgressBlocksAnotherStep() {
+        let w = world([room()], at: TMPoint(x: 3, y: 3))
+        XCTAssertTrue(w.walk(.right))
+        XCTAssertFalse(w.walk(.right), "already mid-step")
+        XCTAssertEqual(w.position, TMPoint(x: 4, y: 3))
+    }
+
+    func testStepInterpolatesAndThenSettles() {
+        let w = world([room()], at: TMPoint(x: 3, y: 3))
+        w.walk(.right)
+
+        w.advance(by: TMWorld.stepDuration / 2)
+        XCTAssertTrue(w.isStepping)
+        XCTAssertEqual(w.renderPosition.x, 3.5, accuracy: 0.01, "halfway between tiles")
+
+        w.advance(by: TMWorld.stepDuration / 2)
+        XCTAssertFalse(w.isStepping)
+        XCTAssertEqual(w.renderPosition.x, 4.0, accuracy: 0.001)
+    }
+
+    func testLockedInputRefusesToWalk() {
+        let w = world([room()], at: TMPoint(x: 3, y: 3))
+        w.isInputLocked = true
+        XCTAssertFalse(w.walk(.right))
+        XCTAssertEqual(w.position, TMPoint(x: 3, y: 3))
+    }
+
+    func testWalkFrameAlternatesSoTheCycleReads() {
+        let w = world([room()], at: TMPoint(x: 2, y: 3))
+        let first = w.walkFrame
+        w.walk(.right); completeStep(w)
+        XCTAssertNotEqual(w.walkFrame, first)
+        w.walk(.right); completeStep(w)
+        XCTAssertEqual(w.walkFrame, first, "two frames, alternating")
+    }
+
+    // MARK: - Objects
+
+    func testASolidObjectBlocksTheTileItStandsOn() {
+        let rock = TMObject(id: "rock", x: 4, y: 3, sprite: nil, kind: "boulder",
+                            state: nil, script: nil, solid: true, requires: nil)
+        let w = world([room(objects: [rock])], at: TMPoint(x: 3, y: 3))
+        XCTAssertFalse(w.walk(.right))
+        XCTAssertEqual(w.position, TMPoint(x: 3, y: 3))
+    }
+
+    func testANonSolidObjectCanBeWalkedOver() {
+        let mat = TMObject(id: "mat", x: 4, y: 3, sprite: nil, kind: "decal",
+                           state: nil, script: nil, solid: false, requires: nil)
+        let w = world([room(objects: [mat])], at: TMPoint(x: 3, y: 3))
+        XCTAssertTrue(w.walk(.right))
+    }
+
+    func testAnObjectGatedOnAMissingFlagIsNotThereYet() {
+        let gate = TMObject(id: "gate", x: 4, y: 3, sprite: nil, kind: "gate",
+                            state: nil, script: nil, solid: true, requires: "has_key")
+        let w = world([room(objects: [gate])], at: TMPoint(x: 3, y: 3))
+
+        XCTAssertTrue(w.walk(.right), "without the flag the gate does not exist")
+        XCTAssertFalse(w.visibleObjects.contains { $0.id == "gate" })
+
+        let blocked = world([room(objects: [gate])], at: TMPoint(x: 3, y: 3))
+        blocked.flags.insert("has_key")
+        XCTAssertFalse(blocked.walk(.right), "with the flag it is solid")
+        XCTAssertTrue(blocked.visibleObjects.contains { $0.id == "gate" })
+    }
+
+    func testInteractingActsOnTheTileYouFace() {
+        let sign = TMObject(id: "sign", x: 3, y: 2, sprite: nil, kind: "sign",
+                            state: nil, script: nil, solid: true, requires: nil)
+        let w = world([room(objects: [sign])], at: TMPoint(x: 3, y: 3))
+
+        var touched: String?
+        w.onInteract = { touched = $0.id }
+
+        XCTAssertNil(w.interact(), "facing down, nothing there")
+        w.walk(.up)                                     // blocked, but turns
+        XCTAssertEqual(w.interact()?.id, "sign")
+        XCTAssertEqual(touched, "sign")
+    }
+
+    // MARK: - Warps
+
+    func testSteppingOntoAWarpMovesToTheOtherMap() {
+        let warp = TMWarp(x: 4, y: 3, to: "cave", tx: 2, ty: 2, requires: nil)
+        let w = world([room(warps: [warp]), room(id: "cave")], at: TMPoint(x: 3, y: 3))
+
+        var taken: TMWarp?
+        w.onWarp = { taken = $0 }
+
+        w.walk(.right)
+        completeStep(w)
+
+        XCTAssertEqual(w.map.id, "cave")
+        XCTAssertEqual(w.position, TMPoint(x: 2, y: 2))
+        XCTAssertEqual(taken?.to, "cave")
+        XCTAssertFalse(w.isStepping, "you arrive standing still, not mid-stride")
+    }
+
+    func testAWarpDoesNotFireUntilTheStepCompletes() {
+        let warp = TMWarp(x: 4, y: 3, to: "cave", tx: 2, ty: 2, requires: nil)
+        let w = world([room(warps: [warp]), room(id: "cave")], at: TMPoint(x: 3, y: 3))
+
+        w.walk(.right)
+        w.advance(by: TMWorld.stepDuration / 2)
+        XCTAssertEqual(w.map.id, "room", "still walking onto the tile")
+
+        w.advance(by: TMWorld.stepDuration / 2)
+        XCTAssertEqual(w.map.id, "cave")
+    }
+
+    func testALockedWarpIsInertUntilTheFlagIsSet() {
+        let warp = TMWarp(x: 4, y: 3, to: "cave", tx: 2, ty: 2, requires: "boat")
+        let w = world([room(warps: [warp]), room(id: "cave")], at: TMPoint(x: 3, y: 3))
+
+        w.walk(.right); completeStep(w)
+        XCTAssertEqual(w.map.id, "room", "no flag, no passage")
+
+        w.flags.insert("boat")
+        w.teleport(to: TMPoint(x: 3, y: 3))
+        w.walk(.right); completeStep(w)
+        XCTAssertEqual(w.map.id, "cave")
+    }
+
+    func testAWarpToAnUnknownMapIsIgnoredRatherThanCrashing() {
+        let warp = TMWarp(x: 4, y: 3, to: "nowhere", tx: 2, ty: 2, requires: nil)
+        let w = world([room(warps: [warp])], at: TMPoint(x: 3, y: 3))
+        w.walk(.right); completeStep(w)
+        XCTAssertEqual(w.map.id, "room")
+        XCTAssertEqual(w.position, TMPoint(x: 4, y: 3))
+    }
+
+    // MARK: - Zones
+
+    func testEnteringAZoneReportsItOnce() {
+        let zone = TMZone(kind: .encounter, key: "shore", x: 4, y: 1, w: 2, h: 4)
+        let w = world([room(zones: [zone])], at: TMPoint(x: 3, y: 3))
+
+        var hits: [String] = []
+        w.onZone = { zone, _ in hits.append(zone.key) }
+
+        w.walk(.right); completeStep(w)
+        XCTAssertEqual(hits, ["shore"])
+
+        w.walk(.left); completeStep(w)
+        XCTAssertEqual(hits, ["shore"], "leaving the zone must not report again")
+    }
+
+    func testZoneMembershipIsRectangular() {
+        let zone = TMZone(kind: .encounter, key: "z", x: 2, y: 2, w: 3, h: 2)
+        XCTAssertTrue(zone.contains(TMPoint(x: 2, y: 2)))
+        XCTAssertTrue(zone.contains(TMPoint(x: 4, y: 3)))
+        XCTAssertFalse(zone.contains(TMPoint(x: 5, y: 3)), "w is a count, not an inclusive bound")
+        XCTAssertFalse(zone.contains(TMPoint(x: 4, y: 4)))
+    }
+
+    // MARK: - Camera
+
+    func testCameraFollowsThePlayerInTheMiddleOfALargeMap() {
+        let big = room(width: 40, height: 40)
+        let w = world([big], at: TMPoint(x: 20, y: 20))
+        let origin = w.cameraOrigin(viewportTiles: CGSize(width: 10, height: 10))
+        XCTAssertEqual(origin.x, 15.5, accuracy: 0.01)
+        XCTAssertEqual(origin.y, 15.5, accuracy: 0.01)
+    }
+
+    func testCameraClampsAtTheEdgesRatherThanShowingTheVoid() {
+        let big = room(width: 40, height: 40)
+        let w = world([big], at: TMPoint(x: 1, y: 1))
+        let topLeft = w.cameraOrigin(viewportTiles: CGSize(width: 10, height: 10))
+        XCTAssertEqual(topLeft.x, 0, accuracy: 0.001)
+        XCTAssertEqual(topLeft.y, 0, accuracy: 0.001)
+
+        w.teleport(to: TMPoint(x: 38, y: 38))
+        let bottomRight = w.cameraOrigin(viewportTiles: CGSize(width: 10, height: 10))
+        XCTAssertEqual(bottomRight.x, 30, accuracy: 0.001)
+        XCTAssertEqual(bottomRight.y, 30, accuracy: 0.001)
+    }
+
+    func testAMapSmallerThanTheViewportIsCentredNotCornered() {
+        let w = world([room(width: 6, height: 6)], at: TMPoint(x: 3, y: 3))
+        let origin = w.cameraOrigin(viewportTiles: CGSize(width: 12, height: 12))
+        XCTAssertEqual(origin.x, -3, accuracy: 0.001, "centred, so equal margins either side")
+        XCTAssertEqual(origin.y, -3, accuracy: 0.001)
+    }
+
+    // MARK: - Map integrity
+
+    func testACleanMapReportsNoProblems() {
+        XCTAssertEqual(room().integrityProblems(knownMaps: ["room"]), [])
+    }
+
+    func testIntegrityCatchesTheMistakesAMapEditorMakes() {
+        let broken = TMMap(id: "broken", name: "Broken", width: 4, height: 4,
+                           tileset: "t", spawn: nil,
+                           ground: [1, 1, 1],                      // too short
+                           decor: nil, overlay: nil,
+                           collision: [Bool](repeating: false, count: 16),
+                           warps: [TMWarp(x: 99, y: 0, to: "gone", tx: 0, ty: 0, requires: nil)],
+                           zones: [TMZone(kind: .trigger, key: "empty", x: 0, y: 0, w: 0, h: 2)],
+                           objects: [TMObject(id: "lost", x: -1, y: 0, sprite: nil, kind: "k",
+                                              state: nil, script: nil, solid: nil, requires: nil)])
+        let problems = broken.integrityProblems(knownMaps: ["broken"])
+
+        XCTAssertTrue(problems.contains { $0.contains("ground") }, "\(problems)")
+        XCTAssertTrue(problems.contains { $0.contains("off the map") }, "\(problems)")
+        XCTAssertTrue(problems.contains { $0.contains("unknown map") }, "\(problems)")
+        XCTAssertTrue(problems.contains { $0.contains("no area") }, "\(problems)")
+    }
+
+    func testOffMapCountsAsBlocked() {
+        let map = room()
+        XCTAssertTrue(map.isBlocked(TMPoint(x: -1, y: 0)))
+        XCTAssertTrue(map.isBlocked(TMPoint(x: 0, y: -1)))
+        XCTAssertTrue(map.isBlocked(TMPoint(x: 999, y: 0)))
+    }
+
+    // MARK: - Decoding
+
+    func testAMinimalMapDecodesFromJSON() throws {
+        let json = """
+        {"id":"m","name":"M","width":2,"height":2,"tileset":"t",
+         "ground":[1,1,1,1],"collision":[false,false,false,true]}
+        """.data(using: .utf8)!
+
+        let map = try JSONDecoder().decode(TMMap.self, from: json)
+        XCTAssertEqual(map.width, 2)
+        XCTAssertNil(map.decor, "optional layers stay optional")
+        XCTAssertTrue(map.isBlocked(TMPoint(x: 1, y: 1)))
+        XCTAssertFalse(map.isBlocked(TMPoint(x: 0, y: 0)))
+        XCTAssertEqual(map.allWarps, [])
+    }
+
+    // MARK: - Randomness
+
+    func testTheSameSeedGivesTheSameSequence() {
+        let a = TMSeededRandom(seed: 42)
+        let b = TMSeededRandom(seed: 42)
+        let first = (0..<50).map { _ in a.int(in: 1...100) }
+        let second = (0..<50).map { _ in b.int(in: 1...100) }
+        XCTAssertEqual(first, second)
+    }
+
+    func testDifferentSeedsDiverge() {
+        let a = TMSeededRandom(seed: 1)
+        let b = TMSeededRandom(seed: 2)
+        XCTAssertNotEqual((0..<20).map { _ in a.int(in: 1...1000) },
+                          (0..<20).map { _ in b.int(in: 1...1000) })
+    }
+
+    func testTheGeneratorStaysInsideItsRange() {
+        let r = TMSeededRandom(seed: 7)
+        for _ in 0..<2000 {
+            let value = r.int(in: 3...9)
+            XCTAssertGreaterThanOrEqual(value, 3)
+            XCTAssertLessThanOrEqual(value, 9)
+        }
+    }
+
+    func testASingleValueRangeIsNotAnInfiniteLoop() {
+        let r = TMSeededRandom(seed: 3)
+        XCTAssertEqual(r.int(in: 5...5), 5)
+    }
+
+    /// Modulo without rejection biases the low end, which would quietly drag
+    /// every damage roll in both games toward its minimum.
+    func testTheDistributionIsNotSkewed() {
+        let r = TMSeededRandom(seed: 99)
+        var buckets = [Int](repeating: 0, count: 6)
+        let rolls = 60_000
+        for _ in 0..<rolls { buckets[r.int(in: 0...5)] += 1 }
+
+        let expected = Double(rolls) / 6
+        for (face, count) in buckets.enumerated() {
+            let drift = abs(Double(count) - expected) / expected
+            XCTAssertLessThan(drift, 0.05, "face \(face) came up \(count) times, expected ~\(Int(expected))")
+        }
+    }
+
+    func testShuffleIsReproducibleAndKeepsEveryElement() {
+        let source = Array(1...20)
+        let a = TMSeededRandom(seed: 11).shuffled(source)
+        let b = TMSeededRandom(seed: 11).shuffled(source)
+        XCTAssertEqual(a, b)
+        XCTAssertEqual(a.sorted(), source, "a shuffle must not lose or duplicate anything")
+        XCTAssertNotEqual(a, source, "and it should actually shuffle")
+    }
+
+    func testChanceHonoursItsBounds() {
+        let r = TMSeededRandom(seed: 5)
+        XCTAssertFalse(r.chance(0), "zero per cent never happens")
+        for _ in 0..<100 { XCTAssertTrue(r.chance(100), "a hundred per cent always happens") }
+    }
+}
