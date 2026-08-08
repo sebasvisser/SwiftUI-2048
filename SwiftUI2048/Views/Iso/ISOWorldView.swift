@@ -59,6 +59,7 @@ struct ISOWorldView: View {
             draw(solid, in: &context, projection: projection, palette: palette)
         }
 
+        drawAccentGlow(in: &context, projection: projection, palette: palette, clock: clock)
         drawFigure(in: &context, projection: projection, palette: palette, clock: clock)
     }
 
@@ -204,6 +205,34 @@ struct ISOWorldView: View {
         path.addLine(to: d)
         path.closeSubpath()
         return path
+    }
+
+    // MARK: - Accent
+
+    /// A soft pool of the scene's accent on the one thing worth walking to.
+    ///
+    /// This is the lit-gateway treatment from the Nocturne prototype: the tile
+    /// itself already carries the accent colour, and this puts light on the
+    /// floor around it so the eye finds it from across the map. It pulses
+    /// slowly, which is the only reason a still scene ever draws attention
+    /// anywhere.
+    private func drawAccentGlow(in context: inout GraphicsContext, projection: ISOProjection,
+                                palette: ISOPalette, clock: Double) {
+        guard !scene.accents.isEmpty else { return }
+        let pulse = reduceMotion ? 0.5 : sin(clock * 1.8) * 0.5 + 0.5
+        let radius = (34 + pulse * 10) * projection.scale
+
+        for point in scene.accents {
+            let centre = projection.point(Double(point.x) + 0.5, Double(point.y) + 0.5, 0)
+            context.fill(
+                Path(ellipseIn: CGRect(x: centre.x - radius, y: centre.y - radius * 0.5,
+                                       width: radius * 2, height: radius)),
+                with: .radialGradient(
+                    Gradient(colors: [palette.accent.opacity(0.45 + pulse * 0.2),
+                                      palette.accent.opacity(0)]),
+                    center: centre, startRadius: 0, endRadius: radius)
+            )
+        }
     }
 
     // MARK: - The figure

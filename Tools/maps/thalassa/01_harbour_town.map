@@ -25,7 +25,8 @@ palette: dawn
 #####gggggggggg#####
 ####################
 ---
-zone g = encounter shore
+zone ~ = encounter shore
+zone g = encounter olive_path
 warp 9,18 -> olive_path 9,1
 warp 5,8 -> shop 4,7
 warp 13,8 -> healer 4,7

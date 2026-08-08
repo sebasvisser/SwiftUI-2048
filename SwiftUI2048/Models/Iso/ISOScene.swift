@@ -88,7 +88,47 @@ struct ISOScene: Equatable, Sendable {
     /// stars. Nothing new is introduced; a device is removed.
     let isInterior: Bool
 
+    /// Where the eye should go, and nothing else.
+    ///
+    /// Rule 2 of the art bible: one warm accent per scene, used for exactly one
+    /// thing — the goal, the door, the lamp — and for nothing else. Without
+    /// this the maps are correctly coloured and completely undirected.
+    ///
+    /// The map already knows which of its objects is the reason you came, so
+    /// this reads it rather than asking every game to declare it again.
+    /// Why a scene's accent went where it did. Reported rather than inferred,
+    /// because a warp tile can also carry an object — the Tide Shrine's door
+    /// stands on the platform that gates it — and inspecting the tile afterwards
+    /// cannot tell which of the two won.
+    enum AccentReason: String, Equatable, Sendable {
+        case light      // a brazier, a lamp, a place to rest
+        case door       // the fight or the sealed door this room is about
+        case wayOut     // failing all that, the way onward
+        case none
+    }
+
+    static func accent(on map: TMMap) -> (reason: AccentReason, points: [TMPoint]) {
+        // A light beats a door, a door beats a way out. Only the winning
+        // category is lit, so a map with a lamp does not also glow at every
+        // doorway — that would be a floodlight, not an accent.
+        let lights = map.allObjects.filter { $0.kind.hasPrefix("brazier") || $0.kind == "heal" }
+        if !lights.isEmpty { return (.light, lights.map(\.at)) }
+
+        let doors = map.allObjects.filter { $0.kind == "fight" || $0.kind == "summit_door" }
+        if !doors.isEmpty { return (.door, doors.map(\.at)) }
+
+        let ways = map.allWarps.map(\.at)
+        return ways.isEmpty ? (.none, []) : (.wayOut, ways)
+    }
+
+    static func accentPoints(on map: TMMap) -> [TMPoint] { accent(on: map).points }
+
+    let accents: [TMPoint]
+
     init(map: TMMap, palette: ISOPalette? = nil, accentAt: TMPoint? = nil) {
+        let lit = accentAt.map { [$0] } ?? ISOScene.accentPoints(on: map)
+        self.accents = lit
+        let litSet = Set(lit)
         self.palette = palette ?? ISOPalette.named(map.palette)
         self.isInterior = map.isInterior
         self.width = map.width
@@ -123,7 +163,7 @@ struct ISOScene: Equatable, Sendable {
                 }
 
                 built.append(ISOSolid(x: x, y: y, base: 0, height: 0,
-                                      kind: point == accentAt ? .accentFloor : .floor))
+                                      kind: litSet.contains(point) ? .accentFloor : .floor))
             }
         }
 

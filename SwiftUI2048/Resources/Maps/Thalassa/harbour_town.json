@@ -1250,152 +1250,8 @@
   {
    "kind": "encounter",
    "key": "shore",
-   "x": 1,
-   "y": 15,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 2,
-   "y": 15,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 17,
-   "y": 15,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 18,
-   "y": 15,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 1,
-   "y": 16,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 2,
-   "y": 16,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 3,
-   "y": 16,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 16,
-   "y": 16,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 17,
-   "y": 16,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 18,
-   "y": 16,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 1,
-   "y": 17,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 2,
-   "y": 17,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 3,
-   "y": 17,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 4,
-   "y": 17,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 15,
-   "y": 17,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 16,
-   "y": 17,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 17,
-   "y": 17,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
-   "x": 18,
-   "y": 17,
-   "w": 1,
-   "h": 1
-  },
-  {
-   "kind": "encounter",
-   "key": "shore",
    "x": 5,
-   "y": 18,
+   "y": 2,
    "w": 1,
    "h": 1
   },
@@ -1403,7 +1259,7 @@
    "kind": "encounter",
    "key": "shore",
    "x": 6,
-   "y": 18,
+   "y": 2,
    "w": 1,
    "h": 1
   },
@@ -1411,7 +1267,7 @@
    "kind": "encounter",
    "key": "shore",
    "x": 7,
-   "y": 18,
+   "y": 2,
    "w": 1,
    "h": 1
   },
@@ -1419,7 +1275,7 @@
    "kind": "encounter",
    "key": "shore",
    "x": 8,
-   "y": 18,
+   "y": 2,
    "w": 1,
    "h": 1
   },
@@ -1427,7 +1283,7 @@
    "kind": "encounter",
    "key": "shore",
    "x": 9,
-   "y": 18,
+   "y": 2,
    "w": 1,
    "h": 1
   },
@@ -1435,7 +1291,7 @@
    "kind": "encounter",
    "key": "shore",
    "x": 10,
-   "y": 18,
+   "y": 2,
    "w": 1,
    "h": 1
   },
@@ -1443,7 +1299,7 @@
    "kind": "encounter",
    "key": "shore",
    "x": 11,
-   "y": 18,
+   "y": 2,
    "w": 1,
    "h": 1
   },
@@ -1451,7 +1307,7 @@
    "kind": "encounter",
    "key": "shore",
    "x": 12,
-   "y": 18,
+   "y": 2,
    "w": 1,
    "h": 1
   },
@@ -1459,13 +1315,301 @@
    "kind": "encounter",
    "key": "shore",
    "x": 13,
-   "y": 18,
+   "y": 2,
    "w": 1,
    "h": 1
   },
   {
    "kind": "encounter",
    "key": "shore",
+   "x": 14,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "shore",
+   "x": 2,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "shore",
+   "x": 3,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "shore",
+   "x": 4,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "shore",
+   "x": 15,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "shore",
+   "x": 16,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "shore",
+   "x": 17,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "shore",
+   "x": 1,
+   "y": 4,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "shore",
+   "x": 18,
+   "y": 4,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 1,
+   "y": 15,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 2,
+   "y": 15,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 17,
+   "y": 15,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 18,
+   "y": 15,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 1,
+   "y": 16,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 2,
+   "y": 16,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 3,
+   "y": 16,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 16,
+   "y": 16,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 17,
+   "y": 16,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 18,
+   "y": 16,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 1,
+   "y": 17,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 2,
+   "y": 17,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 3,
+   "y": 17,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 4,
+   "y": 17,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 15,
+   "y": 17,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 16,
+   "y": 17,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 17,
+   "y": 17,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 18,
+   "y": 17,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 5,
+   "y": 18,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 6,
+   "y": 18,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 7,
+   "y": 18,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 8,
+   "y": 18,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 9,
+   "y": 18,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 10,
+   "y": 18,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 11,
+   "y": 18,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 12,
+   "y": 18,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
+   "x": 13,
+   "y": 18,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "kind": "encounter",
+   "key": "olive_path",
    "x": 14,
    "y": 18,
    "w": 1,

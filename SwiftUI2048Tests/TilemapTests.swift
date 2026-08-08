@@ -454,6 +454,42 @@ final class ISORenderTests: XCTestCase {
         XCTAssertEqual(keys, keys.sorted(), "draw order must ascend in x + y")
     }
 
+    /// Rule 2 of the art bible: one accent per scene, on exactly one kind of
+    /// thing. A map that lights everything is as undirected as one that lights
+    /// nothing, so the priority order matters more than the colour does.
+    func testTheAccentGoesToOneKindOfThingOnly() throws {
+        let bundle = Bundle(for: type(of: self))
+        for subdirectory in ["Maps/Thalassa", "Maps/Sunstone"] {
+            for map in try TMMapLoader.loadAll(in: subdirectory, bundle: bundle).values {
+                let (reason, accents) = ISOScene.accent(on: map)
+                XCTAssertNotEqual(reason, .none, "\(map.id) directs the eye nowhere")
+                XCTAssertFalse(accents.isEmpty, "\(map.id) claims a reason but lights nothing")
+                XCTAssertLessThanOrEqual(accents.count, 6,
+                                         "\(map.id) lights \(accents.count) tiles — that is a floodlight")
+            }
+        }
+    }
+
+    func testALightBeatsADoorAndADoorBeatsAWayOut() {
+        let brazier = TMObject(id: "b", x: 2, y: 2, sprite: nil, kind: "brazier_a",
+                               state: nil, script: nil, solid: false, requires: nil)
+        let fight = TMObject(id: "f", x: 3, y: 3, sprite: nil, kind: "fight",
+                             state: nil, script: nil, solid: false, requires: nil)
+        let warp = TMWarp(x: 1, y: 1, to: "elsewhere", tx: 0, ty: 0, requires: nil)
+
+        func map(_ objects: [TMObject]) -> TMMap {
+            TMMap(id: "m", name: "M", width: 6, height: 6, tileset: "t",
+                  spawn: nil, ground: [Int](repeating: 1, count: 36), decor: nil,
+                  overlay: nil, collision: [Bool](repeating: false, count: 36),
+                  warps: [warp], zones: nil, objects: objects.isEmpty ? nil : objects)
+        }
+
+        XCTAssertEqual(ISOScene.accent(on: map([brazier, fight])).reason, .light, "a light wins")
+        XCTAssertEqual(ISOScene.accent(on: map([brazier, fight])).points, [TMPoint(x: 2, y: 2)])
+        XCTAssertEqual(ISOScene.accent(on: map([fight])).reason, .door, "then a door")
+        XCTAssertEqual(ISOScene.accent(on: map([])).reason, .wayOut, "then the way out")
+    }
+
     func testTheCheckerRunsAlongTheIsometricAxes() {
         XCTAssertFalse(ISOScene.usesAltTone(x: 0, y: 0))
         XCTAssertTrue(ISOScene.usesAltTone(x: 1, y: 0))
