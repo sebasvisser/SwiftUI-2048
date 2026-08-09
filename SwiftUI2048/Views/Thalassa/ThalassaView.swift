@@ -141,12 +141,17 @@ struct ThalassaView: View {
                     // when sailing, the island when docked. 80 Days' rule:
                     // never a corridor between two places at once.
                     // See docs/thalassa-voyage.md.
-                    if game.isDocked, let island = game.currentIsland {
-                        PKIslandView(game: game, island: island,
-                                     vistaHeight: max(220, proxy.size.height * 0.38))
+                    if game.isDocked, let island = game.currentIsland,
+                       let scene = game.currentScene {
+                        PKSceneView(game: game, island: island, scene: scene)
                             .transition(reduceMotion ? .opacity : .move(edge: .bottom))
                     } else {
                         PKChartView(game: game, voyage: voyage)
+                            .overlay {
+                                // The sea sent something; the boat holds its
+                                // water until the choice is made.
+                                PKSteerCard(game: game)
+                            }
                     }
                 } else {
                     VStack(spacing: .Compass.md) {
@@ -172,6 +177,22 @@ struct ThalassaView: View {
             // Said, read, gone — the same murmur discipline as Sunstone.
             TMLogBanner(lines: displayLines)
         }
+        .sheet(item: sceneSheetBinding) { sheet in
+            if let island = game.currentIsland {
+                switch sheet {
+                case .shop:
+                    PKTradeSheet(game: game, island: island)
+                        .presentationDetents([.medium])
+                case .person(let resident):
+                    PKPersonCard(game: game, island: island, resident: resident)
+                        .presentationDetents([.height(300)])
+                }
+            }
+        }
+    }
+
+    private var sceneSheetBinding: Binding<PKGameLogic.SceneSheet?> {
+        Binding(get: { game.sceneSheet }, set: { game.sceneSheet = $0 })
     }
 
     private var displayLines: [String] {
@@ -228,6 +249,15 @@ struct ThalassaView: View {
                 .multilineTextAlignment(.center)
         }
         .padding(.Compass.xl)
+    }
+}
+
+extension PKGameLogic.SceneSheet: Identifiable {
+    var id: String {
+        switch self {
+        case .shop: return "shop"
+        case .person(let resident): return "person_\(resident.id)"
+        }
     }
 }
 

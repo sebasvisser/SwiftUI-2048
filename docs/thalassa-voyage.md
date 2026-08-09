@@ -123,6 +123,57 @@ illustrations chained from one anchor so the archipelago reads as one hand.
 Battles are backed by the ground's painting, replacing the palette gradient —
 a fight in the Black Water looks like the Black Water.
 
+## The Town (the adventure layer)
+
+An island is not a page of buttons; it is one or two **painted scenes you
+stand in**. The scene painting fills the screen height and pans horizontally
+under your finger — the Broken Sword mobile grammar — and everything you can
+touch is a **hotspot**: a small breathing glow dot anchored to a point on the
+painting (Return to Monkey Island's single-tap rule: no verbs, tapping a
+thing does the obvious thing to it).
+
+Hotspot kinds, all content, never code:
+
+| kind | does |
+|---|---|
+| `person` | opens dialogue (and the captain's challenge, if they are one) |
+| `ground` | hunt in the island's encounter table |
+| `shop` | opens the trade sheet |
+| `heal` | rest the party |
+| `passage` | walk to another scene of the same island |
+| `sail` | back to the chart |
+| `look` | a writer's line in the log |
+| `find` | once per run: a writer's line plus a small gift, then it is a `look` |
+
+Coverage is enforced by test: every resident stands somewhere exactly once,
+shop/heal/ground/captain hotspots exist iff the island offers them, scene 1
+always has the boat (`sail`), and passages pair up.
+
+The six ground-level battle backdrops double as each island's first scene —
+the place you fight in is the place you were standing, which is continuity
+for free. Five new paintings add the second rooms: the Pens, the Yard, the
+Weigh-Shed, the Divers' Camp, and the Lamp Room.
+
+## The Crossing (the Fallout layer)
+
+What made Fallout's overmap travel great: events on an interval, **shown
+before they land** with a skill-gated chance to avoid them, variety beyond
+combat, and rare special encounters as a reward for sailing a lot. Ported
+into the Voyage's determinism:
+
+- The one seeded roll per crossing now has four outcomes: nothing, a
+  **sighting** (a writer's line — the sea noticed you), **flotsam** (a small
+  find hauled aboard), or a **creature**.
+- A creature no longer just attacks. The crossing pauses and shows what is
+  coming; **Steer wide** succeeds iff your lead creature's speed beats the
+  wild one's — the Outdoorsman check, SR-style, no new randomness — else
+  **Meet it**. Fail the steer and it reaches the hull anyway.
+- **The Pale One**: sail the deep waters often enough and, once per run,
+  something finds you that is not on any table. Fallout's special encounter,
+  earned by the odometer, not the dice.
+- Routes remember being sailed: a line you have crossed draws brighter, the
+  way Fallout's map fills in.
+
 ## What was deleted
 
 - `PKWorldControls.swift` (the d-pad) — there is nothing to walk on.

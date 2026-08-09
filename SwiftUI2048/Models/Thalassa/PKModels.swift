@@ -222,6 +222,9 @@ struct PKChart: Codable, Equatable, Sendable {
     /// The handful of recurring log lines the writer owns. Optional so the
     /// structure can ship ahead of the words.
     var texts: PKChartTexts?
+    /// Sightings, flotsam, the steer-away lines and the Pale One. Optional
+    /// for the same reason.
+    var sea: PKSea?
 
     func island(_ id: String) -> PKIsland? { islands.first { $0.id == id } }
     func route(_ id: String) -> PKRoute? { routes.first { $0.id == id } }
@@ -257,14 +260,93 @@ struct PKIsland: Codable, Equatable, Sendable, Identifiable {
     /// Item ids for sale here. Empty means no trade.
     var shop: [String] = []
     var heal: Bool = false
+    /// The island's painted scenes. Optional so pre-Town content decodes;
+    /// the shipped content always has them.
+    var scenes: [PKScene]?
 
     var point: CGPoint { CGPoint(x: x, y: y) }
+
+    var allScenes: [PKScene] { scenes ?? [] }
+    func scene(_ id: String) -> PKScene? { allScenes.first { $0.id == id } }
 }
 
 struct PKResident: Codable, Equatable, Sendable, Identifiable {
     let id: String
     let name: String
     let dialogue: String
+}
+
+// MARK: - Scenes (the Town)
+
+/// One painted place on an island. The painting fills the screen height and
+/// pans under the finger; hotspots are the touchable things in it.
+/// See docs/thalassa-voyage.md — The Town.
+struct PKScene: Codable, Equatable, Sendable, Identifiable {
+    let id: String
+    let name: String
+    /// Painting name, looked up in Art/backdrops then Art/islands.
+    let art: String
+    let hotspots: [PKHotspot]
+}
+
+struct PKHotspot: Codable, Equatable, Sendable, Identifiable {
+
+    enum Kind: String, Codable, Sendable {
+        case person     // dialogue, and the captain's challenge if they are one
+        case ground     // hunt the island's table
+        case shop
+        case heal
+        case passage    // another scene of this island
+        case sail       // back to the chart
+        case look       // a line in the log
+        case find       // once per run: line plus gift, then a look
+    }
+
+    let id: String
+    let kind: Kind
+    /// Unit position on the 16:9 painting.
+    let x: Double
+    let y: Double
+    /// Short label under the dot. Persons fall back to their name.
+    var label: String?
+    /// Resident id, for `person`.
+    var person: String?
+    /// Scene id, for `passage`.
+    var to: String?
+    /// The writer's line, for `look` and `find`.
+    var text: String?
+    /// Flag set by a `find` — the give_ convention applies.
+    var sets: String?
+
+    var point: CGPoint { CGPoint(x: x, y: y) }
+}
+
+// MARK: - The sea (the Crossing)
+
+/// What a crossing can say or surrender besides a fight.
+struct PKSea: Codable, Equatable, Sendable {
+    let sightings: [String]
+    let flotsam: [PKFlotsam]
+    let steerShow: String
+    let steerSuccess: String
+    let steerFail: String
+    let paleOne: PKPaleOne
+}
+
+struct PKFlotsam: Codable, Equatable, Sendable {
+    var item: String?
+    var coin: Int?
+    let text: String
+}
+
+/// The one special encounter — earned by the odometer, not the dice.
+struct PKPaleOne: Codable, Equatable, Sendable {
+    let species: String
+    let level: Int
+    /// Deep crossings before it finds you.
+    let after: Int
+    let title: String
+    let intro: String
 }
 
 struct PKGround: Codable, Equatable, Sendable {

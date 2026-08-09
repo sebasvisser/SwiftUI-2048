@@ -115,6 +115,36 @@
    "template": "backdrop",
    "reference": ["backdrop_deep_channel"],
    "subject": "SUBJECT: the view from a small open boat crossing a strait at dusk: the wooden gunwale in the near foreground, dark indigo water with the last light on the swell, and far ahead a lighthouse lamp LIT, its warm beam sweeping out over the water, first stars. ABSOLUTELY NO signature, NO initials, NO handwriting, NO artist mark anywhere, especially not in a corner."
+  },
+  {
+   "id": "scene_pens",
+   "template": "backdrop",
+   "reference": ["island_harbour"],
+   "subject": "SUBJECT: wooden animal pens on a stone quay behind a harbour town, ground level, nobody there: weathered timber pens with worn-smooth rails filling the middle of the frame, their gate standing open at the LEFT edge, an oil can hanging on one bright shining nail on a post at the RIGHT third, whitewashed houses soft behind, morning light. ABSOLUTELY NO signature, NO initials, NO handwriting, NO artist mark anywhere, especially not in a corner."
+  },
+  {
+   "id": "scene_yard",
+   "template": "backdrop",
+   "reference": ["backdrop_olive_path"],
+   "subject": "SUBJECT: a swept farmyard on an olive terrace, ground level, nobody there: empty wooden drying racks on the LEFT, a small stone hut with an open blue door on the RIGHT, a small painted tin sitting on the hut windowsill at the CENTRE-RIGHT, a broom leaning by the door, terraces rising behind, warm afternoon light."
+  },
+  {
+   "id": "scene_camp",
+   "template": "backdrop",
+   "reference": ["backdrop_cistern_caves"],
+   "subject": "SUBJECT: a divers' camp on a wide stone ledge inside a drowned cistern, nobody there: coiled dive ropes hung on the LEFT wall, wooden crates of supplies and a small trade counter at the CENTRE-RIGHT, two neat bedrolls at the RIGHT edge, an oil lamp burning low, the black water beyond the ledge, a pale shaft of daylight from above."
+  },
+  {
+   "id": "scene_shed",
+   "template": "backdrop",
+   "reference": [],
+   "subject": "SUBJECT: the interior of a salt weigh-shed, ground level, nobody there: a large iron beam scale hanging level in the CENTRE, stacked salt sacks along the LEFT wall, a narrow cot under a small bright window on the RIGHT, the doorway at the far LEFT edge showing a sliver of white salt pans outside, dusty light through the window."
+  },
+  {
+   "id": "scene_lamproom",
+   "template": "backdrop",
+   "reference": ["scene_shed"],
+   "subject": "SUBJECT: the lamp room at the top of a lighthouse tower, interior, nobody there: the great lamp LIT and warm in the CENTRE-TOP behind storm glass, brass fittings polished by forty years of one pair of hands, a leather logbook open on a small desk at the RIGHT, wick scissors on a hook, the stair opening down at the far LEFT, dusk sky through the gallery windows."
   }
  ]
 }

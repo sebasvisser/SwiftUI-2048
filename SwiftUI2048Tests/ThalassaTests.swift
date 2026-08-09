@@ -672,13 +672,78 @@ final class ThalassaTests: XCTestCase {
                           "dialogue '\(dialogue.id)' belongs to nobody on any island")
         }
     }
+
+    /// The Town: every island's scenes must carry everything the island
+    /// offers, and nothing may point at a person, scene or painting that is
+    /// not there. A hotspot that goes nowhere is a dead pixel in a world.
+    func testTheTownIsFullyStaffed() throws {
+        let (c, chart) = try shippedChart()
+
+        for island in chart.islands {
+            let scenes = island.allScenes
+            XCTAssertFalse(scenes.isEmpty, "\(island.id) has no scenes — nowhere to stand")
+            let sceneIDs = Set(scenes.map(\.id))
+            let spots = scenes.flatMap { scene in scene.hotspots.map { (scene, $0) } }
+            let kinds = spots.map(\.1.kind)
+
+            // Staffing: the people, the trade, the bed, the hunt, the boat.
+            let placed = spots.compactMap { $0.1.person }
+            XCTAssertEqual(Set(placed), Set(island.residents.map(\.id)),
+                           "\(island.id): residents and person hotspots disagree")
+            XCTAssertEqual(placed.count, Set(placed).count,
+                           "\(island.id): somebody stands in two places at once")
+            XCTAssertEqual(!island.shop.isEmpty, kinds.contains(.shop),
+                           "\(island.id): shop mismatch")
+            XCTAssertEqual(island.heal, kinds.contains(.heal),
+                           "\(island.id): heal mismatch")
+            XCTAssertEqual(island.ground != nil, kinds.contains(.ground),
+                           "\(island.id): ground mismatch")
+            XCTAssertTrue(kinds.contains(.sail), "\(island.id): no way back to the boat")
+
+            for (scene, spot) in spots {
+                XCTAssertTrue((0...1).contains(spot.x) && (0...1).contains(spot.y),
+                              "\(island.id)/\(scene.id)/\(spot.id) is off the painting")
+                switch spot.kind {
+                case .passage:
+                    let to = try XCTUnwrap(spot.to, "\(island.id)/\(spot.id): passage to nowhere")
+                    XCTAssertTrue(sceneIDs.contains(to),
+                                  "\(island.id)/\(spot.id): passage to unknown scene '\(to)'")
+                    // Every door works from both sides.
+                    let returns = island.scene(to)!.hotspots
+                        .contains { $0.kind == .passage && $0.to == scene.id }
+                    XCTAssertTrue(returns,
+                                  "\(island.id): \(scene.id) → \(to) has no way back")
+                case .look, .find:
+                    XCTAssertNotNil(spot.text,
+                                    "\(island.id)/\(scene.id)/\(spot.id): nothing to say")
+                case .person:
+                    XCTAssertNotNil(spot.person, "\(island.id)/\(spot.id): person unset")
+                default:
+                    break
+                }
+            }
+        }
+
+        let sea = try XCTUnwrap(chart.sea, "the sea events are missing")
+        XCTAssertGreaterThanOrEqual(sea.sightings.count, 6)
+        XCTAssertFalse(sea.flotsam.isEmpty)
+        for piece in sea.flotsam {
+            if let item = piece.item {
+                XCTAssertNotNil(c.item(item), "flotsam names missing item '\(item)'")
+            }
+            XCTAssertTrue(piece.item != nil || piece.coin != nil,
+                          "flotsam that gives nothing is a sighting")
+        }
+        XCTAssertNotNil(c.species(sea.paleOne.species), "the Pale One has no species")
+    }
 }
 
 // MARK: - The voyage
 
 final class ThalassaVoyageTests: XCTestCase {
 
-    private func fixtureChart(risk: Int = 100, requires: String? = nil) -> PKChart {
+    private func fixtureChart(risk: Int = 100, requires: String? = nil,
+                              table: String = "t") -> PKChart {
         PKChart(start: "a",
                 islands: [
                     PKIsland(id: "a", name: "A", x: 0.2, y: 0.5, blurb: "",
@@ -688,7 +753,7 @@ final class ThalassaVoyageTests: XCTestCase {
                 ],
                 routes: [
                     PKRoute(id: "ab", name: "The Crossing", from: "a", to: "b",
-                            via: [[0.5, 0.35]], table: "t", risk: risk,
+                            via: [[0.5, 0.35]], table: table, risk: risk,
                             requires: requires, hint: requires.map { _ in "Locked." }),
                 ])
     }
@@ -802,6 +867,161 @@ final class ThalassaVoyageTests: XCTestCase {
         XCTAssertTrue(first.contains(false), "and should not meet something every time")
     }
 
+    // MARK: The crossing's events
+
+    private func seaContent(risk: Int, wildSpeed: Int, leadSpeed: Int = 40,
+                            paleAfter: Int = 99, table: String = "t") -> PKContent {
+        let hit = PKMove(id: "hit", name: "Hit", type: .sea, power: 40,
+                         accuracy: 100, uses: 20, blurb: "", effect: nil)
+        let lead = PKSpecies(id: "lead", name: "Lead", types: [.sea], blurb: "",
+                             baseHP: 40, baseAttack: 40, baseDefence: 40, baseSpeed: leadSpeed,
+                             catchRate: 100, moves: [PKLearnable(move: "hit", level: 1)],
+                             evolvesTo: nil, evolvesAt: nil, art: nil)
+        let wild = PKSpecies(id: "wild", name: "Wild", types: [.salt], blurb: "",
+                             baseHP: 40, baseAttack: 40, baseDefence: 40, baseSpeed: wildSpeed,
+                             catchRate: 100, moves: [PKLearnable(move: "hit", level: 1)],
+                             evolvesTo: nil, evolvesAt: nil, art: nil)
+        var chart = fixtureChart(risk: risk, table: table)
+        chart.sea = PKSea(
+            sightings: ["The water minds its own business.", "A gull without opinion."],
+            flotsam: [PKFlotsam(item: "salve", coin: nil, text: "A tin rides the swell."),
+                      PKFlotsam(item: nil, coin: 25, text: "A purse that no longer minds.")],
+            steerShow: "Something is coming.",
+            steerSuccess: "It does not follow.",
+            steerFail: "It is faster.",
+            paleOne: PKPaleOne(species: "wild", level: 30, after: paleAfter,
+                               title: "The Pale One", intro: "It was already here."))
+        return PKContent(
+            version: 2, typeChart: PKTypeChart(multipliers: [:]),
+            species: [lead, wild], moves: [hit],
+            items: [PKItem(id: "salve", name: "Salve", kind: .potion, blurb: "",
+                           price: 10, power: 20, icon: "circle")],
+            encounters: [PKEncounterTable(id: table,
+                                          entries: [PKEncounterEntry(species: "wild", weight: 1)],
+                                          minLevel: 5, maxLevel: 5)],
+            trainers: [], starters: [], chart: chart)
+    }
+
+    private func game(with content: PKContent, seed: UInt64 = 7,
+                      directory: URL) -> PKGameLogic {
+        let store = PKSaveStore(directory: directory)
+        var state = PKSaveState(startIsland: "a", seed: seed)
+        if let lead = content.species("lead") {
+            state.add(PKCreature.fresh(lead, level: 10, content: content))
+        }
+        store.save(state)
+        let game = PKGameLogic(content: content, store: store)
+        game.continueGame()
+        return game
+    }
+
+    private func tempDirectory() -> URL {
+        URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("PKSeaTest-\(UUID().uuidString)", isDirectory: true)
+    }
+
+    /// Drives the voyage clock until a condition holds or patience runs out.
+    private func drive(_ voyage: PKVoyage, until done: () -> Bool) {
+        var safety = 0
+        while !done(), safety < 800 {
+            voyage.advance(by: 0.05)
+            safety += 1
+        }
+    }
+
+    /// The Outdoorsman check, sea-shaped: the answer is knowledge, not luck.
+    func testSteerAwayIsKnowledgeNotAGamble() throws {
+        // A slow wild creature: the lead outruns it, the crossing continues.
+        let calm = tempDirectory()
+        defer { try? FileManager.default.removeItem(at: calm) }
+        let fast = game(with: seaContent(risk: 100, wildSpeed: 5), directory: calm)
+        fast.sail(fast.content!.chart!.routes[0])
+        drive(fast.voyage!) { fast.pendingEncounter != nil }
+        XCTAssertNotNil(fast.pendingEncounter)
+        XCTAssertTrue(fast.steerLooksGood, "the card must tell the truth")
+        fast.steerAway()
+        XCTAssertNil(fast.battle, "outrun means no battle")
+        XCTAssertNil(fast.pendingEncounter)
+        drive(fast.voyage!) { !fast.voyage!.isSailing }
+        XCTAssertEqual(fast.voyage!.islandID, "b", "the crossing completes")
+
+        // A fast one: steering fails into the fight it warned about.
+        let rough = tempDirectory()
+        defer { try? FileManager.default.removeItem(at: rough) }
+        let slow = game(with: seaContent(risk: 100, wildSpeed: 200), directory: rough)
+        slow.sail(slow.content!.chart!.routes[0])
+        drive(slow.voyage!) { slow.pendingEncounter != nil }
+        XCTAssertFalse(slow.steerLooksGood)
+        slow.steerAway()
+        XCTAssertNotNil(slow.battle, "it was faster; the fight happens")
+    }
+
+    /// With no creature risk, the sea still speaks: sightings pass through
+    /// the log and flotsam ends up aboard — both from the run's stream.
+    func testTheSeaSpeaksAndSurrendersFlotsam() throws {
+        let directory = tempDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let g = game(with: seaContent(risk: 0, wildSpeed: 5), directory: directory)
+        let voyage = g.voyage!
+
+        let sightings = Set(g.content!.chart!.sea!.sightings)
+        var sawSighting = false
+        var salveBefore = g.state?.itemCount("salve") ?? 0
+        var coinBefore = g.state?.coin ?? 0
+        var gotFlotsam = false
+
+        for _ in 0..<30 {
+            g.sail(g.content!.chart!.routes[0])
+            drive(voyage) { !voyage.isSailing }
+            let salve = g.state?.itemCount("salve") ?? 0
+            let coin = g.state?.coin ?? 0
+            if salve > salveBefore || coin > coinBefore { gotFlotsam = true }
+            if g.log.contains(where: { sightings.contains($0) }) { sawSighting = true }
+            salveBefore = salve
+            coinBefore = coin
+            voyage.abandonCrossing(at: "a")
+        }
+        XCTAssertTrue(gotFlotsam, "thirty calm crossings should haul something aboard")
+        XCTAssertTrue(sawSighting, "and the sea should have said something")
+    }
+
+    /// The special encounter runs on the odometer, once, and never again.
+    func testThePaleOneKeepsItsAppointment() throws {
+        let directory = tempDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let g = game(with: seaContent(risk: 0, wildSpeed: 5, paleAfter: 2,
+                                      table: "deep_channel"),
+                     directory: directory)
+        let voyage = g.voyage!
+        let route = g.content!.chart!.routes[0]
+
+        // First deep crossing: too early.
+        g.sail(route)
+        drive(voyage) { !voyage.isSailing && g.pendingEncounter == nil }
+        XCTAssertEqual(g.state?.deepCrossings, 1)
+        XCTAssertFalse(g.state?.flags.contains("pale_one_done") ?? true)
+
+        // Second: the appointment.
+        g.sail(route)
+        drive(voyage) { g.pendingEncounter != nil }
+        let pending = try XCTUnwrap(g.pendingEncounter)
+        XCTAssertTrue(pending.special)
+        XCTAssertEqual(pending.creature.level, 30)
+        g.meetEncounter()
+        XCTAssertEqual(g.battleTitle, "The Pale One")
+        XCTAssertTrue(g.state?.flags.contains("pale_one_done") ?? false)
+    }
+
+    /// A sailed line is remembered — the chart fills in, Fallout-fashion.
+    func testSailedRoutesAreRemembered() throws {
+        let directory = tempDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let g = game(with: seaContent(risk: 0, wildSpeed: 5), directory: directory)
+        g.sail(g.content!.chart!.routes[0])
+        drive(g.voyage!) { !g.voyage!.isSailing }
+        XCTAssertTrue(g.state?.flags.contains("sailed_ab") ?? false)
+    }
+
     func testALockedRouteRefusesToSail() throws {
         let content = PKContent(
             version: 2, typeChart: PKTypeChart(multipliers: [:]),
@@ -873,10 +1093,10 @@ final class ThalassaRenderTests: XCTestCase {
     }
 
     @MainActor
-    func testTheIslandPageRendersActualPixels() throws {
+    func testTheSceneRendersActualPixels() throws {
         let content = try PKContentLoader.loadBundled(Bundle(for: type(of: self)))
         let directory = URL(fileURLWithPath: NSTemporaryDirectory())
-            .appendingPathComponent("PKIslandRender-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("PKSceneRender-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: directory) }
 
         let store = PKSaveStore(directory: directory)
@@ -884,26 +1104,23 @@ final class ThalassaRenderTests: XCTestCase {
         if let starter = content.starters.first.flatMap({ content.species($0) }) {
             state.add(PKCreature.fresh(starter, level: 5, content: content))
         }
-        state.coin = 200
         store.save(state)
 
         let game = PKGameLogic(content: content, store: store)
         game.continueGame()
         let island = try XCTUnwrap(game.currentIsland)
+        let scene = try XCTUnwrap(game.currentScene, "docking must land in a scene")
 
-        // Tall enough that the whole page fits unscrolled: ImageRenderer
-        // cannot see inside a scroll container, and a blank page artifact
-        // reviews nothing.
-        let view = PKIslandView(game: game, island: island, vistaHeight: 280)
-            .frame(width: 390, height: 1400)
+        let view = PKSceneView(game: game, island: island, scene: scene)
+            .frame(width: 390, height: 760)
         let renderer = ImageRenderer(content: view)
         renderer.scale = 2
 
         let url = URL(fileURLWithPath: NSTemporaryDirectory())
-            .appendingPathComponent("thalassa_island.png")
+            .appendingPathComponent("thalassa_scene.png")
 
         #if canImport(UIKit)
-        let image = try XCTUnwrap(renderer.uiImage, "the island page produced no image at all")
+        let image = try XCTUnwrap(renderer.uiImage, "the scene produced no image at all")
         try XCTUnwrap(image.pngData()).write(to: url)
         #else
         let image = try XCTUnwrap(renderer.nsImage)
@@ -911,7 +1128,7 @@ final class ThalassaRenderTests: XCTestCase {
         try XCTUnwrap(rep.representation(using: .png, properties: [:])).write(to: url)
         #endif
 
-        print("ISLAND RENDERED: \(url.path)")
+        print("SCENE RENDERED: \(url.path)")
         XCTAssertEqual(image.size.width, 390, accuracy: 1)
     }
 }

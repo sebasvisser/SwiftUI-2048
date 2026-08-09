@@ -2997,7 +2997,110 @@
      "snare",
      "salve"
     ],
-    "heal": true
+    "heal": true,
+    "scenes": [
+     {
+      "id": "quay",
+      "name": "The Quay",
+      "art": "backdrop_shore",
+      "hotspots": [
+       {
+        "id": "boat",
+        "kind": "sail",
+        "x": 0.47,
+        "y": 0.6,
+        "label": "Your boat"
+       },
+       {
+        "id": "zoe",
+        "kind": "person",
+        "x": 0.72,
+        "y": 0.55,
+        "person": "zoe"
+       },
+       {
+        "id": "to_pens",
+        "kind": "passage",
+        "x": 0.87,
+        "y": 0.5,
+        "to": "pens",
+        "label": "The pens"
+       },
+       {
+        "id": "shallows",
+        "kind": "ground",
+        "x": 0.15,
+        "y": 0.72
+       },
+       {
+        "id": "chandlery",
+        "kind": "shop",
+        "x": 0.8,
+        "y": 0.38,
+        "label": "The chandlery"
+       },
+       {
+        "id": "bench",
+        "kind": "heal",
+        "x": 0.66,
+        "y": 0.47,
+        "label": "The bench"
+       },
+       {
+        "id": "sun_path",
+        "kind": "look",
+        "x": 0.33,
+        "y": 0.55,
+        "text": "The light lies flat on the harbour, a road going out. Every boat the town had took it."
+       },
+       {
+        "id": "quay_stone",
+        "kind": "find",
+        "x": 0.58,
+        "y": 0.68,
+        "sets": "give_salve",
+        "text": "One quay stone rocks underfoot. Under it, wrapped in oilcloth, a tin of salve hidden the way you hide what you mean to come back for."
+       }
+      ]
+     },
+     {
+      "id": "pens",
+      "name": "The Pens",
+      "art": "scene_pens",
+      "hotspots": [
+       {
+        "id": "fotis",
+        "kind": "person",
+        "x": 0.3,
+        "y": 0.6,
+        "person": "fotis"
+       },
+       {
+        "id": "pen_rails",
+        "kind": "look",
+        "x": 0.55,
+        "y": 0.52,
+        "text": "The rails are polished dark at one height, the height of small backs. Above that, forty years of Fotis's hands."
+       },
+       {
+        "id": "nail",
+        "kind": "find",
+        "x": 0.7,
+        "y": 0.72,
+        "sets": "give_snare",
+        "text": "On a plain nail behind the gate, a reed snare, oiled and coiled. Hung at hand height, for whichever hand came next."
+       },
+       {
+        "id": "back",
+        "kind": "passage",
+        "x": 0.2,
+        "y": 0.45,
+        "to": "quay",
+        "label": "The quay"
+       }
+      ]
+     }
+    ]
    },
    {
     "id": "terraces",
@@ -3025,7 +3128,88 @@
      "blurb": "Walk the long grass between the rows."
     },
     "shop": [],
-    "heal": false
+    "heal": false,
+    "scenes": [
+     {
+      "id": "rows",
+      "name": "The Rows",
+      "art": "backdrop_olive_path",
+      "hotspots": [
+       {
+        "id": "boat",
+        "kind": "sail",
+        "x": 0.42,
+        "y": 0.44,
+        "label": "Down to the boat"
+       },
+       {
+        "id": "dimitra",
+        "kind": "person",
+        "x": 0.72,
+        "y": 0.6,
+        "person": "dimitra"
+       },
+       {
+        "id": "grass",
+        "kind": "ground",
+        "x": 0.25,
+        "y": 0.8
+       },
+       {
+        "id": "old_tree",
+        "kind": "look",
+        "x": 0.1,
+        "y": 0.35,
+        "text": "The trunk has twisted to grey rope. A man of twenty planted it for the shade it throws now."
+       },
+       {
+        "id": "to_yard",
+        "kind": "passage",
+        "x": 0.93,
+        "y": 0.55,
+        "to": "yard",
+        "label": "Voula's yard"
+       }
+      ]
+     },
+     {
+      "id": "yard",
+      "name": "The Yard",
+      "art": "scene_yard",
+      "hotspots": [
+       {
+        "id": "voula",
+        "kind": "person",
+        "x": 0.45,
+        "y": 0.66,
+        "person": "voula"
+       },
+       {
+        "id": "tin",
+        "kind": "find",
+        "x": 0.945,
+        "y": 0.6,
+        "sets": "give_salve",
+        "text": "On the sill, a painted tin, packed and tied with string. Whoever it was made ready for has had six years to come, and the string has gone grey waiting."
+       },
+       {
+        "id": "racks",
+        "kind": "look",
+        "x": 0.19,
+        "y": 0.52,
+        "text": "The slats of the drying racks are scrubbed white. Somebody sweeps under things that hold nothing."
+       },
+       {
+        "id": "back",
+        "kind": "passage",
+        "x": 0.06,
+        "y": 0.62,
+        "to": "rows",
+        "label": "The rows"
+       }
+      ]
+     }
+    ]
    },
    {
     "id": "pans",
@@ -3053,7 +3237,95 @@
      "blurb": "Cross the pans at low water."
     },
     "shop": [],
-    "heal": true
+    "heal": true,
+    "scenes": [
+     {
+      "id": "flats",
+      "name": "The Pans",
+      "art": "backdrop_salt_flats",
+      "hotspots": [
+       {
+        "id": "boat",
+        "kind": "sail",
+        "x": 0.575,
+        "y": 0.51,
+        "label": "The jetty"
+       },
+       {
+        "id": "andreas",
+        "kind": "person",
+        "x": 0.68,
+        "y": 0.55,
+        "person": "andreas"
+       },
+       {
+        "id": "pans_edge",
+        "kind": "ground",
+        "x": 0.3,
+        "y": 0.68
+       },
+       {
+        "id": "salt_heap",
+        "kind": "look",
+        "x": 0.19,
+        "y": 0.66,
+        "text": "Salt in raked cones, a hundredweight each by eye. No buyer in six years, and still they stand true."
+       },
+       {
+        "id": "to_shed",
+        "kind": "passage",
+        "x": 0.78,
+        "y": 0.44,
+        "to": "shed",
+        "label": "The weigh-shed"
+       }
+      ]
+     },
+     {
+      "id": "shed",
+      "name": "The Weigh-Shed",
+      "art": "scene_shed",
+      "hotspots": [
+       {
+        "id": "stamatis",
+        "kind": "person",
+        "x": 0.65,
+        "y": 0.72,
+        "person": "stamatis"
+       },
+       {
+        "id": "cot",
+        "kind": "heal",
+        "x": 0.8,
+        "y": 0.62,
+        "label": "The cot"
+       },
+       {
+        "id": "scales",
+        "kind": "look",
+        "x": 0.5,
+        "y": 0.33,
+        "text": "The beam scale hangs dead level over empty pans. One bright thumb-mark on the brass says it is checked anyway."
+       },
+       {
+        "id": "sack",
+        "kind": "find",
+        "x": 0.26,
+        "y": 0.62,
+        "sets": "give_poultice",
+        "text": "Behind the salt sacks, boiled linen in waxed cloth, folded square. Left by somebody who knew what a day on the flats takes out of a body."
+       },
+       {
+        "id": "back",
+        "kind": "passage",
+        "x": 0.07,
+        "y": 0.48,
+        "to": "flats",
+        "label": "The pans"
+       }
+      ]
+     }
+    ]
    },
    {
     "id": "steps",
@@ -3076,7 +3348,51 @@
      "blurb": "Climb where the wind nests."
     },
     "shop": [],
-    "heal": false
+    "heal": false,
+    "scenes": [
+     {
+      "id": "stair",
+      "name": "The Stair",
+      "art": "backdrop_cliff_steps",
+      "hotspots": [
+       {
+        "id": "boat",
+        "kind": "sail",
+        "x": 0.5,
+        "y": 0.86,
+        "label": "Down to the boat"
+       },
+       {
+        "id": "nikos",
+        "kind": "person",
+        "x": 0.82,
+        "y": 0.55,
+        "person": "nikos"
+       },
+       {
+        "id": "ledges",
+        "kind": "ground",
+        "x": 0.16,
+        "y": 0.55
+       },
+       {
+        "id": "scrub",
+        "kind": "look",
+        "x": 0.19,
+        "y": 0.33,
+        "text": "Thyme in the stair cracks, cropped flat by wind, rooted deeper than the whole plant stands tall."
+       },
+       {
+        "id": "crack",
+        "kind": "find",
+        "x": 0.63,
+        "y": 0.78,
+        "sets": "give_salve",
+        "text": "Deep in a crack of the stair masonry, a climber's cache, dry and sound. One of Voula's tins, that never got carried back down."
+       }
+      ]
+     }
+    ]
    },
    {
     "id": "blackwater",
@@ -3107,7 +3423,102 @@
      "good_snare",
      "poultice"
     ],
-    "heal": true
+    "heal": true,
+    "scenes": [
+     {
+      "id": "mouth",
+      "name": "The Mouth",
+      "art": "backdrop_cistern_caves",
+      "hotspots": [
+       {
+        "id": "boat",
+        "kind": "sail",
+        "x": 0.52,
+        "y": 0.16,
+        "label": "Out to the boat"
+       },
+       {
+        "id": "mira",
+        "kind": "person",
+        "x": 0.25,
+        "y": 0.72,
+        "person": "mira"
+       },
+       {
+        "id": "pool",
+        "kind": "ground",
+        "x": 0.5,
+        "y": 0.62
+       },
+       {
+        "id": "columns",
+        "kind": "look",
+        "x": 0.68,
+        "y": 0.55,
+        "text": "Cut columns go down into water so still they keep their reflections whole. Whatever they stand on, the black is not saying."
+       },
+       {
+        "id": "to_camp",
+        "kind": "passage",
+        "x": 0.9,
+        "y": 0.7,
+        "to": "camp",
+        "label": "The divers' camp"
+       }
+      ]
+     },
+     {
+      "id": "camp",
+      "name": "The Divers' Camp",
+      "art": "scene_camp",
+      "hotspots": [
+       {
+        "id": "eleni",
+        "kind": "person",
+        "x": 0.62,
+        "y": 0.75,
+        "person": "eleni"
+       },
+       {
+        "id": "stores",
+        "kind": "shop",
+        "x": 0.67,
+        "y": 0.83,
+        "label": "The stores"
+       },
+       {
+        "id": "bedroll",
+        "kind": "heal",
+        "x": 0.92,
+        "y": 0.82,
+        "label": "The bedrolls"
+       },
+       {
+        "id": "rope",
+        "kind": "look",
+        "x": 0.13,
+        "y": 0.55,
+        "text": "Dive ropes hang coiled to a hand's width, chalk tallies by each peg. The water keeps accounts; so does she."
+       },
+       {
+        "id": "weightbelt",
+        "kind": "find",
+        "x": 0.21,
+        "y": 0.88,
+        "sets": "give_snare",
+        "text": "Under a weight-belt gone stiff with disuse, a snare, coiled and never set. Laid down by somebody who stopped bringing things up."
+       },
+       {
+        "id": "back",
+        "kind": "passage",
+        "x": 0.06,
+        "y": 0.53,
+        "to": "mouth",
+        "label": "The mouth"
+       }
+      ]
+     }
+    ]
    },
    {
     "id": "lamp",
@@ -3130,7 +3541,81 @@
      "blurb": "Walk the bare rock at the foot of the tower."
     },
     "shop": [],
-    "heal": false
+    "heal": false,
+    "scenes": [
+     {
+      "id": "rock",
+      "name": "The Rock",
+      "art": "backdrop_lighthouse",
+      "hotspots": [
+       {
+        "id": "boat",
+        "kind": "sail",
+        "x": 0.9,
+        "y": 0.47,
+        "label": "Your boat"
+       },
+       {
+        "id": "rocks",
+        "kind": "ground",
+        "x": 0.55,
+        "y": 0.78
+       },
+       {
+        "id": "pools",
+        "kind": "look",
+        "x": 0.3,
+        "y": 0.83,
+        "text": "Rock pools in the ledges, each holding its own piece of sky. The anemones stand open in them like small wicks, all lit."
+       },
+       {
+        "id": "door",
+        "kind": "passage",
+        "x": 0.215,
+        "y": 0.52,
+        "to": "lamproom",
+        "label": "The tower door"
+       }
+      ]
+     },
+     {
+      "id": "lamproom",
+      "name": "The Lamp Room",
+      "art": "scene_lamproom",
+      "hotspots": [
+       {
+        "id": "keeper",
+        "kind": "person",
+        "x": 0.35,
+        "y": 0.7,
+        "person": "keeper"
+       },
+       {
+        "id": "logbook",
+        "kind": "find",
+        "x": 0.82,
+        "y": 0.66,
+        "sets": "give_poultice",
+        "text": "The logbook lies open, today already entered. Forty years of weather in one steady hand, and not a page that ever says dark."
+       },
+       {
+        "id": "lamp",
+        "kind": "look",
+        "x": 0.5,
+        "y": 0.28,
+        "text": "The flame stands trimmed and even in its glass. Forty years of one hand have thinned the brass, and the room has no memory of dark."
+       },
+       {
+        "id": "back",
+        "kind": "passage",
+        "x": 0.1,
+        "y": 0.55,
+        "to": "rock",
+        "label": "Down to the rock"
+       }
+      ]
+     }
+    ]
    }
   ],
   "routes": [
@@ -3254,6 +3739,42 @@
    "setSail": "Lines off. The boat settles onto its heading and the island lets it go.",
    "wipeReturn": "The quay at Vathi, and the boat tied off in a knot you don't tie. Your creatures are sleeping. Something kept you.",
    "firstLight": "The beam goes out over the water and comes round again, the way it has for forty years. Here is an edge, and someone minds it. Every line on your chart lies inside its sweep."
+  },
+  "sea": {
+   "sightings": [
+    "Something pale keeps pace with the hull, deeper than colour goes, and falls away without haste.",
+    "Twice a shearwater crosses the bow; nothing earns a third pass, and it takes its shadow elsewhere.",
+    "Half a mile of water turns a green the chart has no ink for, then thinks better of it.",
+    "Far to starboard the surface opens once, unhurried, the way a swimmer breathes.",
+    "Salt dries on the gunwale in a script the sea writes once and does not repeat.",
+    "Under the keel, briefly, a darkness with a heading of its own. It is not yours.",
+    "A sound comes up through the hull like talk in a far room. The swell takes it back.",
+    "On the farthest water, pale in the daylight, the light is turning. The whole of your chart lies inside its sweep."
+   ],
+   "flotsam": [
+    {
+     "item": "salve",
+     "text": "A tin rides the swell, waxed against exactly this. Salve, dry inside, packed by somebody for a longer voyage than it got."
+    },
+    {
+     "item": "snare",
+     "text": "Out of a raft of weed, a snare, woven the harbour way. It has kept its shape the whole time it has been nobody's."
+    },
+    {
+     "coin": 25,
+     "text": "A crate rides low, lid sprung. In it a purse, knotted shut by somebody sure they would need it."
+    }
+   ],
+   "steerShow": "The water ahead gathers into a purpose and comes on, making no secret of it.",
+   "steerSuccess": "The boat answers, and a width of sea opens between you. Whatever it wanted, it will not chase for it.",
+   "steerFail": "You put the helm over, and it does not matter. It reaches the hull with speed to spare.",
+   "paleOne": {
+    "species": "thalassin",
+    "level": 32,
+    "after": 7,
+    "title": "The Pale One",
+    "intro": "The swell ahead whitens, stands, and does not break. It was never following you; all this time, you have been crossing it."
+   }
   }
  }
 }

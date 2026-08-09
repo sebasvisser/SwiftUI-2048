@@ -140,9 +140,32 @@ struct PKSaveState: Codable, Equatable, Sendable {
     var steps: Int
     var battlesWon: Int
 
+    /// Crossings of the deep waters — the odometer the Pale One reads.
+    var deepCrossings: Int = 0
+
     /// Fixed at the start of the run so a save resumes the same stream of luck
     /// rather than rerolling it on load.
     var seed: UInt64
+
+    /// Hand-written so fields added later decode as their defaults instead of
+    /// discarding every save that predates them. Encoding stays synthesized.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        version = try c.decode(Int.self, forKey: .version)
+        islandID = try c.decode(String.self, forKey: .islandID)
+        discovered = try c.decode(Set<String>.self, forKey: .discovered)
+        party = try c.decode([PKCreature].self, forKey: .party)
+        box = try c.decode([PKCreature].self, forKey: .box)
+        inventory = try c.decode([String: Int].self, forKey: .inventory)
+        coin = try c.decode(Int.self, forKey: .coin)
+        flags = try c.decode(Set<String>.self, forKey: .flags)
+        seen = try c.decode(Set<String>.self, forKey: .seen)
+        caught = try c.decode(Set<String>.self, forKey: .caught)
+        steps = try c.decode(Int.self, forKey: .steps)
+        battlesWon = try c.decode(Int.self, forKey: .battlesWon)
+        deepCrossings = try c.decodeIfPresent(Int.self, forKey: .deepCrossings) ?? 0
+        seed = try c.decode(UInt64.self, forKey: .seed)
+    }
 
     init(startIsland: String, seed: UInt64) {
         self.islandID = startIsland
