@@ -172,6 +172,11 @@ struct GSContent: Codable, Equatable, Sendable {
     let encounters: [GSEncounter]
     /// Ending text, keyed by the flag that selects it. Resolved in order.
     let endings: [GSEnding]
+    /// Conversations, in the shared tilemap dialogue format.
+    var dialogues: [TMDialogue]?
+
+    var allDialogues: [TMDialogue] { dialogues ?? [] }
+    func dialogue(_ id: String) -> TMDialogue? { allDialogues.first { $0.id == id } }
 
     func objectKind(_ id: String) -> GSObjectKind? { objectKinds.first { $0.id == id } }
     func fighter(_ id: String) -> GSFighter? { fighters.first { $0.id == id } }

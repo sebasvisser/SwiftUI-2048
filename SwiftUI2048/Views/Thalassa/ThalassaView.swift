@@ -154,6 +154,12 @@ struct ThalassaView: View {
                 .frame(maxHeight: .infinity)
             }
         }
+        .overlay {
+            if game.dialogueRunner.isActive {
+                TMDialogueView(runner: game.dialogueRunner,
+                               flags: { game.state?.flags ?? [] })
+            }
+        }
         .overlay(alignment: .top) {
             if let notice = game.notice {
                 PKNoticeBanner(text: notice) { game.clearNotice() }

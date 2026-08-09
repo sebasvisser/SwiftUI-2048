@@ -167,6 +167,12 @@
 		SR30000000000000000101 /* SRArtCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000020 /* SRArtCatalog.swift */; };
 		SR30000000000000000102 /* SRArtViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000021 /* SRArtViews.swift */; };
 		SR1000000000000000A003 /* Art in Resources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000022 /* Art */; };
+		TD1A00000000000D01 /* TMDialogue.swift in Sources */ = {isa = PBXBuildFile; fileRef = TD0000000000000000D01 /* TMDialogue.swift */; };
+		TD1B00000000000D01 /* TMDialogue.swift in Sources */ = {isa = PBXBuildFile; fileRef = TD0000000000000000D01 /* TMDialogue.swift */; };
+		TD1C00000000000D01 /* TMDialogue.swift in Sources */ = {isa = PBXBuildFile; fileRef = TD0000000000000000D01 /* TMDialogue.swift */; };
+		TD1A00000000000D02 /* TMDialogueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TD0000000000000000D02 /* TMDialogueView.swift */; };
+		TD1B00000000000D02 /* TMDialogueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TD0000000000000000D02 /* TMDialogueView.swift */; };
+		TD1C00000000000D02 /* TMDialogueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TD0000000000000000D02 /* TMDialogueView.swift */; };
 		VO1A00000000000000001 /* SRVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = VO0000000000000000001 /* SRVoice.swift */; };
 		VO1B00000000000000001 /* SRVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = VO0000000000000000001 /* SRVoice.swift */; };
 		VO1C00000000000000001 /* SRVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = VO0000000000000000001 /* SRVoice.swift */; };
@@ -381,6 +387,8 @@
 		PK2000000000000000F001 /* ThalassaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThalassaTests.swift; sourceTree = "<group>"; };
 		GS2000000000000000F001 /* SunstoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunstoneTests.swift; sourceTree = "<group>"; };
 		SR00000000000000000022 /* Art */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Art; sourceTree = "<group>"; };
+		TD0000000000000000D01 /* TMDialogue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMDialogue.swift; sourceTree = "<group>"; };
+		TD0000000000000000D02 /* TMDialogueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMDialogueView.swift; sourceTree = "<group>"; };
 		VO0000000000000000001 /* SRVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRVoice.swift; sourceTree = "<group>"; };
 		VO0000000000000000002 /* Voice */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Voice; sourceTree = "<group>"; };
 		IS0000000000000000I01 /* ISOPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISOPalette.swift; sourceTree = "<group>"; };
@@ -903,6 +911,7 @@
 			children = (
 				TM0000000000000000TM01 /* TMRandom.swift */,
 				TM0000000000000000TM02 /* TMMap.swift */,
+				TD0000000000000000D01 /* TMDialogue.swift */,
 				TM0000000000000000TM03 /* TMAtlas.swift */,
 				TM0000000000000000TM04 /* TMWorld.swift */,
 			);
@@ -913,6 +922,7 @@
 			isa = PBXGroup;
 			children = (
 				TM0000000000000000TM05 /* TilemapCanvasView.swift */,
+				TD0000000000000000D02 /* TMDialogueView.swift */,
 			);
 			path = Tilemap;
 			sourceTree = "<group>";
@@ -1143,6 +1153,8 @@
 				SR10000000000000000012 /* SRCombatView.swift in Sources */,
 				SR10000000000000000013 /* SRPanelViews.swift in Sources */,
 				SR1000000000000000A001 /* SRArtCatalog.swift in Sources */,
+				TD1A00000000000D01 /* TMDialogue.swift in Sources */,
+				TD1A00000000000D02 /* TMDialogueView.swift in Sources */,
 				VO1A00000000000000001 /* SRVoice.swift in Sources */,
 				IS1A00000000000I01 /* ISOPalette.swift in Sources */,
 				IS1A00000000000I02 /* ISOScene.swift in Sources */,
@@ -1305,6 +1317,8 @@
 				SR30000000000000000010 /* SRCombatView.swift in Sources */,
 				SR30000000000000000011 /* SRPanelViews.swift in Sources */,
 				SR30000000000000000101 /* SRArtCatalog.swift in Sources */,
+				TD1B00000000000D01 /* TMDialogue.swift in Sources */,
+				TD1B00000000000D02 /* TMDialogueView.swift in Sources */,
 				VO1B00000000000000001 /* SRVoice.swift in Sources */,
 				IS1B00000000000I01 /* ISOPalette.swift in Sources */,
 				IS1B00000000000I02 /* ISOScene.swift in Sources */,
@@ -1352,6 +1366,8 @@
 				SR10000000000000000014 /* SaltAndRustCombatTests.swift in Sources */,
 				SR2000000000000000B004 /* SaltAndRustArtTests.swift in Sources */,
 				SR2000000000000000B001 /* SRArtCatalog.swift in Sources */,
+				TD1C00000000000D01 /* TMDialogue.swift in Sources */,
+				TD1C00000000000D02 /* TMDialogueView.swift in Sources */,
 				VO1C00000000000000001 /* SRVoice.swift in Sources */,
 				IS1C00000000000I01 /* ISOPalette.swift in Sources */,
 				IS1C00000000000I02 /* ISOScene.swift in Sources */,

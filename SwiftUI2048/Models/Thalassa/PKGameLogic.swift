@@ -42,6 +42,10 @@ final class PKGameLogic {
 
     /// The most recent thing worth telling the player, shown as a banner.
     private(set) var notice: String?
+
+    /// One conversation at a time. Flags set by choices land in the save, which
+    /// is how a promise made in dialogue becomes something the world remembers.
+    let dialogueRunner = TMDialogueRunner()
     private(set) var lastTrainer: PKTrainer?
 
     /// Steps taken since the last wild encounter. A short grace period after one
@@ -178,6 +182,17 @@ final class PKGameLogic {
                 return
             }
             startTrainerBattle(trainer)
+        case "npc":
+            guard let id = object.script,
+                  let dialogue = content.dialogue(id),
+                  let current = state else { return }
+            dialogueRunner.onSetFlag = { [weak self] flag in self?.setFlag(flag) }
+            dialogueRunner.onEnd = { [weak self] in
+                self?.world?.isInputLocked = false
+                self?.save()
+            }
+            world?.isInputLocked = true
+            dialogueRunner.begin(dialogue, speaker: object.id, flags: current.flags)
         case "sign":
             notice = object.script
         case "heal":
@@ -340,6 +355,19 @@ final class PKGameLogic {
     }
 
     // MARK: Party
+
+    /// A dialogue choice set a flag. Some flags carry a payload by convention:
+    /// `give_<item>` hands the player one of that item, so a character can give
+    /// you something without the dialogue system knowing what items are.
+    private func setFlag(_ flag: String) {
+        guard var current = state else { return }
+        if flag.hasPrefix("give_") {
+            current.give(String(flag.dropFirst("give_".count)), 1)
+        }
+        current.flags.insert(flag)
+        state = current
+        world?.flags = current.flags
+    }
 
     /// Spends one of an item and reports whether there was one to spend.
     /// The battle asks for this rather than reaching into the save itself.

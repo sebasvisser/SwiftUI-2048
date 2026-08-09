@@ -144,6 +144,9 @@ final class GSGameLogic {
     private(set) var notice: String?
     private(set) var pendingEncounter: GSEncounter?
 
+    /// One conversation at a time; flags land in the save.
+    let dialogueRunner = TMDialogueRunner()
+
     var hasSave: Bool { store.hasSave }
 
     init(content: GSContent? = nil,
@@ -297,6 +300,23 @@ final class GSGameLogic {
         guard let content, let world else { return }
 
         switch object.kind {
+        case "npc":
+            guard let id = object.script,
+                  let dialogue = content.dialogue(id),
+                  let current = state else { return }
+            dialogueRunner.onSetFlag = { [weak self] flag in
+                guard let self, var now = self.state else { return }
+                now.flags.insert(flag)
+                self.state = now
+                self.world?.flags = now.flags
+            }
+            dialogueRunner.onEnd = { [weak self] in
+                self?.world?.isInputLocked = false
+                self?.save()
+            }
+            world.isInputLocked = true
+            dialogueRunner.begin(dialogue, speaker: object.id, flags: current.flags)
+            return
         case "sign":
             notice = object.script
             return

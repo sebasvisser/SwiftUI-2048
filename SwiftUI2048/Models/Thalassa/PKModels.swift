@@ -217,6 +217,12 @@ struct PKContent: Codable, Equatable, Sendable {
     let trainers: [PKTrainer]
     /// Species offered at the start.
     let starters: [String]
+    /// Conversations, in the shared tilemap dialogue format. Optional so the
+    /// content that shipped before anyone could talk still decodes.
+    var dialogues: [TMDialogue]?
+
+    var allDialogues: [TMDialogue] { dialogues ?? [] }
+    func dialogue(_ id: String) -> TMDialogue? { allDialogues.first { $0.id == id } }
 
     func species(_ id: String) -> PKSpecies? { species.first { $0.id == id } }
     func move(_ id: String) -> PKMove? { moves.first { $0.id == id } }
