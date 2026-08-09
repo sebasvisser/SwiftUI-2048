@@ -219,12 +219,20 @@
 		PK1A00000000000P04 /* PKBattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P04 /* PKBattle.swift */; };
 		PK1B00000000000P04 /* PKBattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P04 /* PKBattle.swift */; };
 		PK1C00000000000P04 /* PKBattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P04 /* PKBattle.swift */; };
+		PK1C00000000000P05 /* PKGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P05 /* PKGameLogic.swift */; };
+		PK1C00000000000P10 /* PKVoyage.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P10 /* PKVoyage.swift */; };
+		PK1C00000000000P11 /* PKChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P11 /* PKChartView.swift */; };
+		SH00000000000000000034 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000014 /* Haptics.swift */; };
 		PK1A00000000000P05 /* PKGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P05 /* PKGameLogic.swift */; };
 		PK1B00000000000P05 /* PKGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P05 /* PKGameLogic.swift */; };
 		PK1A00000000000P06 /* ThalassaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P06 /* ThalassaView.swift */; };
 		PK1B00000000000P06 /* ThalassaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P06 /* ThalassaView.swift */; };
-		PK1A00000000000P07 /* PKWorldControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P07 /* PKWorldControls.swift */; };
-		PK1B00000000000P07 /* PKWorldControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P07 /* PKWorldControls.swift */; };
+		PK1A00000000000P10 /* PKVoyage.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P10 /* PKVoyage.swift */; };
+		PK1B00000000000P10 /* PKVoyage.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P10 /* PKVoyage.swift */; };
+		PK1A00000000000P11 /* PKChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P11 /* PKChartView.swift */; };
+		PK1B00000000000P11 /* PKChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P11 /* PKChartView.swift */; };
+		PK1A00000000000P12 /* PKIslandView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P12 /* PKIslandView.swift */; };
+		PK1B00000000000P12 /* PKIslandView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P12 /* PKIslandView.swift */; };
 		PK1A00000000000P08 /* PKBattleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P08 /* PKBattleView.swift */; };
 		PK1B00000000000P08 /* PKBattleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P08 /* PKBattleView.swift */; };
 		PK1A00000000000P09 /* PKPartyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P09 /* PKPartyView.swift */; };
@@ -407,7 +415,9 @@
 		PK0000000000000000P04 /* PKBattle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKBattle.swift; sourceTree = "<group>"; };
 		PK0000000000000000P05 /* PKGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKGameLogic.swift; sourceTree = "<group>"; };
 		PK0000000000000000P06 /* ThalassaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThalassaView.swift; sourceTree = "<group>"; };
-		PK0000000000000000P07 /* PKWorldControls.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKWorldControls.swift; sourceTree = "<group>"; };
+		PK0000000000000000P10 /* PKVoyage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKVoyage.swift; sourceTree = "<group>"; };
+		PK0000000000000000P11 /* PKChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKChartView.swift; sourceTree = "<group>"; };
+		PK0000000000000000P12 /* PKIslandView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKIslandView.swift; sourceTree = "<group>"; };
 		PK0000000000000000P08 /* PKBattleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKBattleView.swift; sourceTree = "<group>"; };
 		PK0000000000000000P09 /* PKPartyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKPartyView.swift; sourceTree = "<group>"; };
 		PK0000000000000000R01 /* thalassa_content.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = thalassa_content.json; sourceTree = "<group>"; };
@@ -935,6 +945,7 @@
 				PK0000000000000000P03 /* PKSaveStore.swift */,
 				PK0000000000000000P04 /* PKBattle.swift */,
 				PK0000000000000000P05 /* PKGameLogic.swift */,
+				PK0000000000000000P10 /* PKVoyage.swift */,
 			);
 			path = Thalassa;
 			sourceTree = "<group>";
@@ -943,7 +954,8 @@
 			isa = PBXGroup;
 			children = (
 				PK0000000000000000P06 /* ThalassaView.swift */,
-				PK0000000000000000P07 /* PKWorldControls.swift */,
+				PK0000000000000000P11 /* PKChartView.swift */,
+				PK0000000000000000P12 /* PKIslandView.swift */,
 				PK0000000000000000P08 /* PKBattleView.swift */,
 				PK0000000000000000P09 /* PKPartyView.swift */,
 			);
@@ -1171,7 +1183,9 @@
 				PK1A00000000000P04 /* PKBattle.swift in Sources */,
 				PK1A00000000000P05 /* PKGameLogic.swift in Sources */,
 				PK1A00000000000P06 /* ThalassaView.swift in Sources */,
-				PK1A00000000000P07 /* PKWorldControls.swift in Sources */,
+				PK1A00000000000P10 /* PKVoyage.swift in Sources */,
+				PK1A00000000000P11 /* PKChartView.swift in Sources */,
+				PK1A00000000000P12 /* PKIslandView.swift in Sources */,
 				PK1A00000000000P08 /* PKBattleView.swift in Sources */,
 				PK1A00000000000P09 /* PKPartyView.swift in Sources */,
 				TM1A00000000000TM01 /* TMRandom.swift in Sources */,
@@ -1335,7 +1349,9 @@
 				PK1B00000000000P04 /* PKBattle.swift in Sources */,
 				PK1B00000000000P05 /* PKGameLogic.swift in Sources */,
 				PK1B00000000000P06 /* ThalassaView.swift in Sources */,
-				PK1B00000000000P07 /* PKWorldControls.swift in Sources */,
+				PK1B00000000000P10 /* PKVoyage.swift in Sources */,
+				PK1B00000000000P11 /* PKChartView.swift in Sources */,
+				PK1B00000000000P12 /* PKIslandView.swift in Sources */,
 				PK1B00000000000P08 /* PKBattleView.swift in Sources */,
 				PK1B00000000000P09 /* PKPartyView.swift in Sources */,
 				TM1B00000000000TM01 /* TMRandom.swift in Sources */,
@@ -1380,6 +1396,10 @@
 				PK1C00000000000P02 /* PKSaveState.swift in Sources */,
 				PK1C00000000000P03 /* PKSaveStore.swift in Sources */,
 				PK1C00000000000P04 /* PKBattle.swift in Sources */,
+				PK1C00000000000P05 /* PKGameLogic.swift in Sources */,
+				PK1C00000000000P10 /* PKVoyage.swift in Sources */,
+				PK1C00000000000P11 /* PKChartView.swift in Sources */,
+				SH00000000000000000034 /* Haptics.swift in Sources */,
 				TM1C00000000000TM01 /* TMRandom.swift in Sources */,
 				TM1C00000000000TM02 /* TMMap.swift in Sources */,
 				TM1C00000000000TM03 /* TMAtlas.swift in Sources */,

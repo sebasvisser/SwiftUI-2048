@@ -15,13 +15,20 @@ struct PKBattleView: View {
 
     let game: PKGameLogic
     let battle: PKBattle
-    let sprites: TMSpriteAtlas?
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var showingSwitch = false
 
     var body: some View {
         VStack(spacing: .Compass.md) {
+            if let title = game.battleTitle {
+                Text(title.uppercased())
+                    .font(.Compass.tag)
+                    .kerning(1.6)
+                    .foregroundStyle(Color.Compass.textOnAccent.opacity(0.85))
+                    .accessibilityLabel("Fighting in \(title)")
+            }
+
             combatants
             logView
 
@@ -35,13 +42,27 @@ struct PKBattleView: View {
             }
         }
         .padding(.Compass.base)
-        // The fight is lit by the place it happens in: the same sky gradient the
-        // world outside is drawn against, so stepping into a battle is a change
-        // of framing rather than a change of world.
+        // The fight is lit by the place it happens in: the ground's painting
+        // when it exists, its waters when it does not — stepping into a battle
+        // is a change of framing, not a change of world.
         .background {
-            LinearGradient(colors: [game.scenePalette.skyTop, game.scenePalette.skyBottom],
-                           startPoint: .top, endPoint: .bottom)
-                .ignoresSafeArea()
+            ZStack {
+                if let name = game.battleBackdrop,
+                   let image = TMImageLoader.cgImage(named: name, subdirectory: "Art/backdrops") {
+                    GeometryReader { proxy in
+                        Image(decorative: image, scale: 1)
+                            .resizable()
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: proxy.size.width, height: proxy.size.height)
+                            .clipped()
+                    }
+                    Color.Compass.navyDeep.opacity(0.55)
+                } else {
+                    LinearGradient(colors: [Color.Compass.navy, Color.Compass.navyDeep],
+                                   startPoint: .top, endPoint: .bottom)
+                }
+            }
+            .ignoresSafeArea()
         }
     }
 

@@ -11,8 +11,6 @@ import SwiftUI
 struct ThalassaView: View {
 
     @State private var game = PKGameLogic()
-    @State private var tileset: TMTileset? = TMTileset(name: "thalassa_overworld")
-    @State private var sprites: TMSpriteAtlas? = TMSpriteAtlas(name: "thalassa_sprites")
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -136,24 +134,32 @@ struct ThalassaView: View {
     // MARK: - World
 
     private var worldScreen: some View {
-        VStack(spacing: 0) {
-            if let world = game.world {
-                // The world is drawn, not tiled: see docs/art-bible.md §5.
-                ISOWorldView(scene: ISOScene(map: world.map), world: world)
+        GeometryReader { proxy in
+            ZStack(alignment: .bottom) {
+                if let voyage = game.voyage {
+                    // The world is a chart being drawn, and drawn on:
+                    // see docs/thalassa-voyage.md.
+                    PKChartView(game: game, voyage: voyage)
 
-                PKWorldControls(game: game, world: world)
-            } else {
-                VStack(spacing: .Compass.md) {
-                    Image(systemName: "map")
-                        .font(.Compass.sectionTitle)
-                        .foregroundStyle(Color.Compass.textTertiary)
-                    Text("No maps are bundled.")
-                        .font(.Compass.body)
-                        .foregroundStyle(Color.Compass.textSecondary)
+                    if game.isDocked, let island = game.currentIsland {
+                        PKIslandView(game: game, island: island)
+                            .frame(height: max(320, proxy.size.height * 0.56))
+                            .transition(reduceMotion ? .opacity : .move(edge: .bottom))
+                    }
+                } else {
+                    VStack(spacing: .Compass.md) {
+                        Image(systemName: "map")
+                            .font(.Compass.sectionTitle)
+                            .foregroundStyle(Color.Compass.textTertiary)
+                        Text("The chart is missing from the content.")
+                            .font(.Compass.body)
+                            .foregroundStyle(Color.Compass.textSecondary)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
-                .frame(maxHeight: .infinity)
             }
         }
+        .animation(reduceMotion ? nil : .Compass.snappy, value: game.isDocked)
         .overlay {
             if game.dialogueRunner.isActive {
                 TMDialogueView(runner: game.dialogueRunner,
@@ -190,18 +196,12 @@ struct ThalassaView: View {
         return lines
     }
 
-    /// An integer scale keeps pixel art crisp; anything else resamples it.
-    private func tileSide(for size: CGSize) -> CGFloat {
-        let target = min(size.width, size.height) / 11
-        return max(16, (target / 8).rounded(.down) * 8)
-    }
-
     // MARK: - Battle
 
     @ViewBuilder
     private var battleScreen: some View {
         if let battle = game.battle {
-            PKBattleView(game: game, battle: battle, sprites: sprites)
+            PKBattleView(game: game, battle: battle)
         }
     }
 

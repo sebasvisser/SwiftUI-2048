@@ -459,7 +459,7 @@ final class ISORenderTests: XCTestCase {
     /// nothing, so the priority order matters more than the colour does.
     func testTheAccentGoesToOneKindOfThingOnly() throws {
         let bundle = Bundle(for: type(of: self))
-        for subdirectory in ["Maps/Thalassa", "Maps/Sunstone"] {
+        for subdirectory in ["Maps/Sunstone"] {
             for map in try TMMapLoader.loadAll(in: subdirectory, bundle: bundle).values {
                 let (reason, accents) = ISOScene.accent(on: map)
                 XCTAssertNotEqual(reason, .none, "\(map.id) directs the eye nowhere")
@@ -523,7 +523,7 @@ final class ISORenderTests: XCTestCase {
     /// rather than asserted about.
     @MainActor
     func testRendersEveryShippedMapForReview() throws {
-        for (game, subdirectory) in [("thalassa", "Maps/Thalassa"), ("sunstone", "Maps/Sunstone")] {
+        for (game, subdirectory) in [("sunstone", "Maps/Sunstone")] {
             let maps = try TMMapLoader.loadAll(in: subdirectory, bundle: bundle())
             XCTAssertFalse(maps.isEmpty, "no \(game) maps in the test bundle")
 
@@ -668,10 +668,10 @@ final class TMDialogueTests: XCTestCase {
 
     /// Every npc object on every map must name a dialogue that exists — the
     /// alternative is a person who turns to face you and says nothing.
+    /// Thalassa's people live on its chart now and are checked in its own
+    /// suite; only Sunstone still places NPCs on maps.
     func testEveryPlacedNPCHasItsConversation() throws {
         let pairs: [(String, Set<String>)] = try [
-            ("Maps/Thalassa", Set((bundle().url(forResource: "thalassa_content", withExtension: "json")
-                .map { try PKContentLoader.load(contentsOf: $0).allDialogues.map(\.id) } ?? []))),
             ("Maps/Sunstone", Set((bundle().url(forResource: "sunstone_content", withExtension: "json")
                 .map { try GSContentLoader.load(contentsOf: $0).allDialogues.map(\.id) } ?? []))),
         ]

@@ -2,12 +2,16 @@
 //  PKGameLogic.swift
 //  SwiftUI2048
 //
-//  Thalassa — the runtime that ties the world, the battles and the save file
+//  Thalassa — the runtime that ties the chart, the battles and the save file
 //  together.
 //
-//  It owns no rules of its own. Walking belongs to TMWorld, fighting belongs to
-//  PKBattle, and the numbers belong to PKRules; this decides when each of those
-//  happens and writes the result down.
+//  It owns no rules of its own. Sailing belongs to PKVoyage, fighting belongs
+//  to PKBattle, and the numbers belong to PKRules; this decides when each of
+//  those happens and writes the result down.
+//
+//  Whether a crossing meets a creature is rolled HERE, from the run's seeded
+//  stream, before the boat leaves the quay. The voyage carries the answer and
+//  reports back when the boat gets there — determinism stays with the seed.
 //
 
 import Foundation
@@ -30,21 +34,29 @@ final class PKGameLogic {
     let content: PKContent?
     let contentError: String?
     private let store: PKSaveStore
-    private let maps: [String: TMMap]
     private(set) var random: TMRandomSource
 
     // MARK: State
 
     private(set) var screen: Screen = .title
     private(set) var state: PKSaveState?
-    private(set) var world: TMWorld?
+    private(set) var voyage: PKVoyage?
     private(set) var battle: PKBattle?
+
+    /// True when the island panel is up over the chart; false when the whole
+    /// chart has the table.
+    private(set) var isDocked = true
 
     /// The most recent thing worth telling the player, shown as a banner.
     private(set) var notice: String?
 
-    /// The world's murmur — see GSGameLogic. Shared behaviour, separate runs.
+    /// The world's murmur — arrivals, finds, the sea. Capped like a memory.
     private(set) var log: [String] = []
+
+    /// Painted backdrop for the current battle, named for its encounter table.
+    private(set) var battleBackdrop: String?
+    /// The place-name banner for a wild battle ("The Black Water").
+    private(set) var battleTitle: String?
 
     func append(toLog line: String?) {
         guard let line, !line.isEmpty else { return }
@@ -53,48 +65,22 @@ final class PKGameLogic {
         notice = nil
     }
 
-    /// The Look verb: object first, then a one-time find, then a look line,
-    /// then an honest nothing. Silence is never the answer.
-    func look() {
-        guard let world, !world.isStepping else { return }
-        if world.interact() != nil { return }
-
-        let spot = world.facedPoint
-        if let find = world.map.find(at: spot), var current = state {
-            let key = "found_\(world.map.id)_\(spot.x)_\(spot.y)"
-            if !current.flags.contains(key) {
-                append(toLog: find.text)
-                current.flags.insert(key)
-                if let extra = find.sets { current.flags.insert(extra) }
-                state = current
-                world.flags = current.flags
-                save()
-                return
-            }
-        }
-        if let look = world.map.look(at: spot) {
-            append(toLog: look.text)
-            return
-        }
-        append(toLog: "Nothing that wants looking at.")
-    }
-
     /// One conversation at a time. Flags set by choices land in the save, which
     /// is how a promise made in dialogue becomes something the world remembers.
     let dialogueRunner = TMDialogueRunner()
     private(set) var lastTrainer: PKTrainer?
 
-    /// Steps taken since the last wild encounter. A short grace period after one
-    /// fight stops a grass tile becoming a wall of battles.
-    private var stepsSinceEncounter = 0
-    private static let encounterGrace = 4
-
     var hasSave: Bool { store.hasSave }
+
+    /// The island the run is standing on. Nil only before a run exists.
+    var currentIsland: PKIsland? {
+        guard let content, let state else { return nil }
+        return content.chart?.island(state.islandID)
+    }
 
     // MARK: Init
 
     init(content: PKContent? = nil,
-         maps: [String: TMMap]? = nil,
          store: PKSaveStore = PKSaveStore(),
          random: TMRandomSource = TMSystemRandom()) {
 
@@ -111,12 +97,6 @@ final class PKGameLogic {
             }
         }
 
-        if let maps {
-            self.maps = maps
-        } else {
-            self.maps = (try? TMMapLoader.loadAll(in: "Maps/Thalassa")) ?? [:]
-        }
-
         self.store = store
         self.random = random
     }
@@ -124,11 +104,9 @@ final class PKGameLogic {
     // MARK: Lifecycle
 
     func newGame() {
-        guard let content else { return }
+        guard let chart = content?.chart else { return }
         let seed = UInt64.random(in: 1...UInt64.max)
-        var fresh = PKSaveState(startMap: content.startMap,
-                                at: maps[content.startMap]?.spawn ?? TMPoint(x: 1, y: 1),
-                                seed: seed)
+        var fresh = PKSaveState(startIsland: chart.start, seed: seed)
         fresh.give("snare", 5)
         fresh.give("salve", 3)
         fresh.coin = 200
@@ -141,7 +119,7 @@ final class PKGameLogic {
         guard let loaded = store.load() else { return }
         state = loaded
         random = TMSeededRandom(seed: loaded.seed)
-        buildWorld()
+        buildVoyage()
         screen = loaded.party.isEmpty ? .chooseStarter : .world
     }
 
@@ -150,107 +128,123 @@ final class PKGameLogic {
               let species = content.species(speciesID) else { return }
         current.add(PKCreature.fresh(species, level: 5, content: content))
         state = current
-        buildWorld()
+        buildVoyage()
         screen = .world
         notice = "\(species.name) joins you."
+        if let island = currentIsland { append(toLog: island.arrival) }
         save()
     }
 
-    private func buildWorld() {
-        guard let current = state, !maps.isEmpty else { return }
-        let built = TMWorld(maps: maps, startMap: current.mapID, start: current.position)
-        built.flags = current.flags
-        built.teleport(to: current.position, facing: current.facingDirection)
-
-        built.wanderRandom = random
-        built.onZone = { [weak self] zone, _ in
-            self?.handleZone(zone)
+    private func buildVoyage() {
+        guard let chart = content?.chart, let current = state else { return }
+        let built = PKVoyage(chart: chart, at: current.islandID)
+        built.onArrive = { [weak self] islandID in
+            self?.handleArrival(at: islandID)
         }
-        built.onWarp = { [weak self] _ in
-            self?.syncWorldIntoState()
-            self?.append(toLog: self?.world?.map.enterText)
-            self?.save()
+        built.onEncounter = { [weak self] route in
+            self?.startWildBattle(table: route.table)
         }
-        built.onInteract = { [weak self] object in
-            self?.handleInteract(object)
-        }
-        world = built
+        voyage = built
+        isDocked = true
     }
 
-    // MARK: Walking
+    // MARK: Sailing
 
-    /// Called by the view after a step lands, so the runtime can count steps and
-    /// roll encounters without the world knowing anything about creatures.
-    func didFinishStep() {
-        guard var current = state, let world else { return }
+    /// Casts off along a route, or explains why not. The encounter — whether,
+    /// and how far across — is rolled now, from the run's stream.
+    func sail(_ route: PKRoute) {
+        guard let voyage, let current = state, !voyage.isSailing,
+              route.from == current.islandID || route.to == current.islandID
+        else { return }
+
+        guard route.isOpen(flags: current.flags) else {
+            append(toLog: route.hint ?? "That water is not on your chart yet.")
+            return
+        }
+
+        var encounterAt: Double?
+        if random.chance(route.risk) {
+            encounterAt = Double(random.int(in: 30...80)) / 100
+        }
+
+        isDocked = false
+        voyage.beginSailing(route, encounterAt: encounterAt)
+        append(toLog: content?.chart?.texts?.setSail ?? "You cast off.")
+        // The save records the departure island; a crossing is never saved
+        // half-made.
+        save()
+    }
+
+    /// Collapses the island panel to the chart without sailing anywhere.
+    func showChart() {
+        isDocked = false
+    }
+
+    /// Raises the island panel again (tapping the island the boat is at).
+    func dock() {
+        guard voyage?.isSailing != true else { return }
+        isDocked = true
+    }
+
+    private func handleArrival(at islandID: String) {
+        guard var current = state else { return }
+        current.islandID = islandID
+        current.discovered.insert(islandID)
         current.steps += 1
-        current.position = world.position
-        current.mapID = world.map.id
-        current.facingDirection = world.facing
         state = current
-        if stepsSinceEncounter < PKGameLogic.encounterGrace {
-            stepsSinceEncounter += 1
+        isDocked = true
+        if let island = content?.chart?.island(islandID) {
+            append(toLog: island.arrival)
         }
+        save()
     }
 
-    private func syncWorldIntoState() {
-        guard var current = state, let world else { return }
-        current.position = world.position
-        current.mapID = world.map.id
-        current.facingDirection = world.facing
+    // MARK: Island actions
+
+    /// A deliberate hunt in the island's named ground. Always finds something —
+    /// the ground is where you go to look.
+    func explore() {
+        guard let ground = currentIsland?.ground else { return }
+        startWildBattle(table: ground.table)
+    }
+
+    func talk(to resident: PKResident) {
+        guard let content,
+              let dialogue = content.dialogue(resident.dialogue),
+              let current = state else { return }
+        dialogueRunner.onSetFlag = { [weak self] flag in self?.setFlag(flag) }
+        dialogueRunner.onEnd = { [weak self] in self?.save() }
+        dialogueRunner.begin(dialogue, speaker: resident.id, flags: current.flags)
+    }
+
+    func challengeCaptain() {
+        guard let content,
+              let trainerID = currentIsland?.captain,
+              let trainer = content.trainer(trainerID) else { return }
+        guard !(state?.flags.contains(trainer.flag) ?? false) else {
+            notice = trainer.defeat
+            return
+        }
+        startTrainerBattle(trainer)
+    }
+
+    /// Trade is honest arithmetic: coin for goods, no haggling, no stock.
+    func buy(_ item: PKItem) {
+        guard var current = state else { return }
+        guard current.coin >= item.price else {
+            notice = "Not enough coin."
+            return
+        }
+        current.coin -= item.price
+        current.give(item.id, 1)
         state = current
+        notice = "Bought \(item.name)."
+        save()
     }
 
-    private func handleZone(_ zone: TMZone) {
-        guard zone.kind == .encounter else { return }
-        guard stepsSinceEncounter >= PKGameLogic.encounterGrace else { return }
-        // Roughly one fight every five tiles of long grass.
-        guard random.chance(22) else { return }
-        startWildBattle(table: zone.key)
-    }
-
-    private func handleInteract(_ object: TMObject) {
-        guard let content else { return }
-
-        switch object.kind {
-        case "trainer":
-            guard let id = object.script, let trainer = content.trainer(id) else { return }
-            guard !(state?.flags.contains(trainer.flag) ?? false) else {
-                notice = trainer.defeat
-                return
-            }
-            startTrainerBattle(trainer)
-        case "npc":
-            guard let id = object.script,
-                  let dialogue = content.dialogue(id),
-                  let current = state else { return }
-            dialogueRunner.onSetFlag = { [weak self] flag in self?.setFlag(flag) }
-            dialogueRunner.onEnd = { [weak self] in
-                self?.world?.isInputLocked = false
-                self?.save()
-            }
-            world?.isInputLocked = true
-            dialogueRunner.begin(dialogue, speaker: object.id, flags: current.flags)
-        case "sign":
-            notice = object.script
-        case "heal":
-            healParty()
-            notice = "Your creatures are rested."
-        case "item":
-            guard let id = object.script, var current = state else { return }
-            guard !current.flags.contains("took_\(object.id)") else {
-                notice = "Nothing left here."
-                return
-            }
-            current.give(id, 1)
-            current.flags.insert("took_\(object.id)")
-            state = current
-            world?.flags = current.flags
-            notice = "Found \(content.item(id)?.name ?? id)."
-            save()
-        default:
-            break
-        }
+    func rest() {
+        healParty()
+        notice = "Your creatures are rested."
     }
 
     // MARK: Battles
@@ -283,8 +277,9 @@ final class PKGameLogic {
 
         battle = live
         lastTrainer = nil
+        battleBackdrop = "backdrop_\(table.id)"
+        battleTitle = table.title
         notice = table.intro
-        world?.isInputLocked = true
         screen = .battle
     }
 
@@ -302,18 +297,19 @@ final class PKGameLogic {
 
         battle = live
         lastTrainer = trainer
+        // A captain is fought where they live: their island's ground.
+        battleBackdrop = currentIsland?.ground.map { "backdrop_\($0.table)" }
+        battleTitle = nil
         notice = trainer.intro
-        world?.isInputLocked = true
         screen = .battle
     }
 
     /// Folds a finished battle back into the run: health, experience, levels,
-    /// evolutions, rewards.
+    /// evolutions, rewards — and, for a beaten captain, their chart.
     func concludeBattle() {
         guard let battle, let content, var current = state else { return }
 
         current.party = battle.playerParty
-        stepsSinceEncounter = 0
 
         switch battle.outcome {
         case .won:
@@ -323,6 +319,14 @@ final class PKGameLogic {
                 current.flags.insert(trainer.flag)
                 current.coin += trainer.reward
                 notice = "\(trainer.defeat) You take \(trainer.reward) coin."
+                if opensRoutes(trainer.flag) {
+                    append(toLog: content.chart?.texts?.chartDrawn
+                           ?? "A new line is drawn on your chart.")
+                }
+                if trainer.id == "t_keeper" {
+                    append(toLog: content.chart?.texts?.firstLight
+                           ?? "Across the water, the lamp is lit.")
+                }
             }
         case .caught(let creature):
             var caught = creature
@@ -340,15 +344,24 @@ final class PKGameLogic {
         state = current
         self.battle = nil
         lastTrainer = nil
-        world?.flags = current.flags
-        world?.isInputLocked = false
+        battleBackdrop = nil
+        battleTitle = nil
 
         if wiped {
             screen = .wiped
         } else {
             screen = .world
+            if voyage?.isSailing == true {
+                isDocked = false
+                voyage?.resume()
+            }
         }
         save()
+    }
+
+    /// Does any route on the chart unlock on exactly this flag?
+    private func opensRoutes(_ flag: String) -> Bool {
+        content?.chart?.routes.contains { $0.requires == flag } ?? false
     }
 
     /// Split evenly among everyone still standing, then level up and evolve.
@@ -405,7 +418,6 @@ final class PKGameLogic {
         }
         current.flags.insert(flag)
         state = current
-        world?.flags = current.flags
     }
 
     /// Spends one of an item and reports whether there was one to spend.
@@ -446,20 +458,20 @@ final class PKGameLogic {
         save()
     }
 
-    /// After a wipe: everyone is restored and the run continues from the start
-    /// map. Losing costs time, not the save.
+    /// After a wipe: everyone is restored and the boat is back at the start
+    /// island. Losing costs the crossing, not the save.
     func recoverFromWipe() {
-        guard let content, var current = state else { return }
+        guard let content, let chart = content.chart, var current = state else { return }
         for index in current.party.indices {
             guard let species = content.species(current.party[index].species) else { continue }
             current.party[index].restore(species, content: content)
         }
-        current.mapID = content.startMap
-        current.position = maps[content.startMap]?.spawn ?? TMPoint(x: 1, y: 1)
+        current.islandID = chart.start
         state = current
-        buildWorld()
+        voyage?.abandonCrossing(at: chart.start)
+        isDocked = true
         screen = .world
-        notice = "You wake up somewhere safe."
+        notice = chart.texts?.wipeReturn ?? "You wake up at the harbour. Somebody hauled the boat in."
         save()
     }
 
@@ -469,15 +481,6 @@ final class PKGameLogic {
 
     func clearNotice() {
         notice = nil
-    }
-
-    /// The palette of wherever the player is standing.
-    ///
-    /// A battle is not a separate place: it happens here, and it should be lit
-    /// by here. Falls back to the map's own declaration when there is no world
-    /// yet — the title screen, or a run that has not started.
-    var scenePalette: ISOPalette {
-        ISOPalette.named(world?.map.palette)
     }
 
     // MARK: Persistence

@@ -38,7 +38,7 @@ final class ThalassaTests: XCTestCase {
     private func content(species list: [PKSpecies],
                          moves: [PKMove]? = nil) -> PKContent {
         PKContent(
-            version: 1, startMap: "m", typeChart: chart(),
+            version: 1, typeChart: chart(),
             species: list,
             moves: moves ?? [
                 PKMove(id: "hit", name: "Hit", type: .stone, power: 40,
@@ -361,7 +361,7 @@ final class ThalassaTests: XCTestCase {
 
     func testAddingBeyondThePartyLimitOverflowsToTheBox() {
         let c = content(species: [species("a", types: [.sea])])
-        var state = PKSaveState(startMap: "m", at: TMPoint(x: 0, y: 0), seed: 1)
+        var state = PKSaveState(startIsland: "harbour", seed: 1)
         for _ in 0..<(PKSaveState.partyLimit + 2) {
             state.add(PKCreature.fresh(c.species("a")!, level: 5, content: c))
         }
@@ -371,7 +371,7 @@ final class ThalassaTests: XCTestCase {
     }
 
     func testInventoryCannotGoNegative() {
-        var state = PKSaveState(startMap: "m", at: TMPoint(x: 0, y: 0), seed: 1)
+        var state = PKSaveState(startIsland: "harbour", seed: 1)
         state.give("snare", 2)
         XCTAssertTrue(state.take("snare", 2))
         XCTAssertFalse(state.take("snare"), "there were none left")
@@ -380,7 +380,7 @@ final class ThalassaTests: XCTestCase {
 
     func testWipeoutIsOnlyTrueWithAPartyThatIsAllDown() {
         let c = content(species: [species("a", types: [.sea])])
-        var state = PKSaveState(startMap: "m", at: TMPoint(x: 0, y: 0), seed: 1)
+        var state = PKSaveState(startIsland: "harbour", seed: 1)
         XCTAssertFalse(state.isWipedOut, "an empty party is not a wipe")
 
         state.add(PKCreature.fresh(c.species("a")!, level: 5, content: c))
@@ -392,19 +392,20 @@ final class ThalassaTests: XCTestCase {
 
     func testASaveRoundTripsLosslessly() throws {
         let c = content(species: [species("a", types: [.sea])])
-        var state = PKSaveState(startMap: "m", at: TMPoint(x: 3, y: 4), seed: 12345)
+        var state = PKSaveState(startIsland: "harbour", seed: 12345)
         state.add(PKCreature.fresh(c.species("a")!, level: 7, content: c))
         state.give("snare", 3)
         state.flags.insert("beat_kid")
         state.coin = 250
-        state.facingDirection = .left
+        state.islandID = "pans"
+        state.discovered.insert("pans")
 
         let data = try JSONEncoder().encode(state)
         let restored = try JSONDecoder().decode(PKSaveState.self, from: data)
 
         XCTAssertEqual(restored, state)
-        XCTAssertEqual(restored.facingDirection, .left)
-        XCTAssertEqual(restored.position, TMPoint(x: 3, y: 4))
+        XCTAssertEqual(restored.islandID, "pans")
+        XCTAssertEqual(restored.discovered, ["harbour", "pans"])
         XCTAssertEqual(restored.seed, 12345, "the run must resume the same stream of luck")
     }
 
@@ -414,7 +415,7 @@ final class ThalassaTests: XCTestCase {
         defer { try? FileManager.default.removeItem(at: directory) }
 
         let store = PKSaveStore(directory: directory)
-        var state = PKSaveState(startMap: "m", at: TMPoint(x: 1, y: 1), seed: 5)
+        var state = PKSaveState(startIsland: "harbour", seed: 5)
         state.version = PKSaveState.currentVersion + 1
         XCTAssertTrue(store.save(state))
         XCTAssertNil(store.load(), "a save from a newer shape must not be loaded")
@@ -515,113 +516,351 @@ final class ThalassaTests: XCTestCase {
                        "two trainers sharing a flag would defeat each other")
     }
 
-    // MARK: - Shipped maps
+    // MARK: - The shipped chart
 
-    private func shippedMaps() throws -> [String: TMMap] {
-        try TMMapLoader.loadAll(in: "Maps/Thalassa", bundle: Bundle(for: type(of: self)))
+    private func shippedChart() throws -> (PKContent, PKChart) {
+        let c = try shipped()
+        return (c, try XCTUnwrap(c.chart, "the shipped content must carry the chart"))
     }
 
-    func testShippedMapsAreStructurallySound() throws {
-        let maps = try shippedMaps()
-        XCTAssertFalse(maps.isEmpty, "no Thalassa maps in the test bundle")
+    func testTheChartIsStructurallySound() throws {
+        let (c, chart) = try shippedChart()
+        let islandIDs = chart.islands.map(\.id)
+        XCTAssertEqual(Set(islandIDs).count, islandIDs.count, "duplicate island ids")
+        XCTAssertNotNil(chart.island(chart.start), "the start island must exist")
 
-        let known = Set(maps.keys)
-        var problems: [String] = []
-        for map in maps.values {
-            problems.append(contentsOf: map.integrityProblems(knownMaps: known))
+        for island in chart.islands {
+            XCTAssertTrue((0...1).contains(island.x) && (0...1).contains(island.y),
+                          "\(island.id) is off the chart")
+            if let ground = island.ground {
+                XCTAssertNotNil(c.encounterTable(ground.table),
+                                "\(island.id) hunts missing table '\(ground.table)'")
+            }
+            if let captain = island.captain {
+                XCTAssertNotNil(c.trainer(captain), "\(island.id) hosts missing captain '\(captain)'")
+            }
+            for resident in island.residents {
+                XCTAssertNotNil(c.dialogue(resident.dialogue),
+                                "\(island.id)/\(resident.id) speaks missing dialogue '\(resident.dialogue)'")
+            }
+            for itemID in island.shop {
+                XCTAssertNotNil(c.item(itemID), "\(island.id) sells missing item '\(itemID)'")
+            }
         }
-        XCTAssertEqual(problems, [], "map problems: \(problems)")
+
+        let routeIDs = chart.routes.map(\.id)
+        XCTAssertEqual(Set(routeIDs).count, routeIDs.count, "duplicate route ids")
+        for route in chart.routes {
+            XCTAssertNotNil(chart.island(route.from), "\(route.id) starts nowhere")
+            XCTAssertNotNil(chart.island(route.to), "\(route.id) ends nowhere")
+            XCTAssertNotNil(c.encounterTable(route.table),
+                            "\(route.id) rolls missing table '\(route.table)'")
+            XCTAssertTrue((0...100).contains(route.risk), "\(route.id) risk out of range")
+            for pair in route.via {
+                XCTAssertEqual(pair.count, 2, "\(route.id) has a malformed waypoint")
+            }
+            if route.requires != nil {
+                XCTAssertNotNil(route.hint, "\(route.id) is locked but never explains itself")
+            }
+        }
     }
 
-    func testEveryMapIsReachableFromTheStart() throws {
-        let content = try shipped()
-        let maps = try shippedMaps()
+    /// Every gate must be a captain's flag: the chart opens by beating people,
+    /// never by a flag nothing grants.
+    func testEveryRouteGateIsSomeCaptainsFlag() throws {
+        let (c, chart) = try shippedChart()
+        let grantable = Set(c.trainers.map(\.flag))
+        for route in chart.routes {
+            guard let requires = route.requires else { continue }
+            XCTAssertTrue(grantable.contains(requires),
+                          "\(route.id) requires '\(requires)', which no captain grants")
+        }
+    }
 
-        var reached: Set<String> = [content.startMap]
-        var frontier = [content.startMap]
+    private func reachable(on chart: PKChart, flags: Set<String>) -> Set<String> {
+        var reached: Set<String> = [chart.start]
+        var frontier = [chart.start]
         while let current = frontier.popLast() {
-            for warp in maps[current]?.allWarps ?? [] where !reached.contains(warp.to) {
-                reached.insert(warp.to)
-                frontier.append(warp.to)
+            for route in chart.routes(from: current) where route.isOpen(flags: flags) {
+                let other = route.other(than: current)
+                if !reached.contains(other) {
+                    reached.insert(other)
+                    frontier.append(other)
+                }
             }
         }
-        XCTAssertEqual(reached, Set(maps.keys),
-                       "unreachable maps: \(Set(maps.keys).subtracting(reached))")
+        return reached
     }
 
-    func testEveryEncounterZoneNamesARealTable() throws {
-        let content = try shipped()
-        for map in try shippedMaps().values {
-            for zone in map.allZones where zone.kind == .encounter {
-                XCTAssertNotNil(content.encounterTable(zone.key),
-                                "\(map.id) has an encounter zone for missing table '\(zone.key)'")
+    /// The voyage in fast-forward: beat every captain you can reach, take the
+    /// charts they draw, sail on. The whole archipelago must open, and it must
+    /// take more than one round — an all-open chart has no journey in it.
+    func testTheArchipelagoOpensCompletelyAndInOrder() throws {
+        let (c, chart) = try shippedChart()
+
+        var flags: Set<String> = []
+        var rounds = 0
+        while rounds < 12 {
+            rounds += 1
+            let reached = reachable(on: chart, flags: flags)
+            var gained = false
+            for islandID in reached {
+                guard let trainerID = chart.island(islandID)?.captain,
+                      let trainer = c.trainer(trainerID),
+                      !flags.contains(trainer.flag) else { continue }
+                flags.insert(trainer.flag)
+                gained = true
             }
+            if !gained { break }
         }
+
+        XCTAssertEqual(reachable(on: chart, flags: flags), Set(chart.islands.map(\.id)),
+                       "islands nobody can ever dock at")
+        XCTAssertEqual(flags.count, c.trainers.count, "captains nobody can ever fight")
+        XCTAssertGreaterThan(rounds, 2, "the whole sea opened at once — where is the voyage?")
     }
 
-    func testEveryTrainerObjectNamesARealTrainer() throws {
-        let content = try shipped()
-        for map in try shippedMaps().values {
-            for object in map.allObjects where object.kind == "trainer" {
-                XCTAssertNotNil(object.script.flatMap { content.trainer($0) },
-                                "\(map.id) places unknown trainer '\(object.script ?? "nil")'")
-            }
-        }
+    /// The specific gates the pacing depends on.
+    func testTheGatesActuallyGate() throws {
+        let (c, chart) = try shippedChart()
+        let everything = Set(c.trainers.map(\.flag))
+
+        XCTAssertFalse(reachable(on: chart, flags: []).contains("pans"),
+                       "the Pans must wait for Zoe's chart")
+        XCTAssertFalse(reachable(on: chart, flags: everything.subtracting(["beat_diver"]))
+                        .contains("lamp"),
+                       "the Lamp must wait for Mira's chart, whatever else is won")
+        XCTAssertTrue(reachable(on: chart, flags: []).contains("terraces"),
+                      "the first crossing must be free or the game never starts")
     }
 
-    func testEveryItemObjectNamesARealItem() throws {
-        let content = try shipped()
-        for map in try shippedMaps().values {
-            for object in map.allObjects where object.kind == "item" {
-                XCTAssertNotNil(object.script.flatMap { content.item($0) },
-                                "\(map.id) places unknown item '\(object.script ?? "nil")'")
+    /// No species may be locked out of the run: grounds, sea crossings,
+    /// starters and evolution must cover the whole book of beasts.
+    func testEverySpeciesRemainsObtainable() throws {
+        let (c, chart) = try shippedChart()
+
+        var obtainable = Set(c.starters)
+        for island in chart.islands {
+            guard let ground = island.ground,
+                  let table = c.encounterTable(ground.table) else { continue }
+            obtainable.formUnion(table.entries.map(\.species))
+        }
+        for route in chart.routes {
+            guard let table = c.encounterTable(route.table) else { continue }
+            obtainable.formUnion(table.entries.map(\.species))
+        }
+        var grew = true
+        while grew {
+            grew = false
+            for id in obtainable {
+                if let next = c.species(id)?.evolvesTo, !obtainable.contains(next) {
+                    obtainable.insert(next)
+                    grew = true
+                }
             }
         }
+        XCTAssertEqual(obtainable, Set(c.species.map(\.id)),
+                       "unobtainable: \(Set(c.species.map(\.id)).subtracting(obtainable))")
+    }
+
+    /// Everyone the writer gave a voice must stand somewhere on the chart.
+    func testEveryDialogueBelongsToSomeResident() throws {
+        let (c, chart) = try shippedChart()
+        let spoken = Set(chart.islands.flatMap { $0.residents.map(\.dialogue) })
+        for dialogue in c.allDialogues {
+            XCTAssertTrue(spoken.contains(dialogue.id),
+                          "dialogue '\(dialogue.id)' belongs to nobody on any island")
+        }
+    }
+}
+
+// MARK: - The voyage
+
+final class ThalassaVoyageTests: XCTestCase {
+
+    private func fixtureChart(risk: Int = 100, requires: String? = nil) -> PKChart {
+        PKChart(start: "a",
+                islands: [
+                    PKIsland(id: "a", name: "A", x: 0.2, y: 0.5, blurb: "",
+                             arrival: "A again.", residents: []),
+                    PKIsland(id: "b", name: "B", x: 0.8, y: 0.5, blurb: "",
+                             arrival: "B at last.", residents: []),
+                ],
+                routes: [
+                    PKRoute(id: "ab", name: "The Crossing", from: "a", to: "b",
+                            via: [[0.5, 0.35]], table: "t", risk: risk,
+                            requires: requires, hint: requires.map { _ in "Locked." }),
+                ])
+    }
+
+    func testTheBoatCrossesMeetsItsEncounterOnceAndArrives() {
+        let chart = fixtureChart()
+        let voyage = PKVoyage(chart: chart, at: "a")
+        var arrivals: [String] = []
+        var encounters: [String] = []
+        voyage.onArrive = { arrivals.append($0) }
+        voyage.onEncounter = { encounters.append($0.table) }
+
+        voyage.beginSailing(chart.routes[0], encounterAt: 0.5)
+        XCTAssertTrue(voyage.isSailing)
+
+        var safety = 0
+        while voyage.sailing?.paused != true, safety < 500 {
+            voyage.advance(by: 0.05)
+            safety += 1
+        }
+        XCTAssertEqual(encounters, ["t"], "the encounter fires at its point")
+        XCTAssertTrue(voyage.isSailing, "a battle does not finish the crossing")
+
+        let held = voyage.sailing!.progress
+        voyage.advance(by: 5)
+        XCTAssertEqual(voyage.sailing!.progress, held, "a paused boat holds its water")
+
+        voyage.resume()
+        safety = 0
+        while voyage.isSailing, safety < 500 {
+            voyage.advance(by: 0.05)
+            safety += 1
+        }
+        XCTAssertEqual(arrivals, ["b"])
+        XCTAssertEqual(voyage.islandID, "b")
+        XCTAssertEqual(encounters, ["t"], "one roll per crossing, never two")
+    }
+
+    func testACalmCrossingJustArrives() {
+        let chart = fixtureChart()
+        let voyage = PKVoyage(chart: chart, at: "a")
+        var encounters = 0
+        voyage.onEncounter = { _ in encounters += 1 }
+
+        voyage.beginSailing(chart.routes[0], encounterAt: nil)
+        var safety = 0
+        while voyage.isSailing, safety < 500 {
+            voyage.advance(by: 0.05)
+            safety += 1
+        }
+        XCTAssertEqual(voyage.islandID, "b")
+        XCTAssertEqual(encounters, 0)
+    }
+
+    func testGeometryWalksTheLineEndToEnd() {
+        let line = [CGPoint(x: 0, y: 0), CGPoint(x: 1, y: 0), CGPoint(x: 1, y: 1)]
+        XCTAssertEqual(PKVoyage.length(of: line), 2, accuracy: 0.0001)
+        XCTAssertEqual(PKVoyage.point(along: line, fraction: 0), CGPoint(x: 0, y: 0))
+        XCTAssertEqual(PKVoyage.point(along: line, fraction: 1), CGPoint(x: 1, y: 1))
+        let mid = PKVoyage.point(along: line, fraction: 0.5)
+        XCTAssertEqual(mid.x, 1, accuracy: 0.0001)
+        XCTAssertEqual(mid.y, 0, accuracy: 0.0001)
+    }
+
+    /// Whether a crossing meets a creature comes from the run's seed: the same
+    /// save, reloaded, rolls the same sea.
+    func testCrossingLuckIsTheRunsLuck() throws {
+        let species = PKSpecies(id: "s", name: "S", types: [.sea], blurb: "",
+                                baseHP: 40, baseAttack: 40, baseDefence: 40, baseSpeed: 40,
+                                catchRate: 100, moves: [PKLearnable(move: "hit", level: 1)],
+                                evolvesTo: nil, evolvesAt: nil, art: nil)
+        let content = PKContent(
+            version: 2, typeChart: PKTypeChart(multipliers: [:]),
+            species: [species],
+            moves: [PKMove(id: "hit", name: "Hit", type: .sea, power: 40,
+                           accuracy: 100, uses: 20, blurb: "", effect: nil)],
+            items: [],
+            encounters: [PKEncounterTable(id: "t",
+                                          entries: [PKEncounterEntry(species: "s", weight: 1)],
+                                          minLevel: 3, maxLevel: 5)],
+            trainers: [], starters: [],
+            chart: fixtureChart(risk: 50))
+
+        func roll() throws -> [Bool] {
+            let directory = URL(fileURLWithPath: NSTemporaryDirectory())
+                .appendingPathComponent("PKVoyageTest-\(UUID().uuidString)", isDirectory: true)
+            defer { try? FileManager.default.removeItem(at: directory) }
+
+            let store = PKSaveStore(directory: directory)
+            var state = PKSaveState(startIsland: "a", seed: 4242)
+            state.add(PKCreature.fresh(species, level: 5, content: content))
+            store.save(state)
+
+            let game = PKGameLogic(content: content, store: store)
+            game.continueGame()
+            let voyage = try XCTUnwrap(game.voyage)
+
+            var luck: [Bool] = []
+            for _ in 0..<8 {
+                game.sail(content.chart!.routes[0])
+                luck.append(voyage.sailing?.encounterAt != nil)
+                voyage.abandonCrossing(at: "a")
+            }
+            return luck
+        }
+
+        let first = try roll()
+        let second = try roll()
+        XCTAssertEqual(first, second, "the same seed must sail the same sea")
+        XCTAssertTrue(first.contains(true), "at 50 percent risk, eight crossings should meet something")
+        XCTAssertTrue(first.contains(false), "and should not meet something every time")
+    }
+
+    func testALockedRouteRefusesToSail() throws {
+        let content = PKContent(
+            version: 2, typeChart: PKTypeChart(multipliers: [:]),
+            species: [], moves: [], items: [], encounters: [], trainers: [], starters: [],
+            chart: fixtureChart(requires: "beat_nobody"))
+
+        let directory = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("PKVoyageTest-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let store = PKSaveStore(directory: directory)
+        store.save(PKSaveState(startIsland: "a", seed: 7))
+
+        let game = PKGameLogic(content: content, store: store)
+        game.continueGame()
+
+        game.sail(content.chart!.routes[0])
+        XCTAssertNil(game.voyage?.sailing, "a locked route must not begin")
+        XCTAssertEqual(game.log.last, "Locked.", "the refusal explains itself")
     }
 }
 
 // MARK: - Rendering
 
-/// The canvas renderer is where a correct model can still show nothing at all:
-/// a wrong tile index, a missing atlas, a camera off the map. These render the
-/// real view and write it out so it can be looked at.
+/// The chart renderer is where a correct model can still show nothing at all.
+/// This renders the real view over the real shipped content and writes it out
+/// so it can be looked at.
 final class ThalassaRenderTests: XCTestCase {
 
-    private func bundle() -> Bundle { Bundle(for: type(of: self)) }
-
-
-    func testSpriteAtlasResolvesTheFramesTheMapsAskFor() throws {
-        let atlas = try XCTUnwrap(TMSpriteAtlas(name: "thalassa_sprites", bundle: bundle()))
-        let maps = try TMMapLoader.loadAll(in: "Maps/Thalassa", bundle: bundle())
-
-        for map in maps.values {
-            for object in map.allObjects {
-                guard let sprite = object.sprite else { continue }
-                XCTAssertNotNil(atlas.frame(sprite),
-                                "\(map.id) places sprite '\(sprite)', which is not in the atlas")
-            }
-        }
-        XCTAssertNotNil(atlas.walkFrame("player", facing: .down, step: 0),
-                        "the player has no sprite, so the map would show a placeholder")
-    }
-
-
     @MainActor
-    func testTheWorldRendersActualPixels() throws {
-        let maps = try TMMapLoader.loadAll(in: "Maps/Thalassa", bundle: bundle())
-        let world = TMWorld(maps: maps, startMap: "harbour_town")
+    func testTheChartRendersActualPixels() throws {
+        let content = try PKContentLoader.loadBundled(Bundle(for: type(of: self)))
+        let directory = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("PKChartRender-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
 
-        let view = ISOWorldView(scene: ISOScene(map: world.map), world: world)
-            .frame(width: 384, height: 384)
+        let store = PKSaveStore(directory: directory)
+        var state = PKSaveState(startIsland: content.chart!.start, seed: 1)
+        if let starter = content.starters.first.flatMap({ content.species($0) }) {
+            state.add(PKCreature.fresh(starter, level: 5, content: content))
+        }
+        // A mid-run chart: some of it known, some of it still hearsay.
+        state.discovered = [content.chart!.start, "terraces"]
+        state.flags = ["beat_kid"]
+        store.save(state)
 
+        let game = PKGameLogic(content: content, store: store)
+        game.continueGame()
+        let voyage = try XCTUnwrap(game.voyage)
+
+        let view = PKChartView(game: game, voyage: voyage)
+            .frame(width: 390, height: 640)
         let renderer = ImageRenderer(content: view)
         renderer.scale = 2
 
         let url = URL(fileURLWithPath: NSTemporaryDirectory())
-            .appendingPathComponent("thalassa_world.png")
+            .appendingPathComponent("thalassa_chart.png")
 
         #if canImport(UIKit)
-        let image = try XCTUnwrap(renderer.uiImage, "the map produced no image at all")
+        let image = try XCTUnwrap(renderer.uiImage, "the chart produced no image at all")
         try XCTUnwrap(image.pngData()).write(to: url)
         #else
         let image = try XCTUnwrap(renderer.nsImage)
@@ -629,7 +868,7 @@ final class ThalassaRenderTests: XCTestCase {
         try XCTUnwrap(rep.representation(using: .png, properties: [:])).write(to: url)
         #endif
 
-        print("WORLD RENDERED: \(url.path)")
-        XCTAssertEqual(image.size.width, 384, accuracy: 1)
+        print("CHART RENDERED: \(url.path)")
+        XCTAssertEqual(image.size.width, 390, accuracy: 1)
     }
 }

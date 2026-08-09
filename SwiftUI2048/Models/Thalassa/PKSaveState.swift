@@ -113,14 +113,17 @@ struct PKCreature: Codable, Equatable, Sendable, Identifiable {
 struct PKSaveState: Codable, Equatable, Sendable {
 
     /// Bumped when the shape changes. An older save is discarded rather than
-    /// guessed at — a half-migrated run is worse than a fresh one.
-    static let currentVersion = 1
+    /// guessed at — a half-migrated run is worse than a fresh one. Version 2 is
+    /// the Voyage: the run stands on an island instead of a tile.
+    static let currentVersion = 2
     var version: Int = PKSaveState.currentVersion
 
-    var mapID: String
-    var x: Int
-    var y: Int
-    var facing: String
+    /// Where the boat is docked. Mid-crossing is never saved: a save during a
+    /// sail records the departure island, and the crossing is simply not taken.
+    var islandID: String
+
+    /// Islands the player has docked at. The chart draws the rest as outlines.
+    var discovered: Set<String>
 
     var party: [PKCreature]
     var box: [PKCreature]
@@ -133,6 +136,7 @@ struct PKSaveState: Codable, Equatable, Sendable {
     var seen: Set<String>
     var caught: Set<String>
 
+    /// Crossings sailed. Kept under its old name; the scoreboard reads it.
     var steps: Int
     var battlesWon: Int
 
@@ -140,11 +144,9 @@ struct PKSaveState: Codable, Equatable, Sendable {
     /// rather than rerolling it on load.
     var seed: UInt64
 
-    init(startMap: String, at point: TMPoint, seed: UInt64) {
-        self.mapID = startMap
-        self.x = point.x
-        self.y = point.y
-        self.facing = "down"
+    init(startIsland: String, seed: UInt64) {
+        self.islandID = startIsland
+        self.discovered = [startIsland]
         self.party = []
         self.box = []
         self.inventory = [:]
@@ -155,30 +157,6 @@ struct PKSaveState: Codable, Equatable, Sendable {
         self.steps = 0
         self.battlesWon = 0
         self.seed = seed
-    }
-
-    var position: TMPoint {
-        get { TMPoint(x: x, y: y) }
-        set { x = newValue.x; y = newValue.y }
-    }
-
-    var facingDirection: GridDirection {
-        get {
-            switch facing {
-            case "up": return .up
-            case "left": return .left
-            case "right": return .right
-            default: return .down
-            }
-        }
-        set {
-            switch newValue {
-            case .up: facing = "up"
-            case .down: facing = "down"
-            case .left: facing = "left"
-            case .right: facing = "right"
-            }
-        }
     }
 
     /// The first creature that can still fight.

@@ -210,11 +210,105 @@ struct PKItem: Codable, Equatable, Sendable, Identifiable {
     let icon: String
 }
 
+// MARK: - The chart
+
+/// The world, as a nautical chart: islands at unit coordinates, routes between
+/// them. See docs/thalassa-voyage.md — there is no grid and no walking; the
+/// chart IS the geography, and it is content, never code.
+struct PKChart: Codable, Equatable, Sendable {
+    let start: String
+    let islands: [PKIsland]
+    let routes: [PKRoute]
+    /// The handful of recurring log lines the writer owns. Optional so the
+    /// structure can ship ahead of the words.
+    var texts: PKChartTexts?
+
+    func island(_ id: String) -> PKIsland? { islands.first { $0.id == id } }
+    func route(_ id: String) -> PKRoute? { routes.first { $0.id == id } }
+
+    /// Every route touching an island, in content order.
+    func routes(from islandID: String) -> [PKRoute] {
+        routes.filter { $0.from == islandID || $0.to == islandID }
+    }
+
+    func route(between a: String, and b: String) -> PKRoute? {
+        routes.first {
+            ($0.from == a && $0.to == b) || ($0.from == b && $0.to == a)
+        }
+    }
+}
+
+struct PKIsland: Codable, Equatable, Sendable, Identifiable {
+    let id: String
+    let name: String
+    /// Position on the chart in unit coordinates (0...1 each axis).
+    let x: Double
+    let y: Double
+    let blurb: String
+    /// Logged when the boat docks. The player's eye, not a narrator's.
+    let arrival: String
+    /// Vista painting name under Art/islands, when it exists.
+    var art: String?
+    let residents: [PKResident]
+    /// Trainer id of the local captain, if one waits here.
+    var captain: String?
+    /// The island's named hunting ground, if it has one.
+    var ground: PKGround?
+    /// Item ids for sale here. Empty means no trade.
+    var shop: [String] = []
+    var heal: Bool = false
+
+    var point: CGPoint { CGPoint(x: x, y: y) }
+}
+
+struct PKResident: Codable, Equatable, Sendable, Identifiable {
+    let id: String
+    let name: String
+    let dialogue: String
+}
+
+struct PKGround: Codable, Equatable, Sendable {
+    let table: String
+    let blurb: String
+}
+
+struct PKRoute: Codable, Equatable, Sendable, Identifiable {
+    let id: String
+    let name: String
+    let from: String
+    let to: String
+    /// Waypoints the rhumb line bends through, in unit coordinates.
+    var via: [[Double]] = []
+    /// Encounter table rolled while crossing.
+    let table: String
+    /// Percent chance of one encounter per crossing.
+    let risk: Int
+    /// Flag that must be held before this route can be sailed.
+    var requires: String?
+    /// Shown when the player taps the locked line: who holds this chart.
+    var hint: String?
+
+    func other(than islandID: String) -> String {
+        islandID == from ? to : from
+    }
+
+    func isOpen(flags: Set<String>) -> Bool {
+        guard let requires else { return true }
+        return flags.contains(requires)
+    }
+}
+
+struct PKChartTexts: Codable, Equatable, Sendable {
+    var chartDrawn: String?
+    var setSail: String?
+    var wipeReturn: String?
+    var firstLight: String?
+}
+
 // MARK: - Content bundle
 
 struct PKContent: Codable, Equatable, Sendable {
     let version: Int
-    let startMap: String
     let typeChart: PKTypeChart
     let species: [PKSpecies]
     let moves: [PKMove]
@@ -226,6 +320,9 @@ struct PKContent: Codable, Equatable, Sendable {
     /// Conversations, in the shared tilemap dialogue format. Optional so the
     /// content that shipped before anyone could talk still decodes.
     var dialogues: [TMDialogue]?
+    /// The world. Optional so logic-only test fixtures need not build one;
+    /// the shipped content always has it.
+    var chart: PKChart?
 
     var allDialogues: [TMDialogue] { dialogues ?? [] }
     func dialogue(_ id: String) -> TMDialogue? { allDialogues.first { $0.id == id } }
