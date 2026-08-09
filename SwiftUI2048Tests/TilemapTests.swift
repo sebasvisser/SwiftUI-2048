@@ -565,3 +565,123 @@ final class ISORenderTests: XCTestCase {
         #endif
     }
 }
+
+// MARK: - Dialogue
+
+/// The dialogue engine's failure mode is mid-sentence, in front of the player:
+/// an option that goes nowhere, an entry that never matches, a locked door
+/// with no explanation. The integrity checker runs over every shipped
+/// conversation so those fail here instead.
+final class TMDialogueTests: XCTestCase {
+
+    private func bundle() -> Bundle { Bundle(for: type(of: self)) }
+
+    // MARK: Runner
+
+    private var sample: TMDialogue {
+        TMDialogue(id: "d", entries: [
+            TMDialogueEntry(line: "after", requires: ["done"]),
+            TMDialogueEntry(line: "start", requires: nil),
+        ], lines: [
+            TMDialogueLine(id: "start", speaker: "A", text: "Before.", options: [
+                TMDialogueOption(id: "o1", text: "Do the thing", requires: nil,
+                                 hint: nil, sets: ["done"], next: "mid"),
+                TMDialogueOption(id: "o2", text: "Locked", requires: ["key"],
+                                 hint: "Needs the key", sets: nil, next: nil),
+            ]),
+            TMDialogueLine(id: "mid", speaker: "A", text: "Middle.", options: []),
+            TMDialogueLine(id: "after", speaker: "A", text: "After.", options: nil),
+        ])
+    }
+
+    func testEntryGatingPicksTheFirstMatch() {
+        XCTAssertEqual(sample.entryLine(flags: [])?.id, "start")
+        XCTAssertEqual(sample.entryLine(flags: ["done"])?.id, "after",
+                       "a character says something different once you have done the thing")
+    }
+
+    @MainActor
+    func testChoosingSetsFlagsAndAdvances() {
+        let runner = TMDialogueRunner()
+        var setFlags: [String] = []
+        runner.onSetFlag = { setFlags.append($0) }
+
+        runner.begin(sample, speaker: "a", flags: [])
+        XCTAssertEqual(runner.line?.id, "start")
+
+        let options = runner.options(flags: [])
+        XCTAssertEqual(options.count, 2)
+        XCTAssertFalse(options[1].isAvailable)
+        XCTAssertEqual(options[1].hint, "Needs the key", "a locked option explains itself")
+
+        runner.choose(options[0])
+        XCTAssertEqual(setFlags, ["done"])
+        XCTAssertEqual(runner.line?.id, "mid")
+    }
+
+    @MainActor
+    func testChoosingALockedOptionIsInert() {
+        let runner = TMDialogueRunner()
+        runner.begin(sample, speaker: "a", flags: [])
+        let locked = runner.options(flags: []).first { !$0.isAvailable }!
+        runner.choose(locked)
+        XCTAssertEqual(runner.line?.id, "start", "a locked door does not open by pushing")
+    }
+
+    @MainActor
+    func testAnOptionWithNoNextEndsTheConversation() {
+        let runner = TMDialogueRunner()
+        var ended = false
+        runner.onEnd = { ended = true }
+        runner.begin(sample, speaker: "a", flags: ["key"])
+        let open = runner.options(flags: ["key"])[1]
+        XCTAssertTrue(open.isAvailable)
+        runner.choose(open)
+        XCTAssertFalse(runner.isActive)
+        XCTAssertTrue(ended)
+    }
+
+    // MARK: Shipped content
+
+    func testEveryShippedDialogueSurvivesTheIntegrityChecker() throws {
+        var checked = 0
+        if let url = bundle().url(forResource: "thalassa_content", withExtension: "json") {
+            let content = try PKContentLoader.load(contentsOf: url)
+            for dialogue in content.allDialogues {
+                XCTAssertEqual(TMDialogueRunner.integrityProblems(in: dialogue), [],
+                               "thalassa/\(dialogue.id)")
+                checked += 1
+            }
+        }
+        if let url = bundle().url(forResource: "sunstone_content", withExtension: "json") {
+            let content = try GSContentLoader.load(contentsOf: url)
+            for dialogue in content.allDialogues {
+                XCTAssertEqual(TMDialogueRunner.integrityProblems(in: dialogue), [],
+                               "sunstone/\(dialogue.id)")
+                checked += 1
+            }
+        }
+        // Zero dialogues is legal before the writing lands; after it lands this
+        // number should be well into double figures.
+        print("DIALOGUES CHECKED: \(checked)")
+    }
+
+    /// Every npc object on every map must name a dialogue that exists — the
+    /// alternative is a person who turns to face you and says nothing.
+    func testEveryPlacedNPCHasItsConversation() throws {
+        let pairs: [(String, Set<String>)] = try [
+            ("Maps/Thalassa", Set((bundle().url(forResource: "thalassa_content", withExtension: "json")
+                .map { try PKContentLoader.load(contentsOf: $0).allDialogues.map(\.id) } ?? []))),
+            ("Maps/Sunstone", Set((bundle().url(forResource: "sunstone_content", withExtension: "json")
+                .map { try GSContentLoader.load(contentsOf: $0).allDialogues.map(\.id) } ?? []))),
+        ]
+        for (subdirectory, known) in pairs {
+            for map in try TMMapLoader.loadAll(in: subdirectory, bundle: bundle()).values {
+                for object in map.allObjects where object.kind == "npc" {
+                    XCTAssertTrue(known.contains(object.script ?? ""),
+                                  "\(map.id)/\(object.id) names missing dialogue '\(object.script ?? "nil")'")
+                }
+            }
+        }
+    }
+}
