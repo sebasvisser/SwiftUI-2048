@@ -43,6 +43,42 @@ final class PKGameLogic {
     /// The most recent thing worth telling the player, shown as a banner.
     private(set) var notice: String?
 
+    /// The world's murmur — see GSGameLogic. Shared behaviour, separate runs.
+    private(set) var log: [String] = []
+
+    func append(toLog line: String?) {
+        guard let line, !line.isEmpty else { return }
+        log.append(line)
+        if log.count > 5 { log.removeFirst(log.count - 5) }
+        notice = nil
+    }
+
+    /// The Look verb: object first, then a one-time find, then a look line,
+    /// then an honest nothing. Silence is never the answer.
+    func look() {
+        guard let world, !world.isStepping else { return }
+        if world.interact() != nil { return }
+
+        let spot = world.facedPoint
+        if let find = world.map.find(at: spot), var current = state {
+            let key = "found_\(world.map.id)_\(spot.x)_\(spot.y)"
+            if !current.flags.contains(key) {
+                append(toLog: find.text)
+                current.flags.insert(key)
+                if let extra = find.sets { current.flags.insert(extra) }
+                state = current
+                world.flags = current.flags
+                save()
+                return
+            }
+        }
+        if let look = world.map.look(at: spot) {
+            append(toLog: look.text)
+            return
+        }
+        append(toLog: "Nothing that wants looking at.")
+    }
+
     /// One conversation at a time. Flags set by choices land in the save, which
     /// is how a promise made in dialogue becomes something the world remembers.
     let dialogueRunner = TMDialogueRunner()
@@ -126,11 +162,13 @@ final class PKGameLogic {
         built.flags = current.flags
         built.teleport(to: current.position, facing: current.facingDirection)
 
+        built.wanderRandom = random
         built.onZone = { [weak self] zone, _ in
             self?.handleZone(zone)
         }
         built.onWarp = { [weak self] _ in
             self?.syncWorldIntoState()
+            self?.append(toLog: self?.world?.map.enterText)
             self?.save()
         }
         built.onInteract = { [weak self] object in

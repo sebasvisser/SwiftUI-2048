@@ -101,7 +101,7 @@ struct PKWorldControls: View {
         VStack(spacing: .Compass.sm) {
             Button {
                 Haptics.impact(.medium)
-                world.interact()
+                game.look()
             } label: {
                 actionLabel("Look", icon: "hand.tap")
             }

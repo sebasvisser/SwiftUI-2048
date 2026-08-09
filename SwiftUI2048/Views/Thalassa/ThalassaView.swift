@@ -161,13 +161,33 @@ struct ThalassaView: View {
             }
         }
         .overlay(alignment: .top) {
-            if let notice = game.notice {
-                PKNoticeBanner(text: notice) { game.clearNotice() }
-                    .padding(.Compass.md)
-                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+            if !game.log.isEmpty || game.notice != nil {
+                VStack(alignment: .leading, spacing: .Compass.xxs) {
+                    ForEach(Array(displayLines.enumerated()), id: \.offset) { index, line in
+                        Text(line)
+                            .font(.Compass.caption)
+                            .foregroundStyle(Color.Compass.textPrimary
+                                .opacity(index == displayLines.count - 1 ? 1 : 0.55))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .padding(.Compass.md)
+                .background(Color.Compass.surfaceElevated.opacity(0.92),
+                            in: RoundedRectangle(cornerRadius: .CompassRadius.md))
+                .overlay(RoundedRectangle(cornerRadius: .CompassRadius.md)
+                    .stroke(Color.Compass.borderSubtle, lineWidth: 1))
+                .padding(.Compass.md)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Log: \(displayLines.joined(separator: ". "))")
             }
         }
-        .animation(reduceMotion ? nil : .Compass.snappy, value: game.notice)
+        .animation(reduceMotion ? nil : .Compass.snappy, value: game.log)
+    }
+
+    private var displayLines: [String] {
+        var lines = Array(game.log.suffix(3))
+        if let notice = game.notice, !lines.contains(notice) { lines.append(notice) }
+        return lines
     }
 
     /// An integer scale keeps pixel art crisp; anything else resamples it.
