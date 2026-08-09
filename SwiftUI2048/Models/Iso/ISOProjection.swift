@@ -48,10 +48,11 @@ struct ISOProjection: Equatable, Sendable {
 
     // MARK: - Following
 
-    /// How many tile-columns are visible across the viewport. Nine is close
-    /// enough that a 48-wide map is five screens of travel — the difference
-    /// between looking at a board and being somewhere.
-    static let visibleColumns: Double = 9
+    /// How many tile-columns are visible across the viewport. Thirteen keeps a
+    /// 48-wide map at nearly four screens of travel while letting a lane, its
+    /// buildings and its furniture share the frame — nine put so few tiles on
+    /// screen that the ground checker dominated everything standing on it.
+    static let visibleColumns: Double = 13
 
     /// A camera centred on the actor. No clamping at map edges: past the coast
     /// the sky shows, which is how the prototypes frame their worlds, and the

@@ -101,11 +101,14 @@ def validate(plan, game):
         for kind, name, x, y, *_ in entries:
             if kind == "warp" and not walkable(x, y):
                 problems.append(f"{mid}: warp to {name} at ({x},{y}) not walkable")
-        # Density: the whole point of the exercise. Count prop glyphs.
-        props = sum(row.count(c) for row in grid for c in "|PBCWS+ux")
+        # Density: the whole point of the exercise. Furniture is props AND the
+        # planted decor — a fence post and an olive tree do the same job of
+        # making ground read as somebody's ground. The first version counted
+        # props alone and rejected a plan whose density lived in its trees.
+        furniture = sum(row.count(c) for row in grid for c in "|PBCWS+uxTYRo*")
         walk = sum(row.count(c) for row in grid for c in "".join(WALKABLE))
-        if walk and props * 8 < walk:
-            problems.append(f"{mid}: only {props} props for {walk} walkable tiles — still an empty board")
+        if walk and furniture * 8 < walk:
+            problems.append(f"{mid}: {furniture} furnishings for {walk} walkable tiles — still an empty board")
 
         for look in plan.get("looks", []):
             if look["map"] == mid and not (0 <= look["y"] < len(grid) and 0 <= look["x"] < width):
@@ -215,8 +218,8 @@ def main():
 
     for m in plan.get("maps", []):
         grid = m.get("grid", [])
-        props = sum(row.count(c) for row in grid for c in "|PBCWS+ux")
-        print(f"  {m['id']:18} {len(grid[0]) if grid else 0}x{len(grid)}  props={props}")
+        furniture = sum(row.count(c) for row in grid for c in "|PBCWS+uxTYRo*")
+        print(f"  {m['id']:18} {len(grid[0]) if grid else 0}x{len(grid)}  furnishings={furniture}")
 
     problems = validate(plan, args.game)
     if problems:

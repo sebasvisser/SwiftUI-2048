@@ -596,3 +596,28 @@ final class SunstoneRenderTests: XCTestCase {
         XCTAssertEqual(image.size.width, 384, accuracy: 1)
     }
 }
+
+/// One render at the village plaza — the densest composed spot — because the
+/// spawn shots the review test takes are deliberately quiet entrances and
+/// judging density from them alone rejected a good plan once already.
+final class SunstonePlazaRenderTests: XCTestCase {
+    @MainActor
+    func testRendersThePlazaForReview() throws {
+        let bundle = Bundle(for: type(of: self))
+        let maps = try TMMapLoader.loadAll(in: "Maps/Sunstone", bundle: bundle)
+        let world = TMWorld(maps: maps, startMap: "village")
+        let sign = maps["village"]!.allObjects.first { $0.id == "v_sign" }!
+        world.teleport(to: TMPoint(x: sign.x + 1, y: sign.y + 1))
+
+        let renderer = ImageRenderer(
+            content: ISOWorldView(scene: ISOScene(map: world.map), world: world)
+                .frame(width: 480, height: 480))
+        renderer.scale = 2
+        #if canImport(UIKit)
+        let image = try XCTUnwrap(renderer.uiImage)
+        let url = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("plaza.png")
+        try XCTUnwrap(image.pngData()).write(to: url)
+        print("PLAZA: \(url.path)")
+        #endif
+    }
+}

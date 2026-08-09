@@ -319,15 +319,24 @@ struct ISOWorldView: View {
                                                   width: 8 * s, height: 8 * s)),
                            with: .color(palette.deep), lineWidth: 1.8 * s)
 
-        case 28:    // well — stone ring with a crossbar
-            context.fill(Path(ellipseIn: CGRect(x: c.x - 8 * s, y: c.y - 9 * s,
-                                                width: 16 * s, height: 8 * s)),
+        case 28:    // well — a stone ring, two uprights, a windlass bar
+            // Ring wall: outer ellipse over a short cylinder side.
+            context.fill(Path(ellipseIn: CGRect(x: c.x - 10 * s, y: c.y - 6 * s,
+                                                width: 20 * s, height: 10 * s)),
+                         with: .color(palette.rightFace))
+            context.fill(Path(ellipseIn: CGRect(x: c.x - 10 * s, y: c.y - 10 * s,
+                                                width: 20 * s, height: 10 * s)),
                          with: .color(palette.leftFace))
-            context.fill(Path(ellipseIn: CGRect(x: c.x - 5.5 * s, y: c.y - 7.5 * s,
-                                                width: 11 * s, height: 5 * s)),
+            context.fill(Path(ellipseIn: CGRect(x: c.x - 7 * s, y: c.y - 8.6 * s,
+                                                width: 14 * s, height: 7 * s)),
                          with: .color(palette.deep))
-            context.fill(Path(CGRect(x: c.x - 0.9 * s, y: c.y - 22 * s,
-                                     width: 1.8 * s, height: 14 * s)),
+            for dx in [-8.0, 8.0] {
+                context.fill(Path(CGRect(x: c.x + dx * s - 1 * s, y: c.y - 24 * s,
+                                         width: 2 * s, height: 17 * s)),
+                             with: .color(palette.deep))
+            }
+            context.fill(Path(CGRect(x: c.x - 9 * s, y: c.y - 25 * s,
+                                     width: 18 * s, height: 2 * s)),
                          with: .color(palette.deep))
 
         case 29:    // rubble — three lumps of what used to be something
@@ -402,17 +411,23 @@ struct ISOWorldView: View {
             drawPerson(at: centre, scale: s, in: &context, palette: palette)
 
         case "sign":
-            // A post and a board, leaning very slightly, the way real ones do.
-            let post = CGRect(x: centre.x - 0.8 * s, y: centre.y - 16 * s,
-                              width: 1.6 * s, height: 16 * s)
-            context.fill(Path(post), with: .color(palette.deep))
-            var board = Path(roundedRect: CGRect(x: centre.x - 7 * s, y: centre.y - 21 * s,
-                                                 width: 14 * s, height: 7 * s),
-                             cornerRadius: 1.5 * s)
-            board = board.applying(CGAffineTransform(translationX: -centre.x, y: -centre.y)
-                .rotated(by: -0.05)
-                .translatedBy(x: centre.x, y: centre.y))
-            context.fill(board, with: .color(palette.rightFace))
+            // A post with a board on it. The first version rotated the board
+            // "for character" and the transform maths sent it floating a tile
+            // away from its own pole. Straight is fine; straight is honest.
+            context.fill(
+                Path(CGRect(x: centre.x - 0.9 * s, y: centre.y - 15 * s,
+                            width: 1.8 * s, height: 15 * s)),
+                with: .color(palette.deep))
+            context.fill(
+                Path(roundedRect: CGRect(x: centre.x - 7 * s, y: centre.y - 22 * s,
+                                         width: 14 * s, height: 8 * s),
+                     cornerRadius: 1.5 * s),
+                with: .color(palette.rightFace))
+            context.fill(
+                Path(roundedRect: CGRect(x: centre.x - 5.5 * s, y: centre.y - 20.5 * s,
+                                         width: 11 * s, height: 5 * s),
+                     cornerRadius: 1 * s),
+                with: .color(palette.surfaceAlt))
 
         case "fight":
             // A low altar: slab, then bowl.

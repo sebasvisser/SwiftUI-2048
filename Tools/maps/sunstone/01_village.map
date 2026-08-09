@@ -1,39 +1,76 @@
 id: village
-name: The Village
+name: Sunstone Village
 tileset: overworld
-spawn: 8,14
 palette: dawn
+spawn: 10,31
+enter: The coast road gives out at a village stacked over its own cistern. Above everything, a lamp that is not burning.
 ---
-################
-#,,,,,'',,,,,,,#
-#,HHHH'*,,HHHH,#
-#,HHDH'',oHDHH,#
-#,,,,,''*,,,,,,#
-#,,,,,'',,,*,,,#
-#,TTo,'',,,,TT,#
-#,TT,,*',,,,TT,#
-#,,,,,'',,,*,o,#
-#vvvvv''vvvvvv*#
-#vvvvv''vvvvvvv#
-#o,*,,'',,,,,,,#
-#,,,,,*',,,,,,,#
-#,,,o,'',*,,,,,#
-#,,,,,'',,,,*,,#
-######''#####,,#
-######''#####o,#
-################
+################################################
+######################'''#######################
+######################'''#######################
+######################'''#######################
+#.vvvvvvvvvv*vvvvvvv...'udddddudddddudHHHHH#####
+#.vvvvvvvvvvvvv*vvvv..x'ddddddTddTddTdHHHHH#####
+#.^^^^^^^^^^^^^^vv^^...'ddduddddduddddHHDHH#####
+#.vvvvv*vvvvvvvvvvvv...'ddddTddCdddTdddP'Bd#####
+#.vvvvvvvv*vvvvvvvvv...'''''''''''''''''ddu#####
+#.vvvvvvvvvvv*vvvvvv...'ddddddTddTddTddTddT#####
+#.^^vv^^^^^^vS^^^^^^...'ddduddddduddddduddd#####
+#.vvv*vvvvvvvvvvvvv*...'ddddddddddddddddddd#####
+#.vvvvvv*vvvvvvvvvvv...'u|||||u||||||||||||#####
+#.^^^^^^^^^^^^vv^^^^...'..........x........#####
+#...........HHHHHH...x.'........HHHHHHHHH..#####
+#...HHHHx...HHHHHH.....'........HHHHHHHHH..#####
+#...HHHHo...HHHHHH.....'x.......HHHHHHHHH..#####
+#...HDHH.o.xHHDHHH,,,,,,,,,,,,..HHHHHHHHH..#####
+#....'..''''''''P',,,,,,,,,,P,..HHHHDHHHH..#####
+#..........*B*..*.,,,,;;;;;,,,.|PPP...BB.|.#####
+#x.........|||.|||,,,,;;W;;,,,x|PP...x...|.#####
+#..Bvvv*vP.......o,,x,;;;;;,C,.|..x....C.|.#####
+#..vvvvvvv........,B,,,,,,x,,,.|||||.|||||.#####
+#..vvvvvvv........,,,,,,,,,,,,''''''''''''.#####
+#..vvvvvvv.......o....Y.'.Yo.P......x..;;;;#####
+#..|||.|||.............x'..............;;;;#####
+#.........o..HHHH..HHHH.'B.HHHH........;;W;;FF##
+#...........PHHHH.oHHHHo'.xHHHHB.......;;;;#####
+#............HDHH..HHDH.'..HDHH........;;;;#####
+#...C...u.....'......'B.'...'x...x........'ssss#
+#....B+.........x.......'.................'sSus#
+#.'''''''''''''''''''''''''''''''''''''''''ssss#
+#sssssssssusssssssssssssssussssussssbssssusssss#
+#ssussssussssussssussssussssussssussbsussssusss#
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~b~~~~~~~~~~#
+#wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww#
 ---
-warp 6,16 -> sun_road 6,18
-warp 13,16 -> stone_deep 8,1
-object v_sign sign "SUNSTONE. Road up: the shrines, then the stair, then the summit. The cistern is under everything; mind the channel.\n\nBelow, in the board's careful letters: THE LAMP WENT OUT LAST WINTER.\n\nUnder that, in charcoal, in a child's furious hand: WAS PUT OUT." at 8,12 sprite o_sign
-object v_rest rest rest at 4,3 sprite o_bed
-object v_gap gap none at 13,15 sprite o_gap
-object npc_maren npc d_maren at 3,5 sprite npc_old
-object npc_cass npc d_cass at 3,13 sprite npc_farmer
-object npc_nia npc d_nia at 10,9 sprite npc_kid
-object npc_doran npc d_doran at 12,8 sprite npc_shop
-object npc_issa npc d_issa at 13,14 sprite npc_diver
-object npc_jori npc d_jori at 2,11 sprite npc_climber
-object npc_orin npc d_orin at 10,13 sprite npc_farmer
-object npc_tessa npc d_tessa at 9,4 sprite npc_diver
-object npc_brann npc d_brann at 13,1 sprite npc_climber
+warp 23,1 -> sun_road 21,42
+warp 45,26 -> stone_deep 24,3
+object v_sign sign "SUNSTONE. Road up: the shrines, then the stair, then the summit. The cistern is under everything; mind the channel.\n\nBelow, in the board's careful letters: THE LAMP WENT OUT LAST WINTER.\n\nUnder that, in charcoal, in a child's furious hand: WAS PUT OUT." at 20,18 sprite o_sign
+object v_rest rest rest at 14,17 sprite o_bed
+object v_gap gap none at 44,26 sprite o_gap
+object npc_maren npc d_maren at 14,19 sprite npc_old
+object npc_cass npc d_cass at 12,11 sprite npc_farmer
+object npc_nia npc d_nia at 21,19 sprite npc_kid
+object npc_doran npc d_doran at 36,19 sprite npc_shop
+object npc_issa npc d_issa at 42,26 sprite npc_diver
+object npc_jori npc d_jori at 7,30 sprite npc_climber
+object npc_orin npc d_orin at 18,5 sprite npc_farmer
+object npc_tessa npc d_tessa at 36,33 sprite npc_diver
+object npc_brann npc d_brann at 25,4 sprite npc_climber
+look 24,20 "The fountain. A finger's width of water where a hand used to be. Someone has cut level marks into the rim — the same careful hand, going down."
+look 41,26 "The cistern head. Issa's bucket rope hangs coiled on the hook in exact figure-eights."
+look 16,18 "An oil amphora by Maren's door, sound but empty. The oil went to the lamp for years; then it didn't."
+look 12,19 "A crate of clay cups, washed, stacked rim to rim. Rest-house work is mostly washing."
+look 34,19 "Press amphorae, racked nine to the row out of habit. The summit row stands full, sealed, and unclaimed."
+look 38,19 "Sacks of pressed olive cake — winter fuel for the pans. The press feeds the fires that feed the press."
+look 39,21 "Doran's cart. Axle greased, bed swept. It has nowhere to go up anymore."
+look 13,10 "Stones sorted by size beside a gap in the terrace wall. Cass fits them like points in an argument."
+look 6,30 "A traveler's fire, banked to coals with road-crew neatness."
+look 5,30 "A road pack, mended more than made. CAPE VELA is stencilled on the flap, half worn away."
+look 4,29 "A handcart with one good wheel and one argument."
+look 30,5 "Orin's olives. Pruned this year, and the year before, and every year back past counting."
+look 22,24 "A cypress older than the lane it shades."
+look 12,27 "A water jar on a doorstep, half full. Half is the polite way to say it."
+find 16,18 "Under the wax seal, a measuring cord marked in hands. Somebody was tracking the fountain long before it failed." sets found_cord
+find 5,30 "Tucked in the flap, a rubbing taken off a wall at Cape Vela: chores in a circle, and no name at the top of it." sets found_rota
+find 33,20 "One summit jar is lighter than its brothers. Inside, dry as bone, a boy's practice letters on a potsherd: BRANN. BRANN. BRANN." sets found_potsherd
+find 39,19 "Under the sacks, a charcoal stick worn to a stub. The board by the fountain explains where the rest of it went." sets found_charcoal

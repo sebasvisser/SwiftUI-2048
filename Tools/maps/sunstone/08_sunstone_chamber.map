@@ -1,28 +1,53 @@
 id: sunstone_chamber
-name: The Sunstone Chamber
+name: Sunstone Chamber
 tileset: overworld
-spawn: 7,16
 palette: wardens_hall
 interior: true
+spawn: 20,28
+enter: The hall of the lamp. Swept, ordered, and dark — a kept room with nothing lit in it.
 ---
-###############
-#=============#
-#=fffffffffff=#
-#=fffffffffff=#
-#=ffff,,,ffff=#
-#=fff,,,,,fff=#
-#=fff,,,,,fff=#
-#=fff,,,,,fff=#
-#=ffff,,,ffff=#
-#=fffffffffff=#
-#=fffffffffff=#
-#=fffffffffff=#
-#=====fff=====#
-#======f======#
-#======f======#
-#======f======#
-#======f======#
-###############
+########################################
+########################################
+########################################
+######============================######
+######============================######
+######==FFFFPFPFFFFFFFFFFFPFPFFF==######
+######==PFFFFFFF;;;;;;;;;FFFFFFP==######
+######==FPFFFFFF;;;;;;;;;FFFFFPF==######
+######==PF==FFFF;;;;;;;;;FFF==FP==######
+######==FF==FFFFFFF,,,FFFFFF==FF==######
+######==PFFFFFFFFFF,,,FFFFFFFFFP==######
+######==FFFFFFFFFFF,,,FFFFFFFFFF==######
+######==PFFFFFFFFFF,,,FFFFFFFFFP==######
+######==FF==FFFFFFF,,,FFFFFF==FF==######
+######==PF==FFFFFFF,,,FFFFFF==FP==######
+######==FPFFFFFFFFF,,,FFFFFFFFPF==######
+######==PFFFFFFFFFF,,,FFFFFFFFFP==######
+######==FFFFFFFFFFF,,,FFFFFFFFFF==######
+######==PF==FFFFFFF,,,FFFFFF==FP==######
+######==FF==FFFFFFF,,,FFFFFF==FF==######
+######==PFFFFFFFFFF,,,FFFFFFFFFP==######
+######==FFFFFBFFFFF,,,FFFF+BFFFF==######
+######==PF==FPFFFFF,,,FFFFPF==FP==######
+######==FF==FFFFFFF,,,FFFFFF==FF==######
+######==BFFFBFFFFFF,,,FFFFFBFFFB==######
+######==============F=============######
+######==============D=============######
+###########;;;;PPPP;;;PPPPP;;;##########
+###########uuu;;;;;;;;;;;;u;uu##########
+###########u;;;u;;;;;;;;;u;u;u##########
+###########RS;u;uuu;;;uuu;;;SR##########
+########################################
 ---
-warp 7,16 -> summit_stair 7,1
-object c_fight fight enc_summit at 7,6 sprite o_altar
+warp 20,29 -> summit_stair 20,2
+object c_fight fight enc_summit at 20,7 sprite o_altar
+look 16,27 "Nine oil jars in a row beside the door — empty, rinsed, upside down. Poured out, not used up. The stone under them is still dark."
+look 26,21 "The keeper's fire. Small, exact, banked to last: a fire kept by a man who measures everything, including warmth."
+look 27,21 "Stores, labeled and dated, dwindling, exact. He has counted his way down to almost nothing."
+look 26,22 "A water jar, full. Carried up from where, these days? The stair answers that: on his back."
+look 13,21 "A chest squared to the wall within a finger's width. The lid dust says it is opened once a day, no more."
+look 13,22 "An empty jar, clean and dry, set exactly in the corner. Even his nothing is put away."
+look 8,12 "The aisle racks. Forty years of provisioning in ruled rows — oil, wick, char, salt — each space labeled, most spaces empty."
+find 13,21 "A ledger. Forty years of columns: oil in, hours lit, water returned. The last winter's page holds one entry, ruled off double: RETURN — NONE. Below it, nothing." sets found_ledger
+find 26,27 "Eight jars ring hollow. The ninth holds a wick, trimmed and dry, coiled like something asleep. He kept one ready. He keeps it ready." sets found_wick
+find 27,21 "Among the stores, a child's whistle of Thalassa reed-work, forty years old if a day. The lamps answered each other across the strait. Apparently the keepers did too." sets found_whistle

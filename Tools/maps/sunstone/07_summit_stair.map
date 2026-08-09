@@ -1,33 +1,67 @@
 id: summit_stair
-name: The Summit Stair
+name: Summit Stair
 tileset: overworld
-spawn: 7,18
 palette: night
+spawn: 19,41
+enter: The stair counts you upward, step by step, the way it counted him.
 ---
-###############
-#######'#######
-######,d,######
-#####,ddd,#####
-####,dddd,,####
-###,ddddddd,###
-##,d,dd*dddd,##
-#,,,dd,dddd,,,#
-#,^^,dddd,,^^,#
-#,,,*dddddd,,,#
-#,dd,dddddddd,#
-#,,,,dddd*d,,,#
-#,^^,ddd,d,^^,#
-#,,,ddddddd,,,#
-#,,dd*dddddd,,#
-##,dddddddd,,##
-###,ddddddd,###
-####,,*d,,,####
-#######'#######
-###############
+########################################
+########################################
+####################;###################
+###################;;;##################
+###################;;;##################
+####################;###################
+####################;###################
+####################;###################
+####################;###################
+####################;###################
+####################;###################
+####################;###################
+##############,,,,,,,,,,,,,,P###########
+##############,S,,,u,,,,,,B,,###########
+##############,,,,R,,R,,R,,,,###########
+##############,,,,,,,,,,,+,,,###########
+##############P,,,,,,,,u,,,,,###########
+##########################;#############
+##########################;#############
+##########################;#############
+##########################;#############
+##########################;#############
+########################dSdSdduddd######
+########################dddddduudd######
+########################uuddRdddud######
+########################PudddddYdu######
+######ddddudddddd#######dduddddddd######
+###;;;dddSdudddPd;;;;;;;;;;;############
+######dPddddududd;;;;;;;;;;;############
+######ddddddduddd#######################
+#######;;###############################
+#######;u###############################
+#######;;###############################
+#######;;###############################
+#######;;###############################
+#######;;###############################
+######dddddduddddddduddddd##############
+######dRdddududdPddudududd##############
+######udddSdddudddddduuddd##############
+######dudddddddudddddddudd##############
+##################;;;###################
+##################;;;###################
+##################;;;###################
+########################################
 ---
-warp 7,18 -> gale_terrace 7,1
-warp 7,1 -> sunstone_chamber 7,16
-warp 1,14 -> stone_deep 8,13
-object s_door summit_door none at 7,2 sprite o_door_shut
-object s_gap gap none at 7,10 sprite o_gap
-object s_sign sign "THE LAST WORK: THE STAIR.\n\nThree fires below wake three sockets above.\n\nThe door does not take arguments. It takes light." at 9,13 sprite o_sign
+warp 19,42 -> gale_terrace 22,1
+warp 20,2 -> sunstone_chamber 20,29
+warp 3,27 -> stone_deep 5,31
+object s_door summit_door none at 20,7 sprite o_door_shut
+object s_gap gap none at 26,20 sprite o_gap
+object s_sign sign "THE LAST WORK: THE STAIR.\n\nThree fires below wake three sockets above.\n\nThe door does not take arguments. It takes light." at 16,15 sprite o_sign
+look 31,25 "The cypress on the third flight. Eleven steps up, one stone rocks. Everyone who climbs this stair learns it, and walks wide."
+look 18,14 "A stone socket, waist-high, its cup polished mirror-smooth. Built to hold a light nobody carries anymore."
+look 21,14 "The second socket. A charcoal tick beside it, and a column of ticks below, straight as a plumb line. Thirty-nine of them."
+look 24,14 "The third socket. Wiped clean of dust. Recently. Somebody still tends what they will not light."
+look 25,15 "A watch fire's ring at the socket court. Cold, and the ash raked into a neat cone. Counted, probably."
+look 15,13 "Scree cleared off the steps and stacked. The stair is swept. Think about who sweeps it."
+look 10,38 "Rockfall stacked clear of the first flight, oldest lichen at the bottom. Forty years of the same chore."
+find 26,13 "A lamp-oil chest, empty except for a wick-trimmer with a worn brass handle, set exactly in the middle. Like a word left in an empty room." sets found_trimmer
+find 16,37 "A niche jar by the first flight. Inside, the red wool markers climbers tie when weather turns them back — nine knots, all on one string." sets found_knots

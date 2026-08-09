@@ -1,30 +1,57 @@
 id: gale_terrace
-name: The Gale Terrace
+name: Gale Terrace
 tileset: overworld
-spawn: 7,16
 palette: water_garden
+spawn: 21,33
+enter: The terraces here were tuned, not farmed. The wind arrives asking questions.
 ---
-###############
-#,,,,,,',,,,,,#
-#,^^,ddddd,^^,#
-#,^^,ddod,,^^,#
-#,,,ddddddd,,,#
-#,d,ddddddodd,#
-#,,,,dddddd,,,#
-#,^^,dd'dd,^^,#
-#,^^oddddd,^^,#
-#,,,d,ddddd,,,#
-#,ddd,doddddd,#
-#,dd,dddddddd,#
-#,,,,dddodd,,,#
-#,^^,ddd,d,^^,#
-#,,,,,,d,,,,,o#
-#######'#######
-#######'#######
-###############
+############################################
+####ddddddddudddddddd'''dddddduddddddddu####
+####ddudddddddduddddd'''uddddddddudddddd####
+####ddddduddddddddudd'''dddudddddddduddd####
+####dddddddduddddddddu'ddddddduddddddddu####
+####dduddddddddu,,,,,,,,,S,,,ddddudddddd####
+####dddddudddddd,,,,,,,,,,,,,ddddddduddd####
+####dddddddduddd,,,,,,,,,,,,,duddddddddu####
+####ddudddddddduS,,,,,,,,,,,,ddddudddddd####
+####dddddudddddd,,,,,,,,,,,,,ddddddduddd####
+####^^^^^^^^^^^^^^^^^^'^^^^^^^^^^^^^^^^^####
+####dduddddddddudddddd'dudddddd=====dddd####
+####dddddudddddddduddd'dddduddd=Bff=uddd####
+####dddddddduddddddddu'''''dddu=fff=dddu####
+####ddudddddddduddddddddud'ddd+==D==dddd####
+####dddddudddddddduddddddd'udddddddduddd####
+####^^^^^^^^^^^^^^^^^^^^^^'^^^^^^^^^^^^^####
+####ddudddddddduddddddddud'ddddddudddddd####
+####dddddudddddddduddddddd'udddddddduddd####
+####dd|dd|dduddd|dd|du|ddd'dddu|dd|dd|du####
+####dd|dd|dddddu|dd|dd|dud'dddd|du|dd|dd####
+####dddddudddddddduddddddd'uddddddddRddd####
+####dddddddd'''''''''''''''ddduddddddddu####
+####ddud|dd|'ddud|dd|dddudddd|dd|ud|dddd####
+####dddd|ud|'dddd|ud|ddddddud|dd|dd|uddd####
+####dddddddd'ddddddddudddddddduddddddddu####
+####^^^^^^^^'^^^^^^^^^^^^^^^^^^^^^^^^^^^####
+####dddddudd'ddddduddddddddudddddddduddd####
+####dddddddd'dddSdddduddddddddudYddddddu####
+####ddudRddd'ddudddddddduddddddddudddddd####
+####dddddudd''''''''''ddddduddddddRduddd####
+####ddddddddudddddddd'ddddddSduddddddddu####
+####ddSddddddddudddd'''duddddddddudddddd####
+####ddddduddddddddud'''ddddudddddddduddd####
+####dddddddduddddddd'''ddddddduddddddddu####
+############################################
 ---
-warp 7,16 -> ember_shrine 6,4
-warp 7,1 -> summit_stair 7,18
-object g_fight fight enc_gale at 7,6 sprite o_altar
-object g_barrier barrier none at 7,11 sprite o_barrier
-object g_brazier brazier_c none at 11,4 sprite o_brazier
+warp 21,34 -> ember_shrine 20,3
+warp 22,1 -> summit_stair 19,42
+object g_fight fight enc_gale at 22,7 sprite o_altar
+object g_barrier barrier none at 26,16 sprite o_barrier
+object g_brazier brazier_c none at 18,6 sprite o_brazier
+look 8,29 "A boulder planed smooth on one face by nothing but arriving weather."
+look 32,28 "A cypress grown at the wind's angle. It stopped arguing decades ago."
+look 16,28 "A tuned channel, collapsed. The wind still tries it, and gets a flat note."
+look 32,12 "A watcher's crate: horn cup, whetstone, a coil of twine. Wind-keepers packed light."
+look 30,14 "A fire-ring in the hut's lee. Stone cold, but swept. Someone still comes up here to listen."
+look 25,5 "Fallen coping from the court wall, stacked for a repair nobody scheduled."
+look 36,21 "A boulder with a hollow worn in its crown. Rainwater once; salt rime now."
+find 32,12 "Under the twine, a reed pipe with its finger-holes worn glassy. Blow it here and the channels answer, a fifth below." sets found_pipe

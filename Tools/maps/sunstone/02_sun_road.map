@@ -1,34 +1,72 @@
 id: sun_road
-name: The Sun Road
+name: The Keepers' Road
 tileset: overworld
-spawn: 6,18
 palette: rose
+spawn: 21,41
+enter: The keepers' road. Built for feet making the same climb every day; it has stopped expecting anyone.
 ---
-################
-#####ddddd######
-###ddddddddd####
-##ddggggggggdd##
-#ddggggggggggdd#
-#*TTgggggggTTdd#
-#dddggggggggddd#
-#dddddddddddddd#
-#RR*dddddddddRR#
-#RRddddddddddRR#
-#ddd*ggggggdddd#
-#ddTTgYggggTTdd#
-#ddddggggggdddd#
-#dddddd*ddddddd#
-#dddddddddddddd#
-##d*dddddddddd##
-###dddddddddd###
-####dd*ddddd####
-######dddd######
-################
+############################################
+#ddddudddddddddoddu'''ddddddddduddddddddddd#
+#dddddddddudddddddd'''duddddddodddddudddddd#
+#dudodddddddddduddd'''dddddduddddddddddddud#
+#ddd^^^udddddddddddo'ddddddddddddudddd^^^dd#
+#ddd^^^ddddduddddddd'dddduddRdddddoddd^^^dd#
+#dddudddoddddddddudd'ddddddddduddddddd^^^dd#
+#dddddddduRddddddddddduodddddd^^ddduRdddddd#
+#uddddddddddddudddddddddddduddddddddddodudd#
+#dddddudddddodddddduddddddddddddudddddddddd#
+#dggggggdggggggggggggggggggggggggdggggggggd#
+#oggggggdggggggggggggggggggggggggdggggggggu#
+#dgggggguggggggggggggggggggggggggdggggggggd#
+#dggggggdggggggggggggggggggggggggdggggggggd#
+#ddddudddddddddd;dudddddddddddduddddddddddd#
+#dddddddddudddd;ddddodduddddddddddddudddddd#
+#duddddddddddd;udddddddddddduddddddoddd^^ud#
+#ddddddudodddd;ddddduddddddddddddu^^^^^dddd#
+#dddddddddddud'''''''''''''''^^^^^ddddudddd#
+#ddduddddddddddddudddddd^^Sd'duddSdddddoddd#
+#ddddddddudddoddddd^^^^^dddd'ddddd+Bddddddd#
+#u###ddddddddd^^^^^ddddddddu'dddddddddddudd#
+#d#;''udd^^Sdddddddudddddddd'dddudddddddddd#
+#d###'^^^ddudddddodddddduddd'dddddddduddddd#
+#ddud'dddddddddduddddddddddd'uddodddddddddu#
+#dddd''''''''''''''''''''''''dddddudddddddd#
+#ddddddddddd'udddddddoddddudddddddddddduddd#
+#ddddudddddd'dddddudddddddddddduddddodddddd#
+#dddddddRdud'dddddddddduddddddddddddudddddd#
+#duddddddddd'ddudddddddddodduddddddddRdddud#
+#ddddddudddd'dddddddudddddddddddduddddddodd#
+#ddddddddddd'''''''''''''''''''''Pddddudddd#
+#ddd||||||||||||||dddddddddddoud'dddddddddd#
+#ddo|dddduddddddd|dddduddddddddd'dTuddddddd#
+#udd|dTddTddTduTd|oddddddddudddd'dddddddudd#
+#ddd|dudddddddddd|dudddddddddddd'oddTddTddd#
+#ddd|ddodddudCddddddddddWddCdddd'ddddBddddd#
+#ddu|dddddddddddu|ddd''''''''''''dddddddddu#
+#ddd|dTduTddTddTd|ddd'ddddddddddddudTodTddd#
+#ddd|ddddddoduddd|Sdd'ddddudddddddddddduddd#
+#ddd||||||||||||||ud''''ddodddduddddddddddd#
+#ddddddddduddddddddd''''dddddddddddduddddod#
+#duddddddddddddudddd''''dddduddddddddddddud#
+############################################
 ---
 zone g = trigger enc_road
-warp 6,18 -> village 6,16
-warp 7,18 -> village 6,16
-warp 6,1 -> ember_shrine 6,15
-warp 2,11 -> tide_shrine 12,10
-object r_platform platform none at 2,11 sprite o_platform
-object r_sign sign "Keepers' road. Three shrines, then the stair.\n\nScratched beneath, in a small exact hand: nine jars. count your steps." at 8,13 sprite o_sign
+warp 21,42 -> village 23,1
+warp 22,42 -> village 23,1
+warp 20,1 -> ember_shrine 20,29
+warp 3,22 -> tide_shrine 36,16
+object r_platform platform none at 3,22 sprite o_platform
+object r_sign sign "Keepers' road. Three shrines, then the stair.\n\nScratched beneath, in a small exact hand: nine jars. count your steps." at 11,24 sprite o_sign
+look 24,36 "A waystone well for the climb. The cup that hung here hangs on somebody's belt now."
+look 27,36 "A cart, left where the road got too steep for wheels. From here up, everything went on backs."
+look 11,22 "The old conduit, down off its arches. Dressed stone fitted to a finger's width — and one span gone."
+look 34,20 "A climber's fire-ring in the lee of the ledge. Nine years of soot, all one careful size."
+look 35,20 "A cache crate wedged under rock: kindling, salt, a spare strap. Left for whoever needs it. Road law."
+look 33,31 "A niche jar at the switchback, set for oil offerings going up. Dry."
+look 28,5 "Rockfall off the crag. Recent enough that the scar above still shows pale."
+look 6,34 "The last worked olives. Past this fence the mountain stops being anybody's."
+look 13,36 "A grove cart with its handles polished by two generations of the same argument: one more load."
+look 18,39 "A collapsed field hut. The roof tiles were carried off years ago; good tiles walk."
+find 35,20 "In the crate, under the kindling: a jar stopper, kept. One of nine. Someone could not throw the last one away." sets found_stopper
+find 33,31 "At the bottom of the niche jar, a strip of sailcloth with tallies in oil-black ink. The road counted its climbers once." sets found_tallies
+find 37,36 "A grove crate, forgotten mid-harvest: a pruning knife gone to rust, and an unopened twist of salt. Somebody meant to come back that afternoon." sets found_knife

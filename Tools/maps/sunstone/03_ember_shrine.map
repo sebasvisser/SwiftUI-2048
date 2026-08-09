@@ -1,31 +1,56 @@
 id: ember_shrine
-name: The Ember Shrine
+name: Ember Shrine
 tileset: overworld
-spawn: 6,15
 palette: water_garden
 interior: true
+spawn: 20,28
+enter: Warm air moves through cold halls. The shrine has kept its own fire waiting.
 ---
-##############
-#============#
-#=ffffffffff=#
-#=ffffffffff=#
-#=fff,,,,fff=#
-#=ff,,,,,,ff=#
-#=ff,,,,,,ff=#
-#=ff,,,,,,ff=#
-#=fff,,,,fff=#
-#=ffffffffff=#
-#=ffffffffff=#
-#=fff,,,,fff=#
-#=ffffffffff=#
-#====ffff====#
-#=====ff=====#
-#=====ff=====#
-##############
+########################################
+#^^^^^^^........................^^^^^^^#
+#^^^^^^^========================^^^^^^^#
+#^^^^^^^============F===========^^^^^^^#
+#^^^^^^^============F===========^^^^^^^#
+#^^^^^^^============F===========^^^^^^^#
+#^^^^^^^============F===========^^^^^^^#
+#^^^^^^^=FxFFFFxFFFFFFFFFFFFFxF=^^^^^^^#
+#^^^^^^^=FFFFFFFF,,,,,,,FFxFFFF=^^^^^^^#
+#^^^^^^^=FFSSFFFF,,,,,,,FFFPPPF=^^^^^^^#
+#^^^^^^^=FFS=xFF=,,,,,,,=FFPPFF=^^^^^^^#
+#^^^^^^^=FFFxFFFF,,,,,,,FFFFxFF=^^^^^^^#
+#^^^^^^^=FFBFFxFF,,,,,,,FFBFFBF=^^^^^^^#
+#^^^^^^^=FFFFFFFFFFxFFFFFxFFFFF=^^^^^^^#
+#^^^^^^^=FPF=FFF=FFFFFFF=FFF=Px=^^^^^^^#
+#^^^^^^^=FxFFFFFFFFFFFFFFFFFFFF=^^^^^^^#
+#^^^^^^^=FPFFSFFFFFFFxFFFFSFFPF=^^^^^^^#
+#^^^^^^^=FFFFFFFFFFFFFFFFFFFFFF=^^^^^^^#
+#^^^^^^^=FFF=FFF=FFFFFFF=FFF=FF=^^^^^^^#
+#^^^^^^^=FFFBFFFFFFFFFFxFFFBFFF=^^^^^^^#
+#^^^^^^^=FFFFFFxFFFFFFFxFFFFFFF=^^^^^^^#
+#^^^^^^^=FBBFFxFFFxFFFFFxFFFFPP=^^^^^^^#
+#.......=FFFFFFFFFFFFFFFFxFFFFF=.......#
+#.S.Y...============D===========...Y.S.#
+#.u..u..u..x..u..uP.,.Pu..u.xu..u..u..u#
+#.||||||.|||||......,.....S|||||.|||||.#
+#...............T...,...T..............#
+#..P..P..uB.u..u..u.,u..u..u.Bu..P..P..#
+#.............S.....,..x...o...........#
+#....S......o....x..,......o......S....#
+#u..u..u..u..u..u..u,.u..u..u..u..u..u.#
+########################################
 ---
-warp 6,15 -> sun_road 6,1
-warp 6,4 -> gale_terrace 7,16
-object e_fight fight enc_ember at 6,6 sprite o_altar
-object e_boulder boulder none at 6,5 sprite o_boulder
-object e_brazier brazier_a none at 3,11 sprite o_brazier
-object e_sign sign "THE FIRST WORK: FIRE.\n\nKeep it fed, keep it small, keep it yours.\n\nA fire nobody keeps will keep itself." at 9,11 sprite o_sign
+warp 20,29 -> sun_road 20,1
+warp 20,3 -> gale_terrace 21,34
+object e_fight fight enc_ember at 20,10 sprite o_altar
+object e_boulder boulder none at 20,4 sprite o_boulder
+object e_brazier brazier_a none at 17,9 sprite o_brazier
+object e_sign sign "THE FIRST WORK: FIRE.\n\nKeep it fed, keep it small, keep it yours.\n\nA fire nobody keeps will keep itself." at 22,20 sprite o_sign
+look 18,24 "Delivery jars set down at the threshold and never carried in."
+look 11,9 "The shrine forge, cold. Clinker in the bed, hammer square on the block. Somebody left it tidy on purpose."
+look 27,9 "Oil stores, racked. The dust on the seals is even and undisturbed — nothing was taken. It was left."
+look 11,12 "Char-crates for the pans, split and stacked. Dry, ready, and a year past being wanted."
+look 16,26 "An olive planted at a shrine door. Fire and oil have kept house together a long time here."
+look 10,21 "Votive boxes by the entrance. Whatever people asked fire for, they asked in small carved letters."
+find 28,10 "A jar out of true with the rack line. Inside: a fire-steel and a woman's small tongs, wrapped in oiled wool. A grandmother's tools, by the wear." sets found_tongs
+find 11,12 "Under the char: a clay pan-lamp shaped like a boat, its wick channel worn deep on one side only. Decades of one hand, trimming from the same side." sets found_panlamp
+find 10,21 "In a votive box, a child's clay bead pressed with a thumbprint, fire-hardened. Somebody's first offering. Somebody kept it." sets found_bead

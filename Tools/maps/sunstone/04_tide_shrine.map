@@ -1,26 +1,55 @@
 id: tide_shrine
-name: The Tide Shrine
+name: Tide Shrine
 tileset: overworld
-spawn: 12,10
 palette: water_garden
 interior: true
+spawn: 35,17
+enter: A hall built to hold water, holding on to the last of it.
 ---
-##############
-#============#
-#=ffffffffff=#
-#=ff~~~~~~ff=#
-#=f~~~~~~~~f=#
-#=f~~ffff~~f=#
-#=f~~ffff~~f=#
-#=f~~~~~~~~f=#
-#=ff~~~~~~ff=#
-#=ffffffffff=#
-#=fffffffff,,#
-#=ffffffffff=#
-##############
+########################################
+########################################
+###================================#####
+###=ffffffffffxffffffffffffxffffff=#####
+###=ffffffxffffff=fff=fxfffffBffff=#####
+###=ffxfBfPfPfPffffxffffffBfBfPfxf=#####
+###=fffffffffffxffffffffffffxxffff=#####
+###=ffff~~~~~~~~~~~~~~~~~~~~~fffff=#####
+###=fSfx~wwwww~~~~~~~~~~~~~~~f=ffx=#####
+###=ff=f~wwwww~u~~u~~u~~u~~u~xfSff=#####
+###=ffff~wwwww~~~~~~~~~~~~~~~fffff=#####
+###=ffff~wwwww~~~~~~~~~~~~~P~fffff=#####
+###=xffx~wwwww~ffxffffu~~u~~uf=fff=#####
+###=ffff~~~~~~~fffffff~~~~~~~fffff=#####
+###=ff=f~~~~~~~fffffff~~~~~~~fffff====##
+###=fSSfu~~u~~ufffxfff~u~~u~~ffxff,,,,##
+###=ffff~~~~~~~ffffffffffffxffffff,,,,##
+###=ffff~P~~~~~fffffff~wwwww~ffxff,,,,##
+###=ffxf~u~~u~~u~~u~~u~wwwww~fffxf,,,,##
+###=ff=f~~~~~~S~~~~~~~~wwwww~fffff====##
+###=fSff~~~~~~~~~~~~~~~wwwww~f=fff=#####
+###=fffx~~uP~u~~u~~u~~uwwwwwuffSfx=#####
+###=ffff~~~~~~~~~~~~~~~~~~~~~xffff=#####
+###=ffxfffsssxussssssusssssfSfffff=#####
+###=ffffxfPsSsuxsxsssusPsssfffffff=#####
+###=xffSffssssussssxsxsssssfffxfff=#####
+###=ffffffssssussssssusxPssfffffff=#####
+###=fBfffxffffffffffffxffffffSffff=#####
+###=fxffffffffffffxffffffffffffxff=#####
+###================================#####
+########################################
+########################################
 ---
-warp 12,10 -> sun_road 2,11
-warp 11,10 -> sun_road 2,11
-object t_fight fight enc_tide at 6,6 sprite o_altar
-object t_brazier brazier_b none at 3,9 sprite o_brazier
-object t_sign sign "THE SECOND WORK: WATER.\n\nWhat rises must be returned.\n\nThe garden drinks; the cistern counts." at 8,9 sprite o_sign
+warp 36,16 -> sun_road 3,22
+warp 36,17 -> sun_road 3,22
+object t_fight fight enc_tide at 18,14 sprite o_altar
+object t_brazier brazier_b none at 16,13 sprite o_brazier
+object t_sign sign "THE SECOND WORK: WATER.\n\nWhat rises must be returned.\n\nThe garden drinks; the cistern counts." at 35,15 sprite o_sign
+look 10,5 "Sluice jars — grease and pitch for the channel gates. The gates ate a jar a season."
+look 5,15 "A slab down from the vault. The basin took the blow and kept its shape. They built for that."
+look 26,5 "Gate-wrights' crates: pins, wedges, a wrapped auger. The tools of making water behave."
+look 24,26 "A jar on its side in the dry basin, holding a cup of last winter's rain. It remembers how."
+look 12,24 "Silt heaped where a channel mouth choked. Under the crust it is still damp. Still trying."
+look 10,24 "A toppled amphora glazed sea-green. The tide mark inside it is higher than the water outside it."
+find 26,5 "In the gate-wrights' crate, a child-sized diving weight on a worn cord. Cistern families started them young." sets found_weight
+find 10,24 "Silt to the shoulder. In it, a wooden float carved as a gull, paint long gone — something a keeper whittled while the basin filled." sets found_gull
+find 28,5 "Beneath the pins and wedges, a gate log on cedar shakes. The last entry is a date and one word: RETURNED." sets found_gatelog

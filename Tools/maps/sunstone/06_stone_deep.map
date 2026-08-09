@@ -1,28 +1,60 @@
 id: stone_deep
 name: The Stone Deep
 tileset: overworld
-spawn: 8,1
 palette: deep_night
 interior: true
+spawn: 24,4
+enter: The cistern under everything. The dark down here has a level mark.
 ---
-#################
-#=======,=======#
-#=fffffffffffff=#
-#=fff=====fffff=#
-#=fff=====fffff=#
-#=fffffffffffff=#
-#=ffff~~~~~ffff=#
-#=fff~~~~~~~fff=#
-#=fff~~~~~~~fff=#
-#=ffff~~~~~ffff=#
-#=fffffffffffff=#
-#=fff=====fffff=#
-#=fffffffffffff=#
-#=======,=======#
-#################
+################################################
+################################################
+##============================================##
+##=FFFFFFxFFFFFFFFFFxFFFFFFFFFFxFFFFFFFFFFxFF=##
+##=FFFFFPFPFPFPFFFBFFFFxFFFFFFBFFFxFPFPFPFFFF=##
+##=FxFFFFFFFFFFxFFFFFFFxFFWFFFFFFFFFFxFFFFFFF=##
+##=FFFF=FFF=FFF=FFxFFFFFFFFxFxFFFFF=FFF=xFF=F=##
+##=FFFFFFFxFFFFFFFFFFxFFFFFFFFFFxSSFFFFFFFFxF=##
+##=FFFFFFFFFFxFFFFFFFFFFxFFFFFFFxSFxFFFFFBFFF=##
+##=FFxF=FFF=FFF=xFF=FFFFFFFxF=FFF=FFF=xFF=FFF=##
+##=FFFFFxxFFFFFFFFFxFFFFFFFFFFxFFFFFFFxFFxFFF=##
+##=FFFSFFFFxFFFFFFFFFFxFFFFFFFFFFxFFFFFFFFFFx=##
+##=xFFFF~~~~~~x~~~~~~~~~F~~~~~~x~~~~~~~~FFFFF=##
+##=FF=xF~~~~~~~~~~x~~~~~F~~~~~~~~~~x~~~PFF=FF=##
+##=FFFFF~~wwwwwwwwwwwwwwFwwwwwwwwwwwww~xFFxFF=##
+##=FFFFF~xwwwwwwwwwwwwwwFwwwwwwwwwwwww~~FFFFF=##
+##=FxFFF~~wwwwwwwwww~~~~F~~~~wwwwwwwww~~FFFFF=##
+##=FF=Fx~~wwwwwwwwww~FFFFFFF~wwwwwwwww~~xF=FF=##
+##=FFFFF~~wwwwwwwwww~xFFFFFF~wwwwwwwwwx~FFFxF=##
+##=FFFFFx~wwwwwwwwww~FFFFFFF~wwwwwwwww~~FFFFF=##
+##=FFxFF~~wwwwwwwwww~FFFFFFx~wwwwwwwww~~FFPFF=##
+##=FF=FF~~wwwwwwwwww~FFFFFFF~wwwwwwwww~~FxFFF=##
+##=FFFFF~~wwwwwwwwwwx~~~~~~~~wwwwwwwww~~FFFFx=##
+##=xFFFF~~wwwwwwwwwwwwwwwwwwwwwwwwwwww~~FFFFF=##
+##=FFFxF~~wwwwwwwwwwwwwwwwwwwwwwwwwwww~~FF=FF=##
+##=FF=FF~~wwwwwwwwwwwwwwwwwwwwwwwwwwww~~FFxFF=##
+##=FFFFF~~wwwwwwwwwwwwwwwwwwwwwwwwwwww~~FSFFF=##
+##=FxFFF~~~~~~~~~~~~~~~x~~~~~~~~~~~~~~~~FFFFF=##
+##=FFFFx~Px~~~~~~~~~~~~~~~~x~~P~~~~~~~~~xFFFF=##
+##=FFFFFFFxFFFFFSFFFFxFFFFFFFFFFxFFFFFFFFFFxF=##
+##=F=F==BFF=FxSSFxF=xFFFxFFFF=BFFBBxF=FFF=FFF=##
+##=F=F=FFFSFFFFFxFFFFFFFFxFxSFFFFFFFBFxFFFFFF=##
+##=FF=FFxFFFFFFFFFFxFFFFFFFFFFxFFFFFFFFFFxFFF=##
+##============================================##
+################################################
+################################################
 ---
-warp 8,1 -> village 13,16
-warp 8,13 -> summit_stair 1,14
-object d_fight fight enc_deep at 8,7 sprite o_altar
-object d_boulder boulder none at 8,12 sprite o_boulder
-object d_sign sign "Level marks on the wall, one cut for every year. Forty of them, deep and sure.\n\nThe forty-first is shallow, and stops halfway." at 4,10 sprite o_sign
+warp 24,3 -> village 45,26
+warp 5,31 -> summit_stair 3,27
+object d_fight fight enc_deep at 24,19 sprite o_altar
+object d_boulder boulder none at 5,30 sprite o_boulder
+object d_sign sign "Level marks on the wall, one cut for every year. Forty of them, deep and sure.\n\nThe forty-first is shallow, and stops halfway." at 22,6 sprite o_sign
+look 26,5 "The winding wheel above the black water. A rope is tied off at the hub in a keeper's knot — tied to hold. The cut end has frayed soft with the year."
+look 15,30 "The sluice. The gate stands half open, jammed on its chain — dragged that far by hand, in the dark, underwater."
+look 33,7 "Vault-fall. The pillars near the break stand closer together; whoever built this expected to lose a few."
+look 30,30 "A cistern-keeper's box: plumb line, tallow, a lamp with no oil in it."
+look 9,28 "Storage jars up to their shoulders in water that was never meant to reach them."
+look 42,20 "A dry jar above the waterline, mouth covered with a flat stone. Somebody kept things ready down here."
+look 41,8 "Crates on the dry pier, stamped with the press's mark. The village fed this dark for generations."
+find 30,30 "Under the tallow: a slate of level readings in two hands. The old hand stops mid-winter. The young hand carries on, next line, smaller." sets found_slate
+find 42,20 "Inside, a spare bucket-rope, whipped at both ends, coiled and waiting. He kept spares of everything." sets found_spare_rope
+find 41,8 "In the press-marked crate: forty years of stub candles, saved. Down here they measured light the way misers measure coin." sets found_stubs
