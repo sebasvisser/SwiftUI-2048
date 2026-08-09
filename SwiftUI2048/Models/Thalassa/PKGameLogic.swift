@@ -278,6 +278,14 @@ final class PKGameLogic {
             append(toLog: content?.chart?.sea?.steerShow
                    ?? "Something is coming toward the boat.")
         case .paleOne(let legend):
+            // The appointment is kept the moment it surfaces — met, steered
+            // from, or fled, it does not come twice. Set here, not at battle
+            // start, or steering wide re-arms the legend forever.
+            if var current = state {
+                current.flags.insert("pale_one_done")
+                state = current
+                save()
+            }
             pendingEncounter = PendingEncounter(creature: legend, tableID: route.table,
                                                special: true)
             append(toLog: content?.chart?.sea?.paleOne.intro
@@ -331,17 +339,13 @@ final class PKGameLogic {
     }
 
     private func startWildBattle(with pending: PendingEncounter) {
-        guard let content, let current = state else { return }
+        guard let content, let current = state else { voyage?.resume(); return }
         guard let live = PKBattle(party: current.party, enemies: [pending.creature],
                                   opponent: .wild, content: content, random: random)
         else { voyage?.resume(); return }
 
         var updated = current
         updated.seen.insert(pending.creature.species)
-        if pending.special {
-            // Once it has found you, it has found you — met, fled or lost.
-            updated.flags.insert("pale_one_done")
-        }
         state = updated
 
         let table = content.encounterTable(pending.tableID)

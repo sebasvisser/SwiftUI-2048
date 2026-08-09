@@ -1010,6 +1010,41 @@ final class ThalassaVoyageTests: XCTestCase {
         g.meetEncounter()
         XCTAssertEqual(g.battleTitle, "The Pale One")
         XCTAssertTrue(g.state?.flags.contains("pale_one_done") ?? false)
+
+        // And never again. Without this the legend would re-arm on every
+        // later deep crossing and switch off the ordinary sea entirely.
+        g.voyage?.abandonCrossing(at: "a")
+        g.sail(route)
+        drive(voyage) { !voyage.isSailing && g.pendingEncounter == nil }
+        XCTAssertNil(g.pendingEncounter, "the Pale One kept its appointment twice")
+    }
+
+    /// Steering wide from the legend still spends it: escaping is an ending
+    /// too. The first version set the flag only when the battle began, so a
+    /// fast lead could meet the Pale One on every deep crossing forever.
+    func testSteeringWideFromTheLegendStillSpendsIt() throws {
+        let directory = tempDirectory()
+        defer { try? FileManager.default.removeItem(at: directory) }
+        // A lead fast enough to outrun it, so the steer succeeds.
+        let g = game(with: seaContent(risk: 0, wildSpeed: 1, leadSpeed: 200,
+                                      paleAfter: 1, table: "deep_channel"),
+                     directory: directory)
+        let voyage = g.voyage!
+        let route = g.content!.chart!.routes[0]
+
+        g.sail(route)
+        drive(voyage) { g.pendingEncounter != nil }
+        XCTAssertTrue(try XCTUnwrap(g.pendingEncounter).special)
+        g.steerAway()
+        XCTAssertNil(g.battle, "the lead was faster")
+        XCTAssertTrue(g.state?.flags.contains("pale_one_done") ?? false,
+                      "steering wide must still spend the encounter")
+
+        drive(voyage) { !voyage.isSailing }
+        g.voyage?.abandonCrossing(at: "a")
+        g.sail(route)
+        drive(voyage) { !voyage.isSailing && g.pendingEncounter == nil }
+        XCTAssertNil(g.pendingEncounter, "it came back after being outrun")
     }
 
     /// A sailed line is remembered — the chart fills in, Fallout-fashion.

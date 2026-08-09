@@ -30,7 +30,11 @@ struct PKSceneView: View {
             let imageHeight = proxy.size.height
             let imageWidth = imageHeight * 16 / 9
             let minPan = min(0, proxy.size.width - imageWidth)
-            let clamped = min(0, max(minPan, pan))
+            // A painting narrower than the view (a wide Mac window) is
+            // centred rather than pinned to the leading edge.
+            let clamped = imageWidth < proxy.size.width
+                ? (proxy.size.width - imageWidth) / 2
+                : min(0, max(minPan, pan))
 
             ZStack(alignment: .topLeading) {
                 painting
@@ -60,6 +64,17 @@ struct PKSceneView: View {
             .onChange(of: scene.id) {
                 centredScene = nil
                 centreIfNeeded(viewWidth: proxy.size.width, imageWidth: imageWidth)
+            }
+            // The painting is wider than the screen, and a drag gesture is
+            // not reachable by VoiceOver or Switch Control. This is how those
+            // players walk the scene.
+            .accessibilityScrollAction { edge in
+                let page = proxy.size.width * 0.7
+                switch edge {
+                case .leading:  pan = min(0, max(minPan, pan + page))
+                case .trailing: pan = min(0, max(minPan, pan - page))
+                default: break
+                }
             }
         }
         .background(Color.Compass.navyDeep)

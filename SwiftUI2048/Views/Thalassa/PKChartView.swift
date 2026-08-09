@@ -155,9 +155,13 @@ struct PKChartView: View {
                 ctx.stroke(path, with: .color(Color.Compass.aegeanGlow.opacity(0.35)),
                            style: StrokeStyle(lineWidth: 5, lineCap: .round))
             }
+            // A line the boat has crossed is drawn with a surer hand — the
+            // chart filling itself in, Fallout-fashion.
+            let sailed = flags.contains("sailed_\(route.id)")
             ctx.stroke(path,
-                       with: .color(Color.Compass.skyMist.opacity(open ? 0.45 : 0.16)),
-                       style: StrokeStyle(lineWidth: open ? 1.4 : 1.1,
+                       with: .color(Color.Compass.skyMist.opacity(
+                            open ? (sailed ? 0.68 : 0.45) : 0.16)),
+                       style: StrokeStyle(lineWidth: open ? (sailed ? 1.7 : 1.4) : 1.1,
                                           lineCap: .round,
                                           dash: open ? [1.5, 6] : [2, 8]))
 

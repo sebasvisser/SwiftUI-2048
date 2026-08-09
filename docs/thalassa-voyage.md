@@ -168,9 +168,11 @@ into the Voyage's determinism:
   coming; **Steer wide** succeeds iff your lead creature's speed beats the
   wild one's — the Outdoorsman check, SR-style, no new randomness — else
   **Meet it**. Fail the steer and it reaches the hull anyway.
-- **The Pale One**: sail the deep waters often enough and, once per run,
-  something finds you that is not on any table. Fallout's special encounter,
-  earned by the odometer, not the dice.
+- **The Pale One**: sail the deep waters often enough and, once per run, one
+  crossing meets something the tables would never have rolled — the same
+  species the deep is full of, grown to a size the deep should not allow.
+  Fallout's special encounter, earned by the odometer, not the dice. It is
+  spent the moment it surfaces: met, outrun or fled, it does not come twice.
 - Routes remember being sailed: a line you have crossed draws brighter, the
   way Fallout's map fills in.
 
