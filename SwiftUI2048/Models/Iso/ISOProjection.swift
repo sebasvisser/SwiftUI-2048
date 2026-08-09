@@ -46,6 +46,55 @@ struct ISOProjection: Equatable, Sendable {
                 point(fx, fy + 1, z))
     }
 
+    // MARK: - Following
+
+    /// How many tile-columns are visible across the viewport. Nine is close
+    /// enough that a 48-wide map is five screens of travel — the difference
+    /// between looking at a board and being somewhere.
+    static let visibleColumns: Double = 9
+
+    /// A camera centred on the actor. No clamping at map edges: past the coast
+    /// the sky shows, which is how the prototypes frame their worlds, and the
+    /// slab side appearing at the boundary is what tells you it IS a boundary.
+    static func following(_ actor: CGPoint, in size: CGSize) -> ISOProjection {
+        guard size.width > 0, size.height > 0 else { return ISOProjection() }
+        let scale = min(max(size.width / (visibleColumns * tileW), 1.0), 2.6)
+        let centre = CGPoint(
+            x: (actor.x + 0.5 - (actor.y + 0.5)) * tileW * scale,
+            y: (actor.x + 0.5 + actor.y + 0.5) * tileH * scale
+        )
+        return ISOProjection(
+            scale: scale,
+            origin: CGPoint(x: size.width / 2 - centre.x,
+                            y: size.height / 2 - centre.y),
+            bob: 0
+        )
+    }
+
+    /// The tile rectangle that can possibly appear in a viewport, with margin.
+    /// Screen x depends on (x − y) and screen y on (x + y), so the bounds come
+    /// from inverting those two axes at the viewport corners.
+    struct TileBounds {
+        let minSum: Int, maxSum: Int          // x + y
+        let minDiff: Int, maxDiff: Int        // x − y
+
+        func contains(x: Int, y: Int) -> Bool {
+            let s = x + y, d = x - y
+            return s >= minSum && s <= maxSum && d >= minDiff && d <= maxDiff
+        }
+    }
+
+    func visibleTileBounds(in size: CGSize) -> TileBounds {
+        let margin = 3.0
+        let dLow = (0 - origin.x) / (ISOProjection.tileW * scale) - margin
+        let dHigh = (size.width - origin.x) / (ISOProjection.tileW * scale) + margin
+        // z raises tiles by up to ~3 storeys; widen the sum band accordingly.
+        let sLow = (0 - origin.y) / (ISOProjection.tileH * scale) - margin - 6
+        let sHigh = (size.height - origin.y) / (ISOProjection.tileH * scale) + margin + 4
+        return TileBounds(minSum: Int(sLow.rounded(.down)), maxSum: Int(sHigh.rounded(.up)),
+                          minDiff: Int(dLow.rounded(.down)), maxDiff: Int(dHigh.rounded(.up)))
+    }
+
     // MARK: - Fitting
 
     /// Frames the whole map, the way Vesper frames a chapter.

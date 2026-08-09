@@ -26,6 +26,9 @@ struct ISOSolid: Equatable, Sendable {
     /// How tall the solid is. Zero draws only a top face.
     let height: Double
     let kind: Kind
+    /// Decor index from the map, so bushes, doors and the prop set draw. Zero
+    /// is nothing.
+    var decor: Int = 0
 
     enum Kind: Equatable, Sendable {
         case floor          // walkable ground, takes the checker
@@ -151,6 +154,15 @@ struct ISOScene: Equatable, Sendable {
                 if isWater {
                     built.append(ISOSolid(x: x, y: y, base: -ISOScene.waterDrop,
                                           height: 0, kind: .water))
+                    continue
+                }
+
+                // Props block movement without becoming architecture: a fence
+                // is drawn ON the ground, not extruded into a wall of it. The
+                // walk-through decor (bush, flowers, door) rides the same path.
+                if let d = decor, (21...32).contains(d) {
+                    built.append(ISOSolid(x: x, y: y, base: 0, height: 0,
+                                          kind: .floor, decor: d))
                     continue
                 }
 

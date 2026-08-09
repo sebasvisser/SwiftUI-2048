@@ -53,6 +53,18 @@ final class TMWorld {
     /// Blocks input while a script, battle or transition owns the screen.
     var isInputLocked = false
 
+    /// Where wandering NPCs currently stand, keyed by object id. An NPC drifts
+    /// a step every few seconds within a small radius of home, which is the
+    /// difference between a village and a diorama of one.
+    private(set) var objectOffsets: [String: TMPoint] = [:]
+    private var wanderClock: TimeInterval = 0
+    var wanderRandom: TMRandomSource?
+
+    /// The tile an object currently occupies, wander included.
+    func currentPosition(of object: TMObject) -> TMPoint {
+        objectOffsets[object.id] ?? object.at
+    }
+
     // MARK: Events out
 
     /// Called when a step finishes on a tile inside a zone.
@@ -156,6 +168,7 @@ final class TMWorld {
 
     /// Advances the current step. `delta` is seconds since the last call.
     func advance(by delta: TimeInterval) {
+        advanceWanderers(by: delta)
         guard isStepping, delta > 0 else { return }
 
         stepProgress = min(1, stepProgress + delta / TMWorld.stepDuration)
@@ -164,6 +177,31 @@ final class TMWorld {
         previousPosition = position
         walkFrame = (walkFrame + 1) % 2
         arrive()
+    }
+
+    private func advanceWanderers(by delta: TimeInterval) {
+        guard delta > 0, let random = wanderRandom else { return }
+        wanderClock += delta
+        guard wanderClock >= 2.8 else { return }
+        wanderClock = 0
+
+        for object in map.allObjects where object.kind == "npc" {
+            // Half of them stand still each beat; a village where everyone
+            // moves at once reads as a dance.
+            guard random.chance(50) else { continue }
+            let home = object.at
+            let current = currentPosition(of: object)
+            guard let direction = random.element(from: GridDirection.allCases) else { continue }
+            let target = current.stepped(direction)
+
+            guard abs(target.x - home.x) <= 2, abs(target.y - home.y) <= 2,
+                  map.contains(target), !map.isBlocked(target),
+                  map.object(at: target) == nil,
+                  target != position,
+                  !map.allObjects.contains(where: { currentPosition(of: $0) == target })
+            else { continue }
+            objectOffsets[object.id] = target
+        }
     }
 
     /// Everything that happens because the player is now standing here.

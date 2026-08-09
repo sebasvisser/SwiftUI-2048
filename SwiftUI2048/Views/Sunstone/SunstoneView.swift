@@ -84,13 +84,36 @@ struct SunstoneView: View {
             }
         }
         .overlay(alignment: .top) {
-            if let notice = game.notice {
-                PKNoticeBanner(text: notice) { game.clearNotice() }
-                    .padding(.Compass.md)
-                    .transition(reduceMotion ? .opacity : .move(edge: .top).combined(with: .opacity))
+            // The world's murmur: the last few log lines, newest brightest.
+            // This is Fallout's message log wearing Compass clothes.
+            if !game.log.isEmpty || game.notice != nil {
+                VStack(alignment: .leading, spacing: .Compass.xxs) {
+                    ForEach(Array(displayLines.enumerated()), id: \.offset) { index, line in
+                        Text(line)
+                            .font(.Compass.caption)
+                            .foregroundStyle(Color.Compass.textPrimary
+                                .opacity(index == displayLines.count - 1 ? 1 : 0.55))
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                }
+                .padding(.Compass.md)
+                .background(Color.Compass.surfaceElevated.opacity(0.92),
+                            in: RoundedRectangle(cornerRadius: .CompassRadius.md))
+                .overlay(RoundedRectangle(cornerRadius: .CompassRadius.md)
+                    .stroke(Color.Compass.borderSubtle, lineWidth: 1))
+                .padding(.Compass.md)
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Log: \(displayLines.joined(separator: ". "))")
             }
         }
-        .animation(reduceMotion ? nil : .Compass.snappy, value: game.notice)
+        .animation(reduceMotion ? nil : .Compass.snappy, value: game.log)
+    }
+
+    /// The last three log lines, with any legacy notice folded in.
+    private var displayLines: [String] {
+        var lines = Array(game.log.suffix(3))
+        if let notice = game.notice, !lines.contains(notice) { lines.append(notice) }
+        return lines
     }
 
     private func tileSide(for size: CGSize) -> CGFloat {
@@ -187,7 +210,7 @@ struct GSWorldControls: View {
                 VStack(spacing: .Compass.sm) {
                     Button {
                         Haptics.impact(.medium)
-                        world.interact()
+                        game.look()
                     } label: { action("Look", icon: "hand.tap") }
                     .buttonStyle(.plain)
 

@@ -62,6 +62,20 @@ extension GridDirection {
 
 // MARK: - Map furniture
 
+struct TMLook: Codable, Equatable, Sendable {
+    let x: Int
+    let y: Int
+    let text: String
+}
+
+struct TMFind: Codable, Equatable, Sendable {
+    let x: Int
+    let y: Int
+    let text: String
+    /// Optionally remembered by the run.
+    let sets: String?
+}
+
 struct TMWarp: Codable, Equatable, Sendable {
     let x: Int
     let y: Int
@@ -157,6 +171,28 @@ struct TMMap: Codable, Equatable, Sendable, Identifiable {
     let warps: [TMWarp]?
     let zones: [TMZone]?
     let objects: [TMObject]?
+
+    /// The world's murmur: a line for looking at a spot, a one-time find for
+    /// searching it. This is Fallout's message-log trick — "You search the
+    /// pot." — and it is most of what makes exploring feel like exploring.
+    // `var` so the memberwise init defaults them to nil and the dozens of
+    // existing test fixtures keep compiling — the third time this lesson has
+    // been paid for in this codebase (SRNode.art, TMMap.palette, now these).
+    var looks: [TMLook]?
+    var finds: [TMFind]?
+    /// Printed when the player arrives on this map.
+    var enterText: String?
+
+    var allLooks: [TMLook] { looks ?? [] }
+    var allFinds: [TMFind] { finds ?? [] }
+
+    func look(at point: TMPoint) -> TMLook? {
+        allLooks.first { $0.x == point.x && $0.y == point.y }
+    }
+
+    func find(at point: TMPoint) -> TMFind? {
+        allFinds.first { $0.x == point.x && $0.y == point.y }
+    }
 
     var isInterior: Bool { interior ?? false }
 

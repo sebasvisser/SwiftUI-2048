@@ -144,6 +144,18 @@ final class GSGameLogic {
     private(set) var notice: String?
     private(set) var pendingEncounter: GSEncounter?
 
+    /// The world's murmur — Fallout's message log. Entering a place, looking at
+    /// a thing, searching a pot: each prints a line here. It is most of what
+    /// separates exploring from merely traversing.
+    private(set) var log: [String] = []
+
+    func append(toLog line: String?) {
+        guard let line, !line.isEmpty else { return }
+        log.append(line)
+        if log.count > 5 { log.removeFirst(log.count - 5) }
+        notice = nil        // the log supersedes the old single-banner channel
+    }
+
     /// One conversation at a time; flags land in the save.
     let dialogueRunner = TMDialogueRunner()
 
@@ -208,6 +220,7 @@ final class GSGameLogic {
             return kind.isSolid(in: state)
         }
 
+        built.wanderRandom = random
         built.onWarp = { [weak self] _ in self?.didChangeMap() }
         built.onInteract = { [weak self] object in self?.interact(with: object) }
         built.onZone = { [weak self] zone, _ in self?.enterZone(zone) }
@@ -232,6 +245,9 @@ final class GSGameLogic {
         current.position = world.position
         state = current
         world.objectStates = objectStates(on: world.map.id, from: current)
+        // The arrival line prints once per visit, not once per game — coming
+        // back to a place should still feel like arriving somewhere.
+        append(toLog: world.map.enterText)
         save()
     }
 
@@ -294,6 +310,36 @@ final class GSGameLogic {
         notice = kind.states[next]?.describe ?? "The way opens."
         save()
         return notice!
+    }
+
+    /// The Look verb: whatever is in front of you, say something about it.
+    /// An object interaction wins; then a one-time find; then a look line;
+    /// then an honest nothing. Silence is never the answer — Fallout's log
+    /// always replies, and that reply is the texture of exploring.
+    func look() {
+        guard let world, !world.isStepping else { return }
+        if world.interact() != nil { return }
+
+        let spot = world.facedPoint
+        if let find = world.map.find(at: spot) {
+            let key = "found_\(world.map.id)_\(spot.x)_\(spot.y)"
+            if !(state?.flags.contains(key) ?? false) {
+                append(toLog: find.text)
+                if var current = state {
+                    current.flags.insert(key)
+                    if let extra = find.sets { current.flags.insert(extra) }
+                    state = current
+                    world.flags = current.flags
+                    save()
+                }
+                return
+            }
+        }
+        if let look = world.map.look(at: spot) {
+            append(toLog: look.text)
+            return
+        }
+        append(toLog: "Nothing that wants looking at.")
     }
 
     private func interact(with object: TMObject) {

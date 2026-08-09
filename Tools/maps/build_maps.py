@@ -71,6 +71,17 @@ DECOR_LEGEND = {
     "o": (21, False),  # bush, walk-through
     "*": (22, False),  # flowers
     "D": (23, False),  # doorway
+    # Props — the furniture that makes a place read as lived in. Klamath is a
+    # cattle pen because of its fence posts, not despite them.
+    "|": (24, True),   # fence
+    "P": (25, True),   # amphora, searchable
+    "B": (26, True),   # barrel/crate, searchable
+    "C": (27, True),   # cart
+    "W": (28, True),   # well
+    "S": (29, True),   # rubble pile
+    "+": (30, True),   # campfire ring
+    "u": (31, False),  # scrub tuft, walk-through
+    "x": (32, False),  # debris, walk-through
 }
 
 
@@ -135,6 +146,7 @@ def build(path, known_ids):
             zone_cells.setdefault(glyph, []).append((x, y))
 
     warps, zones, objects = [], [], []
+    looks, finds = [], []
 
     for line in directives:
         line = line.strip()
@@ -179,6 +191,23 @@ def build(path, known_ids):
             objects.append(obj)
             continue
 
+        m = re.match(r'look\s+(\d+),(\d+)\s+("(?:[^"\\]|\\.)*")$', line)
+        if m:
+            x, y, text = m.groups()
+            looks.append({"x": int(x), "y": int(y),
+                          "text": text[1:-1].replace('\\"', '"').replace("\\n", "\n")})
+            continue
+
+        m = re.match(r'find\s+(\d+),(\d+)\s+("(?:[^"\\]|\\.)*")(?:\s+sets\s+(\S+))?$', line)
+        if m:
+            x, y, text, flag = m.groups()
+            entry = {"x": int(x), "y": int(y),
+                     "text": text[1:-1].replace('\\"', '"').replace("\\n", "\n")}
+            if flag:
+                entry["sets"] = flag
+            finds.append(entry)
+            continue
+
         raise SystemExit(f"{path.name}: cannot parse directive {line!r}")
 
     spawn = None
@@ -201,6 +230,9 @@ def build(path, known_ids):
         "warps": warps,
         "zones": zones,
         "objects": objects,
+        "looks": looks,
+        "finds": finds,
+        "enterText": header.get("enter"),
     }
 
 
