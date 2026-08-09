@@ -5294,7 +5294,7 @@
    "id": "npc_orin",
    "kind": "npc",
    "script": "d_orin",
-   "x": 18,
+   "x": 17,
    "y": 5,
    "sprite": "npc_farmer"
   },

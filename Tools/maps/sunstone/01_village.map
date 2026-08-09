@@ -53,7 +53,7 @@ object npc_nia npc d_nia at 21,19 sprite npc_kid
 object npc_doran npc d_doran at 36,19 sprite npc_shop
 object npc_issa npc d_issa at 42,26 sprite npc_diver
 object npc_jori npc d_jori at 7,30 sprite npc_climber
-object npc_orin npc d_orin at 18,5 sprite npc_farmer
+object npc_orin npc d_orin at 17,5 sprite npc_farmer
 object npc_tessa npc d_tessa at 36,33 sprite npc_diver
 object npc_brann npc d_brann at 25,4 sprite npc_climber
 look 24,20 "The fountain. A finger's width of water where a hand used to be. Someone has cut level marks into the rim — the same careful hand, going down."

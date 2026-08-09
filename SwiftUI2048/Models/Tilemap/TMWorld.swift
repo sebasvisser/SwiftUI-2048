@@ -200,6 +200,14 @@ final class TMWorld {
                   target != position,
                   !map.allObjects.contains(where: { currentPosition(of: $0) == target })
             else { continue }
+            // Never drift to a tile with a solid directly to its screen-front:
+            // the isometric painter draws that solid after the figure, and a
+            // villager half-swallowed by a wall reads as a spawn bug, not a
+            // stroll.
+            let south = TMPoint(x: target.x, y: target.y + 1)
+            let east = TMPoint(x: target.x + 1, y: target.y)
+            if map.contains(south), map.isBlocked(south) { continue }
+            if map.contains(east), map.isBlocked(east) { continue }
             objectOffsets[object.id] = target
         }
     }

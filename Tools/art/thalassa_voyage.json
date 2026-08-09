@@ -1,0 +1,120 @@
+{
+ "_comment": "Thalassa Voyage paintings: six island vistas and nine battle backdrops. Same gouache language as Salt and Rust - same world, same Quiet - but Thalassa is at sea and in love with the light. Assets build in order; the harbour vista anchors everything. Never put a proper name in a subject (IMAGE_OTHER). The lamp is LIT wherever it appears - canon.",
+ "output": "SwiftUI2048/Resources/Art",
+ "style": "Mediterranean gouache illustration, painterly, visible brush texture, matte.\n\nCRITICAL FRAMING: full-bleed edge-to-edge composition. Paint reaches all four edges of the canvas. NO painted frame, NO mount, NO matte, NO border, NO vignette, NO soft or faded edges, NO unpainted margin, NO visible paper. NO signature, NO initials, NO artist mark, NO text or lettering of any kind anywhere.\n\nWORLD: a Greek archipelago forty years after \"the Quiet\" - every system failed at once and the islands have been emptying of people ever since. What remains is hand-kept: patched boats, swept terraces, salt pans still worked by one man, a lighthouse lamp that has never once gone out. Not ruin - tendedness thinning out. The sea is everywhere and it is indifferent and beautiful.\n\nTONE: luminous Aegean light over great depth of water. Quiet, unpeopled, expectant. The loneliness is in how well-kept everything is, not in decay.\n\nRestrict every colour to this palette: #0D2D42 #1B4965 #2D6A8F #0077B6 #48CAE4 #6AD8F0 #CAF0F8 #E8F8FD #A04820 #C45B28 #E07848 #D95B43 #F4B942 #FAD87A #4A6B28 #6B8F3C #92B85A #1A1A1A #546978 #8B95A2 #C8CDD3 #E2E6EA #F4F5F6 #FAFBFC #F5F5F0 #FFF8F0 #FFFFFF #0F1923 #121D27 #182430 #1E2D3A #243340 #2D3F4E #7B4FA2",
+ "chain_instruction": "MATCH THE REFERENCE IMAGE EXACTLY: same painterly gouache technique, same brush texture, same palette, same quality of light, same level of detail. It must look like the same artist painted both on the same afternoon.",
+ "templates": {
+  "vista": {
+   "category": "islands",
+   "aspect": "16:9",
+   "resolution": "2K",
+   "size": "1536x864",
+   "grade": 0.35,
+   "trim_border": true,
+   "prompt": "WIDE ESTABLISHING VIEW of an island seen from a small boat offshore. No people anywhere. No signage, no readable text. The sea occupies the lower part of the frame, the island holds the middle distance, sky above. One strong light source. The composition is quiet - this is a place being approached, not an event.",
+   "format": "jpg"
+  },
+  "backdrop": {
+   "category": "backdrops",
+   "aspect": "16:9",
+   "resolution": "2K",
+   "size": "1536x864",
+   "grade": 0.35,
+   "trim_border": true,
+   "prompt": "GROUND-LEVEL VIEW of a place, standing in it, eye height. No people and no animals anywhere. No signage, no readable text. Mid-distance framing with breathing room at the centre of the composition - the middle of the frame stays calm and uncluttered, interest lives toward the edges. One strong light source.",
+   "format": "jpg"
+  }
+ },
+ "assets": [
+  {
+   "id": "island_harbour",
+   "template": "vista",
+   "reference": [],
+   "subject": "SUBJECT: a small Greek harbour town seen from the water: a stone quay with wooden animal pens on it, whitewashed houses climbing a low hill, patched fishing boats moored, terracotta roofs, morning light raking across the water."
+  },
+  {
+   "id": "island_terraces",
+   "template": "vista",
+   "reference": ["island_harbour"],
+   "subject": "SUBJECT: an island of olive terraces seen from the water: dozens of dry-stone terrace rows stepping up a hillside, most gone to long pale grass, a band of nine rows darker green and clearly tended, one small stone hut, afternoon light."
+  },
+  {
+   "id": "island_pans",
+   "template": "vista",
+   "reference": ["island_harbour"],
+   "subject": "SUBJECT: a flat island of salt pans seen from the water: a grid of shallow rectangular evaporation pools cut into the flat, white salt crust and pale turquoise brine, low stone dividing walls, heaps of white salt, hard bright noon light."
+  },
+  {
+   "id": "island_steps",
+   "template": "vista",
+   "reference": ["island_harbour"],
+   "subject": "SUBJECT: a sheer cliff island seen from the water: an ancient stair cut into the rock face, starting below the waterline and climbing to the top, sea birds wheeling, spray at the base, dramatic side light."
+  },
+  {
+   "id": "island_blackwater",
+   "template": "vista",
+   "reference": ["island_harbour"],
+   "subject": "SUBJECT: a low rocky island seen from the water, split by a wide collapsed opening in its centre: inside the opening, a drowned stone cistern - still black water inside carved rock walls, ancient masonry disappearing under dark water, the bright sea outside contrasting with the dark within."
+  },
+  {
+   "id": "island_lamp",
+   "template": "vista",
+   "reference": ["island_harbour"],
+   "subject": "SUBJECT: a lighthouse on a bare rock islet seen from the water: a tall white stone tower on wave-washed rock, its lamp LIT and glowing warm gold even in daylight, swell breaking white at the base, late golden light."
+  },
+  {
+   "id": "backdrop_shore",
+   "template": "backdrop",
+   "reference": ["island_harbour"],
+   "subject": "SUBJECT: standing knee-deep in bright shallows below a stone quay: clear turquoise water over pale sand and seagrass, small ripples, wet rocks, the quay wall to one side, morning light through the water."
+  },
+  {
+   "id": "backdrop_olive_path",
+   "template": "backdrop",
+   "reference": ["island_terraces"],
+   "subject": "SUBJECT: standing in long pale grass between two rows of old olive trees on a terrace: silver-green leaves, twisted trunks, dry-stone wall to one side, grass moving, warm afternoon light through the branches."
+  },
+  {
+   "id": "backdrop_salt_flats",
+   "template": "backdrop",
+   "reference": ["island_pans"],
+   "subject": "SUBJECT: standing on the crust of a salt pan: white crystalline ground underfoot, shallow pale-turquoise brine pools left and right, low stone walls dividing the pans, heat shimmer at the horizon, hard bright light."
+  },
+  {
+   "id": "backdrop_cliff_steps",
+   "template": "backdrop",
+   "reference": ["island_steps"],
+   "subject": "SUBJECT: standing on a rock-cut stair high on a cliff face: worn stone steps continuing up and down, the open sea far below, wind-bent scrub in rock cracks, gulls below eye level, bright exposed light."
+  },
+  {
+   "id": "backdrop_cistern_caves",
+   "template": "backdrop",
+   "reference": ["island_blackwater"],
+   "subject": "SUBJECT: standing on a stone ledge inside a drowned cistern: still black water filling carved galleries, ancient column bases disappearing into the dark, a shaft of pale daylight from a collapsed opening above striking the water, deep shadow everywhere else."
+  },
+  {
+   "id": "backdrop_lighthouse",
+   "template": "backdrop",
+   "reference": ["island_lamp"],
+   "subject": "SUBJECT: standing on wave-washed rock at the base of a white lighthouse tower: the tower rising out of frame, its lamp LIT warm gold above, salt-wet stone underfoot, rock pools, spray, late golden light."
+  },
+  {
+   "id": "backdrop_open_water",
+   "template": "backdrop",
+   "reference": ["island_harbour"],
+   "subject": "SUBJECT: the view from a small open boat in bright open water: the wooden gunwale in the near foreground, mild swell, deep clear blue below shading to turquoise at the surface, distant low islands on the horizon, full daylight."
+  },
+  {
+   "id": "backdrop_deep_channel",
+   "template": "backdrop",
+   "reference": ["backdrop_open_water"],
+   "subject": "SUBJECT: the view from a small open boat over deep water: the wooden gunwale in the near foreground, the water an abrupt darker blue - a deep channel - long smooth swell, cliffs of an island far off to one side, high hazy light."
+  },
+  {
+   "id": "backdrop_night_strait",
+   "template": "backdrop",
+   "reference": ["backdrop_deep_channel"],
+   "subject": "SUBJECT: the view from a small open boat crossing a strait at dusk: the wooden gunwale in the near foreground, dark indigo water with the last light on the swell, and far ahead a lighthouse lamp LIT, its warm beam sweeping out over the water, first stars. ABSOLUTELY NO signature, NO initials, NO handwriting, NO artist mark anywhere, especially not in a corner."
+  }
+ ]
+}

@@ -325,10 +325,20 @@ Two rules hold throughout it:
 
 Design doc: `docs/salt-and-rust.md`.
 
+## Thalassa (the Voyage)
+
+Thalassa does NOT use the tilemap engine or the isometric renderer — it had
+both and was redone. It is played on a procedurally drawn nautical chart
+(`PKChartView`, one Canvas) over content in `thalassa_content.json` whose
+`chart` section holds islands and routes. Crossings roll one seeded encounter;
+beaten captains unlock routes ("their chart"). It still shares `TMDialogue`,
+`TMRandomSource` and `TMImageLoader`. Canon: the lighthouse lamp has NEVER
+gone out; nothing may show it dark. Design doc: `docs/thalassa-voyage.md`.
+
 ## The tilemap engine
 
-`Models/Tilemap/` + `Views/Tilemap/` is shared by Thalassa and Sunstone and is
-the thing to reuse for any future game you walk around in.
+`Models/Tilemap/` + `Views/Tilemap/` is used by Sunstone and is the thing to
+reuse for any future game you walk around in.
 
 - **Maps are JSON** in `Resources/Maps/<Game>/`, authored as ASCII pictures in
   `Tools/maps/<game>/*.map` and compiled with `python3 Tools/maps/build_maps.py
