@@ -31,4 +31,5 @@ warp 10,1 -> olive_path 10,19
 warp 9,19 -> cliff_steps 6,20
 object t4 trainer t_climber at 16,12 sprite npc_climber
 object it3 item good_snare at 3,13 sprite item_ball
-object sign3 sign "What comes up in the bucket is not water." at 11,14 sprite npc_sign
+object sign3 sign "Salt pans, north shore. Rake weekly. Below, in another hand: the unraked pans have raked themselves." at 11,14 sprite npc_sign
+object npc_nikos npc d_nikos at 17,13 sprite npc_climber

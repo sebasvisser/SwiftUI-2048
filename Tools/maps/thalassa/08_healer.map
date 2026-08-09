@@ -18,3 +18,4 @@ interior: true
 warp 4,7 -> harbour_town 13,8
 warp 4,8 -> harbour_town 13,8
 object bed heal rest at 3,2 sprite npc_bed
+object npc_stamatis npc d_stamatis at 2,4 sprite npc_old

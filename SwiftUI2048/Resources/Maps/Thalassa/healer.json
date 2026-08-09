@@ -284,6 +284,14 @@
    "x": 3,
    "y": 2,
    "sprite": "npc_bed"
+  },
+  {
+   "id": "npc_stamatis",
+   "kind": "npc",
+   "script": "d_stamatis",
+   "x": 2,
+   "y": 4,
+   "sprite": "npc_old"
   }
  ]
 }

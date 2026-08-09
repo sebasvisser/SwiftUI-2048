@@ -28,4 +28,5 @@ palette: wardens_hall
 zone g = encounter lighthouse
 warp 8,18 -> cistern_caves 3,2
 object t6 trainer t_keeper at 8,5 sprite npc_keeper
-object sign5 sign "The lamp has been lit for forty years." at 6,11 sprite npc_sign
+object sign5 sign "Light established 1892. Discontinued: — the word has been scored out with something heavy, more than once." at 6,11 sprite npc_sign
+object npc_thekeeper npc d_keeper at 8,4 sprite npc_keeper

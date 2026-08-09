@@ -1366,6 +1366,14 @@
    "x": 2,
    "y": 12,
    "sprite": "item_potion"
+  },
+  {
+   "id": "npc_mira",
+   "kind": "npc",
+   "script": "d_mira",
+   "x": 8,
+   "y": 8,
+   "sprite": "npc_diver"
   }
  ]
 }

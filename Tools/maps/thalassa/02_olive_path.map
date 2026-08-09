@@ -30,5 +30,6 @@ zone g = encounter olive_path
 warp 9,1 -> harbour_town 9,18
 warp 10,19 -> salt_flats 10,1
 object t3 trainer t_farmer at 6,9 sprite npc_farmer
-object sign2 sign "Every tree here was planted by somebody whose name is still known." at 13,9 sprite npc_sign
+object sign2 sign "Sixty-one rows. Nine kept. If you must eat, eat from the kept ones — the rest of the fruit is spoken for." at 13,9 sprite npc_sign
 object it2 item salve at 2,17 sprite item_potion
+object npc_dimitra npc d_dimitra at 12,10 sprite npc_farmer

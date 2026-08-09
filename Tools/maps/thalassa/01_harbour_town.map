@@ -31,7 +31,9 @@ warp 9,18 -> olive_path 9,1
 warp 5,8 -> shop 4,7
 warp 13,8 -> healer 4,7
 warp 10,12 -> lab 5,8
-object sign1 sign "The sea gave up on us before we gave up on it." at 8,10 sprite npc_sign
+object sign1 sign "Port register. Vessels currently entered: a chalk figure, rubbed out and rewritten smaller many times. It says one." at 8,10 sprite npc_sign
 object t1 trainer t_kid at 15,10 sprite npc_kid
 object t2 trainer t_saltman at 3,6 sprite npc_old
 object it1 item snare at 17,16 sprite item_ball
+object npc_zoe npc d_zoe at 16,9 sprite npc_kid
+object npc_andreas npc d_andreas at 2,5 sprite npc_shop

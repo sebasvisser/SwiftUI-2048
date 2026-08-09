@@ -29,5 +29,6 @@ zone g = encounter cistern_caves
 warp 8,16 -> cliff_steps 6,1
 warp 8,17 -> cliff_steps 6,1
 warp 3,2 -> lighthouse 8,18
-object sign4 sign "The water below is black and very still, and smells wrongly of the sea." at 9,13 sprite npc_sign
+object sign4 sign "CISTERN THREE. Depth eleven metres. Do not drink. The contents are no longer what was put in." at 9,13 sprite npc_sign
 object it5 item poultice at 14,10 sprite item_potion
+object npc_eleni npc d_eleni at 5,9 sprite npc_diver

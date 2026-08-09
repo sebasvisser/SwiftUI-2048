@@ -2162,7 +2162,7 @@
   {
    "id": "sign2",
    "kind": "sign",
-   "script": "Every tree here was planted by somebody whose name is still known.",
+   "script": "Sixty-one rows. Nine kept. If you must eat, eat from the kept ones \u2014 the rest of the fruit is spoken for.",
    "x": 13,
    "y": 9,
    "sprite": "npc_sign"
@@ -2174,6 +2174,14 @@
    "x": 2,
    "y": 17,
    "sprite": "item_potion"
+  },
+  {
+   "id": "npc_dimitra",
+   "kind": "npc",
+   "script": "d_dimitra",
+   "x": 12,
+   "y": 10,
+   "sprite": "npc_farmer"
   }
  ]
 }

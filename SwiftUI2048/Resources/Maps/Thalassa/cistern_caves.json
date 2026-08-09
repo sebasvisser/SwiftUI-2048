@@ -1375,7 +1375,7 @@
   {
    "id": "sign4",
    "kind": "sign",
-   "script": "The water below is black and very still, and smells wrongly of the sea.",
+   "script": "CISTERN THREE. Depth eleven metres. Do not drink. The contents are no longer what was put in.",
    "x": 9,
    "y": 13,
    "sprite": "npc_sign"
@@ -1387,6 +1387,14 @@
    "x": 14,
    "y": 10,
    "sprite": "item_potion"
+  },
+  {
+   "id": "npc_eleni",
+   "kind": "npc",
+   "script": "d_eleni",
+   "x": 5,
+   "y": 9,
+   "sprite": "npc_diver"
   }
  ]
 }

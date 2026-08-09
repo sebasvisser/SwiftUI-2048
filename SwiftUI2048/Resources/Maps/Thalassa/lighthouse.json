@@ -1343,10 +1343,18 @@
   {
    "id": "sign5",
    "kind": "sign",
-   "script": "The lamp has been lit for forty years.",
+   "script": "Light established 1892. Discontinued: \u2014 the word has been scored out with something heavy, more than once.",
    "x": 6,
    "y": 11,
    "sprite": "npc_sign"
+  },
+  {
+   "id": "npc_thekeeper",
+   "kind": "npc",
+   "script": "d_keeper",
+   "x": 8,
+   "y": 4,
+   "sprite": "npc_keeper"
   }
  ]
 }

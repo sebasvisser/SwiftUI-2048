@@ -327,9 +327,17 @@
   {
    "id": "keeper",
    "kind": "sign",
-   "script": "Take one. They are not mine to keep.",
+   "script": "Three pens. Feed is not required. Company is. Take the one that watches you back.",
    "x": 5,
    "y": 2,
+   "sprite": "npc_old"
+  },
+  {
+   "id": "npc_fotis",
+   "kind": "npc",
+   "script": "d_fotis",
+   "x": 3,
+   "y": 4,
    "sprite": "npc_old"
   }
  ]

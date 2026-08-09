@@ -245,6 +245,7 @@ final class PKGameLogic {
 
         battle = live
         lastTrainer = nil
+        notice = table.intro
         world?.isInputLocked = true
         screen = .battle
     }

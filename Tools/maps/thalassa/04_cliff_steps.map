@@ -32,3 +32,4 @@ warp 6,20 -> salt_flats 9,19
 warp 6,1 -> cistern_caves 8,16
 object t5 trainer t_diver at 7,9 sprite npc_diver
 object it4 item poultice at 2,12 sprite item_potion
+object npc_mira npc d_mira at 8,8 sprite npc_diver

@@ -157,6 +157,12 @@ struct PKEncounterTable: Codable, Equatable, Sendable, Identifiable {
     let entries: [PKEncounterEntry]
     let minLevel: Int
     let maxLevel: Int
+    /// A place-name and a line of atmosphere, shown as the fight begins. The
+    /// writer delivered these unasked and they were too good to drop — a wild
+    /// battle opening with "The grass moves against the wind." is the texture
+    /// the game was missing. Optional, so old content still decodes.
+    var title: String?
+    var intro: String?
 }
 
 struct PKEncounterEntry: Codable, Equatable, Sendable {

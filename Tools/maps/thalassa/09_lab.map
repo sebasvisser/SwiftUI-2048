@@ -16,4 +16,5 @@ interior: true
 =====,=====
 ---
 warp 5,8 -> harbour_town 10,12
-object keeper sign "Take one. They are not mine to keep." at 5,2 sprite npc_old
+object keeper sign "Three pens. Feed is not required. Company is. Take the one that watches you back." at 5,2 sprite npc_old
+object npc_fotis npc d_fotis at 3,4 sprite npc_old

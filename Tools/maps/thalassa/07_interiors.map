@@ -17,4 +17,5 @@ interior: true
 ---
 warp 4,7 -> harbour_town 5,8
 warp 4,8 -> harbour_town 5,8
-object shopkeep sign "Nothing to sell that you cannot find yourself." at 4,2 sprite npc_shop
+object shopkeep sign "Prices in coin or in kind. No credit — not unkindness, arithmetic. The high shelf is kept, not sold." at 4,2 sprite npc_shop
+object npc_voula npc d_voula at 3,4 sprite npc_shop

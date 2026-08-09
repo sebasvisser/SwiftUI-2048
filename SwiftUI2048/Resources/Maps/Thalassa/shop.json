@@ -280,9 +280,17 @@
   {
    "id": "shopkeep",
    "kind": "sign",
-   "script": "Nothing to sell that you cannot find yourself.",
+   "script": "Prices in coin or in kind. No credit \u2014 not unkindness, arithmetic. The high shelf is kept, not sold.",
    "x": 4,
    "y": 2,
+   "sprite": "npc_shop"
+  },
+  {
+   "id": "npc_voula",
+   "kind": "npc",
+   "script": "d_voula",
+   "x": 3,
+   "y": 4,
    "sprite": "npc_shop"
   }
  ]

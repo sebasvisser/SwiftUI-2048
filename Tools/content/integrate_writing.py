@@ -27,7 +27,7 @@ GAMES = {
     "thalassa": {
         "content": ROOT / "SwiftUI2048/Resources/thalassa_content.json",
         "maps": ROOT / "Tools/maps/thalassa",
-        "patchable": ["trainers", "species", "items", "moves"],
+        "patchable": ["trainers", "species", "items", "moves", "encounters"],
         "fight_flags": {"beat_kid", "beat_farmer", "beat_saltman", "beat_climber",
                         "beat_diver", "beat_keeper"},
         "items": True,

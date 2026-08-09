@@ -43,7 +43,7 @@
       "types": [
         "sea"
       ],
-      "blurb": "A hand's-breadth of moving water that refuses to disperse.",
+      "blurb": "The seventh wave of a set that broke forty years ago.",
       "baseHP": 38,
       "baseAttack": 42,
       "baseDefence": 32,
@@ -77,7 +77,7 @@
       "types": [
         "sea"
       ],
-      "blurb": "Taller than a man and moving the wrong way up the beach.",
+      "blurb": "A swell with somewhere to be. Fences have not helped.",
       "baseHP": 52,
       "baseAttack": 57,
       "baseDefence": 44,
@@ -113,7 +113,7 @@
       "types": [
         "sea"
       ],
-      "blurb": "Sings on the intake of breath. Nobody has learned the words.",
+      "blurb": "Sings on the intake, from inside the wave. Counts as company if you don't listen closely.",
       "baseHP": 54,
       "baseAttack": 49,
       "baseDefence": 49,
@@ -146,7 +146,7 @@
         "sea",
         "salt"
       ],
-      "blurb": "Carries its own tidepool. Will not be hurried.",
+      "blurb": "A rockpool that got up. The anemones went with it.",
       "baseHP": 66,
       "baseAttack": 40,
       "baseDefence": 63,
@@ -178,7 +178,7 @@
       "types": [
         "stone"
       ],
-      "blurb": "A stone that has decided which way is downhill.",
+      "blurb": "Field-wall stone. Wherever it goes, it is still holding the field.",
       "baseHP": 56,
       "baseAttack": 34,
       "baseDefence": 54,
@@ -212,7 +212,7 @@
       "types": [
         "stone"
       ],
-      "blurb": "Quarried once, and has not forgiven it.",
+      "blurb": "Cut square once. The corners have been coming back ever since.",
       "baseHP": 77,
       "baseAttack": 46,
       "baseDefence": 74,
@@ -249,7 +249,7 @@
         "stone",
         "ember"
       ],
-      "blurb": "Warm to the touch, always, on the shaded side too.",
+      "blurb": "Hearthstone of a house that is gone. It has not let the fire go out.",
       "baseHP": 51,
       "baseAttack": 61,
       "baseDefence": 40,
@@ -282,7 +282,7 @@
         "stone",
         "grove"
       ],
-      "blurb": "A boulder that grew a fig tree and now goes where the roots go.",
+      "blurb": "A fig took root in it sixty years ago. They have come to an arrangement.",
       "baseHP": 54,
       "baseAttack": 49,
       "baseDefence": 49,
@@ -314,7 +314,7 @@
       "types": [
         "grove"
       ],
-      "blurb": "Older than it looks, which is already very old.",
+      "blurb": "Prunes itself to the shape of a tended tree. Nobody tends it.",
       "baseHP": 46,
       "baseAttack": 42,
       "baseDefence": 42,
@@ -348,7 +348,7 @@
       "types": [
         "grove"
       ],
-      "blurb": "Walks between terraces at night and is back before dawn.",
+      "blurb": "By morning the terrace wall is mended and it is standing where it stood.",
       "baseHP": 63,
       "baseAttack": 57,
       "baseDefence": 57,
@@ -385,7 +385,7 @@
         "grove",
         "wind"
       ],
-      "blurb": "Smells of crushed leaves. Never quite where you looked.",
+      "blurb": "The smell of crushed myrtle with no myrtle anywhere. Takes paths, never roads.",
       "baseHP": 44,
       "baseAttack": 49,
       "baseDefence": 37,
@@ -418,7 +418,7 @@
         "grove",
         "salt"
       ],
-      "blurb": "Fruits out of season, and only near the shore.",
+      "blurb": "A fig that fruits in January with salt on the skin. The fruit is real.",
       "baseHP": 66,
       "baseAttack": 40,
       "baseDefence": 63,
@@ -450,7 +450,7 @@
       "types": [
         "ember"
       ],
-      "blurb": "A signal fire that outlived the war it was lit for.",
+      "blurb": "A watch-fire that was never relieved. It has kept the watch.",
       "baseHP": 44,
       "baseAttack": 52,
       "baseDefence": 34,
@@ -484,7 +484,7 @@
       "types": [
         "ember"
       ],
-      "blurb": "Kiln-shaped, kiln-tempered, and entirely awake.",
+      "blurb": "The village kiln, banked, never out. It remembers firings it is still owed.",
       "baseHP": 60,
       "baseAttack": 71,
       "baseDefence": 46,
@@ -521,7 +521,7 @@
         "ember",
         "wind"
       ],
-      "blurb": "Embers that travel. The reason the far terrace burned.",
+      "blurb": "Embers with a destination. The far terrace found out which.",
       "baseHP": 44,
       "baseAttack": 49,
       "baseDefence": 37,
@@ -554,7 +554,7 @@
         "ember",
         "salt"
       ],
-      "blurb": "Burns with a green edge and leaves a white residue.",
+      "blurb": "Driftwood flame, green at the edges. Where it rests it leaves a ring of salt.",
       "baseHP": 54,
       "baseAttack": 49,
       "baseDefence": 49,
@@ -586,7 +586,7 @@
       "types": [
         "wind"
       ],
-      "blurb": "The draught under a door that was bricked up years ago.",
+      "blurb": "The draught that finds you in a shut room on a still day. On purpose.",
       "baseHP": 38,
       "baseAttack": 42,
       "baseDefence": 32,
@@ -620,7 +620,7 @@
       "types": [
         "wind"
       ],
-      "blurb": "Arrives before the weather does, and is blamed for it.",
+      "blurb": "The wind the boats used to wait for. It still comes to the harbour on sailing days.",
       "baseHP": 52,
       "baseAttack": 57,
       "baseDefence": 44,
@@ -657,7 +657,7 @@
         "wind",
         "stone"
       ],
-      "blurb": "Cold off the headland. Scours paint to bare wood.",
+      "blurb": "Comes down off the headland with gravel in it. The winters here are its doing.",
       "baseHP": 66,
       "baseAttack": 40,
       "baseDefence": 63,
@@ -690,7 +690,7 @@
         "wind",
         "sea"
       ],
-      "blurb": "Spray held up in air, going where it likes.",
+      "blurb": "Sea spray that declined to land.",
       "baseHP": 54,
       "baseAttack": 49,
       "baseDefence": 49,
@@ -722,7 +722,7 @@
       "types": [
         "salt"
       ],
-      "blurb": "Grew in the bottom of a pan nobody washed for forty years.",
+      "blurb": "Grew in an unraked pan, in the shape of the rake.",
       "baseHP": 56,
       "baseAttack": 34,
       "baseDefence": 54,
@@ -756,7 +756,7 @@
       "types": [
         "salt"
       ],
-      "blurb": "A shape the cistern made on purpose. Probably.",
+      "blurb": "The cistern's own idea of a person, worked in salt. Improving yearly.",
       "baseHP": 77,
       "baseAttack": 46,
       "baseDefence": 74,
@@ -793,7 +793,7 @@
         "salt",
         "stone"
       ],
-      "blurb": "Facets like a broken window. Cuts on the way past.",
+      "blurb": "Window glass gone back to mineral. It keeps the view it had.",
       "baseHP": 51,
       "baseAttack": 61,
       "baseDefence": 40,
@@ -826,7 +826,7 @@
         "salt",
         "sea"
       ],
-      "blurb": "Dissolves in fresh water and knows it. Stays near the shore.",
+      "blurb": "Has met rain twice. Remembers both times.",
       "baseHP": 44,
       "baseAttack": 49,
       "baseDefence": 37,
@@ -861,7 +861,7 @@
       "power": 35,
       "accuracy": 100,
       "uses": 30,
-      "blurb": "A plain shoulder charge."
+      "blurb": "Weight, applied once, with conviction."
     },
     {
       "id": "scratch",
@@ -870,7 +870,7 @@
       "power": 35,
       "accuracy": 100,
       "uses": 30,
-      "blurb": "Quick and shallow."
+      "blurb": "Five thin lines. The salt air does the rest."
     },
     {
       "id": "splash",
@@ -879,7 +879,7 @@
       "power": 40,
       "accuracy": 95,
       "uses": 25,
-      "blurb": "A slap of cold water."
+      "blurb": "Cold water down the collar."
     },
     {
       "id": "surge",
@@ -906,7 +906,7 @@
       "power": 45,
       "accuracy": 95,
       "uses": 20,
-      "blurb": "Small stones, thrown hard."
+      "blurb": "Beach shingle, delivered overarm."
     },
     {
       "id": "slab",
@@ -924,7 +924,7 @@
       "power": 55,
       "accuracy": 95,
       "uses": 15,
-      "blurb": "Grinding and patient."
+      "blurb": "A mouthful of the path."
     },
     {
       "id": "thorn",
@@ -933,7 +933,7 @@
       "power": 50,
       "accuracy": 95,
       "uses": 20,
-      "blurb": "Old wood, sharp ends."
+      "blurb": "A branch held back, then released."
     },
     {
       "id": "root",
@@ -960,7 +960,7 @@
       "power": 45,
       "accuracy": 100,
       "uses": 20,
-      "blurb": "A handful of sparks."
+      "blurb": "Sparks from nowhere in particular."
     },
     {
       "id": "scorch",
@@ -987,7 +987,7 @@
       "power": 40,
       "accuracy": 100,
       "uses": 25,
-      "blurb": "Enough to lean into."
+      "blurb": "Takes hats, papers, and the argument."
     },
     {
       "id": "squall",
@@ -1014,7 +1014,7 @@
       "power": 50,
       "accuracy": 95,
       "uses": 18,
-      "blurb": "It gets into everything."
+      "blurb": "Salt in the eyes, the hinges, the wound."
     },
     {
       "id": "brine",
@@ -1041,7 +1041,7 @@
       "power": 0,
       "accuracy": 100,
       "uses": 15,
-      "blurb": "Set your feet.",
+      "blurb": "Stand the way a wall stands.",
       "effect": {
         "kind": "raiseDefence",
         "amount": 25
@@ -1054,7 +1054,7 @@
       "power": 0,
       "accuracy": 100,
       "uses": 15,
-      "blurb": "Ready yourself.",
+      "blurb": "The edge you had, found again.",
       "effect": {
         "kind": "raiseAttack",
         "amount": 25
@@ -1067,7 +1067,7 @@
       "power": 0,
       "accuracy": 90,
       "uses": 12,
-      "blurb": "Take the strength out of it.",
+      "blurb": "Calls up the one dry summer in anything green.",
       "effect": {
         "kind": "lowerAttack",
         "amount": 25
@@ -1080,7 +1080,7 @@
       "power": 0,
       "accuracy": 90,
       "uses": 12,
-      "blurb": "Wear the edges off.",
+      "blurb": "What the sea does to headlands, hurried up.",
       "effect": {
         "kind": "lowerDefence",
         "amount": 25
@@ -1094,7 +1094,7 @@
       "kind": "snare",
       "price": 40,
       "power": 100,
-      "blurb": "Woven wet, dried hard. Holds most things once.",
+      "blurb": "Harbour reed, woven wet, dried hard. Holds what half agrees to be held.",
       "icon": "circle.hexagongrid"
     },
     {
@@ -1103,7 +1103,7 @@
       "kind": "snare",
       "price": 140,
       "power": 175,
-      "blurb": "Salvaged wire. Holds most things twice.",
+      "blurb": "Wound from ferry winch cable. The ferry has no further use for it.",
       "icon": "circle.hexagongrid.fill"
     },
     {
@@ -1112,7 +1112,7 @@
       "kind": "potion",
       "price": 30,
       "power": 30,
-      "blurb": "Oil, wax and something bitter.",
+      "blurb": "First pressing, beeswax, and a leaf Dimitra won't name. Bring the tin back.",
       "icon": "cross.vial"
     },
     {
@@ -1121,7 +1121,7 @@
       "kind": "potion",
       "price": 90,
       "power": 80,
-      "blurb": "Boiled linen and herbs. Smells worse than it works.",
+      "blurb": "Boiled linen, rest-house recipe. Smells of the old world; works like it too.",
       "icon": "cross.case"
     }
   ],
@@ -1147,7 +1147,9 @@
           "species": "aithra",
           "weight": 15
         }
-      ]
+      ],
+      "title": "The Shallows",
+      "intro": "Something in the wash keeps pace with you."
     },
     {
       "id": "olive_path",
@@ -1170,7 +1172,9 @@
           "species": "anemos",
           "weight": 15
         }
-      ]
+      ],
+      "title": "The Long Grass",
+      "intro": "The grass moves against the wind."
     },
     {
       "id": "salt_flats",
@@ -1193,7 +1197,9 @@
           "species": "lampas",
           "weight": 20
         }
-      ]
+      ],
+      "title": "The Pans",
+      "intro": "Out on the crust, the raked lines are fresh. Nobody rakes here."
     },
     {
       "id": "cliff_steps",
@@ -1216,7 +1222,9 @@
           "species": "anthaki",
           "weight": 20
         }
-      ]
+      ],
+      "title": "The Steps",
+      "intro": "The wind arrives before the weather. So does something else."
     },
     {
       "id": "cistern_caves",
@@ -1239,7 +1247,9 @@
           "species": "kryon",
           "weight": 25
         }
-      ]
+      ],
+      "title": "The Black Water",
+      "intro": "The pool folds, once, without a ripple."
     },
     {
       "id": "lighthouse",
@@ -1262,16 +1272,18 @@
           "species": "almyra",
           "weight": 25
         }
-      ]
+      ],
+      "title": "The Lamp Ground",
+      "intro": "It came for the light. It found you first."
     }
   ],
   "trainers": [
     {
       "id": "t_kid",
       "name": "Zoe",
-      "blurb": "Nine, and entirely unafraid.",
-      "intro": "\"I've got two. Bet you can't beat both.\"",
-      "defeat": "\"Fine. FINE.\"",
+      "blurb": "Nine years old. Keeps the two creatures nobody chose.",
+      "intro": "\"You got given yours. Mine found me. That's better. I'll show you.\"",
+      "defeat": "\"They're still good. They're just small. So am I.\"",
       "flag": "beat_kid",
       "reward": 60,
       "art": "t_kid",
@@ -1289,9 +1301,9 @@
     {
       "id": "t_farmer",
       "name": "Dimitra",
-      "blurb": "Holding a hoe she was not raised to hold.",
-      "intro": "\"Mind the terraces. And me.\"",
-      "defeat": "\"Go on, then.\"",
+      "blurb": "Keeps nine rows of a sixty-one row terrace, and counts.",
+      "intro": "\"Everyone who goes up tramples something. Show me you won't.\"",
+      "defeat": "\"Go up the middle. And mind the third wall — it took me all winter.\"",
       "flag": "beat_farmer",
       "reward": 110,
       "art": "t_farmer",
@@ -1313,9 +1325,9 @@
     {
       "id": "t_saltman",
       "name": "Andreas",
-      "blurb": "Harbourmaster of a harbour with nothing to master.",
-      "intro": "\"Nothing comes in. Nothing goes out. Including you.\"",
-      "defeat": "\"Hm. Tide turns.\"",
+      "blurb": "Harbourmaster. Keeps the ledger of a harbour with one boat in it.",
+      "intro": "\"You're the first arrival in six years. I'd as soon log you as a departure.\"",
+      "defeat": "\"Entered: one. Remarks: none the ledger would believe.\"",
       "flag": "beat_saltman",
       "reward": 170,
       "art": "t_saltman",
@@ -1337,9 +1349,9 @@
     {
       "id": "t_climber",
       "name": "Nikos",
-      "blurb": "Fewer opinions, more rope.",
-      "intro": "\"Steps are mine. Have been for years.\"",
-      "defeat": "\"Take them, then.\"",
+      "blurb": "Cut the steps' handholds himself, then waited years for hands.",
+      "intro": "\"I keep these steps for people who never come. Persuade me you're the exception.\"",
+      "defeat": "\"The holds are sound the whole way. I check them every spring. Every spring.\"",
       "flag": "beat_climber",
       "reward": 230,
       "art": "t_climber",
@@ -1361,9 +1373,9 @@
     {
       "id": "t_diver",
       "name": "Mira",
-      "blurb": "Salt-bleached and quick.",
-      "intro": "\"You came down here on purpose. That's something.\"",
-      "defeat": "\"Alright. You're not useless.\"",
+      "blurb": "Dives the drowned cisterns for what the island hasn't claimed yet.",
+      "intro": "\"Down there I've seen what happens to things left alone. Show me yours aren't.\"",
+      "defeat": "\"Kept, then. Walk the dry line, and mind the black water — it minds you.\"",
       "flag": "beat_diver",
       "reward": 300,
       "art": "t_diver",
@@ -1385,9 +1397,9 @@
     {
       "id": "t_keeper",
       "name": "The Keeper",
-      "blurb": "Has kept the light burning with nothing to burn.",
-      "intro": "\"The lamp has been lit for forty years. Show me why it should stay lit.\"",
-      "defeat": "\"Then it stays lit. Go on up.\"",
+      "blurb": "Has kept the light past the last ship, the last order, the last reason.",
+      "intro": "\"Forty years this lamp has said somebody minds the edge. Show me what you mind.\"",
+      "defeat": "\"Good. Then it was never only mine.\"",
       "flag": "beat_keeper",
       "reward": 500,
       "art": "t_keeper",
@@ -1415,5 +1427,1460 @@
     "kymatis",
     "elaia",
     "pyrsos"
+  ],
+  "dialogues": [
+    {
+      "id": "d_fotis",
+      "entries": [
+        {
+          "line": "after_keeper",
+          "requires": [
+            "beat_keeper"
+          ]
+        },
+        {
+          "line": "gifted",
+          "requires": [
+            "fotis_gave"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Fotis",
+          "text": "The old man is oiling a hinge that already turns. He does not look up until you are level with the pens.\n\n\"Off the boat. First arrival in six years, and the boat goes back tonight. You staying is the strangest thing to happen here since the Quiet.\"",
+          "options": [
+            {
+              "id": "o_why",
+              "text": "\"Why give them away?\"",
+              "next": "why"
+            },
+            {
+              "id": "o_what",
+              "text": "\"What are they?\"",
+              "next": "what"
+            },
+            {
+              "id": "o_planted",
+              "text": "\"Dimitra says you planted every tree on that hill.\"",
+              "requires": [
+                "heard_fotis_planted"
+              ],
+              "hint": "Someone who keeps the terraces might know his history.",
+              "next": "planted"
+            },
+            {
+              "id": "o_leave",
+              "text": "\"I'll manage.\""
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "speaker": "Fotis",
+          "text": "\"Three of them left, and one of me. Pens are for holding things until somebody comes.\"\n\nHe hangs the oil can on its nail, which has a shine the other nails don't.\n\n\"Somebody came.\"",
+          "options": [
+            {
+              "id": "o_what2",
+              "text": "\"What are they?\"",
+              "next": "what"
+            },
+            {
+              "id": "o_ok",
+              "text": "\"Fair enough.\""
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "speaker": "Fotis",
+          "text": "\"Older than the Quiet. Older than the harbour. Ask the harbourmaster and he'll say vermin; ask the child and she'll say pets.\"\n\nHe rests a hand on the pen rail the way men touch a church wall.\n\n\"Saints, is my opinion. Small ones. They stay where they are honoured, and they are leaving this island slower than the people are.\"",
+          "options": [
+            {
+              "id": "o_nobody",
+              "text": "\"And if nobody honours them?\"",
+              "next": "nobody"
+            },
+            {
+              "id": "o_ok2",
+              "text": "\"Saints. Right.\""
+            }
+          ]
+        },
+        {
+          "id": "nobody",
+          "speaker": "Fotis",
+          "text": "\"Then they go where somebody does.\"\n\nHe looks at the empty pens a while.\n\n\"Or they stop. I have never wanted to find out which.\"",
+          "options": [
+            {
+              "id": "o_ok3",
+              "text": "Leave him to his hinge."
+            }
+          ]
+        },
+        {
+          "id": "planted",
+          "speaker": "Fotis",
+          "text": "The oiling stops.\n\n\"Sixty-one rows. I was twenty. You plant a tree knowing the shade is for somebody you will not meet.\"\n\nHe nods at the pens. \"Same work, this. Quicker to answer back.\"",
+          "options": [
+            {
+              "id": "o_both",
+              "text": "\"Saints, or saplings? Which is it?\"",
+              "next": "both"
+            },
+            {
+              "id": "o_ok4",
+              "text": "\"Sixty-one rows. Noted.\""
+            }
+          ]
+        },
+        {
+          "id": "both",
+          "speaker": "Fotis",
+          "text": "\"At my age you are permitted two opinions, and I keep mine in separate pockets.\"\n\nHe digs under the bench and puts a reed snare in your hand, woven tighter than anything the shop sells.\n\n\"Planted, kept, chosen. Go on up.\"",
+          "options": [
+            {
+              "id": "o_take",
+              "text": "Take it.",
+              "sets": [
+                "give_snare",
+                "fotis_gave"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gifted",
+          "speaker": "Fotis",
+          "text": "\"Still here. Good sign. The ones who leave quickest keep least.\"\n\nHe waves you toward the door. \"Up is that way. It has been that way for some time.\"",
+          "options": [
+            {
+              "id": "o_what3",
+              "text": "\"Tell me again what they are.\"",
+              "next": "what"
+            },
+            {
+              "id": "o_ok5",
+              "text": "\"Up it is.\""
+            }
+          ]
+        },
+        {
+          "id": "after_keeper",
+          "speaker": "Fotis",
+          "text": "He hears it in the way you come through the door. Nobody has to say these things here.\n\n\"So the lamp stays lit.\" The oil can stops swinging on its nail.\n\n\"Forty years I have sent them up one at a time, and she has sent every one back down. You are the first she let past.\" He clears his throat, once. \"I gave you the creature. She let you keep it. That is the longest conversation she and I have had since the Quiet.\"",
+          "options": [
+            {
+              "id": "o_who",
+              "text": "\"Who is she to you?\"",
+              "next": "who_is_she"
+            },
+            {
+              "id": "o_pens",
+              "text": "\"The pens are empty.\"",
+              "next": "pens"
+            }
+          ]
+        },
+        {
+          "id": "who_is_she",
+          "speaker": "Fotis",
+          "text": "\"The one I made shade for,\" he says, and picks up the oil can, and that is all you will ever get.",
+          "options": [
+            {
+              "id": "o_go",
+              "text": "Let him work."
+            }
+          ]
+        },
+        {
+          "id": "pens",
+          "speaker": "Fotis",
+          "text": "\"They are.\" He does not look at them.\n\n\"Empty pens are what full ones are for. Go and see her again sometime. Tell her that.\"",
+          "options": [
+            {
+              "id": "o_go2",
+              "text": "\"I'll tell her.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_zoe",
+      "entries": [
+        {
+          "line": "kept_promise",
+          "requires": [
+            "beat_keeper",
+            "promised_zoe_light"
+          ]
+        },
+        {
+          "line": "unkept",
+          "requires": [
+            "beat_keeper"
+          ]
+        },
+        {
+          "line": "after",
+          "requires": [
+            "beat_kid"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Zoe",
+          "text": "She is sitting on the sea wall with her feet over the drop, which is not allowed, which is why.\n\n\"You got given one. I saw you come out of the workshop with it.\" She sizes you up in one go. \"Mine found me. That's better. Fight me and I'll show you.\"",
+          "options": [
+            {
+              "id": "o_found",
+              "text": "\"Found you how?\"",
+              "next": "found"
+            },
+            {
+              "id": "o_parents",
+              "text": "\"Where are your parents?\"",
+              "next": "parents"
+            },
+            {
+              "id": "o_later",
+              "text": "\"Later, maybe.\""
+            }
+          ]
+        },
+        {
+          "id": "found",
+          "speaker": "Zoe",
+          "text": "\"The little wave one was in the harbour every morning, closer every day, and one day it was waiting on the step. Animals pick a person. Dogs did, before.\"\n\nThere have been no dogs on the island since before she was born. She knows that. She has decided it changes nothing.",
+          "options": [
+            {
+              "id": "o_parents2",
+              "text": "\"Where are your parents?\"",
+              "next": "parents"
+            },
+            {
+              "id": "o_ok",
+              "text": "\"Lucky step.\""
+            }
+          ]
+        },
+        {
+          "id": "parents",
+          "speaker": "Zoe",
+          "text": "\"Mum's on the mainland. She went when the boats still went.\" She kicks her heels against the wall, twice.\n\n\"Keepers stay. That's the rule. I keep two, so I stay.\"\n\nNobody made this rule. She has decided it, which is how rules get made here now.",
+          "options": [
+            {
+              "id": "o_with",
+              "text": "\"Who do you stay with?\"",
+              "next": "with_voula"
+            },
+            {
+              "id": "o_ok2",
+              "text": "\"Keepers stay. All right.\""
+            }
+          ]
+        },
+        {
+          "id": "with_voula",
+          "speaker": "Zoe",
+          "text": "\"Voula. She keeps the shop, and me, and she says I'm the harder shelf to stock.\"\n\nShe grins at the sea when she says it, so you are not supposed to see.",
+          "options": [
+            {
+              "id": "o_ok3",
+              "text": "Leave her the last word."
+            }
+          ]
+        },
+        {
+          "id": "after",
+          "speaker": "Zoe",
+          "text": "\"You fight fair. Weird, but fair.\" She is back up on the wall before the dust settles.\n\n\"When you get to the top — the light. Ask her what it's for. Everyone says something different and they're all lying different amounts.\"\n\n\"Come back and tell me. Me first.\"",
+          "options": [
+            {
+              "id": "o_promise",
+              "text": "\"You first.\"",
+              "sets": [
+                "promised_zoe_light"
+              ]
+            },
+            {
+              "id": "o_maybe",
+              "text": "\"If I remember.\""
+            }
+          ]
+        },
+        {
+          "id": "unkept",
+          "speaker": "Zoe",
+          "text": "\"You went all the way up.\"\n\nShe does not ask what you found. You never promised her anything, and she is not going to give you the pleasure of being asked.",
+          "options": [
+            {
+              "id": "o_lit",
+              "text": "\"The lamp stays lit.\"",
+              "next": "obviously"
+            },
+            {
+              "id": "o_go",
+              "text": "Leave her to the view."
+            }
+          ]
+        },
+        {
+          "id": "obviously",
+          "speaker": "Zoe",
+          "text": "\"Obviously,\" she says, to the sea.",
+          "options": [
+            {
+              "id": "o_go2",
+              "text": "Go."
+            }
+          ]
+        },
+        {
+          "id": "kept_promise",
+          "speaker": "Zoe",
+          "text": "She is at the far end of the sea wall, watching the lighthouse the way other children watch a door on their birthday.\n\n\"You came back down. Nobody comes back down.\" She folds her arms. \"Well.\"",
+          "options": [
+            {
+              "id": "o_truth",
+              "text": "\"It's so the island knows somebody is still watching it.\"",
+              "next": "reply"
+            },
+            {
+              "id": "o_ships",
+              "text": "\"It's for the ships.\"",
+              "next": "lie"
+            }
+          ]
+        },
+        {
+          "id": "lie",
+          "speaker": "Zoe",
+          "text": "\"There aren't any ships. You're lying the way grown-ups lie, the polite way.\"\n\nShe waits. She has all evening and no intention of spending it kindly.",
+          "options": [
+            {
+              "id": "o_truth2",
+              "text": "\"All right. It's so the island knows somebody is still watching.\"",
+              "next": "reply"
+            }
+          ]
+        },
+        {
+          "id": "reply",
+          "speaker": "Zoe",
+          "text": "She thinks about it the way she does everything — all at once, and completely.\n\n\"Then it can see me,\" she says, and looks at her two small creatures, and sits up straighter on the wall.\n\nBelow her feet the tide has turned, and something in the wash keeps pace with the light going round.",
+          "options": [
+            {
+              "id": "o_go3",
+              "text": "Leave her to it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_dimitra",
+      "entries": [
+        {
+          "line": "after",
+          "requires": [
+            "beat_farmer"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Dimitra",
+          "text": "She is on her knees at a field wall with a stone in each hand, and speaks without turning round.\n\n\"Going up, are you. Then go up the middle rows. The edges are mine. The rest have their own arrangements.\"",
+          "options": [
+            {
+              "id": "o_arr",
+              "text": "\"Their own arrangements?\"",
+              "next": "arrangements"
+            },
+            {
+              "id": "o_whose",
+              "text": "\"Whose trees are these?\"",
+              "next": "fotis_line"
+            },
+            {
+              "id": "o_go",
+              "text": "\"Middle rows. Understood.\""
+            }
+          ]
+        },
+        {
+          "id": "arrangements",
+          "speaker": "Dimitra",
+          "text": "\"Sixty-one rows on this hill. I keep nine. The nine fruit.\" She sets the stone, taps it, is not satisfied, takes it up again.\n\n\"The rows I stopped weeding grew long grass, and things came to live in the grass that were not there while I weeded. That is everything I know about it, and I have decided not to know more.\"",
+          "options": [
+            {
+              "id": "o_nine",
+              "text": "\"Why only nine?\"",
+              "next": "nine"
+            },
+            {
+              "id": "o_ok",
+              "text": "\"Noted.\""
+            }
+          ]
+        },
+        {
+          "id": "nine",
+          "speaker": "Dimitra",
+          "text": "\"Because I am one pair of hands, and my mother was two, and her mother was six.\" The stone goes in. It sits right this time.\n\n\"Nine rows kept properly is an island still. Sixty-one rows kept badly is just a place one used to be.\"",
+          "options": [
+            {
+              "id": "o_whose2",
+              "text": "\"Who planted the rest?\"",
+              "next": "fotis_line"
+            },
+            {
+              "id": "o_ok2",
+              "text": "\"Fair.\""
+            }
+          ]
+        },
+        {
+          "id": "fotis_line",
+          "speaker": "Dimitra",
+          "text": "\"Fotis's, to begin with. He planted every tree on this hill before my mother was born.\"\n\nShe glances toward the town. \"Now he keeps those creatures in his workshop instead. Ask him what he planted. See if he will say it out loud.\"",
+          "options": [
+            {
+              "id": "o_ask",
+              "text": "\"I'll ask him.\"",
+              "sets": [
+                "heard_fotis_planted"
+              ]
+            },
+            {
+              "id": "o_ok3",
+              "text": "Leave her to the wall.",
+              "sets": [
+                "heard_fotis_planted"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "after",
+          "speaker": "Dimitra",
+          "text": "\"The third terrace wall is new. Go around it, not over it.\"\n\nShe looks at your creature for a long moment, the way she looks at a stone before it goes in the wall.\n\n\"Whatever else they are, yours are kept. I can see that from here.\"",
+          "options": [
+            {
+              "id": "o_think",
+              "text": "\"What do you think they are?\"",
+              "next": "thinks"
+            },
+            {
+              "id": "o_ok4",
+              "text": "\"Around, not over.\""
+            }
+          ]
+        },
+        {
+          "id": "thinks",
+          "speaker": "Dimitra",
+          "text": "\"I think my nine rows fruit, and the wild rows feed those instead, and the hill has decided that is a fair split.\"\n\nShe goes back to the wall. \"I don't argue with arrangements that hold.\"",
+          "options": [
+            {
+              "id": "o_go2",
+              "text": "Leave her to it."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_andreas",
+      "entries": [
+        {
+          "line": "after",
+          "requires": [
+            "beat_saltman"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Andreas",
+          "text": "The harbour office smells of ink and rope. The ledger on the desk is open to this year's page, which has one entry on it. The entry is you.\n\n\"Name, vessel, cargo.\" He looks at you over the glasses. \"I have all day. I have had all day for six years.\"",
+          "options": [
+            {
+              "id": "o_boats",
+              "text": "\"What happened to the boats?\"",
+              "next": "boats"
+            },
+            {
+              "id": "o_theory",
+              "text": "\"What do you make of the creatures?\"",
+              "next": "theory"
+            },
+            {
+              "id": "o_sonar",
+              "text": "\"Stamatis says he heard them the night of the Quiet. Under the engines, before they stopped.\"",
+              "requires": [
+                "heard_the_quiet"
+              ],
+              "hint": "The rest house keeper was at sea the night it happened.",
+              "next": "rattled"
+            },
+            {
+              "id": "o_passing",
+              "text": "\"Just passing through.\"",
+              "next": "passing"
+            }
+          ]
+        },
+        {
+          "id": "passing",
+          "speaker": "Andreas",
+          "text": "\"Through,\" he repeats, and writes it in the cargo column, unhurried.\n\n\"Everyone is passing through. Most of them pass the other way.\"",
+          "options": [
+            {
+              "id": "o_go",
+              "text": "Leave him to the page."
+            }
+          ]
+        },
+        {
+          "id": "boats",
+          "speaker": "Andreas",
+          "text": "\"Nothing happened to the boats. That is what nobody will hear. They left in good order, every one of them logged out by me, this desk, that pen.\"\n\nHe turns the ledger around: departures, departures, departures.\n\n\"The town cistern turned first. Then the boats went. People tell it the other way round because they would rather blame the leaving.\"",
+          "options": [
+            {
+              "id": "o_turned",
+              "text": "\"Turned how?\"",
+              "sets": [
+                "water_turned_first"
+              ],
+              "next": "turned"
+            },
+            {
+              "id": "o_ok",
+              "text": "\"The water first. I'll remember that.\"",
+              "sets": [
+                "water_turned_first"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "turned",
+          "speaker": "Andreas",
+          "text": "\"Went black. Went still. Smells of the sea, eleven metres above the sea.\"\n\nHe takes the ledger back. \"The divers know more than I do. Knowing more than me is their whole economy.\"",
+          "options": [
+            {
+              "id": "o_go2",
+              "text": "\"I'll ask the divers.\""
+            }
+          ]
+        },
+        {
+          "id": "theory",
+          "speaker": "Andreas",
+          "text": "\"Vermin of the Quiet. Nobody logged one before it — no manifest, no bill of lading, not a word in forty years of harbour paper. Then the world breaks down and the island is full of them.\"\n\nHe caps the ink. \"What breaks a world leaves droppings. My advice is to stop feeding them. I notice nobody takes it.\"",
+          "options": [
+            {
+              "id": "o_donteat",
+              "text": "\"They don't eat.\"",
+              "next": "donteat"
+            },
+            {
+              "id": "o_ok2",
+              "text": "\"I'll bear it in mind.\""
+            }
+          ]
+        },
+        {
+          "id": "donteat",
+          "speaker": "Andreas",
+          "text": "\"No,\" he says, after a moment. \"They don't.\"\n\nHe uncaps the ink again, for something to do with his hands.",
+          "options": [
+            {
+              "id": "o_go3",
+              "text": "Leave it there."
+            }
+          ]
+        },
+        {
+          "id": "rattled",
+          "speaker": "Andreas",
+          "text": "The pen stops.\n\n\"Stamatis was a sonar man. Twenty years of listening for trouble under water. He once told a captain there were fish arguing under the keel, and he was right.\"\n\nHe does not write anything, which for him is a strong position. \"He was never wrong about a sound in his life. Do not quote me.\"",
+          "options": [
+            {
+              "id": "o_go4",
+              "text": "\"Not a word.\""
+            }
+          ]
+        },
+        {
+          "id": "after",
+          "speaker": "Andreas",
+          "text": "\"Entered: one. Cargo: declared nothing, carrying plenty.\" He rules the line under it, twice, the way he was taught.\n\n\"The pans north of here were harbour duty once. Raked weekly. Go and look at what the unraked ones did with themselves, and then come back and tell me these things are natural.\"",
+          "options": [
+            {
+              "id": "o_what",
+              "text": "\"And if they're not natural — what are they?\"",
+              "next": "unlogged"
+            },
+            {
+              "id": "o_ok3",
+              "text": "\"I'll look.\""
+            }
+          ]
+        },
+        {
+          "id": "unlogged",
+          "speaker": "Andreas",
+          "text": "\"Unlogged,\" he says, which is the worst thing he knows how to call anything.",
+          "options": [
+            {
+              "id": "o_go5",
+              "text": "Leave him the last word."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_stamatis",
+      "entries": [
+        {
+          "line": "gifted",
+          "requires": [
+            "stamatis_gave"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Stamatis",
+          "text": "Six beds made, one slept in. The old man is straightening a blanket that is already straight.\n\n\"Take any bed but the far one. The far one is spoken for. Has been for some years now.\"",
+          "options": [
+            {
+              "id": "o_spoken",
+              "text": "\"Spoken for by whom?\"",
+              "next": "spoken"
+            },
+            {
+              "id": "o_quiet",
+              "text": "\"You were here for the Quiet.\"",
+              "next": "quiet"
+            },
+            {
+              "id": "o_rest",
+              "text": "\"Just resting.\""
+            }
+          ]
+        },
+        {
+          "id": "spoken",
+          "speaker": "Stamatis",
+          "text": "\"A guest. Wrote ahead, the spring the world stopped — a room facing the sea, the first week of September.\"\n\nHe smooths the blanket once more. \"The letter is behind the counter. It is the only booking on the island. I keep it current.\"",
+          "options": [
+            {
+              "id": "o_nothing",
+              "text": "Say nothing."
+            }
+          ]
+        },
+        {
+          "id": "quiet",
+          "speaker": "Stamatis",
+          "text": "\"I was at sea. Sonar watch, three miles off this harbour.\"\n\n\"Everything with a hum in it stopped humming at once. Every ship, every shore, the whole of the dark, between one breath and the next.\" He sits down on the near bed. \"And underneath, where the hum had been — the water was full of voices. Not new ones. Ones we had been talking over.\"",
+          "options": [
+            {
+              "id": "o_did",
+              "text": "\"What did you do?\"",
+              "sets": [
+                "heard_the_quiet"
+              ],
+              "next": "did"
+            },
+            {
+              "id": "o_ok",
+              "text": "\"Ones you'd been talking over.\"",
+              "sets": [
+                "heard_the_quiet"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "did",
+          "speaker": "Stamatis",
+          "text": "\"Rowed in. There was nothing else to be done, and rowing is good for that.\"\n\n\"Forty years of engine watch, and the only true thing I ever heard through a hull was in the ten minutes after the engines died.\"\n\nHe takes a folded square of boiled linen from the shelf and holds it out. \"My recipe. For up there. The island is harder work the higher you keep it.\"",
+          "options": [
+            {
+              "id": "o_take",
+              "text": "Take it.",
+              "sets": [
+                "give_poultice",
+                "stamatis_gave"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gifted",
+          "speaker": "Stamatis",
+          "text": "\"The far bed is still spoken for. The others know your name now.\"\n\nHe nods at the wall, in the direction of the cliffs behind it. \"Sleep before the caves. Everyone thinks the steps are the hard part. It is not the steps.\"",
+          "options": [
+            {
+              "id": "o_ok2",
+              "text": "\"Noted.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_voula",
+      "entries": [
+        {
+          "line": "gifted",
+          "requires": [
+            "voula_gave"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Voula",
+          "text": "Half the shelves are things for sale and half are things being kept for people, and the line between is not marked.\n\n\"Take what you need and tell me what it was. The till is an honesty box.\" She does not look up from her mending. \"The honesty is mine.\"",
+          "options": [
+            {
+              "id": "o_kept",
+              "text": "\"What do you keep for people?\"",
+              "next": "kept"
+            },
+            {
+              "id": "o_keeper",
+              "text": "\"Who looks after the Keeper?\"",
+              "next": "fridays"
+            },
+            {
+              "id": "o_road",
+              "text": "\"Anything for the road?\"",
+              "next": "road"
+            },
+            {
+              "id": "o_go",
+              "text": "\"Just looking.\""
+            }
+          ]
+        },
+        {
+          "id": "kept",
+          "speaker": "Voula",
+          "text": "\"That shelf. Spectacles. A christening cup. Letters.\" She does not look at the shelf while she talks about it.\n\n\"Owners on the mainland, mostly. They will come for them or they won't. A shop is only a place that holds things longer than a person can.\"",
+          "options": [
+            {
+              "id": "o_never",
+              "text": "\"And if they never come?\"",
+              "next": "never"
+            },
+            {
+              "id": "o_ok",
+              "text": "\"Longer than a person can.\""
+            }
+          ]
+        },
+        {
+          "id": "never",
+          "speaker": "Voula",
+          "text": "\"Then it was still kept.\"\n\nThe mending turns in her hands. \"You will find that answer does more work on this island than it looks built for.\"",
+          "options": [
+            {
+              "id": "o_go2",
+              "text": "Leave it at that."
+            }
+          ]
+        },
+        {
+          "id": "fridays",
+          "speaker": "Voula",
+          "text": "\"Looks after.\" She weighs the phrase like short change.\n\n\"Flour, oil, wick-cotton. First Friday of the month, left at the cave mouth below the light. Forty years, and I have seen her hands exactly twice.\"",
+          "options": [
+            {
+              "id": "o_why",
+              "text": "\"Why keep doing it?\"",
+              "sets": [
+                "heard_fridays"
+              ],
+              "next": "whykeep"
+            },
+            {
+              "id": "o_ok2",
+              "text": "\"First Friday. Forty years.\"",
+              "sets": [
+                "heard_fridays"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "whykeep",
+          "speaker": "Voula",
+          "text": "\"Because the Friday I stop is a Friday I don't care to be responsible for.\" She bites the thread.\n\n\"Zoe carries the tin as far as the flats now. She thinks I don't know she opens it and counts the wicks.\"",
+          "options": [
+            {
+              "id": "o_go3",
+              "text": "Leave her to the mending."
+            }
+          ]
+        },
+        {
+          "id": "road",
+          "speaker": "Voula",
+          "text": "She looks you over: boots, hands, the creature at your heel, in that order.\n\nFrom under the counter, a tin of salve, pressed into your hand like change from no purchase. \"Olive and beeswax, and mind the cliff wind. Bring the tin back. Tins I am short of.\"",
+          "options": [
+            {
+              "id": "o_take",
+              "text": "Take it.",
+              "sets": [
+                "give_salve",
+                "voula_gave"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gifted",
+          "speaker": "Voula",
+          "text": "\"Still on your feet. Then it works, whatever Dimitra says about my ratios.\"\n\n\"Wick-cotton went up Friday. If you are climbing, you will be there before the tin is empty.\"",
+          "options": [
+            {
+              "id": "o_keeper2",
+              "text": "\"Who looks after the Keeper?\"",
+              "next": "fridays"
+            },
+            {
+              "id": "o_go4",
+              "text": "\"I'll bring the tin back.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_nikos",
+      "entries": [
+        {
+          "line": "after",
+          "requires": [
+            "beat_climber"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Nikos",
+          "text": "At the foot of the cliff he is recoiling a rope that was coiled already.\n\n\"Steps are mine. Cut a third of them myself, re-cut the rest. Past me is how you get to them, and past me is not free.\"",
+          "options": [
+            {
+              "id": "o_price",
+              "text": "\"What's the price?\"",
+              "next": "price"
+            },
+            {
+              "id": "o_why",
+              "text": "\"Why keep steps nobody climbs?\"",
+              "next": "why"
+            },
+            {
+              "id": "o_view",
+              "text": "\"What can you see from the top?\"",
+              "next": "view"
+            },
+            {
+              "id": "o_go",
+              "text": "\"I'll come back.\""
+            }
+          ]
+        },
+        {
+          "id": "price",
+          "speaker": "Nikos",
+          "text": "\"A fight. Not for coin.\" He hangs the coil on his shoulder.\n\n\"I want to see how your creatures place their feet before I let them on my holds. People die on good steps with bad habits, and then it's the steps that get talked about.\"",
+          "options": [
+            {
+              "id": "o_ok",
+              "text": "\"Fair.\""
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "speaker": "Nikos",
+          "text": "\"Kept steps stay steps.\"\n\nHe looks up the cliff line. \"The year I broke my ankle and left them alone, two flights let go by spring. Two hundred years old. Cut stone. Gone soft in one winter — like the rock had stopped being asked to be steps.\"\n\nHe shoulders the rope. \"I don't leave them alone any more.\"",
+          "options": [
+            {
+              "id": "o_ok2",
+              "text": "\"Stopped being asked.\""
+            }
+          ]
+        },
+        {
+          "id": "view",
+          "speaker": "Nikos",
+          "text": "\"Water. The mainland, on a clear day. And south down the coast, the far headland, where the summit lamp used to stand.\"\n\n\"It went dark ten years back. I watched for it a month — you get fond of a light at a distance. Then I stopped watching, and not long after that, I heard, there was nobody left on the headland to stop watching from.\"",
+          "options": [
+            {
+              "id": "o_order",
+              "text": "\"The light went first. Then the people.\"",
+              "sets": [
+                "heard_dark_headland"
+              ],
+              "next": "order"
+            },
+            {
+              "id": "o_ok3",
+              "text": "\"Fond of a light at a distance.\"",
+              "sets": [
+                "heard_dark_headland"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "order",
+          "speaker": "Nikos",
+          "text": "\"That's the order it happened in,\" he says, in the voice of a man laying a fact down where an argument wants to be.\n\n\"Make of the order what you like.\"",
+          "options": [
+            {
+              "id": "o_go2",
+              "text": "Leave the fact where he laid it."
+            }
+          ]
+        },
+        {
+          "id": "after",
+          "speaker": "Nikos",
+          "text": "\"Your footing is honest. So is theirs.\" It is a long speech, for him.\n\n\"Rope is fixed to the third pitch. It will hold. It has held me, and I eat better than you do.\"",
+          "options": [
+            {
+              "id": "o_up",
+              "text": "\"Come up sometime.\"",
+              "next": "up"
+            },
+            {
+              "id": "o_ok4",
+              "text": "\"Thanks.\""
+            }
+          ]
+        },
+        {
+          "id": "up",
+          "speaker": "Nikos",
+          "text": "\"I keep the steps,\" he says. \"She keeps the top. It has worked for forty years and I see no cause to confuse it.\"",
+          "options": [
+            {
+              "id": "o_go3",
+              "text": "Start climbing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_mira",
+      "entries": [
+        {
+          "line": "after_gift",
+          "requires": [
+            "mira_gave"
+          ]
+        },
+        {
+          "line": "after",
+          "requires": [
+            "beat_diver"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Mira",
+          "text": "Wet hair in a dry wind, going down while the whole island goes up or gone.\n\n\"Headed for the caves. Then walk the dry line, and keep your creature off the wet stone. The water down there keeps accounts.\"",
+          "options": [
+            {
+              "id": "o_dive",
+              "text": "\"What do you dive for?\"",
+              "next": "salvage"
+            },
+            {
+              "id": "o_accounts",
+              "text": "\"Keeps accounts how?\"",
+              "next": "accounts"
+            },
+            {
+              "id": "o_go",
+              "text": "\"Dry line. Noted.\""
+            }
+          ]
+        },
+        {
+          "id": "salvage",
+          "speaker": "Mira",
+          "text": "\"Wire, brass, glass. Whatever the sea has finished with.\"\n\nShe ties off a bag that clinks. \"Best year of my life was a ferry aground down the coast at Vela — winch cable off her for months. There are people living on her now, so that trade is done.\"",
+          "options": [
+            {
+              "id": "o_wreck",
+              "text": "\"Living on a wreck?\"",
+              "next": "wreck"
+            },
+            {
+              "id": "o_ok",
+              "text": "\"Whatever the sea has finished with.\""
+            }
+          ]
+        },
+        {
+          "id": "wreck",
+          "speaker": "Mira",
+          "text": "\"People live where the weather is already paid for.\" She shrugs the bag onto her back.\n\n\"Vela has its own troubles now. Their water is going the way ours went, I hear. The coast gets our weather a year late.\"",
+          "options": [
+            {
+              "id": "o_go2",
+              "text": "Let her get on."
+            }
+          ]
+        },
+        {
+          "id": "accounts",
+          "speaker": "Mira",
+          "text": "\"Things go into that water and stay exactly where they went in. No drift, no silt, no rot worth the name.\"\n\n\"Like it is minding them,\" she says, and clearly regrets the word, and does not take it back.",
+          "options": [
+            {
+              "id": "o_go3",
+              "text": "\"Minding them.\""
+            }
+          ]
+        },
+        {
+          "id": "after",
+          "speaker": "Mira",
+          "text": "\"Kept, then.\" It is the first thing she has approved of since you met her.\n\n\"Eleni is by the pool below. She doesn't dive any more. Ask her what she saw on the last one. She won't tell me — but you're climbing past and won't be back, and that is the only kind of ear some things can go in.\"",
+          "options": [
+            {
+              "id": "o_gear",
+              "text": "\"Anything for the water?\"",
+              "sets": [
+                "mira_sent_you"
+              ],
+              "next": "gear"
+            },
+            {
+              "id": "o_ask",
+              "text": "\"I'll ask her.\"",
+              "sets": [
+                "mira_sent_you"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gear",
+          "speaker": "Mira",
+          "text": "From the bottom of the bag, a snare of woven wire, heavier than it looks.\n\n\"Wound it myself, off the Vela cable. What it holds, stays held.\" She pushes it into your hands before you can weigh it. \"Debts to the mountain. Don't ask.\"",
+          "options": [
+            {
+              "id": "o_take",
+              "text": "Take it.",
+              "sets": [
+                "give_good_snare",
+                "mira_gave"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "after_gift",
+          "speaker": "Mira",
+          "text": "\"Dry line,\" she says, by way of everything: hello, advice, goodbye.\n\n\"And if Eleni talks — you carry it up, not down. Up, it's a reason. Down, it's just a story, and she has been somebody's story long enough.\"",
+          "options": [
+            {
+              "id": "o_ok2",
+              "text": "\"Up. Understood.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_eleni",
+      "entries": [
+        {
+          "line": "told",
+          "requires": [
+            "saw_lamp_below"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Eleni",
+          "text": "A diver's kit, dry and folded, and a woman sitting beside it who does not look at the water and does not look away from it either.\n\n\"Mind the edge. It's further down than it looks and closer up than it acts.\"",
+          "options": [
+            {
+              "id": "o_stopped",
+              "text": "\"You don't dive any more.\"",
+              "next": "stopped"
+            },
+            {
+              "id": "o_turned",
+              "text": "\"Andreas says the town water turned before the boats stopped.\"",
+              "requires": [
+                "water_turned_first"
+              ],
+              "hint": "The harbourmaster keeps the record of what failed first.",
+              "next": "turned"
+            },
+            {
+              "id": "o_saw",
+              "text": "\"Mira wants to know what you saw. On the last dive.\"",
+              "requires": [
+                "mira_sent_you"
+              ],
+              "hint": "Her old diving partner could vouch for you.",
+              "next": "saw"
+            },
+            {
+              "id": "o_go",
+              "text": "\"I'll mind it.\""
+            }
+          ]
+        },
+        {
+          "id": "stopped",
+          "speaker": "Eleni",
+          "text": "\"I dive fine. I stopped bringing things up.\"\n\nShe turns a pebble in her fingers. \"The last few dives, nothing down there was loose any more. It had all been taken up. In use.\" The pebble goes back in her pocket. \"You don't salvage from a house people are living in.\"",
+          "options": [
+            {
+              "id": "o_ok",
+              "text": "Leave it there."
+            }
+          ]
+        },
+        {
+          "id": "turned",
+          "speaker": "Eleni",
+          "text": "\"He has it the right way round. We felt it here first — the pool went still. Not calm. Attended.\"\n\n\"The whole hill drinks from this dark. Cisterns, springs, the town pipe, all one rock. Whatever the water is doing now, it started doing it here.\"",
+          "options": [
+            {
+              "id": "o_doing",
+              "text": "\"Doing what, though?\"",
+              "next": "doing"
+            },
+            {
+              "id": "o_ok2",
+              "text": "\"All one rock.\""
+            }
+          ]
+        },
+        {
+          "id": "doing",
+          "speaker": "Eleni",
+          "text": "\"Keeping,\" she says, and seems surprised the word came, and stands up as if that settled something.\n\n\"Keeping. That's all I'll swear to.\"",
+          "options": [
+            {
+              "id": "o_go2",
+              "text": "Let the word stand."
+            }
+          ]
+        },
+        {
+          "id": "saw",
+          "speaker": "Eleni",
+          "text": "She is quiet long enough that you nearly leave. Then:\n\n\"The old pump landing. Eleven metres. There's a hand lamp on it — brass, glass whole, forty years under.\"\n\n\"And the salt had grown up around it. Not over it. Around it. Holding it upright.\" The pebble is in her hand again. \"The way you hold a thing you are keeping for somebody.\"",
+          "options": [
+            {
+              "id": "o_whom",
+              "text": "\"Keeping it for whom?\"",
+              "sets": [
+                "saw_lamp_below"
+              ],
+              "next": "whom"
+            },
+            {
+              "id": "o_nothing",
+              "text": "Say nothing.",
+              "sets": [
+                "saw_lamp_below"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "whom",
+          "speaker": "Eleni",
+          "text": "\"That is the question I stopped diving over,\" she says, and looks at the water, and the water is very still, and that is the end of it.",
+          "options": [
+            {
+              "id": "o_go3",
+              "text": "Leave her the quiet."
+            }
+          ]
+        },
+        {
+          "id": "told",
+          "speaker": "Eleni",
+          "text": "\"You still walk like the edge owes you something.\"\n\nShe nods upward, toward the light. \"If you get there — she dropped it, whoever she is. Things get dropped from up, not down. Tell her where it landed.\"",
+          "options": [
+            {
+              "id": "o_ok3",
+              "text": "\"I'll tell her.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_keeper",
+      "entries": [
+        {
+          "line": "after",
+          "requires": [
+            "beat_keeper"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "The Keeper",
+          "text": "The lamp room smells of hot metal and salt. She is trimming the wick with a knife worn to a sliver, and she does not turn around.\n\n\"No ship has needed this light in forty years. You will have been told that on the climb. Everyone is told.\"",
+          "options": [
+            {
+              "id": "o_why",
+              "text": "\"Then why keep it lit?\"",
+              "next": "why"
+            },
+            {
+              "id": "o_lights",
+              "text": "\"The headland light went dark. Then the headland emptied.\"",
+              "requires": [
+                "heard_dark_headland"
+              ],
+              "hint": "Somebody who watches the horizon might know about the other lights.",
+              "next": "lights"
+            },
+            {
+              "id": "o_below",
+              "text": "\"There's a hand lamp on the pump landing, eleven metres down. The salt holds it upright.\"",
+              "requires": [
+                "saw_lamp_below"
+              ],
+              "hint": "Somebody has been to the bottom of the black water.",
+              "next": "below"
+            },
+            {
+              "id": "o_fridays",
+              "text": "\"Flour, oil, wick-cotton. First Friday of the month.\"",
+              "requires": [
+                "heard_fridays"
+              ],
+              "hint": "Somebody down in the town must keep the Keeper too.",
+              "next": "fridays"
+            },
+            {
+              "id": "o_ready",
+              "text": "\"I came to show you what I keep.\"",
+              "next": "ready"
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "speaker": "The Keeper",
+          "text": "\"They ask that with forty stairs still in their legs, every one of them.\" The knife does not stop.\n\n\"A light says: here is an edge, and someone minds it. That is all a light has ever said. The ships only borrowed it.\"",
+          "options": [
+            {
+              "id": "o_unminded",
+              "text": "\"And if no one minds the edge?\"",
+              "next": "unminded"
+            },
+            {
+              "id": "o_back",
+              "text": "Take the stairs back down."
+            }
+          ]
+        },
+        {
+          "id": "unminded",
+          "speaker": "The Keeper",
+          "text": "\"Then ask the headland,\" she says, and the knife stops for exactly one breath, and goes on.",
+          "options": [
+            {
+              "id": "o_go",
+              "text": "Say nothing."
+            }
+          ]
+        },
+        {
+          "id": "lights",
+          "speaker": "The Keeper",
+          "text": "\"Yes.\" One word, and the wick gets her attention again.\n\n\"Three lights on this water, when I first took these stairs. The island north went dark the year of the Quiet. The headland went out ten years back, and inside two winters there was nobody on it to try again.\"\n\n\"People think a place keeps its light. It is the other way about.\"",
+          "options": [
+            {
+              "id": "o_sit",
+              "text": "Let that sit."
+            }
+          ]
+        },
+        {
+          "id": "below",
+          "speaker": "The Keeper",
+          "text": "The knife is set down. That is all, and it is a great deal.\n\n\"So Eleni found it. I wondered which of them it would be.\"\n\n\"My first lamp. I dropped it in the cistern the winter I nearly stopped — dropped it, or let it go, the dark down there doesn't split that hair. And the island caught it. And has held it, upright, since.\" She looks at you for the first time. \"You want to know what these creatures are. That is the nearest I have ever come to being told.\"",
+          "options": [
+            {
+              "id": "o_nothing",
+              "text": "Say nothing."
+            }
+          ]
+        },
+        {
+          "id": "fridays",
+          "speaker": "The Keeper",
+          "text": "\"Voula.\" It is nearly a smile.\n\n\"Forty years she has fed a light she has never once climbed to. And sends the child partway now, and thinks I don't know.\"\n\n\"You are thinking I keep this island alone. Nobody keeps anything alone. That is the first thing the lamp taught me, and it took me ten years to hear it.\"",
+          "options": [
+            {
+              "id": "o_go2",
+              "text": "Leave it there."
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "speaker": "The Keeper",
+          "text": "\"Good.\" The knife folds. She stands, and her creatures come to her the way tools come to a hand.\n\n\"Then show me. Not that they can win — that they are kept. The lamp can tell the difference. So can I.\"",
+          "options": [
+            {
+              "id": "o_face",
+              "text": "Face her."
+            }
+          ]
+        },
+        {
+          "id": "after",
+          "speaker": "The Keeper",
+          "text": "She watches your creatures the whole time she gets her breath back, and whatever she is checking for, they pass.\n\n\"When the ships stopped, I thought I was keeping the lamp. Some winters I was sure the lamp was keeping me. It took forty years to notice both were true, and that neither was the point.\"\n\nShe opens the lamp-room door onto the dark. \"Come and look.\"",
+          "options": [
+            {
+              "id": "o_look",
+              "text": "Look.",
+              "next": "look"
+            }
+          ]
+        },
+        {
+          "id": "look",
+          "speaker": null,
+          "text": "Below, the island. The nine kept rows a darker green in the dark. The pans, the steps, the harbour and its one boat.\n\nAnd in the long grass, in the shallows, at every place where something is minded — small shapes, turned this way. Not toward you. Toward the light. The way faces turn to a fire.\n\nShe lets you count for a long time.",
+          "options": [
+            {
+              "id": "o_forlight",
+              "text": "\"They come for the light.\"",
+              "next": "forlight"
+            },
+            {
+              "id": "o_forzoe",
+              "text": "\"There's a girl on the sea wall who wants to know what it's for.\"",
+              "requires": [
+                "promised_zoe_light"
+              ],
+              "hint": "You would have to owe somebody an answer.",
+              "next": "forzoe"
+            },
+            {
+              "id": "o_after_you",
+              "text": "\"Who keeps it after you?\"",
+              "next": "afteryou"
+            }
+          ]
+        },
+        {
+          "id": "forlight",
+          "speaker": "The Keeper",
+          "text": "\"They come for the keeping. The light is just where it shows.\"\n\nShe pulls the door to, against the wind. \"Forty years I have fed this wick, and I could not tell you which of us is the flame and which is the hand. I have stopped needing to.\"",
+          "options": [
+            {
+              "id": "o_after2",
+              "text": "\"Who keeps it after you?\"",
+              "next": "afteryou"
+            },
+            {
+              "id": "o_down",
+              "text": "Go down while it is still dark enough to see it shine."
+            }
+          ]
+        },
+        {
+          "id": "forzoe",
+          "speaker": "The Keeper",
+          "text": "\"Is there.\" The nearly-smile, second of the evening.\n\n\"Tell her it is so the island knows somebody is still watching it. Children take that the right way up.\" She turns back to the wick. \"It took me forty years to take it the way that girl will take it in a breath.\"",
+          "options": [
+            {
+              "id": "o_tell",
+              "text": "\"I'll tell her.\""
+            }
+          ]
+        },
+        {
+          "id": "afteryou",
+          "speaker": "The Keeper",
+          "text": "\"Whoever finds they cannot stop. That is the only appointment there has ever been.\"\n\n\"Fotis has sent me keepers for forty years, one creature at a time, and I sent every one of them back down — not because they lost. Because they asked me for the lamp.\" The wick, again. \"You asked it nothing. You came up the stairs with your hands full.\"",
+          "options": [
+            {
+              "id": "o_leave",
+              "text": "Leave her to the light."
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

@@ -1620,7 +1620,7 @@
   {
    "id": "sign1",
    "kind": "sign",
-   "script": "The sea gave up on us before we gave up on it.",
+   "script": "Port register. Vessels currently entered: a chalk figure, rubbed out and rewritten smaller many times. It says one.",
    "x": 8,
    "y": 10,
    "sprite": "npc_sign"
@@ -1648,6 +1648,22 @@
    "x": 17,
    "y": 16,
    "sprite": "item_ball"
+  },
+  {
+   "id": "npc_zoe",
+   "kind": "npc",
+   "script": "d_zoe",
+   "x": 16,
+   "y": 9,
+   "sprite": "npc_kid"
+  },
+  {
+   "id": "npc_andreas",
+   "kind": "npc",
+   "script": "d_andreas",
+   "x": 2,
+   "y": 5,
+   "sprite": "npc_shop"
   }
  ]
 }
