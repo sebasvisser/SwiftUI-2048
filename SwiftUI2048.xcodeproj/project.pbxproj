@@ -173,6 +173,8 @@
 		TD1A00000000000D02 /* TMDialogueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TD0000000000000000D02 /* TMDialogueView.swift */; };
 		TD1B00000000000D02 /* TMDialogueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TD0000000000000000D02 /* TMDialogueView.swift */; };
 		TD1C00000000000D02 /* TMDialogueView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TD0000000000000000D02 /* TMDialogueView.swift */; };
+		TL1A00000000000L01 /* TMLogBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = TL0000000000000000L01 /* TMLogBanner.swift */; };
+		TL1B00000000000L01 /* TMLogBanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = TL0000000000000000L01 /* TMLogBanner.swift */; };
 		VO1A00000000000000001 /* SRVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = VO0000000000000000001 /* SRVoice.swift */; };
 		VO1B00000000000000001 /* SRVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = VO0000000000000000001 /* SRVoice.swift */; };
 		VO1C00000000000000001 /* SRVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = VO0000000000000000001 /* SRVoice.swift */; };
@@ -222,6 +224,7 @@
 		PK1C00000000000P05 /* PKGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P05 /* PKGameLogic.swift */; };
 		PK1C00000000000P10 /* PKVoyage.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P10 /* PKVoyage.swift */; };
 		PK1C00000000000P11 /* PKChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P11 /* PKChartView.swift */; };
+		PK1C00000000000P12 /* PKIslandView.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P12 /* PKIslandView.swift */; };
 		SH00000000000000000034 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000014 /* Haptics.swift */; };
 		PK1A00000000000P05 /* PKGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P05 /* PKGameLogic.swift */; };
 		PK1B00000000000P05 /* PKGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P05 /* PKGameLogic.swift */; };
@@ -397,6 +400,7 @@
 		SR00000000000000000022 /* Art */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Art; sourceTree = "<group>"; };
 		TD0000000000000000D01 /* TMDialogue.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMDialogue.swift; sourceTree = "<group>"; };
 		TD0000000000000000D02 /* TMDialogueView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMDialogueView.swift; sourceTree = "<group>"; };
+		TL0000000000000000L01 /* TMLogBanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TMLogBanner.swift; sourceTree = "<group>"; };
 		VO0000000000000000001 /* SRVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRVoice.swift; sourceTree = "<group>"; };
 		VO0000000000000000002 /* Voice */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Voice; sourceTree = "<group>"; };
 		IS0000000000000000I01 /* ISOPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISOPalette.swift; sourceTree = "<group>"; };
@@ -933,6 +937,7 @@
 			children = (
 				TM0000000000000000TM05 /* TilemapCanvasView.swift */,
 				TD0000000000000000D02 /* TMDialogueView.swift */,
+				TL0000000000000000L01 /* TMLogBanner.swift */,
 			);
 			path = Tilemap;
 			sourceTree = "<group>";
@@ -1167,6 +1172,7 @@
 				SR1000000000000000A001 /* SRArtCatalog.swift in Sources */,
 				TD1A00000000000D01 /* TMDialogue.swift in Sources */,
 				TD1A00000000000D02 /* TMDialogueView.swift in Sources */,
+				TL1A00000000000L01 /* TMLogBanner.swift in Sources */,
 				VO1A00000000000000001 /* SRVoice.swift in Sources */,
 				IS1A00000000000I01 /* ISOPalette.swift in Sources */,
 				IS1A00000000000I02 /* ISOScene.swift in Sources */,
@@ -1333,6 +1339,7 @@
 				SR30000000000000000101 /* SRArtCatalog.swift in Sources */,
 				TD1B00000000000D01 /* TMDialogue.swift in Sources */,
 				TD1B00000000000D02 /* TMDialogueView.swift in Sources */,
+				TL1B00000000000L01 /* TMLogBanner.swift in Sources */,
 				VO1B00000000000000001 /* SRVoice.swift in Sources */,
 				IS1B00000000000I01 /* ISOPalette.swift in Sources */,
 				IS1B00000000000I02 /* ISOScene.swift in Sources */,
@@ -1399,6 +1406,7 @@
 				PK1C00000000000P05 /* PKGameLogic.swift in Sources */,
 				PK1C00000000000P10 /* PKVoyage.swift in Sources */,
 				PK1C00000000000P11 /* PKChartView.swift in Sources */,
+				PK1C00000000000P12 /* PKIslandView.swift in Sources */,
 				SH00000000000000000034 /* Haptics.swift in Sources */,
 				TM1C00000000000TM01 /* TMRandom.swift in Sources */,
 				TM1C00000000000TM02 /* TMMap.swift in Sources */,

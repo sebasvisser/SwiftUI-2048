@@ -4,9 +4,10 @@
 //
 //  Thalassa — an island, docked at.
 //
-//  A bottom panel over the chart: the vista painting, the people, the ground,
-//  the trade. The chart stays visible above it — the boat is still where you
-//  left it, which is what makes this a place on a sea rather than a menu.
+//  A full screen, the way 80 Days does a city: the painting carries the top
+//  of the page with the island's name set into it, everything you can do
+//  lists below, and one bar at the bottom leads back to the chart. One place
+//  at a time, whole screen each — never a corridor between two contexts.
 //
 
 import SwiftUI
@@ -15,33 +16,43 @@ struct PKIslandView: View {
 
     let game: PKGameLogic
     let island: PKIsland
+    /// Height of the painting header, chosen by the parent from the screen.
+    var vistaHeight: CGFloat = 260
 
     var body: some View {
         VStack(spacing: 0) {
             vista
 
-            ScrollView {
-                VStack(alignment: .leading, spacing: .Compass.lg) {
-                    header
-                    captainSection
-                    residentsSection
-                    groundSection
-                    shopSection
-                }
-                .padding(.Compass.base)
+            // Plain when the page fits, scrolling when it overflows. The
+            // fitting branch is also what lets ImageRenderer see the page —
+            // scroll containers render blank there, and a review artifact
+            // that shows an empty island reviews nothing.
+            ViewThatFits(in: .vertical) {
+                pageContent
+                ScrollView { pageContent }
             }
+            .frame(maxHeight: .infinity, alignment: .top)
 
             actionBar
         }
         .background(Color.Compass.surfacePrimary)
-        .clipShape(UnevenRoundedRectangle(topLeadingRadius: .CompassRadius.lg,
-                                          topTrailingRadius: .CompassRadius.lg))
-        .compassShadow(.lg)
+    }
+
+    private var pageContent: some View {
+        VStack(alignment: .leading, spacing: .Compass.lg) {
+            captainSection
+            residentsSection
+            groundSection
+            shopSection
+        }
+        .padding(.Compass.base)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     // MARK: - Vista
 
-    /// The island's painting; until it exists, its colours.
+    /// The island's painting; until it exists, its colours. The name and the
+    /// island's one line live on the painting, not beside it.
     private var vista: some View {
         ZStack(alignment: .bottomLeading) {
             Group {
@@ -61,25 +72,24 @@ struct PKIslandView: View {
             }
             .accessibilityHidden(true)
 
-            LinearGradient(colors: [.clear, Color.Compass.navyDeep.opacity(0.7)],
+            LinearGradient(colors: [.clear, Color.Compass.navyDeep.opacity(0.82)],
                            startPoint: .center, endPoint: .bottom)
                 .accessibilityHidden(true)
 
-            Text(island.name)
-                .font(.Compass.sectionTitle)
-                .foregroundStyle(Color.Compass.textOnAccent)
-                .padding(.Compass.base)
-                .accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: .Compass.xs) {
+                Text(island.name)
+                    .font(.Compass.sectionTitle)
+                    .foregroundStyle(Color.Compass.textOnAccent)
+                    .accessibilityAddTraits(.isHeader)
+                Text(island.blurb)
+                    .font(.Compass.caption)
+                    .foregroundStyle(Color.Compass.textOnAccent.opacity(0.85))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.Compass.base)
         }
-        .frame(height: 132)
+        .frame(height: vistaHeight)
         .clipped()
-    }
-
-    private var header: some View {
-        Text(island.blurb)
-            .font(.Compass.bodySmall)
-            .foregroundStyle(Color.Compass.textSecondary)
-            .fixedSize(horizontal: false, vertical: true)
     }
 
     // MARK: - Captain

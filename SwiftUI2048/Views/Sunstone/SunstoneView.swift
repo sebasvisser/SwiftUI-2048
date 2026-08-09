@@ -84,34 +84,15 @@ struct SunstoneView: View {
             }
         }
         .overlay(alignment: .top) {
-            // The world's murmur: the last few log lines, newest brightest.
-            // This is Fallout's message log wearing Compass clothes.
-            if !game.log.isEmpty || game.notice != nil {
-                VStack(alignment: .leading, spacing: .Compass.xxs) {
-                    ForEach(Array(displayLines.enumerated()), id: \.offset) { index, line in
-                        Text(line)
-                            .font(.Compass.caption)
-                            .foregroundStyle(Color.Compass.textPrimary
-                                .opacity(index == displayLines.count - 1 ? 1 : 0.55))
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                }
-                .padding(.Compass.md)
-                .background(Color.Compass.surfaceElevated.opacity(0.92),
-                            in: RoundedRectangle(cornerRadius: .CompassRadius.md))
-                .overlay(RoundedRectangle(cornerRadius: .CompassRadius.md)
-                    .stroke(Color.Compass.borderSubtle, lineWidth: 1))
-                .padding(.Compass.md)
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("Log: \(displayLines.joined(separator: ". "))")
-            }
+            // The world's murmur: said, read, and gone. A log that stays on
+            // screen stops being atmosphere and starts being a wall.
+            TMLogBanner(lines: displayLines)
         }
-        .animation(reduceMotion ? nil : .Compass.snappy, value: game.log)
     }
 
-    /// The last three log lines, with any legacy notice folded in.
+    /// The last two log lines, with any legacy notice folded in.
     private var displayLines: [String] {
-        var lines = Array(game.log.suffix(3))
+        var lines = Array(game.log.suffix(2))
         if let notice = game.notice, !lines.contains(notice) { lines.append(notice) }
         return lines
     }

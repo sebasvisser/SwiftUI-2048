@@ -135,16 +135,18 @@ struct ThalassaView: View {
 
     private var worldScreen: some View {
         GeometryReader { proxy in
-            ZStack(alignment: .bottom) {
+            ZStack {
                 if let voyage = game.voyage {
-                    // The world is a chart being drawn, and drawn on:
-                    // see docs/thalassa-voyage.md.
-                    PKChartView(game: game, voyage: voyage)
-
+                    // One context owns the whole screen at a time — the chart
+                    // when sailing, the island when docked. 80 Days' rule:
+                    // never a corridor between two places at once.
+                    // See docs/thalassa-voyage.md.
                     if game.isDocked, let island = game.currentIsland {
-                        PKIslandView(game: game, island: island)
-                            .frame(height: max(320, proxy.size.height * 0.56))
+                        PKIslandView(game: game, island: island,
+                                     vistaHeight: max(220, proxy.size.height * 0.38))
                             .transition(reduceMotion ? .opacity : .move(edge: .bottom))
+                    } else {
+                        PKChartView(game: game, voyage: voyage)
                     }
                 } else {
                     VStack(spacing: .Compass.md) {
@@ -167,31 +169,13 @@ struct ThalassaView: View {
             }
         }
         .overlay(alignment: .top) {
-            if !game.log.isEmpty || game.notice != nil {
-                VStack(alignment: .leading, spacing: .Compass.xxs) {
-                    ForEach(Array(displayLines.enumerated()), id: \.offset) { index, line in
-                        Text(line)
-                            .font(.Compass.caption)
-                            .foregroundStyle(Color.Compass.textPrimary
-                                .opacity(index == displayLines.count - 1 ? 1 : 0.55))
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                }
-                .padding(.Compass.md)
-                .background(Color.Compass.surfaceElevated.opacity(0.92),
-                            in: RoundedRectangle(cornerRadius: .CompassRadius.md))
-                .overlay(RoundedRectangle(cornerRadius: .CompassRadius.md)
-                    .stroke(Color.Compass.borderSubtle, lineWidth: 1))
-                .padding(.Compass.md)
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("Log: \(displayLines.joined(separator: ". "))")
-            }
+            // Said, read, gone — the same murmur discipline as Sunstone.
+            TMLogBanner(lines: displayLines)
         }
-        .animation(reduceMotion ? nil : .Compass.snappy, value: game.log)
     }
 
     private var displayLines: [String] {
-        var lines = Array(game.log.suffix(3))
+        var lines = Array(game.log.suffix(2))
         if let notice = game.notice, !lines.contains(notice) { lines.append(notice) }
         return lines
     }

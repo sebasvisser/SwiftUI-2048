@@ -871,4 +871,47 @@ final class ThalassaRenderTests: XCTestCase {
         print("CHART RENDERED: \(url.path)")
         XCTAssertEqual(image.size.width, 390, accuracy: 1)
     }
+
+    @MainActor
+    func testTheIslandPageRendersActualPixels() throws {
+        let content = try PKContentLoader.loadBundled(Bundle(for: type(of: self)))
+        let directory = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("PKIslandRender-\(UUID().uuidString)", isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: directory) }
+
+        let store = PKSaveStore(directory: directory)
+        var state = PKSaveState(startIsland: content.chart!.start, seed: 1)
+        if let starter = content.starters.first.flatMap({ content.species($0) }) {
+            state.add(PKCreature.fresh(starter, level: 5, content: content))
+        }
+        state.coin = 200
+        store.save(state)
+
+        let game = PKGameLogic(content: content, store: store)
+        game.continueGame()
+        let island = try XCTUnwrap(game.currentIsland)
+
+        // Tall enough that the whole page fits unscrolled: ImageRenderer
+        // cannot see inside a scroll container, and a blank page artifact
+        // reviews nothing.
+        let view = PKIslandView(game: game, island: island, vistaHeight: 280)
+            .frame(width: 390, height: 1400)
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 2
+
+        let url = URL(fileURLWithPath: NSTemporaryDirectory())
+            .appendingPathComponent("thalassa_island.png")
+
+        #if canImport(UIKit)
+        let image = try XCTUnwrap(renderer.uiImage, "the island page produced no image at all")
+        try XCTUnwrap(image.pngData()).write(to: url)
+        #else
+        let image = try XCTUnwrap(renderer.nsImage)
+        let rep = try XCTUnwrap(NSBitmapImageRep(data: image.tiffRepresentation ?? Data()))
+        try XCTUnwrap(rep.representation(using: .png, properties: [:])).write(to: url)
+        #endif
+
+        print("ISLAND RENDERED: \(url.path)")
+        XCTAssertEqual(image.size.width, 390, accuracy: 1)
+    }
 }
