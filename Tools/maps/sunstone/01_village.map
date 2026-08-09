@@ -25,6 +25,15 @@ palette: dawn
 ---
 warp 6,16 -> sun_road 6,18
 warp 13,16 -> stone_deep 8,1
-object v_sign sign "The summit lamp went out last winter. Nobody has been up since." at 8,12 sprite o_sign
+object v_sign sign "SUNSTONE. Road up: the shrines, then the stair, then the summit. The cistern is under everything; mind the channel.\n\nBelow, in the board's careful letters: THE LAMP WENT OUT LAST WINTER.\n\nUnder that, in charcoal, in a child's furious hand: WAS PUT OUT." at 8,12 sprite o_sign
 object v_rest rest rest at 4,3 sprite o_bed
 object v_gap gap none at 13,15 sprite o_gap
+object npc_maren npc d_maren at 3,5 sprite npc_old
+object npc_cass npc d_cass at 3,13 sprite npc_farmer
+object npc_nia npc d_nia at 10,9 sprite npc_kid
+object npc_doran npc d_doran at 12,8 sprite npc_shop
+object npc_issa npc d_issa at 13,14 sprite npc_diver
+object npc_jori npc d_jori at 2,11 sprite npc_climber
+object npc_orin npc d_orin at 10,13 sprite npc_farmer
+object npc_tessa npc d_tessa at 9,4 sprite npc_diver
+object npc_brann npc d_brann at 13,1 sprite npc_climber

@@ -23,4 +23,4 @@ warp 12,10 -> sun_road 2,11
 warp 11,10 -> sun_road 2,11
 object t_fight fight enc_tide at 6,6 sprite o_altar
 object t_brazier brazier_b none at 3,9 sprite o_brazier
-object t_sign sign "It held water once. It remembers how." at 8,9 sprite o_sign
+object t_sign sign "THE SECOND WORK: WATER.\n\nWhat rises must be returned.\n\nThe garden drinks; the cistern counts." at 8,9 sprite o_sign

@@ -187,7 +187,7 @@
     {
       "id": "sela",
       "name": "Sela",
-      "blurb": "Walked up here on purpose. Nobody does that.",
+      "blurb": "Came up the coast road on purpose, with nothing to trade but the habit of finishing things.",
       "maxHealth": 90,
       "maxEther": 24,
       "attack": 26,
@@ -203,7 +203,7 @@
     {
       "id": "orin",
       "name": "Orin",
-      "blurb": "Keeps the terraces. Keeps his opinions.",
+      "blurb": "His family kept the shrine fire when keeping was a trade. He farms below it and doesn't look up. Mostly.",
       "maxHealth": 110,
       "maxEther": 18,
       "attack": 22,
@@ -219,7 +219,7 @@
     {
       "id": "tessa",
       "name": "Tessa",
-      "blurb": "Came for the water and stayed for the argument.",
+      "blurb": "Rowed over from Thalassa when half the sky went missing. Not sentimental about lights, she says, having crossed a strait for one.",
       "maxHealth": 78,
       "maxEther": 30,
       "attack": 20,
@@ -236,7 +236,7 @@
     {
       "id": "brann",
       "name": "Brann",
-      "blurb": "Talks to the wind. The wind mostly listens.",
+      "blurb": "Nine years the Lamplighter's oil-carrier. Knows every stair by count, and one door by heart.",
       "maxHealth": 84,
       "maxEther": 26,
       "attack": 24,
@@ -255,7 +255,7 @@
     {
       "id": "husk",
       "name": "Dry Husk",
-      "blurb": "What is left when a thing stops being watered.",
+      "blurb": "Grass, dust, and the habit of standing. What is left of a tended thing when the tending stops.",
       "health": 46,
       "attack": 16,
       "defence": 10,
@@ -269,7 +269,7 @@
     {
       "id": "cinder",
       "name": "Cinderling",
-      "blurb": "Small, hot, and entirely without plans.",
+      "blurb": "Fire that outlived its lamp. Small, hot, and loyal to nothing now.",
       "health": 38,
       "attack": 20,
       "defence": 8,
@@ -284,7 +284,7 @@
     {
       "id": "shard",
       "name": "Stone Shard",
-      "blurb": "Came off something larger and kept going.",
+      "blurb": "Came off the mountain the year everything did, and never stopped taking it personally.",
       "health": 62,
       "attack": 18,
       "defence": 24,
@@ -299,7 +299,7 @@
     {
       "id": "gust",
       "name": "Whistler",
-      "blurb": "You hear it well before you see it.",
+      "blurb": "Wind in a channel nobody tunes any more. The note is wrong, and it knows.",
       "health": 44,
       "attack": 22,
       "defence": 12,
@@ -314,7 +314,7 @@
     {
       "id": "drowned",
       "name": "Sump Thing",
-      "blurb": "Lived in the cistern. Resents the light.",
+      "blurb": "It grew where the water stood. It is why the water stood.",
       "health": 70,
       "attack": 24,
       "defence": 18,
@@ -329,7 +329,7 @@
     {
       "id": "keeper",
       "name": "The Lamplighter",
-      "blurb": "Kept the light. Will not be moved from it.",
+      "blurb": "Forty years of oil, wick and weather. Ask what the lamp cost to keep. He is what it cost.",
       "health": 160,
       "attack": 30,
       "defence": 26,
@@ -349,7 +349,7 @@
       "ability": null,
       "power": 22,
       "cost": 0,
-      "blurb": "A plain hit. Costs nothing, which is the point."
+      "blurb": "A plain hit. The mountain doesn't grade for style."
     },
     {
       "id": "guard_strike",
@@ -357,7 +357,7 @@
       "ability": null,
       "power": 18,
       "cost": 0,
-      "blurb": "Heavy and slow."
+      "blurb": "Lead with the shield. Apologise with it too."
     },
     {
       "id": "m_lift",
@@ -365,7 +365,7 @@
       "ability": "lift",
       "power": 30,
       "cost": 4,
-      "blurb": "The ground comes up under them."
+      "blurb": "The ground takes your side, suddenly, under them."
     },
     {
       "id": "m_douse",
@@ -373,7 +373,7 @@
       "ability": "douse",
       "power": 30,
       "cost": 4,
-      "blurb": "More water than anything here has seen in years."
+      "blurb": "Every drop the mountain owes you, called in at once."
     },
     {
       "id": "m_scorch",
@@ -381,7 +381,7 @@
       "ability": "scorch",
       "power": 32,
       "cost": 5,
-      "blurb": "Held heat, close range."
+      "blurb": "Keeper's fire — close, patient, and unkind to cold things."
     },
     {
       "id": "m_gale",
@@ -389,7 +389,7 @@
       "ability": "gale",
       "power": 28,
       "cost": 4,
-      "blurb": "Air with weight behind it."
+      "blurb": "The summit wind, redirected. It was going that way anyway."
     },
     {
       "id": "m_sweep",
@@ -398,7 +398,7 @@
       "power": 18,
       "cost": 8,
       "sweeps": true,
-      "blurb": "Everything in front of you at once."
+      "blurb": "The terrace lends you everything loose it has."
     },
     {
       "id": "m_quake",
@@ -407,7 +407,7 @@
       "power": 20,
       "cost": 9,
       "sweeps": true,
-      "blurb": "The whole floor answers."
+      "blurb": "The whole floor changes its mind at once."
     },
     {
       "id": "m_mend",
@@ -416,14 +416,14 @@
       "power": 0,
       "cost": 5,
       "heal": 34,
-      "blurb": "Water where it is needed."
+      "blurb": "Water where it is needed. The first work of keeping, and the last."
     }
   ],
   "encounters": [
     {
       "id": "enc_road",
-      "title": "On the Sun Road",
-      "intro": "Two husks come out of the dry grass.",
+      "title": "The Sun Road",
+      "intro": "Two husks stand up out of the dry verge, wearing the road's dust like a uniform nobody issued.\n\nUnder your boots the ground shifts its weight — a road deciding, after forty years, whose side it is on.",
       "enemies": [
         "husk",
         "husk"
@@ -434,7 +434,7 @@
     {
       "id": "enc_ember",
       "title": "The Ember Shrine",
-      "intro": "The shrine is not empty.",
+      "intro": "The shrine is warm, which is the trouble. Nobody has fed this fire in a year.\n\nIt has been feeding itself.",
       "enemies": [
         "cinder",
         "cinder",
@@ -447,7 +447,7 @@
     {
       "id": "enc_tide",
       "title": "The Tide Shrine",
-      "intro": "Something is already in the water.",
+      "intro": "Something has climbed the dry channels to lie in the last of the shrine's water.\n\nIt was here before you. It is wrong about what that is worth.",
       "enemies": [
         "drowned",
         "husk"
@@ -459,7 +459,7 @@
     {
       "id": "enc_gale",
       "title": "The Gale Terrace",
-      "intro": "The wind here has opinions.",
+      "intro": "All morning the wind-channels have been asking questions. Now, all at once, they stop.\n\nWhat crosses the terrace has lived a year in the untuned wind, and it screams in the old keeper's pitch, a quarter-tone flat.",
       "enemies": [
         "gust",
         "gust",
@@ -472,7 +472,7 @@
     {
       "id": "enc_deep",
       "title": "The Stone Deep",
-      "intro": "The dark moves.",
+      "intro": "Forty year-marks on the wall, and below them a smell like a well with something on its mind.\n\nBetween you and the sluice gate, the dark stands up.",
       "enemies": [
         "shard",
         "shard",
@@ -482,8 +482,8 @@
     },
     {
       "id": "enc_summit",
-      "title": "The Summit",
-      "intro": "\"The lamp has been out for a year. Say why you should light it.\"",
+      "title": "The Lamplighter",
+      "intro": "He stands where the light used to, and the summit wind goes around him out of habit. Two embers press against his ankles like old dogs.\n\n\"You brought fire up my stair,\" he says. \"Anyone can carry a fire up a mountain. Show me you can carry it forty years. Show me you could put it down.\"",
       "enemies": [
         "keeper",
         "cinder",
@@ -495,6 +495,18 @@
   ],
   "endings": [
     {
+      "id": "end_kept",
+      "title": "Light and Water",
+      "requires": [
+        "reached_summit",
+        "lit_a",
+        "lit_b",
+        "lit_c",
+        "beat_deep"
+      ],
+      "text": "The lamp takes, and then comes a sound nobody alive has heard: water moving uphill, the mountain drawing breath. The shrine pools fill in order, like a man remembering a tune.\n\nBy the equinox the fountain runs all day. Cass stands at her gauge for a long hour, then goes home and says nothing, magnificently. Jori's pack comes off its peg. There is an olive tree on the summit now, in a pot, and nobody explains it.\n\nBrann carries the oil again, and then, in time, the lamp. Loukas comes down the stair counting, forty years late, and winters at Maren's, where there is a roof wanting mending and one person left who calls him anything but Lamplighter.\n\nOut on the strait the two lights take up their old conversation. On clear nights Thalassa's lamp dips twice — keeper to keeper — and Sunstone answers: still here. Still here."
+    },
+    {
       "id": "end_full",
       "title": "The Lamp Relit",
       "requires": [
@@ -503,15 +515,1631 @@
         "lit_b",
         "lit_c"
       ],
-      "text": "You light the last socket and the lamp takes, slowly, the way old things do. From the terraces below it looks like a star that has come down to sit on the headland. Nobody comes up to thank you. They light their own fires instead, in answer, all the way down the coast, and that is better."
+      "text": "You light the last socket and the lamp takes — slow, the way old things forgive.\n\nFrom the terraces it looks like a star come down to rest on the headland, and for a season the village walks lighter. Boats find the shoals off Vela again. Doran's press runs late into the autumn.\n\nBut the mountain was asked, not mended. The fountain gives an hour less by midsummer, and an hour less again the year after. Cass keeps her gauge, and her silence, and her place at the wall, waiting for you. The lamp burns beautifully all the while, telling the coast a thing that is no longer quite true.\n\nThe Lamplighter stays to watch you keep it. He never says what he is watching for. But you find yourself counting your steps on the stair now, and one winter, at the top of them, you understand him completely."
     },
     {
       "id": "end_summit",
-      "title": "The Summit, Unlit",
+      "title": "The Dark, Kept",
       "requires": [
         "reached_summit"
       ],
-      "text": "The Lamplighter steps aside and the summit is yours, and cold. The sockets stay dark; you never found what feeds them. You stand a while in the wind, and then you go back down. The terraces are still there. That was always the point."
+      "text": "The Lamplighter steps aside. That is the whole of your prize: the summit, the wind, and the cold lamp with its three dark sockets.\n\nYou stand where he stood for forty years while the coast lays itself out below — terraces, fountain, the little harbour, and far out the strand where Thalassa's light will rise at dusk and find no answer. It is a great deal to see, from a dark place.\n\nYou go back down. The fountain holds. Cass nods to you at her wall for the rest of her life and never once says what for.\n\nThe Lamplighter stays up there with his embers. Some nights the village looks up at nothing, and knows he is still keeping it — the dark, held as carefully as any light."
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d_maren",
+      "entries": [
+        {
+          "line": "after_keeper",
+          "requires": [
+            "beat_keeper"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Old Maren",
+          "text": "She is shelling beans on the step and does not look up until the pod is done.\n\n\"You have a climb in your face. They all do, before.\"",
+          "options": [
+            {
+              "id": "o_before",
+              "text": "\"Before what?\"",
+              "next": "before"
+            },
+            {
+              "id": "o_lamp",
+              "text": "\"Tell me about the lamp.\"",
+              "next": "lamp"
+            },
+            {
+              "id": "o_leave",
+              "text": "\"Another time.\""
+            }
+          ]
+        },
+        {
+          "id": "before",
+          "speaker": "Old Maren",
+          "text": "\"Before the mountain answers. It answers everyone. It just doesn't often say yes.\"\n\nShe starts another pod.",
+          "options": [
+            {
+              "id": "o_road",
+              "text": "\"The road already answered. The ground moved when I asked it to.\"",
+              "requires": [
+                "beat_road"
+              ],
+              "hint": "The road hasn't answered you yet.",
+              "next": "road"
+            },
+            {
+              "id": "o_lamp2",
+              "text": "\"Tell me about the lamp.\"",
+              "next": "lamp"
+            },
+            {
+              "id": "o_leave2",
+              "text": "\"I'll manage.\""
+            }
+          ]
+        },
+        {
+          "id": "road",
+          "speaker": "Old Maren",
+          "text": "\"There. Forty years of everyone saying the mountain's dead.\n\n\"Dead things don't answer. Dead things don't even argue.\"",
+          "options": [
+            {
+              "id": "o_lamp3",
+              "text": "\"Tell me about the lamp.\"",
+              "next": "lamp"
+            },
+            {
+              "id": "o_leave3",
+              "text": "\"No. They don't.\""
+            }
+          ]
+        },
+        {
+          "id": "lamp",
+          "speaker": "Old Maren",
+          "text": "\"Forty years it burned. You could set a clock by it coming on. People did.\n\n\"Then one night last winter it went down, and the whole village said broke, and I said nothing.\"",
+          "options": [
+            {
+              "id": "o_why",
+              "text": "\"Why nothing?\"",
+              "next": "nothing"
+            },
+            {
+              "id": "o_knew",
+              "text": "\"You knew him.\"",
+              "next": "knew"
+            },
+            {
+              "id": "o_leave4",
+              "text": "\"Thank you.\""
+            }
+          ]
+        },
+        {
+          "id": "nothing",
+          "speaker": "Old Maren",
+          "text": "\"Because things he kept did not break.\"\n\nShe takes up the beans again. \"You work the rest out. I'm old.\"",
+          "options": [
+            {
+              "id": "o_knew2",
+              "text": "\"You knew him.\"",
+              "next": "knew"
+            },
+            {
+              "id": "o_leave5",
+              "text": "\"I will.\""
+            }
+          ]
+        },
+        {
+          "id": "knew",
+          "speaker": "Old Maren",
+          "text": "\"His name is Loukas. He mended my roof the autumn before he went up, and by the next winter my own mother was calling him the Lamplighter like everyone else.\n\n\"Forty years a title. One year a man. I had the year.\"",
+          "options": [
+            {
+              "id": "o_like",
+              "text": "\"What was he like?\"",
+              "sets": [
+                "knows_name"
+              ],
+              "next": "like"
+            },
+            {
+              "id": "o_jars",
+              "text": "\"He poured the winter's oil out on his own doorstep.\"",
+              "requires": [
+                "heard_jars"
+              ],
+              "hint": "You haven't heard what he did with the winter's oil.",
+              "sets": [
+                "knows_name"
+              ],
+              "next": "jars"
+            },
+            {
+              "id": "o_leave6",
+              "text": "\"I'm sorry.\"",
+              "sets": [
+                "knows_name"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "like",
+          "speaker": "Old Maren",
+          "text": "\"Careful. Not gentle — careful. He counted his steps on that stair. He counted everything.\n\n\"A man who counts everything will put his own light out before he'll let it lie.\" She frowns at the beans. \"Forget I said that.\"",
+          "options": [
+            {
+              "id": "o_said",
+              "text": "\"Said what?\""
+            }
+          ]
+        },
+        {
+          "id": "jars",
+          "speaker": "Old Maren",
+          "text": "\"Did he.\" The beans stop.\n\n\"When my husband died I gave his boots to the road-mender the same week. You don't keep what you can't—\" She stops. \"Poor Loukas.\"",
+          "options": [
+            {
+              "id": "o_leave7",
+              "text": "Leave her with it."
+            }
+          ]
+        },
+        {
+          "id": "after_keeper",
+          "speaker": "Old Maren",
+          "text": "\"You came down whole. He must have liked you.\"\n\nShe doesn't ask what happened up there. She asks, \"Did he count the stairs, going up ahead of you?\"",
+          "options": [
+            {
+              "id": "o_counted",
+              "text": "\"He did. Under his breath.\"",
+              "next": "counted"
+            },
+            {
+              "id": "o_leave8",
+              "text": "\"I didn't notice.\""
+            }
+          ]
+        },
+        {
+          "id": "counted",
+          "speaker": "Old Maren",
+          "text": "\"Then he's still in there,\" she says, and shells the next pod. \"Good.\"",
+          "options": [
+            {
+              "id": "o_end",
+              "text": "Leave her to the beans."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_cass",
+      "entries": [
+        {
+          "line": "after_keeper",
+          "requires": [
+            "beat_keeper"
+          ]
+        },
+        {
+          "line": "three_fires",
+          "requires": [
+            "lit_a",
+            "lit_b",
+            "lit_c"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Cass",
+          "text": "She is mending a terrace wall, fitting stones like points in an argument.\n\n\"If you're going up, I won't wish you luck. Nothing personal. I don't waste water on things I want to fail.\"",
+          "options": [
+            {
+              "id": "o_why",
+              "text": "\"Why do you want it to fail?\"",
+              "next": "why"
+            },
+            {
+              "id": "o_village",
+              "text": "\"Half the village wants the light back.\"",
+              "next": "village"
+            },
+            {
+              "id": "o_leave",
+              "text": "\"Fair enough.\""
+            }
+          ]
+        },
+        {
+          "id": "village",
+          "speaker": "Cass",
+          "text": "\"Half the village wants a lot of things back. Their knees. The boats. A man on a rock holding up a light so the dark stays somebody else's job.\"\n\nShe weighs a stone, rejects it. \"Wanting back isn't a plan.\"",
+          "options": [
+            {
+              "id": "o_why2",
+              "text": "\"So what's your plan? The dark?\"",
+              "next": "why"
+            },
+            {
+              "id": "o_leave2",
+              "text": "\"No. It isn't.\""
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "speaker": "Cass",
+          "text": "\"Two reasons, and both of them are the fountain.\n\n\"Forty years I've hauled from it, and this summer it ran an hour longer than last. First thing on this coast that ever got better. The first summer after the lamp died. I can't tell you why, and I don't have to.\"",
+          "options": [
+            {
+              "id": "o_rain",
+              "text": "\"That could be rain.\"",
+              "next": "rain"
+            },
+            {
+              "id": "o_turned",
+              "text": "\"Nia saw it go out slow. Like a wick being walked down.\"",
+              "requires": [
+                "saw_it_go"
+              ],
+              "hint": "You haven't heard how the lamp actually went out.",
+              "next": "turned"
+            },
+            {
+              "id": "o_second",
+              "text": "\"You said two reasons.\"",
+              "next": "second"
+            }
+          ]
+        },
+        {
+          "id": "rain",
+          "speaker": "Cass",
+          "text": "\"It could be rain. It wasn't rain; I keep a gauge. You keep a gauge forty years and then someone fresh off the road says rain.\"\n\nShe sets the stone. It fits.",
+          "options": [
+            {
+              "id": "o_second2",
+              "text": "\"And the second reason?\"",
+              "next": "second"
+            },
+            {
+              "id": "o_leave3",
+              "text": "\"Withdrawn.\""
+            }
+          ]
+        },
+        {
+          "id": "second",
+          "speaker": "Cass",
+          "text": "\"A light says come up, we have something. For forty years the dark was the best wall this village had.\n\n\"You'd hang a sign on the mountain reading food, water, few people. I've met the road. You're the nicest thing it has ever sent us.\"",
+          "options": [
+            {
+              "id": "o_below",
+              "text": "\"It wasn't the dark keeping your fountain. It was something below, half shut.\"",
+              "requires": [
+                "beat_deep"
+              ],
+              "hint": "You haven't been to the bottom of the cistern.",
+              "next": "below"
+            },
+            {
+              "id": "o_leave4",
+              "text": "\"That's a good wall, Cass.\""
+            }
+          ]
+        },
+        {
+          "id": "turned",
+          "speaker": "Cass",
+          "text": "\"I know. She tells everyone. Nobody hears her, because she's nine.\n\n\"Someone up there did the arithmetic before any of us knew there was arithmetic. I'd like to know what he knew. I'd like it to stay put out anyway.\"",
+          "options": [
+            {
+              "id": "o_second3",
+              "text": "\"You said two reasons.\"",
+              "next": "second"
+            },
+            {
+              "id": "o_leave5",
+              "text": "\"That's honest, at least.\""
+            }
+          ]
+        },
+        {
+          "id": "below",
+          "speaker": "Cass",
+          "text": "\"Something below.\" The trowel stops.\n\n\"My mother used to say the fountain was the lamp's change, handed back down. I've stacked stone on top of that nonsense my whole life.\" The trowel starts again, slower.",
+          "options": [
+            {
+              "id": "o_leave6",
+              "text": "Let her work."
+            }
+          ]
+        },
+        {
+          "id": "three_fires",
+          "speaker": "Cass",
+          "text": "\"Three fires on the mountain. I counted them from my wall.\"\n\n\"Go on and finish it, then. But if the fountain drops an hour next summer, you come stand at my gauge with me. That's the whole price. Witness it.\"",
+          "options": [
+            {
+              "id": "o_promise",
+              "text": "\"I'll stand at your gauge.\""
+            },
+            {
+              "id": "o_maybe",
+              "text": "\"Maybe it won't drop.\"",
+              "next": "maybe"
+            }
+          ]
+        },
+        {
+          "id": "maybe",
+          "speaker": "Cass",
+          "text": "\"Maybe.\" She very nearly smiles. \"That's the first honest argument anyone's brought me.\"",
+          "options": [
+            {
+              "id": "o_leave7",
+              "text": "Leave her to the wall."
+            }
+          ]
+        },
+        {
+          "id": "after_keeper",
+          "speaker": "Cass",
+          "text": "\"So the summit's decided, one way or the other. It's in your walk.\"\n\nShe sets a stone, taps it seated. \"For what it's worth: I never wanted the man beaten. I wanted him right. Those were always different wishes, and I knew it.\"",
+          "options": [
+            {
+              "id": "o_both",
+              "text": "\"He might be both.\"",
+              "next": "both"
+            },
+            {
+              "id": "o_leave8",
+              "text": "\"I'll remember the gauge.\""
+            }
+          ]
+        },
+        {
+          "id": "both",
+          "speaker": "Cass",
+          "text": "\"Then the mountain's crueller than I thought.\" She picks up the next stone. \"Or kinder. Ask me at the gauge in a year.\"",
+          "options": [
+            {
+              "id": "o_leave9",
+              "text": "Leave her to the wall."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_nia",
+      "entries": [
+        {
+          "line": "summit",
+          "requires": [
+            "reached_summit"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Nia",
+          "text": "A kid in the bean rows, not picking beans. Watching the mountain.\n\n\"You're going up. Everyone says. Can I tell you the thing nobody believes?\"",
+          "options": [
+            {
+              "id": "o_tell",
+              "text": "\"Tell me.\"",
+              "next": "tell"
+            },
+            {
+              "id": "o_beans",
+              "text": "\"Shouldn't you be picking beans?\"",
+              "next": "beans"
+            },
+            {
+              "id": "o_leave",
+              "text": "\"Not now.\""
+            }
+          ]
+        },
+        {
+          "id": "beans",
+          "speaker": "Nia",
+          "text": "\"Beans keep. Facts don't.\" She juts her chin at the summit. \"Ask me.\"",
+          "options": [
+            {
+              "id": "o_tell2",
+              "text": "\"All right. Tell me.\"",
+              "next": "tell"
+            },
+            {
+              "id": "o_leave2",
+              "text": "\"Later, then.\""
+            }
+          ]
+        },
+        {
+          "id": "tell",
+          "speaker": "Nia",
+          "text": "\"I was awake when the lamp went out. It didn't flicker. Broken things flicker.\n\n\"It went down slow, like a wick being walked down. Somebody turned it off. On purpose.\" She checks your face for the usual result.",
+          "options": [
+            {
+              "id": "o_believe",
+              "text": "\"I believe you.\"",
+              "sets": [
+                "saw_it_go"
+              ],
+              "next": "believe"
+            },
+            {
+              "id": "o_slow",
+              "text": "\"How slow?\"",
+              "sets": [
+                "saw_it_go"
+              ],
+              "next": "slow"
+            }
+          ]
+        },
+        {
+          "id": "slow",
+          "speaker": "Nia",
+          "text": "\"Long enough that I thought about waking my mum, and didn't, and it was still going. Then the mountain was just mountain.\n\n\"I watched the dark for ages after. In case it was a trick.\"",
+          "options": [
+            {
+              "id": "o_believe2",
+              "text": "\"I believe you.\"",
+              "next": "believe"
+            },
+            {
+              "id": "o_leave3",
+              "text": "\"Good watching.\""
+            }
+          ]
+        },
+        {
+          "id": "believe",
+          "speaker": "Nia",
+          "text": "\"Huh.\" She files that away somewhere important.\n\n\"When you're up there — the one who turned it off. Ask if they watched the dark after, too.\" She goes back to not picking beans. \"I bet they did. You can't not.\"",
+          "options": [
+            {
+              "id": "o_leave4",
+              "text": "Leave her to her watch."
+            }
+          ]
+        },
+        {
+          "id": "summit",
+          "speaker": "Nia",
+          "text": "\"You were up there. Was I right?\"\n\nShe has already read the answer in your face, and stands a little taller in the beans.",
+          "options": [
+            {
+              "id": "o_right",
+              "text": "\"You were right. All of it.\"",
+              "next": "right"
+            },
+            {
+              "id": "o_leave5",
+              "text": "\"Keep watching the mountain, Nia.\""
+            }
+          ]
+        },
+        {
+          "id": "right",
+          "speaker": "Nia",
+          "text": "\"Right,\" she repeats, and doesn't gloat, which visibly costs her.\n\n\"Tell them at the board. They wrote went out. I want it fixed in proper letters: was put out.\"",
+          "options": [
+            {
+              "id": "o_leave6",
+              "text": "\"I'll tell them.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_doran",
+      "entries": [
+        {
+          "line": "boy",
+          "requires": [
+            "joined_brann"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Doran",
+          "text": "The press room smells of forty years of olives. He is cleaning a part that is already clean.\n\n\"Lamp oil. Nine jars a season up that stair, my father before me. You can measure a faith in jars. Want to know what it measured?\"",
+          "options": [
+            {
+              "id": "o_jars",
+              "text": "\"Go on.\"",
+              "next": "jars"
+            },
+            {
+              "id": "o_wants",
+              "text": "\"What do you want off the summit?\"",
+              "next": "wants"
+            },
+            {
+              "id": "o_leave",
+              "text": "\"Another time.\""
+            }
+          ]
+        },
+        {
+          "id": "jars",
+          "speaker": "Doran",
+          "text": "\"Thirty-nine years, nine jars, paid in fire for the pans and the presses. Last winter he sent the boy back down with them still full.\n\n\"A man does not refuse oil because he's out of matches.\" He fits the part back where it was. \"That's all I know, and it's more than most will say.\"",
+          "options": [
+            {
+              "id": "o_name",
+              "text": "\"Loukas. His name is Loukas.\"",
+              "requires": [
+                "knows_name"
+              ],
+              "hint": "Somebody in this village still uses his name.",
+              "next": "name"
+            },
+            {
+              "id": "o_boywho",
+              "text": "\"The boy?\"",
+              "sets": [
+                "knows_oil"
+              ],
+              "next": "boy_who"
+            },
+            {
+              "id": "o_leave2",
+              "text": "\"Thanks, Doran.\"",
+              "sets": [
+                "knows_oil"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boy_who",
+          "speaker": "Doran",
+          "text": "\"Brann. Runs the high paths, talks to weather. Took the oil run over from his mother when she couldn't.\n\n\"Nine years, never broke a jar. If you're climbing, you could do worse than a man who knows the stair by count.\"",
+          "options": [
+            {
+              "id": "o_leave3",
+              "text": "\"I'll find him.\""
+            }
+          ]
+        },
+        {
+          "id": "name",
+          "speaker": "Doran",
+          "text": "The part stops moving.\n\n\"There's a name I last heard at my father's press. He'd stand where you're standing while we filled the jars, talking about the weather up top like a colleague.\"\n\n\"Loukas.\" He tries the weight of it. \"Well.\"",
+          "options": [
+            {
+              "id": "o_leave4",
+              "text": "Leave him the name."
+            }
+          ]
+        },
+        {
+          "id": "wants",
+          "speaker": "Doran",
+          "text": "\"Trade. Boats out of the islands used to line up on our light to clear the shoals off Vela. Dark summit, no line. No line, no boats.\n\n\"Cass will sell you the dark as a wall. Boats aren't trouble. Boats are salt and iron and news.\"",
+          "options": [
+            {
+              "id": "o_cost",
+              "text": "\"And if the light costs the village water?\"",
+              "next": "cost"
+            },
+            {
+              "id": "o_leave5",
+              "text": "\"Salt and iron. Noted.\""
+            }
+          ]
+        },
+        {
+          "id": "cost",
+          "speaker": "Doran",
+          "text": "\"Then somebody should stand at the fountain and say so out loud, instead of guarding a rock.\"\n\nHe shrugs. \"I press oil. I never claimed to be a neutral party.\"",
+          "options": [
+            {
+              "id": "o_leave6",
+              "text": "\"At least you know it.\""
+            }
+          ]
+        },
+        {
+          "id": "boy",
+          "speaker": "Doran",
+          "text": "\"So the boy's climbing with you. Good.\n\n\"He hauled my jars up that stair nine years and never broke one. Whatever the old man is holding up there, Brann's been carrying the other end of it. Mind him at the top.\"",
+          "options": [
+            {
+              "id": "o_leave7",
+              "text": "\"I will.\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_issa",
+      "entries": [
+        {
+          "line": "after_deep",
+          "requires": [
+            "beat_deep"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Issa",
+          "text": "She is hauling the cistern bucket, wet to the shoulder.\n\n\"Mind the channel behind you. It's dry, it's deep, and I've pulled two goats out of it this year. Live ones. Goats bounce.\"",
+          "options": [
+            {
+              "id": "o_behind",
+              "text": "\"What's down past it?\"",
+              "next": "behind"
+            },
+            {
+              "id": "o_fail",
+              "text": "\"The water's failing, isn't it?\"",
+              "next": "failing"
+            },
+            {
+              "id": "o_leave",
+              "text": "\"I'll mind it.\""
+            }
+          ]
+        },
+        {
+          "id": "behind",
+          "speaker": "Issa",
+          "text": "\"The old feed channel, and past that the Stone Deep. The cistern under everything.\n\n\"My whole job is the top two spans of a thing I've never seen the bottom of. There's a seed pod at the lip, if you ever find a way to wake one.\"",
+          "options": [
+            {
+              "id": "o_what",
+              "text": "\"What's in the Deep?\"",
+              "next": "what"
+            },
+            {
+              "id": "o_col",
+              "text": "\"Col trained you. Didn't he.\"",
+              "requires": [
+                "heard_col"
+              ],
+              "hint": "You haven't heard who kept the cistern before her.",
+              "next": "col"
+            },
+            {
+              "id": "o_leave2",
+              "text": "\"Noted. Goats bounce.\""
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "speaker": "Issa",
+          "text": "\"Water, once. Now the level falls a hand a month and nothing I do slows it. Something down there is drinking it, or letting it out.\n\n\"And last winter the channel door stood open one morning, and a coil of my rope was gone. Neither ever came back.\"",
+          "options": [
+            {
+              "id": "o_col2",
+              "text": "\"Col trained you. Didn't he.\"",
+              "requires": [
+                "heard_col"
+              ],
+              "hint": "You haven't heard who kept the cistern before her.",
+              "sets": [
+                "knows_rope"
+              ],
+              "next": "col"
+            },
+            {
+              "id": "o_leave3",
+              "text": "\"Then I'll go down.\"",
+              "sets": [
+                "knows_rope"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "failing",
+          "speaker": "Issa",
+          "text": "\"A hand a month. I stopped giving people the numbers. They hear them as weather.\n\n\"It isn't weather. Weather doesn't start on a date.\"",
+          "options": [
+            {
+              "id": "o_behind2",
+              "text": "\"Tell me about the channel.\"",
+              "next": "behind"
+            },
+            {
+              "id": "o_leave4",
+              "text": "\"No. It doesn't.\""
+            }
+          ]
+        },
+        {
+          "id": "col",
+          "speaker": "Issa",
+          "text": "\"First rule he taught me: never go down alone. The morning the door stood open, I counted my coils before I counted anything else.\"\n\nShe ties off the bucket. \"I never told Orin. You can't hand a man a maybe with a rope's end on it.\"",
+          "options": [
+            {
+              "id": "o_leave5",
+              "text": "\"No. You can't.\""
+            }
+          ]
+        },
+        {
+          "id": "after_deep",
+          "speaker": "Issa",
+          "text": "She has the bucket rope in her hands and doesn't lower it.\n\n\"The level came up a finger overnight. First time in a year. What did you do down there?\"",
+          "options": [
+            {
+              "id": "o_cleared",
+              "text": "\"Put down the thing that was living in it.\"",
+              "next": "cleared"
+            },
+            {
+              "id": "o_rope",
+              "text": "\"Your rope was down there. Tied off at the sluice wheel. Cut short.\"",
+              "requires": [
+                "knows_rope"
+              ],
+              "hint": "She never told you about the missing rope.",
+              "next": "rope"
+            }
+          ]
+        },
+        {
+          "id": "cleared",
+          "speaker": "Issa",
+          "text": "\"Then you've done the other half of my job, and I never even knew its name.\"\n\n\"If the channel ever runs again — when — tell whoever ends up at the top: the cistern will hold its end.\"",
+          "options": [
+            {
+              "id": "o_rope2",
+              "text": "\"There was a rope at the sluice wheel. Tied off. Cut short.\"",
+              "requires": [
+                "knows_rope"
+              ],
+              "hint": "She never told you about the missing rope.",
+              "next": "rope"
+            },
+            {
+              "id": "o_leave6",
+              "text": "\"I'll tell them.\""
+            }
+          ]
+        },
+        {
+          "id": "rope",
+          "speaker": "Issa",
+          "text": "\"Tied off.\" She coils the bucket line slowly, exactly. \"You tie off meaning to come back. You cut when you've chosen the gate over the knot.\"\n\nShe looks at the mountain, not the water. \"Whoever that was got the sluice open before the end. That finger of water is theirs. Not yours.\"",
+          "options": [
+            {
+              "id": "o_leave7",
+              "text": "Leave her the quiet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_jori",
+      "entries": [
+        {
+          "line": "decided",
+          "requires": [
+            "reached_summit"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Jori",
+          "text": "A young man oiling boots that have never left the valley. Half his life is packed by the door.\n\n\"Don't tell me to stay. My mother has that covered.\"",
+          "options": [
+            {
+              "id": "o_south",
+              "text": "\"Where are you going?\"",
+              "next": "south"
+            },
+            {
+              "id": "o_not",
+              "text": "\"I wasn't going to tell you anything.\"",
+              "next": "not"
+            },
+            {
+              "id": "o_leave",
+              "text": "\"Wouldn't dream of it.\""
+            }
+          ]
+        },
+        {
+          "id": "south",
+          "speaker": "Jori",
+          "text": "\"Cape Vela, down the coast. A water-finder walked in off the road last year, and now they've got water out of the actual hill, and a rota on a wall that nobody wrote and everybody keeps.\n\n\"A place where a thing happened. That's the whole list.\"",
+          "options": [
+            {
+              "id": "o_here",
+              "text": "\"A thing is about to happen here.\"",
+              "next": "here"
+            },
+            {
+              "id": "o_leave2",
+              "text": "\"Good road, then.\""
+            }
+          ]
+        },
+        {
+          "id": "here",
+          "speaker": "Jori",
+          "text": "\"The mountain's been about to happen my whole life.\" He works oil into a seam.\n\n\"Light it and I'll unpack. That's not a dare. That's just the price.\"",
+          "options": [
+            {
+              "id": "o_leave3",
+              "text": "\"Keep the boots ready either way.\""
+            }
+          ]
+        },
+        {
+          "id": "not",
+          "speaker": "Jori",
+          "text": "\"Good. You're the only one.\"\n\nHe looks up for the first time. \"Then tell me one thing. What's it like — walking into a place, instead of out of one?\"",
+          "options": [
+            {
+              "id": "o_ans",
+              "text": "\"Ask me at the summit.\""
+            },
+            {
+              "id": "o_south2",
+              "text": "\"Depends on the place. Where would you go?\"",
+              "next": "south"
+            }
+          ]
+        },
+        {
+          "id": "decided",
+          "speaker": "Jori",
+          "text": "\"The pack's still by the door,\" he says, before you ask anything.\n\n\"But I walked up as far as the first shrine yesterday. Just to look. A year I've been leaving, and that's the furthest I've got.\"\n\nHe doesn't unpack. He doesn't leave, either.",
+          "options": [
+            {
+              "id": "o_leave4",
+              "text": "Leave him at the border of things."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_orin",
+      "entries": [
+        {
+          "line": "after_keeper",
+          "requires": [
+            "beat_keeper"
+          ]
+        },
+        {
+          "line": "after_deep",
+          "requires": [
+            "joined_orin",
+            "beat_deep"
+          ]
+        },
+        {
+          "line": "camp",
+          "requires": [
+            "joined_orin"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Orin",
+          "text": "A broad man at the top terrace wall, watching you the way farmers watch weather.\n\n\"If you're going up, go up. The road fights back past the olive line. The shrine past that is mine to worry about, not yours.\"",
+          "options": [
+            {
+              "id": "o_yours",
+              "text": "\"Yours to worry about?\"",
+              "next": "yours"
+            },
+            {
+              "id": "o_leave",
+              "text": "\"Then I'll worry about the road.\""
+            }
+          ]
+        },
+        {
+          "id": "yours",
+          "speaker": "Orin",
+          "text": "\"My family kept the Ember Shrine when keeping it was a trade. Fire for the pans, the presses, the kilns. My grandmother could bank a forge with her bare hand, they say.\n\n\"Now it keeps itself. Badly. And I farm under it and don't look up.\" He looks up.",
+          "options": [
+            {
+              "id": "o_come",
+              "text": "\"Come with me, then.\"",
+              "next": "come"
+            },
+            {
+              "id": "o_leave2",
+              "text": "\"I'll see it for myself.\""
+            }
+          ]
+        },
+        {
+          "id": "come",
+          "speaker": "Orin",
+          "text": "\"To the shrine. If you make it that far.\n\n\"If the fire will take a keeper again, it should be—\" He stops, and picks up his trowel. \"It should be somebody. Ask me at the top.\"",
+          "options": [
+            {
+              "id": "o_leave3",
+              "text": "\"At the top, then.\""
+            }
+          ]
+        },
+        {
+          "id": "camp",
+          "speaker": "Orin",
+          "text": "Orin feeds the fire with an economy that looks, from the side, like affection.\n\n\"Say it, whatever it is. Wood isn't free up here.\"",
+          "options": [
+            {
+              "id": "o_easy",
+              "text": "\"The fire came to you easily, at the shrine.\"",
+              "next": "easy"
+            },
+            {
+              "id": "o_want",
+              "text": "\"What do you want off the summit?\"",
+              "next": "want"
+            },
+            {
+              "id": "o_tessa",
+              "text": "\"Tessa thinks the mountain is one work. Lamp, water, gardens.\"",
+              "requires": [
+                "joined_tessa"
+              ],
+              "hint": "Tessa hasn't joined you yet.",
+              "next": "tessa_line"
+            },
+            {
+              "id": "o_leave4",
+              "text": "\"Nothing. Goodnight, Orin.\""
+            }
+          ]
+        },
+        {
+          "id": "easy",
+          "speaker": "Orin",
+          "text": "\"It came like a dog that's been shut out a year. Not glad to see me. Glad to see anyone.\n\n\"My grandmother would have words about what I let it become.\" He banks it, exactly. \"She'd have words about most of this.\"",
+          "options": [
+            {
+              "id": "o_want2",
+              "text": "\"And the summit?\"",
+              "next": "want"
+            },
+            {
+              "id": "o_leave5",
+              "text": "\"Goodnight, Orin.\""
+            }
+          ]
+        },
+        {
+          "id": "want",
+          "speaker": "Orin",
+          "text": "\"Water. That's the whole list.\n\n\"Light's grand. Light is also just the thing you hold up to see what you've got. What we've got is a fountain dying by hands.\"",
+          "options": [
+            {
+              "id": "o_one",
+              "text": "\"The lamp and the water might be one question.\"",
+              "next": "one_q"
+            },
+            {
+              "id": "o_leave6",
+              "text": "\"Then let's get you water.\""
+            }
+          ]
+        },
+        {
+          "id": "tessa_line",
+          "speaker": "Orin",
+          "text": "\"Islanders think everything's a boat. One hull, one crew, mind the leaks.\"\n\nHe feeds the fire a stick it doesn't need. \"She might be right about this one. That's the annoying part.\"",
+          "options": [
+            {
+              "id": "o_want3",
+              "text": "\"And if she is right?\"",
+              "next": "want"
+            },
+            {
+              "id": "o_leave12",
+              "text": "\"Goodnight, Orin.\""
+            }
+          ]
+        },
+        {
+          "id": "one_q",
+          "speaker": "Orin",
+          "text": "\"Might.\" He prods the fire. \"My brother used to say that. The lamp lifts, the water comes home — cistern talk. He kept it, before—\"\n\nHe stands, and is done. \"Before. Watch. I'll sleep.\"",
+          "options": [
+            {
+              "id": "o_leave7",
+              "text": "Take the watch.",
+              "sets": [
+                "heard_col"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "after_deep",
+          "speaker": "Orin",
+          "text": "Orin has not slept. The fire is very well fed.\n\n\"The thing in the cistern. Before you put it down. Was the sluice gate open?\"",
+          "options": [
+            {
+              "id": "o_open",
+              "text": "\"Open, and a rope tied to the wheel. Cut short.\"",
+              "next": "rope"
+            },
+            {
+              "id": "o_whyask",
+              "text": "\"Why do you ask?\"",
+              "next": "why_ask"
+            }
+          ]
+        },
+        {
+          "id": "why_ask",
+          "speaker": "Orin",
+          "text": "\"My brother Col kept the cistern. Last winter he told me the pump had seized and it was his to free, and I told him winter was winter, it would keep.\n\n\"He went down at night so I couldn't argue twice. The mountain never gave him back.\"",
+          "options": [
+            {
+              "id": "o_open2",
+              "text": "\"There was a rope at the sluice. Tied off. Cut short.\"",
+              "next": "rope"
+            },
+            {
+              "id": "o_leave8",
+              "text": "\"I'm sorry, Orin.\""
+            }
+          ]
+        },
+        {
+          "id": "rope",
+          "speaker": "Orin",
+          "text": "He is quiet long enough that the fire settles.\n\n\"Tied off means he meant to come back. Cut means he chose the gate over the knot.\" His voice doesn't change at all, which is how you know. \"He got it open. That's why the fountain's been dying slow instead of fast. That's Col, holding the valve a year past his own funeral.\"\n\n\"The lamp went dark a month after. Add that up if you like. I'm done adding.\"",
+          "options": [
+            {
+              "id": "o_leave9",
+              "text": "Let the fire settle."
+            }
+          ]
+        },
+        {
+          "id": "after_keeper",
+          "speaker": "Orin",
+          "text": "\"So that's the man the mountain kept, instead of my brother.\" He says it without heat, testing the weight.\n\n\"Forty years up a rock, and he asked me how the terraces drain. I'll take him up an olive tree when this is done. In a pot.\" He nods to himself. \"See what he does about that.\"",
+          "options": [
+            {
+              "id": "o_good",
+              "text": "\"You're a good man, Orin.\"",
+              "next": "good"
+            },
+            {
+              "id": "o_leave10",
+              "text": "\"He'll mind it well.\""
+            }
+          ]
+        },
+        {
+          "id": "good",
+          "speaker": "Orin",
+          "text": "\"I'm a farmer. Sometimes it overlaps.\"",
+          "options": [
+            {
+              "id": "o_leave11",
+              "text": "Leave it there."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_tessa",
+      "entries": [
+        {
+          "line": "after_keeper",
+          "requires": [
+            "beat_keeper"
+          ]
+        },
+        {
+          "line": "after_deep",
+          "requires": [
+            "joined_tessa",
+            "beat_deep"
+          ]
+        },
+        {
+          "line": "camp",
+          "requires": [
+            "joined_tessa"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Tessa",
+          "text": "A woman you don't know, mending a sail in a village that has no boats out.\n\n\"Before you ask: the islands. Before you ask that: I rowed. And before you ask that — because your light went out, and where I'm from, that is not a thing lights do.\"",
+          "options": [
+            {
+              "id": "o_from",
+              "text": "\"Where you're from being—\"",
+              "next": "from"
+            },
+            {
+              "id": "o_out",
+              "text": "\"Lights go out all the time.\"",
+              "next": "out"
+            },
+            {
+              "id": "o_leave",
+              "text": "\"I wasn't going to ask.\""
+            }
+          ]
+        },
+        {
+          "id": "from",
+          "speaker": "Tessa",
+          "text": "\"Thalassa. There's a lamp on our rock that has burned every night for forty years. My grandmother keeps it. Kept—\" She resets the word, carefully. \"Keeps it.\n\n\"Your summit answered hers across the strait my whole life. Two lights, one water. Last winter half the sky went missing.\"",
+          "options": [
+            {
+              "id": "o_sent",
+              "text": "\"So she sent you.\"",
+              "next": "sent"
+            },
+            {
+              "id": "o_leave2",
+              "text": "\"Half the sky. I'm starting to see it.\""
+            }
+          ]
+        },
+        {
+          "id": "sent",
+          "speaker": "Tessa",
+          "text": "\"Nobody sends me. She watched the dark where your lamp should be for a week, then said, louder than she meant to, someone ought to row across.\n\n\"So. Not sent.\" She bites the thread. \"Volunteered at.\"",
+          "options": [
+            {
+              "id": "o_leave3",
+              "text": "\"Volunteered at. I'll remember that.\""
+            }
+          ]
+        },
+        {
+          "id": "out",
+          "speaker": "Tessa",
+          "text": "\"Unkept ones, all the time.\" She doesn't look up from the needle. \"A kept light goes out once. And it means something, and forty islands start asking what.\"",
+          "options": [
+            {
+              "id": "o_from2",
+              "text": "\"Kept by whom, where you're from?\"",
+              "next": "from"
+            },
+            {
+              "id": "o_leave4",
+              "text": "\"Fair.\""
+            }
+          ]
+        },
+        {
+          "id": "camp",
+          "speaker": "Tessa",
+          "text": "Tessa is redoing one of your knots, without comment.\n\n\"Ask. You've been circling something for a mile.\"",
+          "options": [
+            {
+              "id": "o_shrine",
+              "text": "\"Why did the Tide Shrine take you? You're not from this water.\"",
+              "next": "why_water"
+            },
+            {
+              "id": "o_want",
+              "text": "\"What do you want off the summit?\"",
+              "next": "want"
+            },
+            {
+              "id": "o_orin",
+              "text": "\"Orin says light's just the thing you hold up to see what you've got.\"",
+              "requires": [
+                "joined_orin"
+              ],
+              "hint": "Orin hasn't joined you yet.",
+              "next": "orin_line"
+            },
+            {
+              "id": "o_leave5",
+              "text": "\"Just checking the knots.\""
+            }
+          ]
+        },
+        {
+          "id": "orin_line",
+          "speaker": "Tessa",
+          "text": "\"He's right. My grandmother would say the same, and then she'd light it anyway.\n\n\"You don't keep a lamp for what it shows you.\" She pulls the knot tight. \"You keep it for whoever's out there looking for it.\"",
+          "options": [
+            {
+              "id": "o_want4",
+              "text": "\"And who's looking for this one?\"",
+              "next": "want"
+            },
+            {
+              "id": "o_leave13",
+              "text": "\"Goodnight, Tessa.\""
+            }
+          ]
+        },
+        {
+          "id": "why_water",
+          "speaker": "Tessa",
+          "text": "\"Keeping is one trade everywhere — oil, water, weather. The shrine wanted hands that knew the work more than it cared whose they were.\n\n\"Or I wanted the shrine. That's water for you. Hard to say which way it's flowing while you're in it.\"",
+          "options": [
+            {
+              "id": "o_want2",
+              "text": "\"And the summit?\"",
+              "next": "want"
+            },
+            {
+              "id": "o_leave6",
+              "text": "\"Goodnight, Tessa.\""
+            }
+          ]
+        },
+        {
+          "id": "want",
+          "speaker": "Tessa",
+          "text": "\"To stand on your summit and find my grandmother's light. Small, from up there. She always told me it would look small.\n\n\"Then light yours. So that somewhere out on the strait an old woman shouts something unrepeatable and hangs out every flag she owns.\"",
+          "options": [
+            {
+              "id": "o_dark",
+              "text": "\"And if it stays dark?\"",
+              "next": "dark"
+            },
+            {
+              "id": "o_leave7",
+              "text": "\"Flags it is.\""
+            }
+          ]
+        },
+        {
+          "id": "dark",
+          "speaker": "Tessa",
+          "text": "\"Then I row home and tell her the coast is people, not lights. And she'll say she always knew that.\"\n\nA pause, one stitch long. \"She won't mean it.\"",
+          "options": [
+            {
+              "id": "o_leave8",
+              "text": "Leave it at that."
+            }
+          ]
+        },
+        {
+          "id": "after_deep",
+          "speaker": "Tessa",
+          "text": "Tessa has been down at the channel mouth, tasting the water like a vintner.\n\n\"It's moving. Barely — a finger of current where there was none. Whatever you settled down there, the mountain's blood is going the right way round again.\"",
+          "options": [
+            {
+              "id": "o_round",
+              "text": "\"The right way round?\"",
+              "next": "round"
+            },
+            {
+              "id": "o_leave9",
+              "text": "\"Good. Keep tasting.\""
+            }
+          ]
+        },
+        {
+          "id": "round",
+          "speaker": "Tessa",
+          "text": "\"Islands are all cisterns and channels. You learn to read a loop before you learn to read.\n\n\"This whole mountain is one work. Lamp at the head, water in the bones, gardens on the skin. Somebody built it to breathe.\" She flicks water off her fingers. \"It has been holding its breath for a year.\"",
+          "options": [
+            {
+              "id": "o_leave10",
+              "text": "\"Then let's let it out.\""
+            }
+          ]
+        },
+        {
+          "id": "after_keeper",
+          "speaker": "Tessa",
+          "text": "\"I looked for her light from the chamber mouth. Found it first try. You'd think forty years would move a star.\n\n\"He was watching it too. Your Lamplighter. All through the fight, I'd swear he kept it over my shoulder — like a man checking his work against the only colleague he has left.\"",
+          "options": [
+            {
+              "id": "o_coll",
+              "text": "\"Colleague?\"",
+              "next": "colleague"
+            },
+            {
+              "id": "o_leave11",
+              "text": "\"Maybe he was.\""
+            }
+          ]
+        },
+        {
+          "id": "colleague",
+          "speaker": "Tessa",
+          "text": "\"Forty years, the only other kept light on this water. You don't have to meet someone to work beside them.\"\n\nShe rolls the shoulder where the shield caught her. \"He hits like her, too. Duty, with a follow-through.\"",
+          "options": [
+            {
+              "id": "o_leave12",
+              "text": "Leave the keepers to their strait."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "d_brann",
+      "entries": [
+        {
+          "line": "after_keeper",
+          "requires": [
+            "beat_keeper"
+          ]
+        },
+        {
+          "line": "after_deep",
+          "requires": [
+            "joined_brann",
+            "beat_deep"
+          ]
+        },
+        {
+          "line": "camp",
+          "requires": [
+            "joined_brann"
+          ]
+        },
+        {
+          "line": "start"
+        }
+      ],
+      "lines": [
+        {
+          "id": "start",
+          "speaker": "Brann",
+          "text": "A lean man at the top of the village, back to a wall, face to the summit. He speaks before you do.\n\n\"Wind's wrong on the terrace today. If you're climbing, climb tomorrow.\"\n\nThat appears to be the whole conversation, as far as he's concerned.",
+          "options": [
+            {
+              "id": "o_knows",
+              "text": "\"You know the mountain.\"",
+              "next": "knows"
+            },
+            {
+              "id": "o_wind",
+              "text": "\"What's wrong with the wind?\"",
+              "next": "wind"
+            },
+            {
+              "id": "o_oil",
+              "text": "\"You're the boy who carried the oil.\"",
+              "requires": [
+                "knows_oil"
+              ],
+              "hint": "You don't know what he used to carry up the stair.",
+              "next": "carried"
+            },
+            {
+              "id": "o_leave",
+              "text": "\"Tomorrow, then.\""
+            }
+          ]
+        },
+        {
+          "id": "knows",
+          "speaker": "Brann",
+          "text": "\"Nine years on the stair. There's a step on the third flight that rocks — eleven up from the cypress. Walk wide of it.\"\n\nHe watches the summit. \"Used to be nine jars a season on my back. Used to be.\"",
+          "options": [
+            {
+              "id": "o_jarsq",
+              "text": "\"Jars of what?\"",
+              "next": "carried"
+            },
+            {
+              "id": "o_leave2",
+              "text": "\"Eleven from the cypress. Thanks.\""
+            }
+          ]
+        },
+        {
+          "id": "carried",
+          "speaker": "Brann",
+          "text": "\"Lamp oil, from Doran's press. I took the run over from my mother.\n\n\"Last winter he met me at the door. Took the jars, thanked me by name, and poured them out on the stone. All nine. Then he went in and shut the door.\"\n\nHe recites it like bearings he has checked a thousand times, that still won't resolve.",
+          "options": [
+            {
+              "id": "o_said",
+              "text": "\"He said nothing else?\"",
+              "sets": [
+                "heard_jars"
+              ],
+              "next": "nothing_said"
+            },
+            {
+              "id": "o_leave3",
+              "text": "\"I'm sorry.\"",
+              "sets": [
+                "heard_jars"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nothing_said",
+          "speaker": "Brann",
+          "text": "\"He said, tell Doran the press is his now.\n\n\"Not the oil. The press.\" His jaw works once. \"I walked down every one of those stairs trying to make that sentence mean less than it does.\"",
+          "options": [
+            {
+              "id": "o_leave4",
+              "text": "Leave the sentence where it fell."
+            }
+          ]
+        },
+        {
+          "id": "wind",
+          "speaker": "Brann",
+          "text": "\"It's asking questions. The terrace channels turn wind into words, if you stand right, and today it's all questions.\n\n\"Old wind-keepers tuned those channels. I just listen.\" He shrugs off the wall. \"Somebody should.\"",
+          "options": [
+            {
+              "id": "o_knows2",
+              "text": "\"You know the mountain, then.\"",
+              "next": "knows"
+            },
+            {
+              "id": "o_leave5",
+              "text": "\"Then I'll climb tomorrow.\""
+            }
+          ]
+        },
+        {
+          "id": "camp",
+          "speaker": "Brann",
+          "text": "Brann sits apart, where the firelight ends, listening to something higher up.\n\n\"You want to talk. Fine. Quietly.\"",
+          "options": [
+            {
+              "id": "o_want",
+              "text": "\"What do you want off the summit?\"",
+              "next": "want"
+            },
+            {
+              "id": "o_name",
+              "text": "\"His name is Loukas.\"",
+              "requires": [
+                "knows_name"
+              ],
+              "hint": "You don't know the Lamplighter's name.",
+              "next": "name"
+            },
+            {
+              "id": "o_leave6",
+              "text": "\"Quietly it is.\""
+            }
+          ]
+        },
+        {
+          "id": "want",
+          "speaker": "Brann",
+          "text": "\"One answer, and I'll carry it back down myself, and that's the whole job.\n\n\"Why did he take my jars and pour them out. A man keeps a lamp forty years, he owes the boy on his stairs one sentence.\" The wind moves along the ridge. \"One.\"",
+          "options": [
+            {
+              "id": "o_leave7",
+              "text": "\"Then let's go and collect it.\""
+            }
+          ]
+        },
+        {
+          "id": "name",
+          "speaker": "Brann",
+          "text": "\"I know his name.\"\n\nA pause long enough to have weather in it. \"I carried the man's oil nine years and never once used it. And a stranger walks up the coast road and gets it free off an old woman.\"\n\nNot bitter. Almost relieved, that it kept.",
+          "options": [
+            {
+              "id": "o_leave8",
+              "text": "\"It kept because she kept it.\""
+            }
+          ]
+        },
+        {
+          "id": "after_deep",
+          "speaker": "Brann",
+          "text": "Brann has been quiet since the cistern. At the fire he finally sets it down, like weight off his back.\n\n\"The water stopped answering the lamp. That's what was down there. That's the winter he poured my jars out on the stone.\"\n\n\"A lamp that can't lift water isn't a light any more. It's just a fire, high up, telling the coast something that stopped being true.\" He looks at his hands. \"He wasn't turning me away. He was keeping the lamp honest. Same as he ever did.\"",
+          "options": [
+            {
+              "id": "o_forgive",
+              "text": "\"You forgive him, then.\"",
+              "next": "forgive"
+            },
+            {
+              "id": "o_leave9",
+              "text": "\"Same as he ever did.\""
+            }
+          ]
+        },
+        {
+          "id": "forgive",
+          "speaker": "Brann",
+          "text": "\"Forgive.\" He tries the word like the rocking stair. \"I want my question back, is what. I spent a year on why, and the mountain answered it before he could.\"\n\n\"Now I have to find out what I want to ask him instead.\" He looks up the dark. \"Climb slow.\"",
+          "options": [
+            {
+              "id": "o_leave10",
+              "text": "\"We'll climb slow.\""
+            }
+          ]
+        },
+        {
+          "id": "after_keeper",
+          "speaker": "Brann",
+          "text": "\"He knew my step. On the stair, before the door — you heard him. The boy keeps better time than the sun.\n\n\"Nine years I thought I was carrying oil up a mountain.\" He wipes his face with the back of his wrist, once, economically. \"I was the clock. He set the lamp by me.\"",
+          "options": [
+            {
+              "id": "o_asked",
+              "text": "\"Did you get your question asked?\"",
+              "next": "asked"
+            },
+            {
+              "id": "o_leave11",
+              "text": "\"You were both keeping it.\""
+            }
+          ]
+        },
+        {
+          "id": "asked",
+          "speaker": "Brann",
+          "text": "\"Didn't need it. He asked me one instead — whether the wind terrace still speaks.\n\n\"I said it never stopped. He nodded like a man hearing his house is still standing.\"\n\nHe almost smiles. \"Keepers. Forty years of words saved up, and they spend them on the weather.\"",
+          "options": [
+            {
+              "id": "o_leave12",
+              "text": "Leave the keepers their weather."
+            }
+          ]
+        }
+      ]
     }
   ]
 }

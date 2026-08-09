@@ -167,7 +167,7 @@ def build(path, known_ids):
         if m:
             oid, kind, script, x, y, sprite, solid, req = m.groups()
             if script.startswith('"'):
-                script = script[1:-1].replace('\\"', '"')
+                script = script[1:-1].replace('\\"', '"').replace("\\n", "\n")
             obj = {"id": oid, "kind": kind, "script": script,
                    "x": int(x), "y": int(y)}
             if sprite:

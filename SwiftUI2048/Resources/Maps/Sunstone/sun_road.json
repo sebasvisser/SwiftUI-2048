@@ -1420,7 +1420,7 @@
   {
    "id": "r_sign",
    "kind": "sign",
-   "script": "Three shrines, then the stair. That was the old way up.",
+   "script": "Keepers' road. Three shrines, then the stair.\n\nScratched beneath, in a small exact hand: nine jars. count your steps.",
    "x": 8,
    "y": 13,
    "sprite": "o_sign"

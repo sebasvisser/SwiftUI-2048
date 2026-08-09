@@ -28,4 +28,4 @@ warp 6,4 -> gale_terrace 7,16
 object e_fight fight enc_ember at 6,6 sprite o_altar
 object e_boulder boulder none at 6,5 sprite o_boulder
 object e_brazier brazier_a none at 3,11 sprite o_brazier
-object e_sign sign "Fire was the first thing anyone here learned to keep." at 9,11 sprite o_sign
+object e_sign sign "THE FIRST WORK: FIRE.\n\nKeep it fed, keep it small, keep it yours.\n\nA fire nobody keeps will keep itself." at 9,11 sprite o_sign

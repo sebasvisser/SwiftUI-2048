@@ -176,9 +176,12 @@ def merge(writing, game, maps, content):
         for sign in writing.get("signs", []):
             if sign["map"] != mid:
                 continue
-            text = sign["text"].replace('"', '\\"')
+            text = sign["text"].replace('"', '\\"').replace("\n", "\\n")
+            # A function replacement, because re.sub interprets escape sequences
+            # in a string replacement — it was turning the escaped \n back into
+            # a real newline and splitting the one-line directive in half.
             tail = re.sub(rf'(object {re.escape(sign["id"])} sign )"(?:[^"\\]|\\.)*"',
-                          rf'\1"{text}"', tail)
+                          lambda m, t=text: m.group(1) + '"' + t + '"', tail)
         for npc in writing.get("npcs", []):
             if npc["map"] != mid:
                 continue

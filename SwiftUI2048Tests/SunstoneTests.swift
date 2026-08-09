@@ -339,6 +339,9 @@ final class SunstoneTests: XCTestCase {
                 switch object.kind {
                 case "sign", "rest":
                     continue
+                case "npc":
+                    XCTAssertNotNil(object.script.flatMap { content.dialogue($0) },
+                                    "\(map.id) places npc with unknown dialogue '\(object.script ?? "nil")'")
                 case "fight":
                     XCTAssertNotNil(object.script.flatMap { content.encounter($0) },
                                     "\(map.id) places unknown encounter '\(object.script ?? "nil")'")

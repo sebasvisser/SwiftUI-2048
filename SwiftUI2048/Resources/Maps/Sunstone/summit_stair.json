@@ -960,7 +960,7 @@
   {
    "id": "s_sign",
    "kind": "sign",
-   "script": "Three sockets, three fires. The stair remembers.",
+   "script": "THE LAST WORK: THE STAIR.\n\nThree fires below wake three sockets above.\n\nThe door does not take arguments. It takes light.",
    "x": 9,
    "y": 13,
    "sprite": "o_sign"

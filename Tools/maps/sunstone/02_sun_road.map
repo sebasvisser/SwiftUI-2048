@@ -31,4 +31,4 @@ warp 7,18 -> village 6,16
 warp 6,1 -> ember_shrine 6,15
 warp 2,11 -> tide_shrine 12,10
 object r_platform platform none at 2,11 sprite o_platform
-object r_sign sign "Three shrines, then the stair. That was the old way up." at 8,13 sprite o_sign
+object r_sign sign "Keepers' road. Three shrines, then the stair.\n\nScratched beneath, in a small exact hand: nine jars. count your steps." at 8,13 sprite o_sign

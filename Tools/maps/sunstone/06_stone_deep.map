@@ -25,4 +25,4 @@ warp 8,1 -> village 13,16
 warp 8,13 -> summit_stair 1,14
 object d_fight fight enc_deep at 8,7 sprite o_altar
 object d_boulder boulder none at 8,12 sprite o_boulder
-object d_sign sign "The old cistern. Whatever lived here did not leave." at 4,10 sprite o_sign
+object d_sign sign "Level marks on the wall, one cut for every year. Forty of them, deep and sure.\n\nThe forty-first is shallow, and stops halfway." at 4,10 sprite o_sign

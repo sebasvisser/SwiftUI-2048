@@ -818,7 +818,7 @@
   {
    "id": "d_sign",
    "kind": "sign",
-   "script": "The old cistern. Whatever lived here did not leave.",
+   "script": "Level marks on the wall, one cut for every year. Forty of them, deep and sure.\n\nThe forty-first is shallow, and stops halfway.",
    "x": 4,
    "y": 10,
    "sprite": "o_sign"

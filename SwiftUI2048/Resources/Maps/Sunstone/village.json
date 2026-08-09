@@ -901,7 +901,7 @@
   {
    "id": "v_sign",
    "kind": "sign",
-   "script": "The summit lamp went out last winter. Nobody has been up since.",
+   "script": "SUNSTONE. Road up: the shrines, then the stair, then the summit. The cistern is under everything; mind the channel.\n\nBelow, in the board's careful letters: THE LAMP WENT OUT LAST WINTER.\n\nUnder that, in charcoal, in a child's furious hand: WAS PUT OUT.",
    "x": 8,
    "y": 12,
    "sprite": "o_sign"
@@ -921,6 +921,78 @@
    "x": 13,
    "y": 15,
    "sprite": "o_gap"
+  },
+  {
+   "id": "npc_maren",
+   "kind": "npc",
+   "script": "d_maren",
+   "x": 3,
+   "y": 5,
+   "sprite": "npc_old"
+  },
+  {
+   "id": "npc_cass",
+   "kind": "npc",
+   "script": "d_cass",
+   "x": 3,
+   "y": 13,
+   "sprite": "npc_farmer"
+  },
+  {
+   "id": "npc_nia",
+   "kind": "npc",
+   "script": "d_nia",
+   "x": 10,
+   "y": 9,
+   "sprite": "npc_kid"
+  },
+  {
+   "id": "npc_doran",
+   "kind": "npc",
+   "script": "d_doran",
+   "x": 12,
+   "y": 8,
+   "sprite": "npc_shop"
+  },
+  {
+   "id": "npc_issa",
+   "kind": "npc",
+   "script": "d_issa",
+   "x": 13,
+   "y": 14,
+   "sprite": "npc_diver"
+  },
+  {
+   "id": "npc_jori",
+   "kind": "npc",
+   "script": "d_jori",
+   "x": 2,
+   "y": 11,
+   "sprite": "npc_climber"
+  },
+  {
+   "id": "npc_orin",
+   "kind": "npc",
+   "script": "d_orin",
+   "x": 10,
+   "y": 13,
+   "sprite": "npc_farmer"
+  },
+  {
+   "id": "npc_tessa",
+   "kind": "npc",
+   "script": "d_tessa",
+   "x": 9,
+   "y": 4,
+   "sprite": "npc_diver"
+  },
+  {
+   "id": "npc_brann",
+   "kind": "npc",
+   "script": "d_brann",
+   "x": 13,
+   "y": 1,
+   "sprite": "npc_climber"
   }
  ]
 }
