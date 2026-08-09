@@ -83,3 +83,7 @@ iOSInjectionProject/
 
 # macOS
 .DS_Store
+
+# ElevenLabs voice comparison samples — dev only, regenerate with
+# `python3 Tools/voice/generate_voice.py --sample`
+build/voice_samples/

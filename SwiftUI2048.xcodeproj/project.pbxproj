@@ -167,6 +167,12 @@
 		SR30000000000000000101 /* SRArtCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000020 /* SRArtCatalog.swift */; };
 		SR30000000000000000102 /* SRArtViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000021 /* SRArtViews.swift */; };
 		SR1000000000000000A003 /* Art in Resources */ = {isa = PBXBuildFile; fileRef = SR00000000000000000022 /* Art */; };
+		VO1A00000000000000001 /* SRVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = VO0000000000000000001 /* SRVoice.swift */; };
+		VO1B00000000000000001 /* SRVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = VO0000000000000000001 /* SRVoice.swift */; };
+		VO1C00000000000000001 /* SRVoice.swift in Sources */ = {isa = PBXBuildFile; fileRef = VO0000000000000000001 /* SRVoice.swift */; };
+		VO1A00000000000000002 /* Voice in Resources */ = {isa = PBXBuildFile; fileRef = VO0000000000000000002 /* Voice */; };
+		VO1B00000000000000002 /* Voice in Resources */ = {isa = PBXBuildFile; fileRef = VO0000000000000000002 /* Voice */; };
+		VO1C00000000000000002 /* Voice in Resources */ = {isa = PBXBuildFile; fileRef = VO0000000000000000002 /* Voice */; };
 		IS1A00000000000I01 /* ISOPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I01 /* ISOPalette.swift */; };
 		IS1B00000000000I01 /* ISOPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I01 /* ISOPalette.swift */; };
 		IS1C00000000000I01 /* ISOPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = IS0000000000000000I01 /* ISOPalette.swift */; };
@@ -375,6 +381,8 @@
 		PK2000000000000000F001 /* ThalassaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThalassaTests.swift; sourceTree = "<group>"; };
 		GS2000000000000000F001 /* SunstoneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunstoneTests.swift; sourceTree = "<group>"; };
 		SR00000000000000000022 /* Art */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Art; sourceTree = "<group>"; };
+		VO0000000000000000001 /* SRVoice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SRVoice.swift; sourceTree = "<group>"; };
+		VO0000000000000000002 /* Voice */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Voice; sourceTree = "<group>"; };
 		IS0000000000000000I01 /* ISOPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISOPalette.swift; sourceTree = "<group>"; };
 		IS0000000000000000I02 /* ISOScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISOScene.swift; sourceTree = "<group>"; };
 		IS0000000000000000I03 /* ISOProjection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ISOProjection.swift; sourceTree = "<group>"; };
@@ -860,6 +868,7 @@
 				SR0000000000000000000005 /* SRGameLogic.swift */,
 				SR0000000000000000000011 /* SRCombat.swift */,
 				SR00000000000000000020 /* SRArtCatalog.swift */,
+				VO0000000000000000001 /* SRVoice.swift */,
 			);
 			path = SaltAndRust;
 			sourceTree = "<group>";
@@ -884,6 +893,7 @@
 				GS0000000000000000R01 /* sunstone_content.json */,
 				PK0000000000000000R02 /* Maps */,
 				SR00000000000000000022 /* Art */,
+				VO0000000000000000002 /* Voice */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -1072,6 +1082,7 @@
 				FA633E2B22A77D1D00DE6288 /* LaunchScreen.storyboard in Resources */,
 				SR10000000000000000010 /* salt_and_rust_content.json in Resources */,
 				SR1000000000000000A003 /* Art in Resources */,
+				VO1A00000000000000002 /* Voice in Resources */,
 				PK1A00000000000R01 /* thalassa_content.json in Resources */,
 				GS1A00000000000R01 /* sunstone_content.json in Resources */,
 				PK1A00000000000R02 /* Maps in Resources */,
@@ -1093,6 +1104,7 @@
 				FA8D100022AD0E950056756D /* Assets.xcassets in Resources */,
 				SR30000000000000000100 /* salt_and_rust_content.json in Resources */,
 				SR30000000000000000103 /* Art in Resources */,
+				VO1B00000000000000002 /* Voice in Resources */,
 				PK1B00000000000R01 /* thalassa_content.json in Resources */,
 				GS1B00000000000R01 /* sunstone_content.json in Resources */,
 				PK1B00000000000R02 /* Maps in Resources */,
@@ -1105,6 +1117,7 @@
 			files = (
 				SR20000000000000000010 /* salt_and_rust_content.json in Resources */,
 				SR2000000000000000B003 /* Art in Resources */,
+				VO1C00000000000000002 /* Voice in Resources */,
 				PK1C00000000000R01 /* thalassa_content.json in Resources */,
 				GS1C00000000000R01 /* sunstone_content.json in Resources */,
 				PK1C00000000000R02 /* Maps in Resources */,
@@ -1130,6 +1143,7 @@
 				SR10000000000000000012 /* SRCombatView.swift in Sources */,
 				SR10000000000000000013 /* SRPanelViews.swift in Sources */,
 				SR1000000000000000A001 /* SRArtCatalog.swift in Sources */,
+				VO1A00000000000000001 /* SRVoice.swift in Sources */,
 				IS1A00000000000I01 /* ISOPalette.swift in Sources */,
 				IS1A00000000000I02 /* ISOScene.swift in Sources */,
 				IS1A00000000000I03 /* ISOProjection.swift in Sources */,
@@ -1291,6 +1305,7 @@
 				SR30000000000000000010 /* SRCombatView.swift in Sources */,
 				SR30000000000000000011 /* SRPanelViews.swift in Sources */,
 				SR30000000000000000101 /* SRArtCatalog.swift in Sources */,
+				VO1B00000000000000001 /* SRVoice.swift in Sources */,
 				IS1B00000000000I01 /* ISOPalette.swift in Sources */,
 				IS1B00000000000I02 /* ISOScene.swift in Sources */,
 				IS1B00000000000I03 /* ISOProjection.swift in Sources */,
@@ -1337,6 +1352,7 @@
 				SR10000000000000000014 /* SaltAndRustCombatTests.swift in Sources */,
 				SR2000000000000000B004 /* SaltAndRustArtTests.swift in Sources */,
 				SR2000000000000000B001 /* SRArtCatalog.swift in Sources */,
+				VO1C00000000000000001 /* SRVoice.swift in Sources */,
 				IS1C00000000000I01 /* ISOPalette.swift in Sources */,
 				IS1C00000000000I02 /* ISOScene.swift in Sources */,
 				IS1C00000000000I03 /* ISOProjection.swift in Sources */,

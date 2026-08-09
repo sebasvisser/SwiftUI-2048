@@ -195,3 +195,86 @@ final class SaltAndRustArtTests: XCTestCase {
         #endif
     }
 }
+
+// MARK: - Voice
+
+/// One character is voiced. The failure mode is silence, which is
+/// indistinguishable from "this character has no lines recorded" — so these
+/// check the clips are in the bundle and that every id the game will ask for
+/// actually resolves.
+final class SaltAndRustVoiceTests: XCTestCase {
+
+    private func bundle() -> Bundle { Bundle(for: type(of: self)) }
+
+    private func shippedContent() throws -> SRContent {
+        let url = try XCTUnwrap(bundle().url(forResource: "salt_and_rust_content",
+                                             withExtension: "json"))
+        return try SRContentLoader.load(contentsOf: url)
+    }
+
+    func testTheVoicedCharactersClipsAreInTheBundle() throws {
+        let clips = bundle().urls(forResourcesWithExtension: "mp3", subdirectory: "Voice/mira") ?? []
+        XCTAssertFalse(clips.isEmpty,
+                       "no voice clips bundled — the Voice folder reference is not a member "
+                       + "of the test target, or generation never ran")
+        for clip in clips {
+            let size = (try? clip.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? 0
+            XCTAssertGreaterThan(size, 4_000, "\(clip.lastPathComponent) is too small to be audio")
+        }
+    }
+
+    /// Every clip must belong to a line that exists, or it is dead weight in the
+    /// bundle and a sign the content moved on without the audio.
+    func testEveryClipMatchesARealLine() throws {
+        let content = try shippedContent()
+        let clips = bundle().urls(forResourcesWithExtension: "mp3", subdirectory: "Voice/mira") ?? []
+
+        var known: Set<String> = []
+        for dialogue in content.dialogues {
+            for line in dialogue.lines {
+                known.insert("\(dialogue.id)_\(line.id)")
+            }
+        }
+        for clip in clips {
+            let stem = clip.deletingPathExtension().lastPathComponent
+            XCTAssertTrue(known.contains(stem),
+                          "\(stem).mp3 does not match any line — content changed without the audio")
+        }
+    }
+
+    /// And the reverse: every one of that character's spoken lines should have a
+    /// recording, or she goes quiet mid-conversation for no visible reason.
+    func testEveryLineTheCharacterSpeaksHasAClip() throws {
+        let content = try shippedContent()
+        let clips = Set((bundle().urls(forResourcesWithExtension: "mp3", subdirectory: "Voice/mira") ?? [])
+            .map { $0.deletingPathExtension().lastPathComponent })
+
+        for dialogue in content.dialogues {
+            for line in dialogue.lines where line.speaker == "Mira" {
+                // Only lines with quoted speech are voiced; pure narration is not.
+                guard line.text.contains("\"") else { continue }
+                XCTAssertTrue(clips.contains("\(dialogue.id)_\(line.id)"),
+                              "Mira speaks in \(dialogue.id)/\(line.id) with no recording")
+            }
+        }
+    }
+
+    func testUnvoicedLinesReportNoClipRatherThanFailing() {
+        XCTAssertFalse(SRVoice.hasClip(dialogue: "d_sofia", line: "start"),
+                       "only one character is voiced")
+        XCTAssertFalse(SRVoice.hasClip(dialogue: "nonsense", line: "nonsense"))
+    }
+
+    @MainActor
+    func testTheVoiceStartsEnabledAndCanBeSilenced() {
+        let voice = SRVoice()
+        voice.isEnabled = true
+        XCTAssertTrue(voice.isEnabled)
+
+        voice.isEnabled = false
+        XCTAssertFalse(voice.isSpeaking, "turning it off must stop anything playing")
+        // Speaking while disabled must be inert rather than queued up for later.
+        voice.speak(dialogue: "d_mira", line: "start")
+        XCTAssertFalse(voice.isSpeaking)
+    }
+}

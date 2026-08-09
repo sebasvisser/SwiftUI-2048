@@ -54,6 +54,14 @@ final class SRGameLogic {
     private(set) var ending: SREnding?
 
     private var currentDialogue: SRDialogue?
+
+    /// Identifies the recording for the line currently on screen, if there is
+    /// one. Most lines have none — a single character is voiced — so this is an
+    /// optional rather than a promise.
+    var currentClip: (dialogue: String, line: String)? {
+        guard let dialogue = currentDialogue, let line = currentLine else { return nil }
+        return (dialogue.id, line.id)
+    }
     private let store: SRSaveStore
 
     // MARK: - Init

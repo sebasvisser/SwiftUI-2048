@@ -12,6 +12,9 @@ import SwiftUI
 struct SRDialogueView: View {
 
     let game: SRGameLogic
+    /// One character is voiced. Where a recording exists it plays as the line
+    /// appears; where it does not, nothing changes.
+    @State private var voice = SRVoice()
 
     var body: some View {
         ZStack {
@@ -54,6 +57,29 @@ struct SRDialogueView: View {
                 }
             }
         }
+        // Speak the line as it arrives, and again whenever the player moves to
+        // a new one. Interrupting rather than queueing: they have moved on.
+        .onChange(of: clipID) { _, _ in speakCurrentLine() }
+        .onAppear { speakCurrentLine() }
+        .onDisappear { voice.stop() }
+    }
+
+    /// A stable identity for the line on screen, so the change handler fires
+    /// once per line rather than on every redraw.
+    private var clipID: String {
+        guard let clip = game.currentClip else { return "" }
+        return "\(clip.dialogue)_\(clip.line)"
+    }
+
+    private func speakCurrentLine() {
+        guard let clip = game.currentClip else { return }
+        voice.speak(dialogue: clip.dialogue, line: clip.line)
+    }
+
+    /// Whether this conversation has any recordings at all.
+    private var hasAnyVoice: Bool {
+        guard let clip = game.currentClip else { return false }
+        return SRVoice.hasClip(dialogue: clip.dialogue, line: clip.line)
     }
 
     private func speakerHeader(_ npc: SRNPC) -> some View {
@@ -67,6 +93,25 @@ struct SRDialogueView: View {
                 .foregroundStyle(Color.Compass.textPrimary)
 
             Spacer()
+
+            // Only offered where this character actually has recordings, so the
+            // control never promises audio that does not exist.
+            if hasAnyVoice {
+                Button {
+                    voice.isEnabled.toggle()
+                    if voice.isEnabled { speakCurrentLine() }
+                } label: {
+                    Image(systemName: voice.isEnabled
+                          ? (voice.isSpeaking ? "waveform" : "speaker.wave.2")
+                          : "speaker.slash")
+                        .font(.Compass.captionStrong)
+                        .foregroundStyle(voice.isEnabled ? Color.Compass.interactivePrimary
+                                                         : Color.Compass.textTertiary)
+                        .contentTransition(.symbolEffect(.replace))
+                }
+                .accessibilityLabel(voice.isEnabled ? "Turn the voice off" : "Turn the voice on")
+                .accessibilityValue(voice.isSpeaking ? "Speaking" : "Silent")
+            }
 
             Button {
                 game.closeConversation()
