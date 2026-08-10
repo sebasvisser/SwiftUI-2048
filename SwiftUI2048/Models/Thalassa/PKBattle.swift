@@ -212,14 +212,16 @@ final class PKBattle {
         if outcome == .ongoing { turn += 1 }
     }
 
-    func attemptCapture(with item: PKItem) -> Bool {
+    /// `power` overrides the item's own, so the run's favours can weight a
+    /// snare without the battle knowing what a favour is.
+    func attemptCapture(with item: PKItem, power: Int? = nil) -> Bool {
         guard outcome == .ongoing, !opponent.isTrainer,
               let species = enemySpecies else { return false }
 
         let odds = PKRules.capturePercent(catchRate: species.catchRate,
                                           health: enemy.health,
                                           maxHealth: enemy.maxHealth(species),
-                                          snarePower: item.power,
+                                          snarePower: power ?? item.power,
                                           level: enemy.level)
 
         if random.chance(odds) {

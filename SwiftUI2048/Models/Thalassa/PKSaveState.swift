@@ -143,6 +143,10 @@ struct PKSaveState: Codable, Equatable, Sendable {
     /// Crossings of the deep waters — the odometer the Pale One reads.
     var deepCrossings: Int = 0
 
+    /// How often each one-shot sea event has fired. Fallout 2's per-entry
+    /// counter, persisted: a legend spent is spent.
+    var seaEventsSpent: [String: Int] = [:]
+
     /// Fixed at the start of the run so a save resumes the same stream of luck
     /// rather than rerolling it on load.
     var seed: UInt64
@@ -164,6 +168,7 @@ struct PKSaveState: Codable, Equatable, Sendable {
         steps = try c.decode(Int.self, forKey: .steps)
         battlesWon = try c.decode(Int.self, forKey: .battlesWon)
         deepCrossings = try c.decodeIfPresent(Int.self, forKey: .deepCrossings) ?? 0
+        seaEventsSpent = try c.decodeIfPresent([String: Int].self, forKey: .seaEventsSpent) ?? [:]
         seed = try c.decode(UInt64.self, forKey: .seed)
     }
 

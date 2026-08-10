@@ -62,10 +62,7 @@ final class PKGameLogic {
     /// lines come off. The voyage only knows the WHERE; this is the WHAT.
     private enum SeaPlan {
         case calm
-        case sighting(String)
-        case flotsam(PKFlotsam)
-        case creature(PKCreature)
-        case paleOne(PKCreature)
+        case event(PKSeaEvent, creature: PKCreature?, ambush: Bool)
     }
     private var seaPlan: SeaPlan = .calm
     private var activeRoute: PKRoute?
@@ -75,12 +72,30 @@ final class PKGameLogic {
         let creature: PKCreature
         let tableID: String
         let special: Bool
+        var title: String?
+        var intro: String?
     }
     private(set) var pendingEncounter: PendingEncounter?
 
-    /// The waters the Pale One counts. Content may not name them; these are
-    /// the deep tables by construction.
+    /// The waters the deep-water conditions count. Content names these in an
+    /// event's `tables`; this is the same set for the odometer.
     private static let deepWaters: Set<String> = ["deep_channel", "night_strait"]
+
+    // MARK: Favours
+
+    /// The rule changes this run has won. RuneScape's diaries: never a number
+    /// on a creature, always something the player can say out loud.
+    func hasFavour(_ id: String) -> Bool {
+        guard let favour = content?.chart?.allFavours.first(where: { $0.id == id }),
+              let flags = state?.flags else { return false }
+        return flags.contains(favour.flag)
+    }
+
+    var earnedFavours: [PKFavour] {
+        guard let favours = content?.chart?.allFavours,
+              let flags = state?.flags else { return [] }
+        return favours.filter { flags.contains($0.flag) }
+    }
 
     /// The most recent thing worth telling the player, shown as a banner.
     private(set) var notice: String?
@@ -203,30 +218,31 @@ final class PKGameLogic {
         activeRoute = route
         var encounterAt: Double?
 
-        if let pale = content.chart?.sea?.paleOne,
-           PKGameLogic.deepWaters.contains(route.table),
-           current.deepCrossings + 1 >= pale.after,
-           !current.flags.contains("pale_one_done"),
-           let species = content.species(pale.species) {
-            // The odometer, not the dice: the legend keeps its appointment.
-            seaPlan = .paleOne(PKCreature.fresh(species, level: pale.level, content: content))
+        // Two gates, after Fallout 2. First: does anything happen at all?
+        // The raw roll is kept, because how *strongly* it triggered decides
+        // the second gate.
+        let trigger = random.int(in: 1...100)
+        let risk = route.riskPercent(in: content.chart?.sea)
+
+        if trigger <= risk, let event = pickSeaEvent(route: route, state: current) {
+            // Second gate: a marginal trigger is seen coming and can be
+            // steered around; a strong one is simply on you. Andreas's
+            // outside line (Nikos's favour) removes the ambush entirely.
+            // A legend is a set piece and always announces itself; only the
+            // ordinary sea gets the drop on you.
+            let strong = trigger <= max(1, risk / 2) && event.kind != .special
+            let ambush = strong && !hasFavour("f_wide")
+            let creature = creatureFor(event, route: route)
+            if event.kind != .creature && event.kind != .special || creature != nil {
+                seaPlan = .event(event, creature: creature, ambush: ambush)
+                encounterAt = Double(random.int(in: 30...80)) / 100
+            }
+        } else if hasFavour("f_flotsam"), current.flags.contains("sailed_\(route.id)"),
+                  let piece = content.chart?.sea?.events.first(where: { $0.kind == .flotsam }) {
+            // Andreas's eye for water: a crossing you already know gives up
+            // what it is holding.
+            seaPlan = .event(piece, creature: nil, ambush: false)
             encounterAt = Double(random.int(in: 30...80)) / 100
-        } else if random.chance(route.risk) {
-            if let wild = rollWildCreature(table: route.table) {
-                seaPlan = .creature(wild)
-                encounterAt = Double(random.int(in: 30...80)) / 100
-            }
-        } else if let sea = content.chart?.sea {
-            let side = random.int(in: 1...100)
-            if side <= 35, !sea.sightings.isEmpty {
-                let line = sea.sightings[random.int(in: 0...(sea.sightings.count - 1))]
-                seaPlan = .sighting(line)
-                encounterAt = Double(random.int(in: 30...80)) / 100
-            } else if side <= 55, !sea.flotsam.isEmpty {
-                let piece = sea.flotsam[random.int(in: 0...(sea.flotsam.count - 1))]
-                seaPlan = .flotsam(piece)
-                encounterAt = Double(random.int(in: 30...80)) / 100
-            }
         }
 
         isDocked = false
@@ -236,6 +252,53 @@ final class PKGameLogic {
         // The save records the departure island; a crossing is never saved
         // half-made.
         save()
+    }
+
+    /// Picks one event: conditions filter the pool, then weights decide.
+    /// Filtering before normalising is the whole trick — gating an event
+    /// changes what you meet, never how often.
+    private func pickSeaEvent(route: PKRoute, state current: PKSaveState) -> PKSeaEvent? {
+        // Content without an event table still has a sea with creatures in it.
+        guard let sea = content?.chart?.sea else {
+            return PKSeaEvent(id: "creature", kind: .creature, weight: 1)
+        }
+
+        let candidates = sea.events.filter { event in
+            guard event.weight > 0 else { return false }
+            if let counter = event.counter,
+               (current.seaEventsSpent[event.id] ?? 0) >= counter { return false }
+            guard let requires = event.requires else { return true }
+            return requires.isMet(flags: current.flags,
+                                  crossings: current.steps,
+                                  deepCrossings: current.deepCrossings
+                                      + (PKGameLogic.deepWaters.contains(route.table) ? 1 : 0),
+                                  caught: current.caught.count,
+                                  table: route.table)
+        }
+
+        let total = candidates.reduce(0) { $0 + max(0, $1.weight) }
+        guard total > 0 else { return nil }
+        var roll = random.int(in: 1...total)
+        for event in candidates {
+            roll -= max(0, event.weight)
+            if roll <= 0 { return event }
+        }
+        return candidates.last
+    }
+
+    /// The creature an event brings, if it brings one.
+    private func creatureFor(_ event: PKSeaEvent, route: PKRoute) -> PKCreature? {
+        switch event.kind {
+        case .creature:
+            return rollWildCreature(table: route.table)
+        case .special:
+            guard let content, let id = event.species, let species = content.species(id) else {
+                return nil
+            }
+            return PKCreature.fresh(species, level: event.level ?? 30, content: content)
+        case .sighting, .flotsam:
+            return nil
+        }
     }
 
     /// One creature off a table, from the run's stream.
@@ -256,42 +319,64 @@ final class PKGameLogic {
     }
 
     /// The crossing reached its event point. Sightings and flotsam pass
-    /// through the log; a creature waits on the player's choice.
+    /// through the log; a creature either waits on the player's choice or,
+    /// if it came out of the water strongly, is simply on them.
     private func handleSeaEvent(on route: PKRoute) {
-        switch seaPlan {
-        case .calm:
+        guard case .event(let event, let creature, let ambush) = seaPlan else {
             voyage?.resume()
-        case .sighting(let line):
-            append(toLog: line)
-            voyage?.resume()
-        case .flotsam(let piece):
-            guard var current = state else { voyage?.resume(); return }
-            if let item = piece.item { current.give(item, 1) }
-            if let coin = piece.coin { current.coin += coin }
-            state = current
-            append(toLog: piece.text)
-            save()
-            voyage?.resume()
-        case .creature(let wild):
-            pendingEncounter = PendingEncounter(creature: wild, tableID: route.table,
-                                               special: false)
-            append(toLog: content?.chart?.sea?.steerShow
-                   ?? "Something is coming toward the boat.")
-        case .paleOne(let legend):
-            // The appointment is kept the moment it surfaces — met, steered
-            // from, or fled, it does not come twice. Set here, not at battle
-            // start, or steering wide re-arms the legend forever.
-            if var current = state {
-                current.flags.insert("pale_one_done")
-                state = current
-                save()
-            }
-            pendingEncounter = PendingEncounter(creature: legend, tableID: route.table,
-                                               special: true)
-            append(toLog: content?.chart?.sea?.paleOne.intro
-                   ?? "It has been keeping pace for longer than you knew.")
+            return
         }
         seaPlan = .calm
+
+        // The counter is spent the moment the event surfaces, whatever the
+        // player then does about it: met, outrun or fled, a one-shot is
+        // one-shot. Spending it at battle start would let a fast lead
+        // re-arm the legend forever.
+        if event.counter != nil, var current = state {
+            current.seaEventsSpent[event.id, default: 0] += 1
+            state = current
+        }
+
+        switch event.kind {
+        case .sighting:
+            append(toLog: event.text)
+            voyage?.resume()
+
+        case .flotsam:
+            guard var current = state else { voyage?.resume(); return }
+            if let item = event.item { current.give(item, 1) }
+            if let coin = event.coin { current.coin += coin }
+            state = current
+            append(toLog: event.text)
+            save()
+            voyage?.resume()
+
+        case .creature, .special:
+            guard let creature else { voyage?.resume(); return }
+            let special = event.kind == .special
+            let pending = PendingEncounter(creature: creature, tableID: route.table,
+                                           special: special,
+                                           title: event.title, intro: event.text)
+            if special { append(toLog: event.text) }
+
+            if ambush {
+                // No choice offered: the sea got the drop on you. This is
+                // what makes a low-risk route safe in a second, independent
+                // way, and what stops Steer wide being a formality.
+                if !special {
+                    append(toLog: content?.chart?.sea?.ambush
+                           ?? "It is alongside before the boat can answer.")
+                }
+                startWildBattle(with: pending)
+            } else {
+                pendingEncounter = pending
+                if !special {
+                    append(toLog: content?.chart?.sea?.steerShow
+                           ?? "Something is coming toward the boat.")
+                }
+            }
+        }
+        save()
     }
 
     /// Face what the sea sent.
@@ -352,8 +437,8 @@ final class PKGameLogic {
         battle = live
         lastTrainer = nil
         battleBackdrop = "backdrop_\(pending.tableID)"
-        battleTitle = pending.special ? content.chart?.sea?.paleOne.title : table?.title
-        notice = pending.special ? content.chart?.sea?.paleOne.intro : table?.intro
+        battleTitle = pending.title ?? table?.title
+        notice = pending.intro ?? table?.intro
         screen = .battle
         save()
     }
@@ -387,6 +472,20 @@ final class PKGameLogic {
             }
         }
         activeRoute = nil
+
+        // A crossing rests the party a little. Fallout heals on every travel
+        // tick for the same reason: it removes the sail-home-to-use-the-bed
+        // tax without taking the bed's purpose away — the bed is a full heal,
+        // the crossing is a trickle.
+        if let content {
+            for index in current.party.indices where !current.party[index].isFainted {
+                guard let species = content.species(current.party[index].species) else { continue }
+                let maximum = current.party[index].maxHealth(species)
+                current.party[index].health = min(maximum,
+                                                  current.party[index].health + max(2, maximum / 12))
+            }
+        }
+
         state = current
         isDocked = true
         currentSceneID = content?.chart?.island(islandID)?.allScenes.first?.id
@@ -543,6 +642,16 @@ final class PKGameLogic {
                     append(toLog: content.chart?.texts?.chartDrawn
                            ?? "A new line is drawn on your chart.")
                 }
+                // The favour is the part the player will remember: a rule
+                // about the world, said plainly, never a number on a creature.
+                if let favour = content.chart?.allFavours.first(where: { $0.flag == trainer.flag }) {
+                    append(toLog: favour.detail)
+                    // The Keeper's round puts every island's find back where
+                    // it was left, so the archipelago is worth searching twice.
+                    if favour.id == "f_recharge" {
+                        current.flags = current.flags.filter { !$0.hasPrefix("found_") }
+                    }
+                }
                 if trainer.id == "t_keeper" {
                     append(toLog: content.chart?.texts?.firstLight
                            ?? "Across the water, the lamp is lit.")
@@ -655,8 +764,36 @@ final class PKGameLogic {
             guard let species = content.species(current.party[index].species) else { continue }
             current.party[index].restore(species, content: content)
         }
+        // Zoe's rounds: she does the harbour circuit for you, so the bench
+        // rests everything you own rather than only what you carry.
+        if hasFavour("f_bench") {
+            for index in current.box.indices {
+                guard let species = content.species(current.box[index].species) else { continue }
+                current.box[index].restore(species, content: content)
+            }
+        }
         state = current
         save()
+    }
+
+    /// What a potion is worth in this run. Dimitra names the leaf and olive
+    /// salve does half again what it did — a rule change, not a stat stick.
+    func healing(of item: PKItem) -> Int {
+        guard item.kind == .potion, hasFavour("f_salve") else { return item.power }
+        return item.power * 3 / 2
+    }
+
+    /// What a snare is worth. Mira weights them for depth, so they hold far
+    /// better where the water is deep.
+    func capturePower(of item: PKItem, deepWater: Bool) -> Int {
+        guard item.kind == .snare, deepWater, hasFavour("f_snare") else { return item.power }
+        return item.power + 40
+    }
+
+    /// True when the battle on screen is happening in deep water.
+    var inDeepWater: Bool {
+        guard let backdrop = battleBackdrop else { return false }
+        return PKGameLogic.deepWaters.contains(where: { backdrop.hasSuffix($0) })
     }
 
     func usePotion(_ item: PKItem, on index: Int) {
@@ -672,7 +809,8 @@ final class PKGameLogic {
         }
 
         current.take(item.id)
-        current.party[index].health = min(maximum, current.party[index].health + item.power)
+        current.party[index].health = min(maximum,
+                                          current.party[index].health + healing(of: item))
         state = current
         notice = "\(current.party[index].displayName(species)) recovers."
         save()

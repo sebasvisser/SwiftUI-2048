@@ -18,6 +18,7 @@ struct PKPartyView: View {
 
                 if let state = game.state {
                     party(state)
+                    favours
                     bag(state)
                     record(state)
                 }
@@ -48,6 +49,43 @@ struct PKPartyView: View {
                 .font(.Compass.sectionTitle)
                 .foregroundStyle(Color.Compass.textPrimary)
                 .accessibilityAddTraits(.isHeader)
+        }
+    }
+
+    // MARK: - Favours
+
+    /// What beating the captains changed about the world. Written down
+    /// because a rule you cannot remember is a rule you do not have.
+    @ViewBuilder
+    private var favours: some View {
+        let earned = game.earnedFavours
+        if !earned.isEmpty {
+            VStack(alignment: .leading, spacing: .Compass.sm) {
+                Text("Favours").compassEyebrow()
+                ForEach(earned) { favour in
+                    HStack(alignment: .top, spacing: .Compass.md) {
+                        Image(systemName: "checkmark.seal.fill")
+                            .font(.Compass.bodySmall)
+                            .foregroundStyle(Color.Compass.statusSuccess)
+                            .accessibilityHidden(true)
+                        VStack(alignment: .leading, spacing: .Compass.xxs) {
+                            Text(favour.name)
+                                .font(.Compass.captionStrong)
+                                .foregroundStyle(Color.Compass.textPrimary)
+                            Text(favour.detail)
+                                .font(.Compass.caption)
+                                .foregroundStyle(Color.Compass.textSecondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .padding(.Compass.md)
+                    .background(Color.Compass.surfaceElevated,
+                                in: RoundedRectangle(cornerRadius: .CompassRadius.md))
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("\(favour.name). \(favour.detail)")
+                }
+            }
         }
     }
 

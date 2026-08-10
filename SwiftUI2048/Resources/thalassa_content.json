@@ -3631,7 +3631,7 @@
      ]
     ],
     "table": "open_water",
-    "risk": 30
+    "tier": "common"
    },
    {
     "id": "r_vathi_pans",
@@ -3645,9 +3645,9 @@
      ]
     ],
     "table": "open_water",
-    "risk": 35,
     "requires": "beat_kid",
-    "hint": "Zoe carries Voula's tin to the flats and back through the shoals. Beat her and she will draw you the way she goes."
+    "hint": "Zoe carries Voula's tin to the flats and back through the shoals. Beat her and she will draw you the way she goes.",
+    "tier": "common"
    },
    {
     "id": "r_terraces_pans",
@@ -3661,9 +3661,9 @@
      ]
     ],
     "table": "open_water",
-    "risk": 35,
     "requires": "beat_kid",
-    "hint": "Only Zoe knows where the bottom is under all that white. She draws it for anyone who beats her, which so far is nobody."
+    "hint": "Only Zoe knows where the bottom is under all that white. She draws it for anyone who beats her, which so far is nobody.",
+    "tier": "common"
    },
    {
     "id": "r_pans_steps",
@@ -3677,9 +3677,9 @@
      ]
     ],
     "table": "deep_channel",
-    "risk": 35,
     "requires": "beat_farmer",
-    "hint": "The reach is on Dimitra's chart, and it was on her mother's. She does not open it for anyone who has not shown they can keep."
+    "hint": "The reach is on Dimitra's chart, and it was on her mother's. She does not open it for anyone who has not shown they can keep.",
+    "tier": "common"
    },
    {
     "id": "r_vathi_steps",
@@ -3697,9 +3697,9 @@
      ]
     ],
     "table": "deep_channel",
-    "risk": 45,
     "requires": "beat_climber",
-    "hint": "Nikos sails the outside of the island alone. Beat him and it stops being only his."
+    "hint": "Nikos sails the outside of the island alone. Beat him and it stops being only his.",
+    "tier": "frequent"
    },
    {
     "id": "r_steps_blackwater",
@@ -3713,9 +3713,9 @@
      ]
     ],
     "table": "deep_channel",
-    "risk": 40,
     "requires": "beat_saltman",
-    "hint": "Andreas knows the deep channel by the colour of the water. Beat him and the ledger will allow you through."
+    "hint": "Andreas knows the deep channel by the colour of the water. Beat him and the ledger will allow you through.",
+    "tier": "frequent"
    },
    {
     "id": "r_blackwater_lamp",
@@ -3729,9 +3729,9 @@
      ]
     ],
     "table": "night_strait",
-    "risk": 45,
     "requires": "beat_diver",
-    "hint": "Mira has seen the strait from underneath. Beat her and she will draw the top of it."
+    "hint": "Mira has seen the strait from underneath. Beat her and she will draw the top of it.",
+    "tier": "frequent"
    }
   ],
   "texts": {
@@ -3741,40 +3741,148 @@
    "firstLight": "The beam goes out over the water and comes round again, the way it has for forty years. Here is an edge, and someone minds it. Every line on your chart lies inside its sweep."
   },
   "sea": {
-   "sightings": [
-    "Something pale keeps pace with the hull, deeper than colour goes, and falls away without haste.",
-    "Twice a shearwater crosses the bow; nothing earns a third pass, and it takes its shadow elsewhere.",
-    "Half a mile of water turns a green the chart has no ink for, then thinks better of it.",
-    "Far to starboard the surface opens once, unhurried, the way a swimmer breathes.",
-    "Salt dries on the gunwale in a script the sea writes once and does not repeat.",
-    "Under the keel, briefly, a darkness with a heading of its own. It is not yours.",
-    "A sound comes up through the hull like talk in a far room. The swell takes it back.",
-    "On the farthest water, pale in the daylight, the light is turning. The whole of your chart lies inside its sweep."
-   ],
-   "flotsam": [
+   "events": [
     {
-     "item": "salve",
-     "text": "A tin rides the swell, waxed against exactly this. Salve, dry inside, packed by somebody for a longer voyage than it got."
+     "id": "e_creature",
+     "kind": "creature",
+     "weight": 100
     },
     {
-     "item": "snare",
-     "text": "Out of a raft of weed, a snare, woven the harbour way. It has kept its shape the whole time it has been nobody's."
+     "id": "e_sighting_1",
+     "kind": "sighting",
+     "weight": 9,
+     "text": "Something pale keeps pace with the hull, deeper than colour goes, and falls away without haste."
     },
     {
-     "coin": 25,
-     "text": "A crate rides low, lid sprung. In it a purse, knotted shut by somebody sure they would need it."
+     "id": "e_sighting_2",
+     "kind": "sighting",
+     "weight": 9,
+     "text": "Twice a shearwater crosses the bow; nothing earns a third pass, and it takes its shadow elsewhere."
+    },
+    {
+     "id": "e_sighting_3",
+     "kind": "sighting",
+     "weight": 9,
+     "text": "Half a mile of water turns a green the chart has no ink for, then thinks better of it."
+    },
+    {
+     "id": "e_sighting_4",
+     "kind": "sighting",
+     "weight": 9,
+     "text": "Far to starboard the surface opens once, unhurried, the way a swimmer breathes."
+    },
+    {
+     "id": "e_sighting_5",
+     "kind": "sighting",
+     "weight": 9,
+     "text": "Salt dries on the gunwale in a script the sea writes once and does not repeat."
+    },
+    {
+     "id": "e_sighting_6",
+     "kind": "sighting",
+     "weight": 9,
+     "text": "Under the keel, briefly, a darkness with a heading of its own. It is not yours."
+    },
+    {
+     "id": "e_sighting_7",
+     "kind": "sighting",
+     "weight": 9,
+     "text": "A sound comes up through the hull like talk in a far room. The swell takes it back."
+    },
+    {
+     "id": "e_sighting_8",
+     "kind": "sighting",
+     "weight": 9,
+     "text": "On the farthest water, pale in the daylight, the light is turning. The whole of your chart lies inside its sweep."
+    },
+    {
+     "id": "e_flotsam_1",
+     "kind": "flotsam",
+     "weight": 8,
+     "text": "A tin rides the swell, waxed against exactly this. Salve, dry inside, packed by somebody for a longer voyage than it got.",
+     "item": "salve"
+    },
+    {
+     "id": "e_flotsam_2",
+     "kind": "flotsam",
+     "weight": 8,
+     "text": "Out of a raft of weed, a snare, woven the harbour way. It has kept its shape the whole time it has been nobody's.",
+     "item": "snare"
+    },
+    {
+     "id": "e_flotsam_3",
+     "kind": "flotsam",
+     "weight": 8,
+     "text": "A crate rides low, lid sprung. In it a purse, knotted shut by somebody sure they would need it.",
+     "coin": 25
+    },
+    {
+     "id": "e_pale_one",
+     "kind": "special",
+     "weight": 100000,
+     "counter": 1,
+     "species": "thalassin",
+     "level": 32,
+     "title": "The Pale One",
+     "text": "The swell ahead whitens, stands, and does not break. It was never following you; all this time, you have been crossing it.",
+     "requires": {
+      "deepCrossings": 7,
+      "tables": [
+       "deep_channel",
+       "night_strait"
+      ]
+     }
     }
    ],
    "steerShow": "The water ahead gathers into a purpose and comes on, making no secret of it.",
    "steerSuccess": "The boat answers, and a width of sea opens between you. Whatever it wanted, it will not chase for it.",
    "steerFail": "You put the helm over, and it does not matter. It reaches the hull with speed to spare.",
-   "paleOne": {
-    "species": "thalassin",
-    "level": 32,
-    "after": 7,
-    "title": "The Pale One",
-    "intro": "The swell ahead whitens, stands, and does not break. It was never following you; all this time, you have been crossing it."
+   "ambush": "It is alongside before the boat can answer.",
+   "tiers": {
+    "none": 0,
+    "rare": 5,
+    "uncommon": 15,
+    "common": 30,
+    "frequent": 50
    }
-  }
+  },
+  "favours": [
+   {
+    "id": "f_bench",
+    "flag": "beat_kid",
+    "name": "Zoe's rounds",
+    "detail": "She does the harbour rounds for you. The bench rests everything you own, not only what you carry."
+   },
+   {
+    "id": "f_salve",
+    "flag": "beat_farmer",
+    "name": "Dimitra's leaf",
+    "detail": "She names the leaf. Olive salve does half again what it did."
+   },
+   {
+    "id": "f_flotsam",
+    "flag": "beat_saltman",
+    "name": "Andreas's eye for water",
+    "detail": "You read the colour of water the way he does. Crossings you have already sailed give up what they are holding."
+   },
+   {
+    "id": "f_wide",
+    "flag": "beat_climber",
+    "name": "Nikos's outside line",
+    "detail": "You learn how he runs the outside. Nothing on the water gets the drop on you again."
+   },
+   {
+    "id": "f_snare",
+    "flag": "beat_diver",
+    "name": "Mira's weighting",
+    "detail": "She weights your snares for depth. They hold far better in the deep."
+   },
+   {
+    "id": "f_recharge",
+    "flag": "beat_keeper",
+    "name": "The Keeper's round",
+    "detail": "Somebody has been through every island, putting things back where they were left. Search them again."
+   }
+  ]
  }
 }

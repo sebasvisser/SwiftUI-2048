@@ -401,13 +401,12 @@ struct PKSteerCard: View {
         if let pending = game.pendingEncounter,
            let species = game.content?.species(pending.creature.species) {
             VStack(spacing: .Compass.md) {
-                Text(pending.special ? (game.content?.chart?.sea?.paleOne.title ?? "Something")
-                                     : "\(species.name), level \(pending.creature.level)")
+                Text(pending.title ?? "\(species.name), level \(pending.creature.level)")
                     .font(.Compass.cardTitle)
                     .foregroundStyle(Color.Compass.textPrimary)
                     .accessibilityAddTraits(.isHeader)
 
-                Text(game.content?.chart?.sea?.steerShow
+                Text(pending.intro ?? game.content?.chart?.sea?.steerShow
                      ?? "Something is coming toward the boat.")
                     .font(.Compass.bodySmall)
                     .foregroundStyle(Color.Compass.textSecondary)

@@ -154,6 +154,25 @@ the place you fight in is the place you were standing, which is continuity
 for free. Five new paintings add the second rooms: the Pens, the Yard, the
 Weigh-Shed, the Divers' Camp, and the Lamp Room.
 
+## Favours (the RuneScape layer)
+
+RuneScape's achievement diaries never pay a stat stick: every reward is a
+**rule change** you can say out loud ("the Camelot teleport moved"). Each
+captain grants one, alongside their chart:
+
+| Captain | The rule that changes |
+|---|---|
+| Zoe | the bench rests the box, not only the party |
+| Dimitra | olive salve heals half again |
+| Andreas | a crossing you have already sailed gives up flotsam |
+| Nikos | nothing on the water gets the drop on you again |
+| Mira | snares hold far better in deep water |
+| The Keeper | every island's find is back where it was left |
+
+**Design rule, adopted verbatim: no captain reward may be a number on a
+creature.** Levelling already does numbers. The favours are listed in the
+Party screen, because a rule you cannot remember is a rule you do not have.
+
 ## The Crossing (the Fallout layer)
 
 What made Fallout's overmap travel great: events on an interval, **shown
@@ -161,13 +180,25 @@ before they land** with a skill-gated chance to avoid them, variety beyond
 combat, and rare special encounters as a reward for sailing a lot. Ported
 into the Voyage's determinism:
 
-- The one seeded roll per crossing now has four outcomes: nothing, a
-  **sighting** (a writer's line — the sea noticed you), **flotsam** (a small
-  find hauled aboard), or a **creature**.
-- A creature no longer just attacks. The crossing pauses and shows what is
-  coming; **Steer wide** succeeds iff your lead creature's speed beats the
-  wild one's — the Outdoorsman check, SR-style, no new randomness — else
-  **Meet it**. Fail the steer and it reaches the hull anyway.
+- **Events are one weighted table**, after Fallout 2's `EncounterTable`:
+  entries carry a relative `weight`, an optional `counter` (fires N times per
+  run) and optional `requires` conditions, and the pool is **filtered by
+  conditions before the weights are normalised** — so gating an event changes
+  *what* you meet, never *how often*. A new sighting, a new legend, a
+  crossing that only happens once you have caught twenty species: all JSON.
+- Routes name a **risk tier** (`rare` … `frequent`) rather than a hand-typed
+  integer, with the tier table in content.
+- **Two gates, both deterministic.** The first is whether anything happens.
+  The second is *how strongly* it triggered: a marginal roll is seen coming
+  and offers **Meet it / Steer wide**; a strong one is simply on you. That is
+  Fallout 2's rule that only a strongly-triggered encounter can ambush you,
+  and it is what stops Steer wide being a formality.
+- **Steer wide** succeeds iff your lead creature's speed beats the wild
+  one's — the Outdoorsman check, no new randomness — and the card says so
+  before you choose. Knowledge, not a gamble. A legend never ambushes: a set
+  piece announces itself.
+- A crossing **rests the party a little**, which removes the sail-home-to-use-
+  the-bed tax without taking the bed's purpose away.
 - **The Pale One**: sail the deep waters often enough and, once per run, one
   crossing meets something the tables would never have rolled — the same
   species the deep is full of, grown to a size the deep should not allow.

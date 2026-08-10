@@ -281,7 +281,9 @@ struct PKBattleView: View {
     private func useSnare(_ item: PKItem) {
         guard game.consume(item.id) else { return }
         Haptics.impact(.medium)
-        _ = battle.attemptCapture(with: item)
+        _ = battle.attemptCapture(with: item,
+                                  power: game.capturePower(of: item,
+                                                           deepWater: game.inDeepWater))
         settleIfFinished()
     }
 

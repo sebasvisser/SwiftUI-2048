@@ -555,7 +555,8 @@ final class ThalassaTests: XCTestCase {
             XCTAssertNotNil(chart.island(route.to), "\(route.id) ends nowhere")
             XCTAssertNotNil(c.encounterTable(route.table),
                             "\(route.id) rolls missing table '\(route.table)'")
-            XCTAssertTrue((0...100).contains(route.risk), "\(route.id) risk out of range")
+            XCTAssertTrue((0...100).contains(route.riskPercent(in: chart.sea)),
+                          "\(route.id) risk out of range")
             for pair in route.via {
                 XCTAssertEqual(pair.count, 2, "\(route.id) has a malformed waypoint")
             }
@@ -725,16 +726,48 @@ final class ThalassaTests: XCTestCase {
         }
 
         let sea = try XCTUnwrap(chart.sea, "the sea events are missing")
-        XCTAssertGreaterThanOrEqual(sea.sightings.count, 6)
-        XCTAssertFalse(sea.flotsam.isEmpty)
-        for piece in sea.flotsam {
-            if let item = piece.item {
-                XCTAssertNotNil(c.item(item), "flotsam names missing item '\(item)'")
+        let ids = sea.events.map(\.id)
+        XCTAssertEqual(Set(ids).count, ids.count, "duplicate sea event ids")
+        XCTAssertGreaterThanOrEqual(sea.events.filter { $0.kind == .sighting }.count, 6)
+        XCTAssertTrue(sea.events.contains { $0.kind == .creature },
+                      "a sea with no creatures in it is a postcard")
+
+        for event in sea.events {
+            XCTAssertGreaterThan(event.weight, 0, "\(event.id) is weightless")
+            switch event.kind {
+            case .sighting:
+                XCTAssertNotNil(event.text, "\(event.id) says nothing")
+            case .flotsam:
+                XCTAssertNotNil(event.text, "\(event.id) says nothing")
+                XCTAssertTrue(event.item != nil || event.coin != nil,
+                              "\(event.id) gives nothing — that is a sighting")
+                if let item = event.item {
+                    XCTAssertNotNil(c.item(item), "\(event.id) names missing item '\(item)'")
+                }
+            case .special:
+                let species = try XCTUnwrap(event.species, "\(event.id) has no species")
+                XCTAssertNotNil(c.species(species), "\(event.id) names missing '\(species)'")
+                XCTAssertNotNil(event.counter, "a special with no counter is a common event")
+            case .creature:
+                break
             }
-            XCTAssertTrue(piece.item != nil || piece.coin != nil,
-                          "flotsam that gives nothing is a sighting")
         }
-        XCTAssertNotNil(c.species(sea.paleOne.species), "the Pale One has no species")
+
+        // Every route must name a tier the sea knows, or carry a raw risk.
+        for route in chart.routes {
+            XCTAssertGreaterThan(route.riskPercent(in: sea), 0,
+                                 "\(route.id) can never meet anything")
+        }
+
+        // Favours: each one a captain's, each one legible.
+        let trainerFlags = Set(c.trainers.map(\.flag))
+        for favour in chart.allFavours {
+            XCTAssertTrue(trainerFlags.contains(favour.flag),
+                          "favour \(favour.id) hangs on '\(favour.flag)', which no captain grants")
+            XCTAssertFalse(favour.detail.isEmpty, "favour \(favour.id) explains nothing")
+        }
+        XCTAssertEqual(Set(chart.allFavours.map(\.flag)).count, chart.allFavours.count,
+                       "two favours on one captain")
     }
 }
 
@@ -870,7 +903,8 @@ final class ThalassaVoyageTests: XCTestCase {
     // MARK: The crossing's events
 
     private func seaContent(risk: Int, wildSpeed: Int, leadSpeed: Int = 40,
-                            paleAfter: Int = 99, table: String = "t") -> PKContent {
+                            paleAfter: Int = 99, table: String = "t",
+                            creatureWeight: Int = 100) -> PKContent {
         let hit = PKMove(id: "hit", name: "Hit", type: .sea, power: 40,
                          accuracy: 100, uses: 20, blurb: "", effect: nil)
         let lead = PKSpecies(id: "lead", name: "Lead", types: [.sea], blurb: "",
@@ -882,15 +916,31 @@ final class ThalassaVoyageTests: XCTestCase {
                              catchRate: 100, moves: [PKLearnable(move: "hit", level: 1)],
                              evolvesTo: nil, evolvesAt: nil, art: nil)
         var chart = fixtureChart(risk: risk, table: table)
+        var pale = PKSeaEvent(id: "e_pale", kind: .special, weight: 100000)
+        pale.counter = 1
+        pale.species = "wild"
+        pale.level = 30
+        pale.title = "The Pale One"
+        pale.text = "It was already here."
+        pale.requires = PKSeaCondition(deepCrossings: paleAfter,
+                                       tables: ["deep_channel", "night_strait"])
+
+        var sighting = PKSeaEvent(id: "e_sighting", kind: .sighting, weight: 40)
+        sighting.text = "The water minds its own business."
+        var tin = PKSeaEvent(id: "e_tin", kind: .flotsam, weight: 30)
+        tin.item = "salve"
+        tin.text = "A tin rides the swell."
+        var purse = PKSeaEvent(id: "e_purse", kind: .flotsam, weight: 30)
+        purse.coin = 25
+        purse.text = "A purse that no longer minds."
+
         chart.sea = PKSea(
-            sightings: ["The water minds its own business.", "A gull without opinion."],
-            flotsam: [PKFlotsam(item: "salve", coin: nil, text: "A tin rides the swell."),
-                      PKFlotsam(item: nil, coin: 25, text: "A purse that no longer minds.")],
+            events: [PKSeaEvent(id: "e_creature", kind: .creature, weight: creatureWeight),
+                     sighting, tin, purse, pale],
             steerShow: "Something is coming.",
             steerSuccess: "It does not follow.",
             steerFail: "It is faster.",
-            paleOne: PKPaleOne(species: "wild", level: 30, after: paleAfter,
-                               title: "The Pale One", intro: "It was already here."))
+            ambush: "It is alongside already.")
         return PKContent(
             version: 2, typeChart: PKTypeChart(multipliers: [:]),
             species: [lead, wild], moves: [hit],
@@ -961,10 +1011,12 @@ final class ThalassaVoyageTests: XCTestCase {
     func testTheSeaSpeaksAndSurrendersFlotsam() throws {
         let directory = tempDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let g = game(with: seaContent(risk: 0, wildSpeed: 5), directory: directory)
+        let g = game(with: seaContent(risk: 100, wildSpeed: 5, creatureWeight: 0),
+                     directory: directory)
         let voyage = g.voyage!
 
-        let sightings = Set(g.content!.chart!.sea!.sightings)
+        let sightings = Set(g.content!.chart!.sea!.events
+            .filter { $0.kind == .sighting }.compactMap(\.text))
         var sawSighting = false
         var salveBefore = g.state?.itemCount("salve") ?? 0
         var coinBefore = g.state?.coin ?? 0
@@ -989,8 +1041,8 @@ final class ThalassaVoyageTests: XCTestCase {
     func testThePaleOneKeepsItsAppointment() throws {
         let directory = tempDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let g = game(with: seaContent(risk: 0, wildSpeed: 5, paleAfter: 2,
-                                      table: "deep_channel"),
+        let g = game(with: seaContent(risk: 100, wildSpeed: 5, paleAfter: 2,
+                                      table: "deep_channel", creatureWeight: 0),
                      directory: directory)
         let voyage = g.voyage!
         let route = g.content!.chart!.routes[0]
@@ -999,7 +1051,7 @@ final class ThalassaVoyageTests: XCTestCase {
         g.sail(route)
         drive(voyage) { !voyage.isSailing && g.pendingEncounter == nil }
         XCTAssertEqual(g.state?.deepCrossings, 1)
-        XCTAssertFalse(g.state?.flags.contains("pale_one_done") ?? true)
+        XCTAssertNil(g.state?.seaEventsSpent["e_pale"])
 
         // Second: the appointment.
         g.sail(route)
@@ -1009,7 +1061,7 @@ final class ThalassaVoyageTests: XCTestCase {
         XCTAssertEqual(pending.creature.level, 30)
         g.meetEncounter()
         XCTAssertEqual(g.battleTitle, "The Pale One")
-        XCTAssertTrue(g.state?.flags.contains("pale_one_done") ?? false)
+        XCTAssertEqual(g.state?.seaEventsSpent["e_pale"], 1)
 
         // And never again. Without this the legend would re-arm on every
         // later deep crossing and switch off the ordinary sea entirely.
@@ -1026,8 +1078,9 @@ final class ThalassaVoyageTests: XCTestCase {
         let directory = tempDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
         // A lead fast enough to outrun it, so the steer succeeds.
-        let g = game(with: seaContent(risk: 0, wildSpeed: 1, leadSpeed: 200,
-                                      paleAfter: 1, table: "deep_channel"),
+        let g = game(with: seaContent(risk: 100, wildSpeed: 1, leadSpeed: 200,
+                                      paleAfter: 1, table: "deep_channel",
+                                      creatureWeight: 0),
                      directory: directory)
         let voyage = g.voyage!
         let route = g.content!.chart!.routes[0]
@@ -1037,8 +1090,8 @@ final class ThalassaVoyageTests: XCTestCase {
         XCTAssertTrue(try XCTUnwrap(g.pendingEncounter).special)
         g.steerAway()
         XCTAssertNil(g.battle, "the lead was faster")
-        XCTAssertTrue(g.state?.flags.contains("pale_one_done") ?? false,
-                      "steering wide must still spend the encounter")
+        XCTAssertEqual(g.state?.seaEventsSpent["e_pale"], 1,
+                       "steering wide must still spend the encounter")
 
         drive(voyage) { !voyage.isSailing }
         g.voyage?.abandonCrossing(at: "a")
@@ -1051,7 +1104,8 @@ final class ThalassaVoyageTests: XCTestCase {
     func testSailedRoutesAreRemembered() throws {
         let directory = tempDirectory()
         defer { try? FileManager.default.removeItem(at: directory) }
-        let g = game(with: seaContent(risk: 0, wildSpeed: 5), directory: directory)
+        let g = game(with: seaContent(risk: 100, wildSpeed: 5, creatureWeight: 0),
+                     directory: directory)
         g.sail(g.content!.chart!.routes[0])
         drive(g.voyage!) { !g.voyage!.isSailing }
         XCTAssertTrue(g.state?.flags.contains("sailed_ab") ?? false)

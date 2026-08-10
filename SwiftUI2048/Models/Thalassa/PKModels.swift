@@ -225,6 +225,10 @@ struct PKChart: Codable, Equatable, Sendable {
     /// Sightings, flotsam, the steer-away lines and the Pale One. Optional
     /// for the same reason.
     var sea: PKSea?
+    /// The rule changes captains grant.
+    var favours: [PKFavour]?
+
+    var allFavours: [PKFavour] { favours ?? [] }
 
     func island(_ id: String) -> PKIsland? { islands.first { $0.id == id } }
     func route(_ id: String) -> PKRoute? { routes.first { $0.id == id } }
@@ -324,29 +328,97 @@ struct PKHotspot: Codable, Equatable, Sendable, Identifiable {
 // MARK: - The sea (the Crossing)
 
 /// What a crossing can say or surrender besides a fight.
+///
+/// The events are one weighted table, after Fallout 2's `EncounterTable`:
+/// entries carry a relative `weight`, an optional `counter` (fires N times
+/// per run, then removes itself) and optional `requires` conditions. The
+/// pool is filtered by conditions BEFORE the weights are normalised, so
+/// gating an event changes *what* you meet, never *how often* — the sea
+/// stays equally busy while its contents change under you.
 struct PKSea: Codable, Equatable, Sendable {
-    let sightings: [String]
-    let flotsam: [PKFlotsam]
+    let events: [PKSeaEvent]
     let steerShow: String
     let steerSuccess: String
     let steerFail: String
-    let paleOne: PKPaleOne
+    /// The ambush line, when the sea gets the drop on you.
+    var ambush: String?
+
+    /// Named risk tiers, so a route says "uncommon" rather than 15.
+    var tiers: [String: Int]?
+
+    static let defaultTiers = ["none": 0, "rare": 5, "uncommon": 15,
+                               "common": 30, "frequent": 50]
+
+    func percent(forTier tier: String) -> Int? {
+        (tiers ?? PKSea.defaultTiers)[tier]
+    }
 }
 
-struct PKFlotsam: Codable, Equatable, Sendable {
+struct PKSeaEvent: Codable, Equatable, Sendable, Identifiable {
+
+    enum Kind: String, Codable, Sendable {
+        case creature   // the route's own table
+        case sighting   // a line, and the sea moves on
+        case flotsam    // something aboard
+        case special    // a named creature the tables would never roll
+    }
+
+    let id: String
+    let kind: Kind
+    /// Relative, never a percentage: adding an entry never forces a rebalance.
+    let weight: Int
+    var requires: PKSeaCondition?
+    /// Times this may fire per run. Nil means always.
+    var counter: Int?
+
+    // sighting / flotsam
+    var text: String?
     var item: String?
     var coin: Int?
-    let text: String
+
+    // special
+    var species: String?
+    var level: Int?
+    var title: String?
 }
 
-/// The one special encounter — earned by the odometer, not the dice.
-struct PKPaleOne: Codable, Equatable, Sendable {
-    let species: String
-    let level: Int
-    /// Deep crossings before it finds you.
-    let after: Int
-    let title: String
-    let intro: String
+/// The deterministic facts an event may ask about. No random condition:
+/// that is what `weight` is for, and it would cost the determinism argument.
+struct PKSeaCondition: Codable, Equatable, Sendable {
+    /// A flag the run must hold.
+    var flag: String?
+    /// A flag the run must NOT hold.
+    var notFlag: String?
+    /// Minimum crossings of the deep waters.
+    var deepCrossings: Int?
+    /// Minimum crossings overall.
+    var crossings: Int?
+    /// Only on routes whose table is one of these.
+    var tables: [String]?
+    /// Minimum species caught.
+    var caught: Int?
+
+    func isMet(flags: Set<String>, crossings: Int, deepCrossings: Int,
+               caught: Int, table: String) -> Bool {
+        if let flag, !flags.contains(flag) { return false }
+        if let notFlag, flags.contains(notFlag) { return false }
+        if let deep = self.deepCrossings, deepCrossings < deep { return false }
+        if let all = self.crossings, crossings < all { return false }
+        if let tables, !tables.contains(table) { return false }
+        if let need = self.caught, caught < need { return false }
+        return true
+    }
+}
+
+/// A permanent change to a world rule, won from a captain. RuneScape's
+/// diaries: the reward is never a number on a creature, it is something the
+/// player can say out loud about how the world now works.
+struct PKFavour: Codable, Equatable, Sendable, Identifiable {
+    let id: String
+    /// The captain's flag that grants it.
+    let flag: String
+    let name: String
+    let detail: String
 }
 
 struct PKGround: Codable, Equatable, Sendable {
@@ -363,8 +435,21 @@ struct PKRoute: Codable, Equatable, Sendable, Identifiable {
     var via: [[Double]] = []
     /// Encounter table rolled while crossing.
     let table: String
-    /// Percent chance of one encounter per crossing.
-    let risk: Int
+    /// Percent chance of one event per crossing. Prefer `tier`. Declared
+    /// Optional, not defaulted: a property default does NOT make a synthesized
+    /// Codable key optional, and a missing `risk` must decode, not throw.
+    var risk: Int?
+    /// Named risk tier, resolved against the sea's tier table. Wins over
+    /// `risk` when both are present.
+    var tier: String?
+
+    /// The route's own event chance, tier first.
+    func riskPercent(in sea: PKSea?) -> Int {
+        if let tier, let percent = sea?.percent(forTier: tier) ?? PKSea.defaultTiers[tier] {
+            return percent
+        }
+        return risk ?? 0
+    }
     /// Flag that must be held before this route can be sailed.
     var requires: String?
     /// Shown when the player taps the locked line: who holds this chart.
