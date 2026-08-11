@@ -14,6 +14,15 @@
    "prompt": "WIDE ESTABLISHING VIEW of an island seen from a small boat offshore. No people anywhere. No signage, no readable text. The sea occupies the lower part of the frame, the island holds the middle distance, sky above. One strong light source. The composition is quiet - this is a place being approached, not an event.",
    "format": "jpg"
   },
+  "figure": {
+   "category": "figures",
+   "aspect": "1:1",
+   "resolution": "1K",
+   "size": "256x256",
+   "key_out": true,
+   "format": "png",
+   "prompt": "A SINGLE STANDING HUMAN FIGURE, full body, head to feet, small in frame with clear space at every edge, painted in the same gouache language as the scenes — NOT pixel art, NOT a cartoon, NOT an icon. Plain hard-worn island clothing: a faded shirt, canvas trousers, bare feet or worn boots. No face detail beyond a suggestion; this figure is seen from across a yard, not in portrait. Neutral standing pose, arms at sides, weight even.\n\nBACKGROUND OVERRIDE — THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255,0,255), edge to edge, absolutely uniform, with NO shadow, NO ground, NO surface, NO gradient and NO texture on it whatsoever. The figure must not touch any edge. The magenta is a keying colour and will be deleted.\n\nNO text, NO lettering, NO signature, NO frame, NO border."
+  },
   "backdrop": {
    "category": "backdrops",
    "aspect": "16:9",
@@ -139,6 +148,30 @@
    "template": "backdrop",
    "reference": [],
    "subject": "SUBJECT: the interior of a salt weigh-shed, ground level, nobody there: a large iron beam scale hanging level in the CENTRE, stacked salt sacks along the LEFT wall, a narrow cot under a small bright window on the RIGHT, the doorway at the far LEFT edge showing a sliver of white salt pans outside, dusty light through the window."
+  },
+  {
+   "id": "scene_quay",
+   "template": "backdrop",
+   "reference": ["scene_pens"],
+   "subject": "SUBJECT: standing ON a harbour quay, ground level, nobody there: worn stone paving fills the whole FOREGROUND and the bottom of the frame edge to edge, running away to the RIGHT along the waterfront. Moored fishing boats and the harbour water on the LEFT, whitewashed houses with terracotta roofs rising behind on the RIGHT, mooring bollards and coiled rope on the paving, morning light. The paving must be unobstructed and continuous across the bottom third — this is a floor to be walked on. ABSOLUTELY NO signature, NO initials, NO handwriting, NO artist mark anywhere, especially not in a corner."
+  },
+  {
+   "id": "figure_front",
+   "template": "figure",
+   "reference": [],
+   "subject": "SUBJECT: the figure faces the viewer directly, seen from the front."
+  },
+  {
+   "id": "figure_back",
+   "template": "figure",
+   "reference": ["figure_front"],
+   "subject": "SUBJECT: the SAME figure in the SAME clothes seen from directly BEHIND, facing away from the viewer. Back of the head, no face."
+  },
+  {
+   "id": "figure_side",
+   "template": "figure",
+   "reference": ["figure_front"],
+   "subject": "SUBJECT: the SAME figure in the SAME clothes seen from the SIDE in profile, facing to the RIGHT of frame."
   },
   {
    "id": "scene_lamproom",

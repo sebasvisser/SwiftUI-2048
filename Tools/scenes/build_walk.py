@@ -157,17 +157,19 @@ def main():
             if walkable < 60:
                 problems.append(f"{island_data['id']}/{scene['id']}: only {walkable} "
                                 "walkable cells — nowhere to walk")
-            # Every hotspot must be reachable: it needs walkable ground
-            # within a cell or two of where it is pinned to the painting.
+            # Every hotspot must be something you can stand at. A thing high
+            # on a wall is reached by standing on the floor beneath it, so
+            # the test is whether any walkable cell lies below it in roughly
+            # its own column — not whether ground touches the pin itself.
             for spot in scene["hotspots"]:
                 cx = min(COLUMNS - 1, max(0, int(spot["x"] * COLUMNS)))
                 cy = min(ROWS - 1, max(0, int(spot["y"] * ROWS)))
-                near = any(grid[y][x]
-                           for y in range(max(0, cy - 3), min(ROWS, cy + 4))
-                           for x in range(max(0, cx - 3), min(COLUMNS, cx + 4)))
-                if not near:
+                standing = any(grid[y][x]
+                               for y in range(cy, ROWS)
+                               for x in range(max(0, cx - 5), min(COLUMNS, cx + 6)))
+                if not standing:
                     problems.append(f"{island_data['id']}/{scene['id']}/{spot['id']}: "
-                                    "no walkable ground within reach")
+                                    "nowhere to stand beneath it")
             scene["walk"] = {
                 "columns": COLUMNS, "rows": ROWS,
                 "cells": to_text(grid).split("\n"),

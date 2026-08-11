@@ -42,6 +42,14 @@ struct PKSceneView: View {
                     .offset(x: clamped)
                     .accessibilityHidden(true)
 
+                // The figure stands between the painting and the dots, so a
+                // hotspot never disappears behind whoever walked in front of
+                // it.
+                if let walker = game.walker {
+                    figure(walker, imageWidth: imageWidth, imageHeight: imageHeight,
+                           pan: clamped)
+                }
+
                 ForEach(scene.hotspots) { spot in
                     hotspotDot(spot)
                         .position(x: spot.x * imageWidth + clamped,
@@ -49,8 +57,19 @@ struct PKSceneView: View {
                 }
             }
             .contentShape(Rectangle())
+            // Walking is driven by the same clock the voyage uses: no timer
+            // holds the scene, and closing it stops the world.
+            .background {
+                TimelineView(.animation(paused: game.walker?.isWalking != true)) { context in
+                    Color.clear
+                        .onChange(of: context.date) { previous, date in
+                            game.advanceWalk(by: min(max(date.timeIntervalSince(previous), 0), 0.1))
+                            followWalker(viewWidth: proxy.size.width, imageWidth: imageWidth)
+                        }
+                }
+            }
             .gesture(
-                DragGesture()
+                DragGesture(minimumDistance: 6)
                     .onChanged { value in
                         if panAtDragStart == nil { panAtDragStart = pan }
                         pan = (panAtDragStart ?? 0) + value.translation.width
@@ -60,6 +79,17 @@ struct PKSceneView: View {
                         pan = min(0, max(minPan, pan))
                     }
             )
+            // A tap on open ground walks there. Below the drag gesture so a
+            // deliberate pan never sends the figure somewhere by accident.
+            .onTapGesture { location in
+                guard game.walker != nil else { return }
+                let point = CGPoint(x: (location.x - clamped) / imageWidth,
+                                    y: location.y / imageHeight)
+                guard (0...1).contains(point.x), (0...1).contains(point.y) else { return }
+                guard scene.walk?.isWalkable(point) == true else { return }
+                Haptics.impact(.light)
+                game.touch(point)
+            }
             .onAppear { centreIfNeeded(viewWidth: proxy.size.width, imageWidth: imageWidth) }
             .onChange(of: scene.id) {
                 centredScene = nil
@@ -98,6 +128,83 @@ struct PKSceneView: View {
         }
         let minPan = min(0, viewWidth - imageWidth)
         pan = min(0, max(minPan, viewWidth / 2 - focusX * imageWidth))
+    }
+
+    // MARK: - The figure
+
+    /// The walking figure: a painted pose, sized by how far up the ground it
+    /// stands, with a shadow that keeps it on the floor and a gentle rise and
+    /// fall while it walks. The scale is the illusion — a figure that never
+    /// changes size reads as a sticker on a picture rather than someone in
+    /// a place.
+    private func figure(_ walker: PKWalker, imageWidth: CGFloat,
+                        imageHeight: CGFloat, pan: CGFloat) -> some View {
+        let range = scene.walk?.verticalRange ?? (near: 1, far: 0)
+        let height = PKPerspective.height(at: walker.position.y,
+                                          near: range.near, far: range.far) * imageHeight
+        let feetX = walker.position.x * imageWidth + pan
+        let feetY = walker.position.y * imageHeight
+
+        // Two steps per unit of ground covered, expressed as a rise and fall
+        // rather than as frames: we have three painted poses, not a sheet.
+        let cycle = reduceMotion ? 0 : sin(walker.travelled * 92)
+        let bob = walker.isWalking ? abs(cycle) * height * 0.030 : 0
+        let lean = walker.isWalking ? cycle * 1.6 : 0
+
+        return ZStack {
+            Ellipse()
+                .fill(Color.Compass.navyDeep.opacity(0.28))
+                .frame(width: height * 0.34, height: height * 0.10)
+                .position(x: feetX, y: feetY)
+                .blur(radius: 1.5)
+
+            pose(for: walker.facing)
+                .frame(height: height)
+                .rotationEffect(.degrees(lean), anchor: .bottom)
+                .position(x: feetX, y: feetY - height / 2 - bob)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private func poseName(for facing: PKWalker.Facing) -> String {
+        switch facing {
+        case .towards: return "figure_front"
+        case .away:    return "figure_back"
+        case .left, .right: return "figure_side"
+        }
+    }
+
+    @ViewBuilder
+    private func pose(for facing: PKWalker.Facing) -> some View {
+        let name = poseName(for: facing)
+        if let image = TMImageLoader.cgImage(named: name, subdirectory: "Art/figures") {
+            Image(decorative: image, scale: 1)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                // One painted profile serves both ways along the quay.
+                .scaleEffect(x: facing == .left ? -1 : 1, y: 1)
+        } else {
+            Capsule()
+                .fill(Color.Compass.skyMist)
+                .aspectRatio(0.38, contentMode: .fit)
+        }
+    }
+
+    /// Keeps the figure on screen without snatching the view away from a
+    /// player who has panned somewhere deliberately: the camera only moves
+    /// when they walk out of a generous middle band.
+    private func followWalker(viewWidth: CGFloat, imageWidth: CGFloat) {
+        guard let walker = game.walker, walker.isWalking, imageWidth > viewWidth else { return }
+        let minPan = viewWidth - imageWidth
+        let onScreen = walker.position.x * imageWidth + pan
+        let margin = viewWidth * 0.28
+        var wanted = pan
+        if onScreen < margin { wanted = margin - walker.position.x * imageWidth }
+        if onScreen > viewWidth - margin {
+            wanted = viewWidth - margin - walker.position.x * imageWidth
+        }
+        pan = min(0, max(minPan, wanted))
     }
 
     private var painting: some View {
@@ -149,7 +256,9 @@ struct PKSceneView: View {
         let spent = isSpent(spot)
         return Button {
             Haptics.impact(.light)
-            game.activate(spot)
+            // Touching a thing walks you to it and then does the obvious
+            // thing to it. Where there is no ground, it just acts.
+            game.touch(spot.point, hotspot: spot)
         } label: {
             VStack(spacing: .Compass.xxs) {
                 ZStack {

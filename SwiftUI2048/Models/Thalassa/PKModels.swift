@@ -291,6 +291,16 @@ struct PKScene: Codable, Equatable, Sendable, Identifiable {
     /// Painting name, looked up in Art/backdrops then Art/islands.
     let art: String
     let hotspots: [PKHotspot]
+    /// The ground the player may walk on. Optional so a scene can ship
+    /// before its mesh is authored; such a scene stays tap-only.
+    var walk: PKWalkGrid?
+    /// Where the figure stands when this scene opens. Snapped to the mesh.
+    var spawn: [Double]?
+
+    var spawnPoint: CGPoint? {
+        guard let spawn, spawn.count == 2 else { return nil }
+        return CGPoint(x: spawn[0], y: spawn[1])
+    }
 }
 
 struct PKHotspot: Codable, Equatable, Sendable, Identifiable {

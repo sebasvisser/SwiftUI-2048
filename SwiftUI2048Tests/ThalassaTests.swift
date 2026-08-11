@@ -771,6 +771,132 @@ final class ThalassaTests: XCTestCase {
     }
 }
 
+// MARK: - Walking
+
+/// The walkable ground is authored by hand over a painting, which is exactly
+/// the kind of data that goes quietly wrong. These check the geometry, and
+/// the shipped meshes against the shipped hotspots.
+final class ThalassaWalkTests: XCTestCase {
+
+    /// A room with a wall down the middle and a gap at the bottom.
+    private func room() -> PKWalkGrid {
+        var rows: [String] = []
+        for row in 0..<10 {
+            if row < 5 {
+                rows.append("##########")
+            } else if row < 9 {
+                rows.append("...##.....")
+            } else {
+                rows.append("..........")
+            }
+        }
+        return PKWalkGrid(columns: 10, rows: 10, cells: rows)
+    }
+
+    func testWalkableGroundKnowsItsOwnShape() {
+        let grid = room()
+        XCTAssertTrue(grid.isWalkable(CGPoint(x: 0.05, y: 0.55)))
+        XCTAssertFalse(grid.isWalkable(CGPoint(x: 0.35, y: 0.55)), "that is the wall")
+        XCTAssertFalse(grid.isWalkable(CGPoint(x: 0.5, y: 0.1)), "that is above the ground")
+    }
+
+    func testATapOnAWallSnapsToTheGroundBesideIt() {
+        let grid = room()
+        let snapped = try? XCTUnwrap(grid.nearestWalkable(to: CGPoint(x: 0.35, y: 0.55)))
+        XCTAssertNotNil(snapped)
+        if let snapped { XCTAssertTrue(grid.isWalkable(snapped)) }
+    }
+
+    func testTheRouteGoesRoundTheWallRatherThanThroughIt() throws {
+        let grid = room()
+        let start = CGPoint(x: 0.05, y: 0.55)
+        let end = CGPoint(x: 0.85, y: 0.55)
+        let route = try XCTUnwrap(grid.path(from: start, to: end), "no way round")
+
+        for step in route {
+            XCTAssertTrue(grid.isWalkable(step), "the route walks through a wall at \(step)")
+        }
+        // The only way past the wall is the open bottom row, so the path must
+        // dip into it rather than cutting straight across.
+        XCTAssertTrue(route.contains { $0.y > 0.9 }, "the route ignored the doorway")
+    }
+
+    func testGroundThatDoesNotConnectHasNoRoute() {
+        let grid = PKWalkGrid(columns: 6, rows: 3,
+                              cells: ["..##..", "..##..", "..##.."])
+        XCTAssertNil(grid.path(from: CGPoint(x: 0.1, y: 0.5), to: CGPoint(x: 0.9, y: 0.5)),
+                     "two islands of ground are not one room")
+    }
+
+    func testTheFigureShrinksAsItWalksUpstage() {
+        let near = PKPerspective.height(at: 0.95, near: 1, far: 0.5)
+        let far = PKPerspective.height(at: 0.55, near: 1, far: 0.5)
+        XCTAssertGreaterThan(near, far, "a figure that never changes size is a sticker")
+        XCTAssertEqual(near, PKPerspective.nearHeight, accuracy: 0.02)
+        XCTAssertEqual(far, PKPerspective.farHeight, accuracy: 0.02)
+    }
+
+    func testWalkingArrivesAndRunsItsErrandExactlyOnce() {
+        let walker = PKWalker(at: CGPoint(x: 0, y: 1))
+        walker.walk([CGPoint(x: 0, y: 0.5)], errand: "well")
+
+        var errands: [String] = []
+        for _ in 0..<400 {
+            if let errand = walker.advance(by: 0.05) { errands.append(errand) }
+        }
+        XCTAssertEqual(errands, ["well"], "the errand must fire once, on arrival")
+        XCTAssertFalse(walker.isWalking)
+        XCTAssertEqual(walker.position.y, 0.5, accuracy: 0.001)
+        XCTAssertEqual(walker.facing, .away, "walking up the painting faces away")
+    }
+
+    func testTheFigureTurnsToTheWayItIsGoing() {
+        let walker = PKWalker(at: CGPoint(x: 0.5, y: 0.9))
+        walker.walk([CGPoint(x: 0.9, y: 0.9)])
+        walker.advance(by: 0.2)
+        XCTAssertEqual(walker.facing, .right)
+
+        walker.walk([CGPoint(x: 0.1, y: 0.9)])
+        walker.advance(by: 0.2)
+        XCTAssertEqual(walker.facing, .left)
+    }
+
+    // MARK: The shipped ground
+
+    func testEverySceneHasGroundYouCanStandOnAndReachEverythingFrom() throws {
+        let content = try PKContentLoader.loadBundled(Bundle(for: type(of: self)))
+        let chart = try XCTUnwrap(content.chart)
+
+        for island in chart.islands {
+            for scene in island.allScenes {
+                let grid = try XCTUnwrap(scene.walk,
+                                         "\(island.id)/\(scene.id) has no ground to walk on")
+                XCTAssertGreaterThan(grid.walkableCells.count, 60,
+                                     "\(island.id)/\(scene.id): nowhere to walk")
+
+                let spawn = try XCTUnwrap(scene.spawnPoint, "\(island.id)/\(scene.id): no spawn")
+                let start = try XCTUnwrap(grid.nearestWalkable(to: spawn))
+                XCTAssertTrue(grid.isWalkable(start))
+
+                // Everything in the scene must be reachable on foot from the
+                // spawn — an unreachable hotspot is a quest that cannot be
+                // finished, and it would never show up in a screenshot.
+                for spot in scene.hotspots {
+                    let below = CGPoint(x: spot.x, y: min(1, spot.y + 0.06))
+                    let target = try XCTUnwrap(grid.nearestWalkable(to: below),
+                                               "\(island.id)/\(scene.id)/\(spot.id): nowhere to stand")
+                    XCTAssertNotNil(grid.path(from: start, to: target),
+                                    "\(island.id)/\(scene.id)/\(spot.id) cannot be walked to")
+                }
+
+                let range = grid.verticalRange
+                XCTAssertGreaterThan(range.near, range.far,
+                                     "\(island.id)/\(scene.id): ground has no depth")
+            }
+        }
+    }
+}
+
 // MARK: - The voyage
 
 final class ThalassaVoyageTests: XCTestCase {
@@ -1132,6 +1258,19 @@ final class ThalassaVoyageTests: XCTestCase {
     }
 }
 
+/// Where review renders go. The simulator wipes its temporary directory
+/// between runs, so artifacts are written next to the source tree instead —
+/// located from #filePath so this works on any machine.
+enum PKRenderOut {
+    static func url(_ name: String) -> URL {
+        let here = URL(fileURLWithPath: #filePath)          // .../SwiftUI2048Tests/ThalassaTests.swift
+        let root = here.deletingLastPathComponent().deletingLastPathComponent()
+        let directory = root.appendingPathComponent("build/renders", isDirectory: true)
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        return directory.appendingPathComponent(name)
+    }
+}
+
 // MARK: - Rendering
 
 /// The chart renderer is where a correct model can still show nothing at all.
@@ -1165,8 +1304,7 @@ final class ThalassaRenderTests: XCTestCase {
         let renderer = ImageRenderer(content: view)
         renderer.scale = 2
 
-        let url = URL(fileURLWithPath: NSTemporaryDirectory())
-            .appendingPathComponent("thalassa_chart.png")
+        let url = PKRenderOut.url("thalassa_chart.png")
 
         #if canImport(UIKit)
         let image = try XCTUnwrap(renderer.uiImage, "the chart produced no image at all")
@@ -1200,13 +1338,20 @@ final class ThalassaRenderTests: XCTestCase {
         let island = try XCTUnwrap(game.currentIsland)
         let scene = try XCTUnwrap(game.currentScene, "docking must land in a scene")
 
+        // Walk the figure a little upstage first, so the render shows the
+        // perspective scale doing its job rather than a figure at spawn.
+        if let grid = scene.walk, let walker = game.walker,
+           let route = grid.path(from: walker.position, to: CGPoint(x: 0.62, y: 0.74)) {
+            walker.walk(route)
+            for _ in 0..<400 where walker.isWalking { walker.advance(by: 0.02) }
+        }
+
         let view = PKSceneView(game: game, island: island, scene: scene)
             .frame(width: 390, height: 760)
         let renderer = ImageRenderer(content: view)
         renderer.scale = 2
 
-        let url = URL(fileURLWithPath: NSTemporaryDirectory())
-            .appendingPathComponent("thalassa_scene.png")
+        let url = PKRenderOut.url("thalassa_scene.png")
 
         #if canImport(UIKit)
         let image = try XCTUnwrap(renderer.uiImage, "the scene produced no image at all")

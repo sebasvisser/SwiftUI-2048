@@ -48,8 +48,15 @@ final class PKGameLogic {
     private(set) var isDocked = true
 
     /// The scene the player stands in while docked. Always the island's
-    /// first scene on arrival — you come in from the water.
-    private(set) var currentSceneID: String?
+    /// first scene on arrival — you come in from the water. Setting it puts
+    /// the figure down at that scene's spawn, so every route into a scene
+    /// (arriving, docking, a passage, waking after a wipe) lands the same way.
+    private(set) var currentSceneID: String? {
+        didSet {
+            guard oldValue != currentSceneID else { return }
+            placeWalker(in: currentScene)
+        }
+    }
 
     /// A sheet a hotspot opened: the trade counter, or a person's card.
     enum SceneSheet: Equatable {
@@ -57,6 +64,57 @@ final class PKGameLogic {
         case person(PKResident)
     }
     var sceneSheet: SceneSheet?
+
+    /// The figure walking about the current scene, when the scene has ground
+    /// authored under it. Nil means the scene is tap-only.
+    private(set) var walker: PKWalker?
+
+    /// Sets the figure down where a scene says it should start.
+    private func placeWalker(in scene: PKScene?) {
+        guard let scene, let grid = scene.walk else {
+            walker = nil
+            return
+        }
+        let wanted = scene.spawnPoint ?? CGPoint(x: 0.5, y: 0.9)
+        let start = grid.nearestWalkable(to: wanted) ?? wanted
+        walker = PKWalker(at: start)
+    }
+
+    /// Touching a place walks the figure there. Touching a thing walks the
+    /// figure to it and then does the obvious thing — the LucasArts rule, so
+    /// there is still no verb to choose.
+    func touch(_ point: CGPoint, hotspot: PKHotspot? = nil) {
+        guard let walker, let grid = currentScene?.walk else {
+            if let hotspot { activate(hotspot) }
+            return
+        }
+
+        // Stand next to a thing rather than on top of it.
+        let target = hotspot.map { spot -> CGPoint in
+            let below = CGPoint(x: spot.x, y: min(1, spot.y + 0.06))
+            return grid.nearestWalkable(to: below) ?? below
+        } ?? point
+
+        guard let route = grid.path(from: walker.position, to: target) else {
+            // No ground connects them: act anyway rather than refuse in
+            // silence, which would read as the game ignoring the tap.
+            if let hotspot { activate(hotspot) }
+            return
+        }
+        if route.isEmpty {
+            if let hotspot { activate(hotspot) }
+            return
+        }
+        walker.walk(route, errand: hotspot?.id)
+    }
+
+    /// Called from the scene's clock. Runs the errand on arrival.
+    func advanceWalk(by delta: TimeInterval) {
+        guard let walker, sceneSheet == nil, !dialogueRunner.isActive else { return }
+        guard let errand = walker.advance(by: delta) else { return }
+        guard let spot = currentScene?.hotspots.first(where: { $0.id == errand }) else { return }
+        activate(spot)
+    }
 
     /// What this crossing will meet, decided from the run's stream when the
     /// lines come off. The voyage only knows the WHERE; this is the WHAT.
