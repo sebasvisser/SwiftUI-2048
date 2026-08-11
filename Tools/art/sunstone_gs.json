@@ -1,0 +1,354 @@
+{
+ "_comment": "Sunstone, remade as a Golden Sun homage: GBA-era 3/4 top-down pixel art, square tiles. TILE ORDER IS A CONTRACT — the assets below run in LEGEND order from Tools/maps/build_maps.py, index 1 = t01_dirt. Never put a proper name in a subject; the API refuses those.",
+ "output": "Tools/art/src/sunstone_gs",
+ "style": "GAME BOY ADVANCE JRPG PIXEL ART, in the exact manner of early-2000s Camelot/Nintendo handheld role-playing games. Hand-placed pixels, crisp hard edges, NO anti-aliasing, NO blur, NO gradients, NO drop shadows, NO outlines in pure black. A small palette per tile — four to six flat colours with simple two-step dithered shading.\n\nVIEWPOINT: three-quarter top-down, as though standing back and looking down at the ground at about sixty degrees. NOT flat overhead, NOT isometric, NOT a diamond. The tile is a SQUARE and the ground plane fills it.\n\nLIGHT: a single soft light from the UPPER LEFT in every single tile, so the set stays coherent when the tiles are laid beside each other.\n\nWORLD: a sun-bleached Mediterranean island of pale stone, dust, olive and dry grass, long abandoned and half-reclaimed. Warm and bright, not grim.\n\nRestrict every colour to this palette: #2E2118 #4A382A #6B523C #8A6B4E #A98A66 #C6A883 #DEC5A0 #EFDCBE #B8A489 #D2C0A2 #E8DCC2 #F6EEDC #7A3418 #A04820 #C45B28 #E07848 #D95B43 #F09060 #22301A #334522 #3A5226 #4A6B28 #6B8F3C #92B85A #B6D084 #D6E5AC #2A2E33 #43494F #5E666E #7C858E #9AA3AB #B8C0C6 #D6DCE0 #EFF2F4 #0D2D42 #1B4965 #2D6A8F #0077B6 #48CAE4 #6AD8F0 #CAF0F8 #8A5A12 #C08A1E #F4B942 #FAD87A #FFF0BE #12100E #1A1A1A #FFF8F0 #FFFFFF\n\nNO text, NO lettering, NO watermark, NO signature, NO border, NO frame, NO grid lines.",
+ "chain_instruction": "MATCH THE REFERENCE IMAGE EXACTLY: the same pixel density and apparent resolution, the same palette, the same dithering, the same upper-left light, the same three-quarter top-down viewpoint. These tiles are laid edge to edge in one map and must look like one artist drew the whole sheet in one sitting.",
+ "templates": {
+  "ground": {
+   "category": "tiles",
+   "aspect": "1:1",
+   "resolution": "1K",
+   "size": "32x32",
+   "seamless": true,
+   "quantise": true,
+   "trim_border": true,
+   "format": "png",
+   "prompt": "A SINGLE SEAMLESSLY TILEABLE GROUND TEXTURE seen from DIRECTLY ABOVE, flat and face-on, filling the whole square edge to edge and repeating cleanly on all four sides.\n\nABSOLUTELY NOT a cube. NOT a diamond. NOT isometric. NOT a three-dimensional block. NOT an object sitting on a background. There is NO background, NO white space, NO empty corner and NO drop shadow: the texture reaches all four edges of the square.\n\nIT MUST READ AS A SURFACE, NOT A PICTURE. It is repeated hundreds of times across a map, so: NO single distinctive feature that would obviously repeat, NO focal point, NO large object. ABSOLUTELY UNIFORM BRIGHTNESS across the whole square — corners, edges and centre the same lightness. NO vignette, NO lighting gradient, NO cast shadow across the tile.\n\nCRITICAL — PIXEL SCALE. The image must be built from EXACTLY 32 by 32 LARGE FLAT SQUARE BLOCKS of colour, like a chunky mosaic seen close up. Every block is one flat colour with hard straight edges and there is NO detail smaller than one block. Think cross-stitch: coarse, blocky, deliberate. If a feature cannot be drawn in three or four blocks, leave it out.",
+   "palette": "tileset"
+  },
+  "block": {
+   "category": "tiles",
+   "aspect": "1:1",
+   "resolution": "1K",
+   "size": "32x32",
+   "quantise": true,
+   "trim_border": true,
+   "format": "png",
+   "prompt": "A SINGLE SOLID MAP FEATURE filling the whole square edge to edge, drawn so identical squares butt together left-to-right and top-to-bottom into one continuous mass.\n\nSeen face-on from slightly above, the way a wall is drawn in a 2D role-playing game: a narrow LIT TOP EDGE along the top of the square, and below it the FACE of the thing in shadow. That contrast is how height reads.\n\nABSOLUTELY NOT a cube. NOT a diamond. NOT isometric. NOT an object on a background. There is NO background, NO white space, NO transparency, NO empty corner: the feature fills all four edges of the square.\n\nCRITICAL — PIXEL SCALE. The image must be built from EXACTLY 32 by 32 LARGE FLAT SQUARE BLOCKS of colour, like a chunky mosaic. Every block is one flat colour with hard edges and there is NO detail smaller than one block.",
+   "palette": "tileset"
+  },
+  "prop": {
+   "category": "tiles",
+   "aspect": "1:1",
+   "resolution": "1K",
+   "size": "32x32",
+   "key_out": true,
+   "quantise": true,
+   "trim_border": true,
+   "format": "png",
+   "prompt": "A SINGLE SMALL OBJECT, cut out, seen from the same three-quarter top-down angle. It sits centred, filling most of the square with a little clear space at the edges, and its base is at the BOTTOM of the square so it will stand correctly on a floor tile. It has a small dark contact shadow directly beneath it and nothing else.\n\nBACKGROUND OVERRIDE — THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255,0,255), edge to edge, absolutely uniform, NO gradient, NO texture, NO ground, NO grass, NO soil beneath the object. The magenta is a keying colour and will be deleted.\n\nCRITICAL — PIXEL SCALE. The image must be built from EXACTLY 32 by 32 LARGE FLAT SQUARE BLOCKS of colour, like a chunky mosaic seen close up. Every block is one single flat colour with hard straight edges and there is NO detail of any kind smaller than one block. Think of it as a knitted or cross-stitch pattern: coarse, blocky and deliberate. NOT fine detail, NOT a photograph, NOT smooth shading, NOT thin lines. If a feature cannot be drawn in three or four blocks, leave it out.",
+   "palette": "tileset"
+  },
+  "walker": {
+   "category": "sprites",
+   "aspect": "1:1",
+   "resolution": "1K",
+   "size": "32x48",
+   "key_out": true,
+   "quantise": true,
+   "format": "png",
+   "prompt": "A SINGLE HUMAN CHARACTER SPRITE for a Game Boy Advance role-playing game, full body, standing, seen from the three-quarter top-down angle the maps use. Small heroic proportions: a large expressive head, a compact body, simple readable clothing shapes, no facial detail beyond eyes. Crisp pixels, a handful of flat colours, two-step shading, light from the upper left.\n\nBACKGROUND OVERRIDE — THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255,0,255), edge to edge, absolutely uniform, with NO shadow and NO ground beneath the figure. The figure must not touch any edge. The magenta is a keying colour and will be deleted.\n\nNO text, NO border, NO frame.\n\nCRITICAL — PIXEL SCALE. The image must be built from EXACTLY 32 by 32 LARGE FLAT SQUARE BLOCKS of colour, like a chunky mosaic seen close up. Every block is one single flat colour with hard straight edges and there is NO detail of any kind smaller than one block. Think of it as a knitted or cross-stitch pattern: coarse, blocky and deliberate. NOT fine detail, NOT a photograph, NOT smooth shading, NOT thin lines. If a feature cannot be drawn in three or four blocks, leave it out.",
+   "palette": "tileset"
+  }
+ },
+ "assets": [
+  {
+   "id": "t01_dirt",
+   "template": "ground",
+   "reference": [],
+   "subject": "SUBJECT: dry pale brown earth. Two or three close tones of warm tan in an irregular mottle of blocks. A very few slightly darker blocks for small stones."
+  },
+  {
+   "id": "t02_dirt_stony",
+   "template": "ground",
+   "reference": [
+    "t01_dirt"
+   ],
+   "subject": "SUBJECT: the same earth, a little cooler and darker, with a handful of grey pebble blocks scattered through it."
+  },
+  {
+   "id": "t03_paving",
+   "template": "ground",
+   "reference": [],
+   "subject": "SUBJECT: stone paving. Four large pale grey slabs filling the square, separated by single darker blocks as the joins. Simple and bold."
+  },
+  {
+   "id": "t04_paving_old",
+   "template": "ground",
+   "reference": [
+    "t03_paving"
+   ],
+   "subject": "SUBJECT: older paving. Three or four large slabs of slightly different pale greys, joins of single darker blocks, one small patch of moss green."
+  },
+  {
+   "id": "t05_grass_short",
+   "template": "ground",
+   "reference": [],
+   "subject": "SUBJECT: short GREEN grass, clearly green. An irregular mottle of two or three olive greens in blocks, a few darker green blocks as clumps. NOT brown, NOT tan, NOT earth."
+  },
+  {
+   "id": "t06_grass_dry",
+   "template": "ground",
+   "reference": [
+    "t05_grass_short"
+   ],
+   "subject": "SUBJECT: dry grass. An irregular mottle of straw gold and pale olive blocks. NOT pink, NOT red."
+  },
+  {
+   "id": "t07_grass_long",
+   "template": "ground",
+   "reference": [
+    "t05_grass_short"
+   ],
+   "subject": "SUBJECT: long grass, darker. A mottle of deep olive blocks with short vertical runs of two or three blocks standing up as blades."
+  },
+  {
+   "id": "t08_sand",
+   "template": "ground",
+   "reference": [
+    "t01_dirt"
+   ],
+   "subject": "SUBJECT: pale sand. A soft mottle of two warm off-white tones in blocks, almost even."
+  },
+  {
+   "id": "t09_boardwalk",
+   "template": "ground",
+   "reference": [],
+   "subject": "SUBJECT: weathered timber decking, planks running in one direction, silvered grey-brown wood with visible grain and thin dark gaps."
+  },
+  {
+   "id": "t10_floorboards",
+   "template": "ground",
+   "reference": [
+    "t09_boardwalk"
+   ],
+   "subject": "SUBJECT: indoor wooden floorboards, warmer and cleaner than outdoor decking, planks running in one direction, tight joins."
+  },
+  {
+   "id": "t11_flagstones",
+   "template": "ground",
+   "reference": [
+    "t03_paving"
+   ],
+   "subject": "SUBJECT: indoor flagstones, cool pale grey, large regular slabs, smooth and swept, faint joins."
+  },
+  {
+   "id": "t12_water_deep",
+   "template": "ground",
+   "reference": [],
+   "subject": "SUBJECT: deep BLUE water. A mottle of two or three mid-to-dark blues in blocks, with a few lighter blue blocks as highlights. No shore, no foam."
+  },
+  {
+   "id": "t13_water_shallow",
+   "template": "ground",
+   "reference": [
+    "t12_water_deep"
+   ],
+   "subject": "SUBJECT: shallow clear water over pale sand, bright turquoise, the sand faintly visible through it, gentle ripple. No shoreline."
+  },
+  {
+   "id": "t14_cliff",
+   "template": "block",
+   "reference": [],
+   "subject": "SUBJECT: a pale limestone cliff seen from three-quarter above: a narrow band of dry scrub along the very top, and below it a tall GREY ROCK FACE of stacked blocky strata with a lit upper edge and darker crevices. It fills the square and joins left and right into a continuous wall."
+  },
+  {
+   "id": "t15_crag",
+   "template": "block",
+   "reference": [
+    "t14_cliff"
+   ],
+   "subject": "SUBJECT: a rougher broken crag of the same limestone, more jagged and irregular than a cliff face, darker crevices. Tiles horizontally."
+  },
+  {
+   "id": "t16_wall_interior",
+   "template": "block",
+   "reference": [
+    "t14_cliff"
+   ],
+   "subject": "SUBJECT: an interior plastered stone wall seen from three-quarter top-down: a narrow lit top edge along the top of the square and below it a flat pale plaster face with faint stone courses showing through. Tiles horizontally."
+  },
+  {
+   "id": "t17_roof",
+   "template": "block",
+   "reference": [],
+   "subject": "SUBJECT: a terracotta roof of clay barrel tiles: horizontal rows of warm orange-red blocks with a darker red block line between each row. Bold and simple. It fills the square and joins in every direction."
+  },
+  {
+   "id": "t18_tree_olive",
+   "template": "prop",
+   "reference": [],
+   "subject": "SUBJECT: a single olive tree with a gnarled pale trunk and a rounded silver-green canopy."
+  },
+  {
+   "id": "t19_cypress",
+   "template": "prop",
+   "reference": [
+    "t18_tree_olive"
+   ],
+   "subject": "SUBJECT: a single tall narrow cypress tree, dark green, a slim vertical spire."
+  },
+  {
+   "id": "t20_boulder",
+   "template": "prop",
+   "reference": [],
+   "subject": "SUBJECT: a single rounded limestone boulder, warm grey, one lit face and one shadowed."
+  },
+  {
+   "id": "t21_bush",
+   "template": "prop",
+   "reference": [
+    "t18_tree_olive"
+   ],
+   "subject": "SUBJECT: a low round shrub of small dark green leaves, no trunk visible."
+  },
+  {
+   "id": "t22_flowers",
+   "template": "prop",
+   "reference": [
+    "t18_tree_olive"
+   ],
+   "subject": "SUBJECT: a small clump of wild flowers, low green leaves with a scatter of tiny gold and white blooms."
+  },
+  {
+   "id": "t23_doorway",
+   "template": "prop",
+   "reference": [
+    "t20_boulder"
+   ],
+   "subject": "SUBJECT: a doorway seen head-on in a pale plaster wall: a dark open rectangular opening with a simple stone lintel and threshold step. The opening reads as somewhere you walk into."
+  },
+  {
+   "id": "t24_fence",
+   "template": "prop",
+   "reference": [],
+   "subject": "SUBJECT: a section of weathered timber fence, two horizontal rails on posts, running left to right across the square so that sections join end to end."
+  },
+  {
+   "id": "t25_amphora",
+   "template": "prop",
+   "reference": [
+    "t24_fence"
+   ],
+   "subject": "SUBJECT: a single large terracotta storage jar with two handles, standing upright."
+  },
+  {
+   "id": "t26_barrel",
+   "template": "prop",
+   "reference": [
+    "t24_fence"
+   ],
+   "subject": "SUBJECT: a single wooden barrel with iron hoops, standing upright."
+  },
+  {
+   "id": "t27_cart",
+   "template": "prop",
+   "reference": [
+    "t24_fence"
+   ],
+   "subject": "SUBJECT: a small two-wheeled wooden handcart, seen from three-quarter above, empty, its shafts resting down."
+  },
+  {
+   "id": "t28_well",
+   "template": "prop",
+   "reference": [
+    "t20_boulder"
+   ],
+   "subject": "SUBJECT: a round stone well head with a low wall, two timber uprights and a crossbar above it."
+  },
+  {
+   "id": "t29_rubble",
+   "template": "prop",
+   "reference": [
+    "t20_boulder"
+   ],
+   "subject": "SUBJECT: a low pile of broken masonry and fallen stone."
+  },
+  {
+   "id": "t30_campfire",
+   "template": "prop",
+   "reference": [
+    "t20_boulder"
+   ],
+   "subject": "SUBJECT: a ring of stones around cold grey ash and two charred sticks. No flame."
+  },
+  {
+   "id": "t31_tuft",
+   "template": "prop",
+   "reference": [
+    "t18_tree_olive"
+   ],
+   "subject": "SUBJECT: a small sparse tuft of dry scrub grass, low and thin."
+  },
+  {
+   "id": "t32_debris",
+   "template": "prop",
+   "reference": [
+    "t20_boulder"
+   ],
+   "subject": "SUBJECT: a scatter of small debris on the ground: a broken tile, a stick, a few pebbles. Very low and flat."
+  },
+  {
+   "id": "w_hero_down",
+   "template": "walker",
+   "reference": [],
+   "subject": "SUBJECT: a young traveller in a short sand-coloured tunic with a blue sash and a brown belt, dark hair, facing the VIEWER (walking toward the camera), arms at sides."
+  },
+  {
+   "id": "w_hero_up",
+   "template": "walker",
+   "reference": [
+    "w_hero_down"
+   ],
+   "subject": "SUBJECT: the SAME traveller in the SAME clothes seen from BEHIND, facing away from the viewer, back of the head, no face."
+  },
+  {
+   "id": "w_hero_side",
+   "template": "walker",
+   "reference": [
+    "w_hero_down"
+   ],
+   "subject": "SUBJECT: the SAME traveller in the SAME clothes seen in profile from the SIDE, facing to the RIGHT of frame."
+  },
+  {
+   "id": "w_elder",
+   "template": "walker",
+   "reference": [
+    "w_hero_down"
+   ],
+   "subject": "SUBJECT: an old villager in a long dust-coloured robe with a stooped back and white hair, facing the VIEWER."
+  },
+  {
+   "id": "w_woman",
+   "template": "walker",
+   "reference": [
+    "w_hero_down"
+   ],
+   "subject": "SUBJECT: a village woman in a long olive-green skirt and a pale headscarf, facing the VIEWER."
+  },
+  {
+   "id": "w_child",
+   "template": "walker",
+   "reference": [
+    "w_hero_down"
+   ],
+   "subject": "SUBJECT: a small child in a plain short terracotta-red tunic, notably shorter than the other figures, facing the VIEWER."
+  },
+  {
+   "id": "w_smith",
+   "template": "walker",
+   "reference": [
+    "w_hero_down"
+   ],
+   "subject": "SUBJECT: a broad-shouldered worker in a heavy leather apron over a dark shirt, sleeves rolled, facing the VIEWER."
+  },
+  {
+   "id": "w_warden",
+   "template": "walker",
+   "reference": [
+    "w_hero_down"
+   ],
+   "subject": "SUBJECT: a robed keeper in deep blue with gold trim at the hem and a staff held upright in one hand, facing the VIEWER."
+  }
+ ]
+}

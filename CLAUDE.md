@@ -335,6 +335,19 @@ beaten captains unlock routes ("their chart"). It still shares `TMDialogue`,
 `TMRandomSource` and `TMImageLoader`. Canon: the lighthouse lamp has NEVER
 gone out; nothing may show it dark. Design doc: `docs/thalassa-voyage.md`.
 
+## Sunstone (the Golden Sun homage)
+
+Sunstone renders as **GBA three-quarter top-down on square tiles**, not
+isometric — `TilemapCanvasView` with `Art/tiles/sunstone_tiles.png`. Its four
+abilities are Psynergy by another name, which is why the homage fits. The
+tileset is index-addressed and **its order is a contract** with `LEGEND` +
+`DECOR_LEGEND` in `Tools/maps/build_maps.py`; `Tools/art/pack_sunstone_gs.sh`
+holds the list. Two art-pipeline rules learned here, both in
+`docs/sunstone-golden-sun.md`: pixel tiles quantise to `--palette tileset`
+(the Compass palette is a UI palette with no brown in it), and every tile
+prompt carries the mosaic rule, because a model asked for pixel art at 1K
+draws 1024px detail that becomes noise at 32px.
+
 ## The tilemap engine
 
 `Models/Tilemap/` + `Views/Tilemap/` is used by Sunstone and is the thing to

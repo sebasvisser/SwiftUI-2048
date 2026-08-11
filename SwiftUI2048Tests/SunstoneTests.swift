@@ -621,3 +621,60 @@ final class SunstonePlazaRenderTests: XCTestCase {
         #endif
     }
 }
+
+// MARK: - Golden Sun rendering
+
+/// The tileset is index-addressed and its order is a contract with the map
+/// compiler. If those two disagree the world still renders — just wrongly —
+/// so this draws real maps and writes them out to be looked at.
+final class SunstoneTileRenderTests: XCTestCase {
+
+    private func bundle() -> Bundle { Bundle(for: type(of: self)) }
+
+    func testTheTilesetLoadsEveryIndexTheLegendUses() throws {
+        let tileset = try XCTUnwrap(TMTileset(name: "sunstone_tiles", bundle: bundle()),
+                                    "no tileset in the bundle")
+        // LEGEND runs 1...17 for terrain, DECOR_LEGEND 18...32 for props.
+        for index in 1...32 {
+            XCTAssertNotNil(tileset.tile(index),
+                            "tile \(index) is missing — the sheet is short of the legend")
+        }
+    }
+
+    @MainActor
+    func testTheVillageRendersInTiles() throws {
+        let maps = try TMMapLoader.loadAll(in: "Maps/Sunstone", bundle: bundle())
+        let map = try XCTUnwrap(maps["village"])
+        let world = TMWorld(maps: [map.id: map], startMap: map.id)
+        let tileset = TMTileset(name: "sunstone_tiles", bundle: bundle())
+        let sprites = TMSpriteAtlas(name: "sunstone_sprites", bundle: bundle())
+
+        let view = TilemapCanvasView(world: world, tileset: tileset, sprites: sprites,
+                                     actorName: "hero", tileSide: 48)
+            .frame(width: 528, height: 800)
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 2
+
+        let url = GSRenderOut.url("sunstone_village.png")
+        #if canImport(UIKit)
+        let image = try XCTUnwrap(renderer.uiImage, "the village produced no image")
+        try XCTUnwrap(image.pngData()).write(to: url)
+        #else
+        let image = try XCTUnwrap(renderer.nsImage)
+        let rep = try XCTUnwrap(NSBitmapImageRep(data: image.tiffRepresentation ?? Data()))
+        try XCTUnwrap(rep.representation(using: .png, properties: [:])).write(to: url)
+        #endif
+        print("VILLAGE RENDERED: \(url.path)")
+        XCTAssertGreaterThan(image.size.width, 0)
+    }
+}
+
+enum GSRenderOut {
+    static func url(_ name: String) -> URL {
+        let here = URL(fileURLWithPath: #filePath)
+        let root = here.deletingLastPathComponent().deletingLastPathComponent()
+        let directory = root.appendingPathComponent("build/renders", isDirectory: true)
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        return directory.appendingPathComponent(name)
+    }
+}

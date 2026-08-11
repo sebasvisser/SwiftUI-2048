@@ -10,7 +10,7 @@ import SwiftUI
 struct SunstoneView: View {
 
     @State private var game = GSGameLogic()
-    @State private var tileset: TMTileset? = TMTileset(name: "thalassa_overworld")
+    @State private var tileset: TMTileset? = TMTileset(name: "sunstone_tiles")
     @State private var sprites: TMSpriteAtlas? = TMSpriteAtlas(name: "sunstone_sprites")
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -70,8 +70,14 @@ struct SunstoneView: View {
     private var worldScreen: some View {
         VStack(spacing: 0) {
             if let world = game.world {
-                // The world is drawn, not tiled: see docs/art-bible.md §5.
-                ISOWorldView(scene: ISOScene(map: world.map), world: world)
+                // Golden Sun's grammar: three-quarter top-down on square
+                // tiles, the camera following the walker. See
+                // docs/sunstone-golden-sun.md.
+                GeometryReader { proxy in
+                    TilemapCanvasView(world: world, tileset: tileset, sprites: sprites,
+                                      actorName: "hero",
+                                      tileSide: tileSide(for: proxy.size))
+                }
                 GSWorldControls(game: game, world: world)
             } else {
                 message(icon: "map", text: "No maps are bundled.")
@@ -97,9 +103,14 @@ struct SunstoneView: View {
         return lines
     }
 
+    /// Golden Sun showed about fifteen tiles across a handheld screen. Ours
+    /// is a phone held upright, so the width is the constraint: eleven tiles
+    /// across keeps a character legible without pressing the camera into
+    /// their face. Snapped to a whole multiple of the 32px source, because a
+    /// fractional scale is what turns pixel art to mush.
     private func tileSide(for size: CGSize) -> CGFloat {
-        let target = min(size.width, size.height) / 11
-        return max(16, (target / 8).rounded(.down) * 8)
+        let target = size.width / 11
+        return max(32, (target / 16).rounded(.down) * 16)
     }
 
     @ViewBuilder

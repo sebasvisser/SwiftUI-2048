@@ -204,6 +204,13 @@ final class TMWorld {
             // the isometric painter draws that solid after the figure, and a
             // villager half-swallowed by a wall reads as a spawn bug, not a
             // stroll.
+            //
+            // This also happens to keep villagers out of doorways, which
+            // would otherwise wall off half a map with no way to ask them to
+            // move: every one-tile gap has two opposite blocked neighbours,
+            // so either its south or its east is solid and the rule above
+            // already refuses it. A separate chokepoint check was written,
+            // measured against this, and deleted as dead code.
             let south = TMPoint(x: target.x, y: target.y + 1)
             let east = TMPoint(x: target.x + 1, y: target.y)
             if map.contains(south), map.isBlocked(south) { continue }

@@ -65,6 +65,32 @@ PALETTE_HEX = [
     "#7B4FA2",
 ]
 
+# The tileset palette. The Compass palette above is a *user interface*
+# palette: its only earth tones are four saturated terracottas, with no
+# neutral brown, tan or ochre anywhere. Grade a gouache painting toward it and
+# the result is lovely; snap a 32px ground tile to it and "warm grey-brown
+# dust" can only land on grey or orange, which is exactly what happened the
+# first time. A pixel tileset needs its own ramps, so it gets them — hues
+# chosen to sit beside Compass rather than argue with it.
+TILESET_PALETTE_HEX = [
+    # Earth: the ramp Compass has no room for.
+    "#2E2118", "#4A382A", "#6B523C", "#8A6B4E", "#A98A66", "#C6A883", "#DEC5A0", "#EFDCBE",
+    # Dust and sand.
+    "#B8A489", "#D2C0A2", "#E8DCC2", "#F6EEDC",
+    # Terracotta and roof.
+    "#7A3418", "#A04820", "#C45B28", "#E07848", "#D95B43", "#F09060",
+    # Foliage: olive through sage, warm rather than emerald.
+    "#22301A", "#334522", "#3A5226", "#4A6B28", "#6B8F3C", "#92B85A", "#B6D084", "#D6E5AC",
+    # Stone: cool greys with a touch of warmth.
+    "#2A2E33", "#43494F", "#5E666E", "#7C858E", "#9AA3AB", "#B8C0C6", "#D6DCE0", "#EFF2F4",
+    # Water.
+    "#0D2D42", "#1B4965", "#2D6A8F", "#0077B6", "#48CAE4", "#6AD8F0", "#CAF0F8",
+    # Sun and lamplight.
+    "#8A5A12", "#C08A1E", "#F4B942", "#FAD87A", "#FFF0BE",
+    # Ink and white.
+    "#12100E", "#1A1A1A", "#FFF8F0", "#FFFFFF",
+]
+
 KEY_COLOUR = (255, 0, 255)      # the magenta every sprite is generated on
 
 
@@ -74,6 +100,7 @@ def hex_to_rgb(h):
 
 
 PALETTE = [hex_to_rgb(h) for h in PALETTE_HEX]
+TILESET_PALETTE = [hex_to_rgb(h) for h in TILESET_PALETTE_HEX]
 
 # Luma weights. Perceived distance is not Euclidean in RGB: the eye is far more
 # sensitive to green than to blue, so an unweighted nearest-neighbour picks
@@ -91,10 +118,21 @@ def distance2(c1, c2):
 _NEAREST_CACHE = {}
 
 
+# Which ramp `nearest` snaps to. Swapped once, up front, by --palette.
+ACTIVE_PALETTE = PALETTE
+
+
+def use_palette(name):
+    """Choose the ramp. 'tileset' for pixel ground art, 'compass' otherwise."""
+    global ACTIVE_PALETTE
+    ACTIVE_PALETTE = TILESET_PALETTE if name == "tileset" else PALETTE
+    _NEAREST_CACHE.clear()
+
+
 def nearest(colour):
     hit = _NEAREST_CACHE.get(colour)
     if hit is None:
-        hit = min(PALETTE, key=lambda p: distance2(colour, p))
+        hit = min(ACTIVE_PALETTE, key=lambda p: distance2(colour, p))
         _NEAREST_CACHE[colour] = hit
     return hit
 
@@ -495,6 +533,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--size", help="Exact output size, e.g. 512x512")
     ap.add_argument("--key-out", action="store_true", help="Cut the magenta background")
+    ap.add_argument("--palette", choices=("compass", "tileset"), default="compass",
+                    help="Which ramp to snap or grade toward. 'tileset' adds the "
+                         "earth and stone ramps a 32px ground tile needs.")
     ap.add_argument("--quantise", action="store_true",
                     help="Snap to the palette. Pixel art only — it posterises painterly work.")
     ap.add_argument("--grade", type=float, metavar="STRENGTH",
@@ -514,6 +555,8 @@ def main():
     ap.add_argument("--tile-size", type=int, default=32)
     ap.add_argument("--columns", type=int, default=4)
     args = ap.parse_args()
+
+    use_palette(args.palette)
 
     if args.pack:
         pack(args.pack, args.out)
