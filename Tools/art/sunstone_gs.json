@@ -353,6 +353,62 @@
     "w_hero_down"
    ],
    "subject": "SUBJECT: a robed keeper in deep blue with gold trim at the hem and a staff held upright in one hand, facing the VIEWER."
+  },
+  {
+   "id": "t33_dirt_b",
+   "template": "ground",
+   "reference": [
+    "t01_dirt"
+   ],
+   "subject": "SUBJECT: dry pale earth, the SAME flat base colour as the reference and the SAME tiny pale flecks, but with the flecks in DIFFERENT positions. ABSOLUTELY NO stones, NO pebbles, NO rocks, NO dark blobs, NO shapes of any kind — nothing larger than a single block."
+  },
+  {
+   "id": "t34_dirt_c",
+   "template": "ground",
+   "reference": [
+    "t01_dirt"
+   ],
+   "subject": "SUBJECT: dry pale earth, the SAME flat base colour as the reference, almost entirely plain, with only two or three tiny pale flecks in the whole square. ABSOLUTELY NO stones, NO pebbles, NO rocks, NO dark blobs, NO shapes larger than a single block."
+  },
+  {
+   "id": "t35_grass_b",
+   "template": "ground",
+   "reference": [
+    "t05_grass_short"
+   ],
+   "subject": "SUBJECT: short green grass, ALMOST COMPLETELY UNIFORM, the SAME base green as the reference, with the three or four darker green blocks in DIFFERENT positions. NO speckle."
+  },
+  {
+   "id": "t36_grass_c",
+   "template": "ground",
+   "reference": [
+    "t05_grass_short"
+   ],
+   "subject": "SUBJECT: short green grass, ALMOST COMPLETELY UNIFORM, the SAME base green as the reference, with just TWO darker blocks placed differently, and one single tiny pale bloom block. NO speckle."
+  },
+  {
+   "id": "t37_paving_b",
+   "template": "ground",
+   "reference": [
+    "t03_paving"
+   ],
+   "subject": "SUBJECT: stone paving, the SAME pale grey and the SAME join colour as the reference, but the slab division running the OTHER way: two wide slabs stacked, rather than four squares."
+  },
+  {
+   "id": "t38_sand_b",
+   "template": "ground",
+   "reference": [
+    "t08_sand"
+   ],
+   "subject": "SUBJECT: pale sand, ALMOST COMPLETELY UNIFORM, the SAME warm off-white as the reference, with two barely-darker blocks in different positions. NO speckle."
+  },
+  {
+   "id": "t39_grass_long_b",
+   "template": "ground",
+   "reference": [
+    "t07_grass_long"
+   ],
+   "subject": "SUBJECT: long grass, the SAME deeper olive as the reference, with the short vertical blades in DIFFERENT positions. NO speckle."
   }
  ]
 }

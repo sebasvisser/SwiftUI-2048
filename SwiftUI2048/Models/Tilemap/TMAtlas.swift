@@ -36,6 +36,28 @@ final class TMTileset {
     let columns: Int
     private var tiles: [CGImage?]
 
+    /// Interchangeable twins of a ground tile, keyed by the base index.
+    ///
+    /// Golden Sun's ground provably does not repeat at any tile pitch: it
+    /// scatters several near-identical variants of each surface. Stamping one
+    /// grass tile everywhere is the classic homage failure, and the grid it
+    /// produces is the thing the eye picks out first. Scattering is done here,
+    /// from the tile's own coordinates, so no map changes and the same tile is
+    /// the same every time it is drawn.
+    private var variants: [Int: [Int]] = [:]
+
+    /// Which image to use for a base tile at a given place on the map.
+    func variant(of index: Int, x: Int, y: Int) -> Int {
+        guard let twins = variants[index], !twins.isEmpty else { return index }
+        // A cheap spatial hash. Deterministic, and uncorrelated enough between
+        // neighbours that the scatter reads as natural rather than striped.
+        var hash = UInt32(bitPattern: Int32(truncatingIfNeeded: x &* 73856093))
+        hash ^= UInt32(bitPattern: Int32(truncatingIfNeeded: y &* 19349663))
+        hash = hash &* 2654435761
+        let choice = Int(hash >> 16) % (twins.count + 1)
+        return choice == 0 ? index : twins[choice - 1]
+    }
+
     /// Slices the sheet immediately; `nil` if the image is missing or unusable.
     init?(name: String, tileSize: Int = 32, bundle: Bundle = TMBundle.current) {
         guard let sheet = TMImageLoader.cgImage(named: name,
@@ -57,6 +79,18 @@ final class TMTileset {
             }
         }
         self.tiles = sliced
+
+        // The variant manifest sits beside the sheet and is optional: a
+        // tileset without one simply never scatters.
+        if let url = bundle.url(forResource: name, withExtension: "json",
+                                subdirectory: "Art/tiles"),
+           let data = try? Data(contentsOf: url),
+           let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+           let table = root["variants"] as? [String: [Int]] {
+            for (key, twins) in table {
+                if let base = Int(key) { variants[base] = twins }
+            }
+        }
     }
 
     var count: Int { tiles.count }

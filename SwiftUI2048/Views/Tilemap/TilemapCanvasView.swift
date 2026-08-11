@@ -86,7 +86,8 @@ struct TilemapCanvasView: View {
                 for x in firstX...lastX {
                     let point = TMPoint(x: x, y: y)
                     guard let index = map.groundTile(at: point),
-                          let image = tileset.tile(index) else { continue }
+                          let image = tileset.tile(tileset.variant(of: index, x: x, y: y))
+                    else { continue }
                     let origin = screen(Double(x), Double(y))
                     context.draw(
                         Image(decorative: image, scale: 1).interpolation(.none),

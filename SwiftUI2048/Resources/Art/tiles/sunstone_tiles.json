@@ -1,0 +1,22 @@
+{
+ "_comment": "Ground variants. Golden Sun's ground never repeats at a tile pitch; it scatters near-identical twins. The renderer picks one from the tile's own coordinates, so this needs no map change and stays deterministic.",
+ "variants": {
+  "1": [
+   33,
+   34
+  ],
+  "3": [
+   37
+  ],
+  "5": [
+   35,
+   36
+  ],
+  "7": [
+   39
+  ],
+  "8": [
+   38
+  ]
+ }
+}
