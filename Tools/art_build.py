@@ -127,6 +127,8 @@ def build(manifest_path, only, force, dry_run, keep_raw):
             post.append("--seamless")
         if template.get("key_out"):
             post.append("--key-out")
+        if template.get("max_colours"):
+            post += ["--max-colours", str(template["max_colours"])]
         if template.get("palette"):
             post += ["--palette", template["palette"]]
         if template.get("quantise"):

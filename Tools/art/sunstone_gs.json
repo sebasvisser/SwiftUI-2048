@@ -14,7 +14,8 @@
    "trim_border": true,
    "format": "png",
    "prompt": "A SINGLE SEAMLESSLY TILEABLE GROUND TEXTURE seen from DIRECTLY ABOVE, flat and face-on, filling the whole square edge to edge and repeating cleanly on all four sides.\n\nABSOLUTELY NOT a cube. NOT a diamond. NOT isometric. NOT a three-dimensional block. NOT an object sitting on a background. There is NO background, NO white space, NO empty corner and NO drop shadow: the texture reaches all four edges of the square.\n\nIT MUST READ AS A SURFACE, NOT A PICTURE. It is repeated hundreds of times across a map, so: NO single distinctive feature that would obviously repeat, NO focal point, NO large object. ABSOLUTELY UNIFORM BRIGHTNESS across the whole square — corners, edges and centre the same lightness. NO vignette, NO lighting gradient, NO cast shadow across the tile.\n\nCRITICAL — PIXEL SCALE. The image must be built from EXACTLY 32 by 32 LARGE FLAT SQUARE BLOCKS of colour, like a chunky mosaic seen close up. Every block is one flat colour with hard straight edges and there is NO detail smaller than one block. Think cross-stitch: coarse, blocky, deliberate. If a feature cannot be drawn in three or four blocks, leave it out.",
-   "palette": "tileset"
+   "palette": "tileset",
+   "max_colours": 10
   },
   "block": {
    "category": "tiles",
@@ -25,7 +26,8 @@
    "trim_border": true,
    "format": "png",
    "prompt": "A SINGLE SOLID MAP FEATURE filling the whole square edge to edge, drawn so identical squares butt together left-to-right and top-to-bottom into one continuous mass.\n\nSeen face-on from slightly above, the way a wall is drawn in a 2D role-playing game: a narrow LIT TOP EDGE along the top of the square, and below it the FACE of the thing in shadow. That contrast is how height reads.\n\nABSOLUTELY NOT a cube. NOT a diamond. NOT isometric. NOT an object on a background. There is NO background, NO white space, NO transparency, NO empty corner: the feature fills all four edges of the square.\n\nCRITICAL — PIXEL SCALE. The image must be built from EXACTLY 32 by 32 LARGE FLAT SQUARE BLOCKS of colour, like a chunky mosaic. Every block is one flat colour with hard edges and there is NO detail smaller than one block.",
-   "palette": "tileset"
+   "palette": "tileset",
+   "max_colours": 12
   },
   "prop": {
    "category": "tiles",
@@ -37,7 +39,8 @@
    "trim_border": true,
    "format": "png",
    "prompt": "A SINGLE SMALL OBJECT, cut out, seen from the same three-quarter top-down angle. It sits centred, filling most of the square with a little clear space at the edges, and its base is at the BOTTOM of the square so it will stand correctly on a floor tile. It has a small dark contact shadow directly beneath it and nothing else.\n\nBACKGROUND OVERRIDE — THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255,0,255), edge to edge, absolutely uniform, NO gradient, NO texture, NO ground, NO grass, NO soil beneath the object. The magenta is a keying colour and will be deleted.\n\nCRITICAL — PIXEL SCALE. The image must be built from EXACTLY 32 by 32 LARGE FLAT SQUARE BLOCKS of colour, like a chunky mosaic seen close up. Every block is one single flat colour with hard straight edges and there is NO detail of any kind smaller than one block. Think of it as a knitted or cross-stitch pattern: coarse, blocky and deliberate. NOT fine detail, NOT a photograph, NOT smooth shading, NOT thin lines. If a feature cannot be drawn in three or four blocks, leave it out.",
-   "palette": "tileset"
+   "palette": "tileset",
+   "max_colours": 12
   },
   "walker": {
    "category": "sprites",
@@ -48,7 +51,8 @@
    "quantise": true,
    "format": "png",
    "prompt": "A SINGLE HUMAN CHARACTER SPRITE for a Game Boy Advance role-playing game, full body, standing, seen from the three-quarter top-down angle the maps use. Small heroic proportions: a large expressive head, a compact body, simple readable clothing shapes, no facial detail beyond eyes. Crisp pixels, a handful of flat colours, two-step shading, light from the upper left.\n\nBACKGROUND OVERRIDE — THIS OVERRIDES THE PALETTE RESTRICTION ABOVE. The background must be FLAT PURE MAGENTA: hex #FF00FF, RGB(255,0,255), edge to edge, absolutely uniform, with NO shadow and NO ground beneath the figure. The figure must not touch any edge. The magenta is a keying colour and will be deleted.\n\nNO text, NO border, NO frame.\n\nCRITICAL — PIXEL SCALE. The image must be built from EXACTLY 32 by 32 LARGE FLAT SQUARE BLOCKS of colour, like a chunky mosaic seen close up. Every block is one single flat colour with hard straight edges and there is NO detail of any kind smaller than one block. Think of it as a knitted or cross-stitch pattern: coarse, blocky and deliberate. NOT fine detail, NOT a photograph, NOT smooth shading, NOT thin lines. If a feature cannot be drawn in three or four blocks, leave it out.",
-   "palette": "tileset"
+   "palette": "tileset",
+   "max_colours": 14
   }
  },
  "assets": [
@@ -56,7 +60,7 @@
    "id": "t01_dirt",
    "template": "ground",
    "reference": [],
-   "subject": "SUBJECT: dry pale brown earth. Two or three close tones of warm tan in an irregular mottle of blocks. A very few slightly darker blocks for small stones."
+   "subject": "SUBJECT: dry pale brown earth, ALMOST COMPLETELY UNIFORM in colour. One flat base tan fills the square. Add ONLY three or four slightly darker blocks in the whole square, well apart, as small stones. NO speckle, NO scattered dots, NO busy texture, NO noise."
   },
   {
    "id": "t02_dirt_stony",
@@ -64,7 +68,7 @@
    "reference": [
     "t01_dirt"
    ],
-   "subject": "SUBJECT: the same earth, a little cooler and darker, with a handful of grey pebble blocks scattered through it."
+   "subject": "SUBJECT: the same earth one shade darker and cooler, ALMOST COMPLETELY UNIFORM. One flat base colour with ONLY four or five slightly darker blocks in the whole square. NO speckle, NO busy texture."
   },
   {
    "id": "t03_paving",
@@ -84,7 +88,7 @@
    "id": "t05_grass_short",
    "template": "ground",
    "reference": [],
-   "subject": "SUBJECT: short GREEN grass, clearly green. An irregular mottle of two or three olive greens in blocks, a few darker green blocks as clumps. NOT brown, NOT tan, NOT earth."
+   "subject": "SUBJECT: short GREEN grass, ALMOST COMPLETELY UNIFORM. One flat olive green fills the square, with ONLY three or four slightly darker green blocks in the whole square. NOT brown. NO speckle, NO busy texture, NO noise."
   },
   {
    "id": "t06_grass_dry",
@@ -92,7 +96,7 @@
    "reference": [
     "t05_grass_short"
    ],
-   "subject": "SUBJECT: dry grass. An irregular mottle of straw gold and pale olive blocks. NOT pink, NOT red."
+   "subject": "SUBJECT: dry straw-gold grass, ALMOST COMPLETELY UNIFORM. One flat pale gold fills the square with ONLY three or four slightly darker blocks. NOT pink, NOT red. NO speckle."
   },
   {
    "id": "t07_grass_long",
@@ -100,7 +104,7 @@
    "reference": [
     "t05_grass_short"
    ],
-   "subject": "SUBJECT: long grass, darker. A mottle of deep olive blocks with short vertical runs of two or three blocks standing up as blades."
+   "subject": "SUBJECT: long grass, a deeper olive green, ALMOST COMPLETELY UNIFORM. One flat darker green fills the square with ONLY four or five short vertical two-block blades scattered well apart. NO speckle, NO busy texture."
   },
   {
    "id": "t08_sand",
@@ -108,7 +112,7 @@
    "reference": [
     "t01_dirt"
    ],
-   "subject": "SUBJECT: pale sand. A soft mottle of two warm off-white tones in blocks, almost even."
+   "subject": "SUBJECT: pale sand, ALMOST COMPLETELY UNIFORM. One flat warm off-white fills the square with ONLY two or three barely-darker blocks. NO speckle, NO noise."
   },
   {
    "id": "t09_boardwalk",
