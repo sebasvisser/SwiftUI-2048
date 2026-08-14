@@ -1,22 +1,63 @@
 {
- "_comment": "Ground variants. Golden Sun's ground never repeats at a tile pitch; it scatters near-identical twins. The renderer picks one from the tile's own coordinates, so this needs no map change and stays deterministic.",
+ "_comment": "Ground variants and interlocking edges. Variants are picked from a tile's own coordinates so the grid never shows. An edge entry means the material is drawn over 'beneath', cut to the arrangement of its eight neighbours \u2014 which is why grass meets dirt along a real boundary rather than a ruled line, with no edge data in any map.",
  "variants": {
   "1": [
    33,
    34
   ],
-  "3": [
-   37
-  ],
-  "5": [
+  "2": [
    35,
    36
   ],
+  "5": [
+   37,
+   38
+  ],
+  "6": [
+   39,
+   40
+  ],
   "7": [
-   39
+   41,
+   42
   ],
   "8": [
-   38
+   43,
+   44
+  ],
+  "3": [
+   45,
+   46
+  ],
+  "12": [
+   47,
+   48
   ]
+ },
+ "edges": {
+  "3": {
+   "sheet": "edge_03_paving",
+   "beneath": 1
+  },
+  "5": {
+   "sheet": "edge_05_grass_short",
+   "beneath": 1
+  },
+  "6": {
+   "sheet": "edge_06_grass_dry",
+   "beneath": 1
+  },
+  "7": {
+   "sheet": "edge_07_grass_long",
+   "beneath": 1
+  },
+  "8": {
+   "sheet": "edge_08_sand",
+   "beneath": 1
+  },
+  "13": {
+   "sheet": "edge_13_water_shallow",
+   "beneath": 8
+  }
  }
 }

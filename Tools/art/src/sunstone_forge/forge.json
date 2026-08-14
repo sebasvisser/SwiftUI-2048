@@ -1,0 +1,31 @@
+{
+ "tile": 32,
+ "base": {
+  "1": "dirt",
+  "2": "dirt_stony",
+  "3": "paving",
+  "4": "paving_old",
+  "5": "grass_short",
+  "6": "grass_dry",
+  "7": "grass_long",
+  "8": "sand",
+  "9": "boardwalk",
+  "10": "floorboards",
+  "11": "flagstones",
+  "12": "water_deep",
+  "13": "water_shallow",
+  "14": "cliff",
+  "15": "crag",
+  "16": "wall_interior",
+  "17": "roof"
+ },
+ "variants": {},
+ "edges": {
+  "5": "edge_05_grass_short",
+  "7": "edge_07_grass_long",
+  "6": "edge_06_grass_dry",
+  "8": "edge_08_sand",
+  "3": "edge_03_paving",
+  "13": "edge_13_water_shallow"
+ }
+}

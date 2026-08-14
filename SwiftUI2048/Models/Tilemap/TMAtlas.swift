@@ -36,6 +36,22 @@ final class TMTileset {
     let columns: Int
     private var tiles: [CGImage?]
 
+    /// A material that interlocks with what lies under it.
+    ///
+    /// Two materials meeting at a straight line is the loudest sign a tileset
+    /// was assembled rather than drawn. So a material with an edge set is
+    /// drawn in two passes: the tile beneath it first, then this material cut
+    /// to the arrangement of its eight neighbours. There are 256 such
+    /// arrangements and the forge draws all of them, which is why no map
+    /// carries any edge data.
+    struct EdgeSet {
+        let tiles: [CGImage?]        // indexed by the neighbour mask, 0...255
+        let beneath: Int
+    }
+    private var edges: [Int: EdgeSet] = [:]
+
+    func edgeSet(for index: Int) -> EdgeSet? { edges[index] }
+
     /// Interchangeable twins of a ground tile, keyed by the base index.
     ///
     /// Golden Sun's ground provably does not repeat at any tile pitch: it
@@ -85,10 +101,34 @@ final class TMTileset {
         if let url = bundle.url(forResource: name, withExtension: "json",
                                 subdirectory: "Art/tiles"),
            let data = try? Data(contentsOf: url),
-           let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-           let table = root["variants"] as? [String: [Int]] {
-            for (key, twins) in table {
-                if let base = Int(key) { variants[base] = twins }
+           let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+
+            if let table = root["variants"] as? [String: [Int]] {
+                for (key, twins) in table {
+                    if let base = Int(key) { variants[base] = twins }
+                }
+            }
+
+            if let edgeTable = root["edges"] as? [String: [String: Any]] {
+                for (key, entry) in edgeTable {
+                    guard let base = Int(key),
+                          let sheetName = entry["sheet"] as? String,
+                          let beneath = entry["beneath"] as? Int,
+                          let sheet = TMImageLoader.cgImage(named: sheetName,
+                                                            subdirectory: "Art/tiles",
+                                                            bundle: bundle)
+                    else { continue }
+                    // Sixteen by sixteen, addressed arithmetically by the mask.
+                    var cut: [CGImage?] = []
+                    cut.reserveCapacity(256)
+                    for mask in 0..<256 {
+                        let rect = CGRect(x: (mask % 16) * tileSize,
+                                          y: (mask / 16) * tileSize,
+                                          width: tileSize, height: tileSize)
+                        cut.append(sheet.cropping(to: rect))
+                    }
+                    edges[base] = EdgeSet(tiles: cut, beneath: beneath)
+                }
             }
         }
     }

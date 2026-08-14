@@ -26,6 +26,12 @@ struct TilemapCanvasView: View {
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
+    /// The eight neighbours, in the order the forge assigns to the mask bits:
+    /// N, NE, E, SE, S, SW, W, NW.
+    static let neighbourhood: [(dx: Int, dy: Int)] = [
+        (0, -1), (1, -1), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1),
+    ]
+
     var body: some View {
         TimelineView(.animation(paused: !world.isStepping)) { timeline in
             Canvas { context, size in
@@ -85,14 +91,40 @@ struct TilemapCanvasView: View {
             for y in firstY...lastY {
                 for x in firstX...lastX {
                     let point = TMPoint(x: x, y: y)
-                    guard let index = map.groundTile(at: point),
-                          let image = tileset.tile(tileset.variant(of: index, x: x, y: y))
-                    else { continue }
+                    guard let index = map.groundTile(at: point) else { continue }
                     let origin = screen(Double(x), Double(y))
-                    context.draw(
-                        Image(decorative: image, scale: 1).interpolation(.none),
-                        in: CGRect(x: origin.x, y: origin.y, width: tileSide, height: tileSide)
-                    )
+                    let rect = CGRect(x: origin.x, y: origin.y,
+                                      width: tileSide, height: tileSide)
+
+                    if let edge = tileset.edgeSet(for: index) {
+                        // Two passes: what lies under this material, then the
+                        // material itself cut to its neighbours. Where it is
+                        // fully surrounded the cut is the whole tile, so the
+                        // middle of a lawn costs the same as its edge.
+                        if let under = tileset.tile(
+                            tileset.variant(of: edge.beneath, x: x, y: y)) {
+                            context.draw(Image(decorative: under, scale: 1)
+                                .interpolation(.none), in: rect)
+                        }
+                        var mask = 0
+                        for (bit, offset) in TilemapCanvasView.neighbourhood.enumerated() {
+                            let neighbour = TMPoint(x: x + offset.dx, y: y + offset.dy)
+                            // Off the map counts as more of the same, so a
+                            // material never frays against the world's edge.
+                            let same = map.contains(neighbour)
+                                ? map.groundTile(at: neighbour) == index
+                                : true
+                            if same { mask |= 1 << bit }
+                        }
+                        if let cut = edge.tiles[mask] {
+                            context.draw(Image(decorative: cut, scale: 1)
+                                .interpolation(.none), in: rect)
+                        }
+                    } else if let image = tileset.tile(
+                        tileset.variant(of: index, x: x, y: y)) {
+                        context.draw(Image(decorative: image, scale: 1)
+                            .interpolation(.none), in: rect)
+                    }
                 }
             }
         }

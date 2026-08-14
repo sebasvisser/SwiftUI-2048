@@ -678,3 +678,42 @@ enum GSRenderOut {
         return directory.appendingPathComponent(name)
     }
 }
+
+/// The forge's whole claim is that a tile is a pure function of its inputs.
+/// If that stops being true the art drifts silently between builds.
+final class SunstoneForgeTests: XCTestCase {
+
+    private func bundle() -> Bundle { Bundle(for: type(of: self)) }
+
+    func testEveryInterlockingMaterialHasAllTwoHundredAndFiftySixArrangements() throws {
+        let tileset = try XCTUnwrap(TMTileset(name: "sunstone_tiles", bundle: bundle()))
+        var found = 0
+        for index in 1...17 {
+            guard let edge = tileset.edgeSet(for: index) else { continue }
+            found += 1
+            XCTAssertEqual(edge.tiles.count, 256,
+                           "tile \(index) cannot answer for every neighbourhood")
+            XCTAssertNotNil(edge.tiles[255], "tile \(index) has no fully-surrounded form")
+            XCTAssertNotNil(edge.tiles[0], "tile \(index) has no wholly-isolated form")
+            XCTAssertNotNil(tileset.tile(edge.beneath),
+                            "tile \(index) is drawn over a tile that is not there")
+        }
+        XCTAssertGreaterThanOrEqual(found, 4, "the terrain has stopped interlocking")
+    }
+
+    func testScatterIsStableAndActuallyScatters() throws {
+        let tileset = try XCTUnwrap(TMTileset(name: "sunstone_tiles", bundle: bundle()))
+        // Same place, same tile, every time — the scatter is a hash of the
+        // position, never a roll.
+        for _ in 0..<3 {
+            XCTAssertEqual(tileset.variant(of: 1, x: 7, y: 11),
+                           tileset.variant(of: 1, x: 7, y: 11))
+        }
+        // And across a field it must actually vary, or the grid shows.
+        var seen: Set<Int> = []
+        for y in 0..<16 {
+            for x in 0..<16 { seen.insert(tileset.variant(of: 1, x: x, y: y)) }
+        }
+        XCTAssertGreaterThan(seen.count, 1, "the ground is stamped, not scattered")
+    }
+}
