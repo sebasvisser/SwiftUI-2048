@@ -32,7 +32,7 @@ PROPS = [
 
 # Which materials interlock with what lies under them, and how many extra
 # variants of each to scatter.
-BENEATH = {3: 1, 5: 1, 6: 1, 7: 1, 8: 1, 13: 8}
+BENEATH = {3: 1, 5: 1, 6: 1, 7: 1, 8: 1, 13: 8, 17: 1}
 VARIANT_OF = [1, 2, 5, 6, 7, 8, 3, 12]
 
 

@@ -26,6 +26,21 @@
   "6": "edge_06_grass_dry",
   "8": "edge_08_sand",
   "3": "edge_03_paving",
-  "13": "edge_13_water_shallow"
+  "13": "edge_13_water_shallow",
+  "17": "edge_17_roof"
+ },
+ "animated": {
+  "12": [
+   "12_water_f0",
+   "12_water_f1",
+   "12_water_f2",
+   "12_water_f3"
+  ],
+  "13": [
+   "13_water_f0",
+   "13_water_f1",
+   "13_water_f2",
+   "13_water_f3"
+  ]
  }
 }

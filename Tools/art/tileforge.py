@@ -411,6 +411,77 @@ EDGE_LAYERS = [
 ]
 
 
+
+# --------------------------------------------------------------------------
+# Structures
+# --------------------------------------------------------------------------
+#
+# A building drawn as one flat roof tile is the other half of the assembled
+# look. Real ones have a wall you can see, an eave that oversails it, and a
+# shadow cast onto the ground below. These are drawn as edge-style overlays so
+# a roof knows where its own outline is.
+
+def paint_roof_edge(px, ramp, seed, mask, wall_ramp):
+    """Roof cut to its neighbours, with an eave along every open side and a
+    wall face hanging below the southern one."""
+    body = Image.new("RGBA", (TILE, TILE), (0, 0, 0, 255))
+    bp = body.load()
+    paint_roof(bp, ramp, seed)
+
+    south_open = not (mask & (1 << 4))
+    for y in range(TILE):
+        for x in range(TILE):
+            d = coverage(mask, x, y, seed)
+            if d <= 0:
+                px[x, y] = (0, 0, 0, 0)
+                continue
+            if d < 0.10:
+                px[x, y] = (*ramp[0], 255)              # the eave's shadow line
+            elif d < 0.19:
+                px[x, y] = (*ramp[4], 255)              # the lit eave itself
+            else:
+                px[x, y] = bp[x, y]
+
+    if not south_open:
+        return
+    # The wall: the bottom of the tile becomes plastered face in shadow, with
+    # the eave's own shadow falling across the top of it.
+    wall_top = TILE - 11
+    for y in range(wall_top, TILE):
+        for x in range(TILE):
+            if coverage(mask | (1 << 4), x, y, seed) <= 0:
+                continue
+            depth = (y - wall_top) / (TILE - wall_top)
+            n = value_noise(x, y, 7, seed + 11) * 0.12
+            level = 0.62 - depth * 0.22 + n
+            px[x, y] = (*dither_pick(wall_ramp, level, x, y), 255)
+        if y == wall_top:
+            for x in range(TILE):
+                if coverage(mask | (1 << 4), x, y, seed) > 0:
+                    px[x, y] = (*wall_ramp[0], 255)
+
+
+def forge_roof_edges(seed):
+    sheet = Image.new("RGBA", (16 * TILE, 16 * TILE), (0, 0, 0, 0))
+    for mask in range(256):
+        tile = Image.new("RGBA", (TILE, TILE), (0, 0, 0, 0))
+        paint_roof_edge(tile.load(), RAMP["roof"], seed, mask, RAMP["plaster"])
+        sheet.paste(tile, ((mask % 16) * TILE, (mask // 16) * TILE))
+    return sheet
+
+
+def forge_water_frames(index, ramp_name, seed, frames=4):
+    """Water that moves. One tile per phase of the wave; the engine cycles
+    them on the clock it already runs."""
+    out = []
+    for f in range(frames):
+        image = Image.new("RGBA", (TILE, TILE), (0, 0, 0, 255))
+        paint_water(image.load(), RAMP[ramp_name], seed,
+                    phase=f / frames * math.pi * 2)
+        out.append(image)
+    return out
+
+
 # --------------------------------------------------------------------------
 # Output
 # --------------------------------------------------------------------------
@@ -442,6 +513,21 @@ def main():
             sheet.paste(edge, ((mask % 16) * TILE, (mask // 16) * TILE))
         sheet.save(OUT / "edges" / f"edge_{index:02d}_{name}.png")
         manifest["edges"][str(index)] = f"edge_{index:02d}_{name}"
+
+    # The roof is an edge layer too, with a wall below its open south side.
+    forge_roof_edges(2500).save(OUT / "edges" / "edge_17_roof.png")
+    manifest["edges"]["17"] = "edge_17_roof"
+
+    # Water, animated.
+    manifest["animated"] = {}
+    for index, ramp_name in ((12, "water"), (13, "shallow")):
+        frames = forge_water_frames(index, ramp_name, 3000 + index)
+        names = []
+        for f, image in enumerate(frames):
+            name = f"{index:02d}_water_f{f}"
+            image.save(OUT / "tiles" / f"{name}.png")
+            names.append(name)
+        manifest["animated"][str(index)] = names
 
     (OUT / "forge.json").write_text(json.dumps(manifest, indent=1) + "\n")
 

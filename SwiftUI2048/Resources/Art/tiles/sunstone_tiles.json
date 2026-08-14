@@ -58,6 +58,10 @@
   "13": {
    "sheet": "edge_13_water_shallow",
    "beneath": 8
+  },
+  "17": {
+   "sheet": "edge_17_roof",
+   "beneath": 1
   }
  }
 }
