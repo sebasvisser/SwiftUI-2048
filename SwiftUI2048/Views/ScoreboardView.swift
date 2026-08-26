@@ -38,6 +38,7 @@ struct ScoreboardView: View {
                     saltAndRustCard.compassReveal(index: 15)
                     thalassaCard.compassReveal(index: 16)
                     sunstoneCard.compassReveal(index: 17)
+                    kingsreachCard.compassReveal(index: 18)
 
                     Spacer(minLength: .Compass.xxxl)
                 }
@@ -370,6 +371,20 @@ struct ScoreboardView: View {
                 ("Abilities", "\(GSGameLogic.abilitiesFound) / 4"),
                 ("Puzzles Solved", "\(GSGameLogic.puzzlesSolved)"),
                 ("Runs Begun", "\(GSGameLogic.gamesPlayed)")
+            ]
+        )
+    }
+
+    // MARK: - Kingsreach Card
+
+    private var kingsreachCard: some View {
+        GameScoreCard(
+            title: "Kingsreach",
+            icon: "crown.fill",
+            accentColor: Color.Compass.plum,
+            stats: [
+                ("Best Realm", "\(KRGameLogic.highScore)"),
+                ("Realms Begun", "\(KRGameLogic.gamesPlayed)")
             ]
         )
     }

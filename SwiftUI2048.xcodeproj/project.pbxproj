@@ -9,7 +9,6 @@
 /* Begin PBXBuildFile section */
 		CP00000000000000000001 /* CompassDesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP00000000000000000011 /* CompassDesignTokens.swift */; };
 		CP00000000000000000002 /* CompassDesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = CP00000000000000000011 /* CompassDesignTokens.swift */; };
-		FA132EFA22A94D9400BD9743 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA132EF922A94D9400BD9743 /* MainMenu.xib */; };
 		FA633E1F22A77D1C00DE6288 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA633E1E22A77D1C00DE6288 /* AppDelegate.swift */; };
 		SD00000000000000000001 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = SD00000000000000000011 /* SceneDelegate.swift */; };
 		FA633E2522A77D1D00DE6288 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = FA633E2422A77D1D00DE6288 /* Assets.xcassets */; };
@@ -209,6 +208,38 @@
 		GS1A00000000000R01 /* sunstone_content.json in Resources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000R01 /* sunstone_content.json */; };
 		GS1B00000000000R01 /* sunstone_content.json in Resources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000R01 /* sunstone_content.json */; };
 		GS1C00000000000R01 /* sunstone_content.json in Resources */ = {isa = PBXBuildFile; fileRef = GS0000000000000000R01 /* sunstone_content.json */; };
+		KR1A00000000000G01 /* KRModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G01 /* KRModels.swift */; };
+		KR1B00000000000G01 /* KRModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G01 /* KRModels.swift */; };
+		KR1A00000000000G02 /* KRState.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G02 /* KRState.swift */; };
+		KR1B00000000000G02 /* KRState.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G02 /* KRState.swift */; };
+		KR1A00000000000G03 /* KRMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G03 /* KRMap.swift */; };
+		KR1B00000000000G03 /* KRMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G03 /* KRMap.swift */; };
+		KR1A00000000000G04 /* KRMapGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G04 /* KRMapGenerator.swift */; };
+		KR1B00000000000G04 /* KRMapGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G04 /* KRMapGenerator.swift */; };
+		KR1A00000000000G05 /* KRBattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G05 /* KRBattle.swift */; };
+		KR1B00000000000G05 /* KRBattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G05 /* KRBattle.swift */; };
+		KR1A00000000000G06 /* KRGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G06 /* KRGameLogic.swift */; };
+		KR1B00000000000G06 /* KRGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G06 /* KRGameLogic.swift */; };
+		KR1A00000000000G07 /* KingsreachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G07 /* KingsreachView.swift */; };
+		KR1B00000000000G07 /* KingsreachView.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G07 /* KingsreachView.swift */; };
+		KR1A00000000000G08 /* KRMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G08 /* KRMapView.swift */; };
+		KR1B00000000000G08 /* KRMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G08 /* KRMapView.swift */; };
+		KR1A00000000000G09 /* KRTownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G09 /* KRTownView.swift */; };
+		KR1B00000000000G09 /* KRTownView.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G09 /* KRTownView.swift */; };
+		KR1A00000000000G10 /* KRBattleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G10 /* KRBattleView.swift */; };
+		KR1B00000000000G10 /* KRBattleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G10 /* KRBattleView.swift */; };
+		KR1A00000000000G11 /* KRHeroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G11 /* KRHeroView.swift */; };
+		KR1B00000000000G11 /* KRHeroView.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G11 /* KRHeroView.swift */; };
+		KR1C00000000000G01 /* KRModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G01 /* KRModels.swift */; };
+		KR1C00000000000G02 /* KRState.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G02 /* KRState.swift */; };
+		KR1C00000000000G03 /* KRMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G03 /* KRMap.swift */; };
+		KR1C00000000000G04 /* KRMapGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G04 /* KRMapGenerator.swift */; };
+		KR1C00000000000G05 /* KRBattle.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G05 /* KRBattle.swift */; };
+		KR1C00000000000G06 /* KRGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000G06 /* KRGameLogic.swift */; };
+		KR1A00000000000R01 /* kingsreach_content.json in Resources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000R01 /* kingsreach_content.json */; };
+		KR1B00000000000R01 /* kingsreach_content.json in Resources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000R01 /* kingsreach_content.json */; };
+		KR1C00000000000R01 /* kingsreach_content.json in Resources */ = {isa = PBXBuildFile; fileRef = KR0000000000000000R01 /* kingsreach_content.json */; };
+		KR2000000000000000T001 /* KingsreachTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR2000000000000000F001 /* KingsreachTests.swift */; };
 		PK1A00000000000P01 /* PKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P01 /* PKModels.swift */; };
 		PK1B00000000000P01 /* PKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P01 /* PKModels.swift */; };
 		PK1C00000000000P01 /* PKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P01 /* PKModels.swift */; };
@@ -416,6 +447,19 @@
 		GS0000000000000000G04 /* SunstoneView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SunstoneView.swift; sourceTree = "<group>"; };
 		GS0000000000000000G05 /* GSBattleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GSBattleView.swift; sourceTree = "<group>"; };
 		GS0000000000000000R01 /* sunstone_content.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sunstone_content.json; sourceTree = "<group>"; };
+		KR0000000000000000G01 /* KRModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRModels.swift; sourceTree = "<group>"; };
+		KR0000000000000000G02 /* KRState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRState.swift; sourceTree = "<group>"; };
+		KR0000000000000000G03 /* KRMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRMap.swift; sourceTree = "<group>"; };
+		KR0000000000000000G04 /* KRMapGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRMapGenerator.swift; sourceTree = "<group>"; };
+		KR0000000000000000G05 /* KRBattle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRBattle.swift; sourceTree = "<group>"; };
+		KR0000000000000000G06 /* KRGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRGameLogic.swift; sourceTree = "<group>"; };
+		KR0000000000000000G07 /* KingsreachView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KingsreachView.swift; sourceTree = "<group>"; };
+		KR0000000000000000G08 /* KRMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRMapView.swift; sourceTree = "<group>"; };
+		KR0000000000000000G09 /* KRTownView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRTownView.swift; sourceTree = "<group>"; };
+		KR0000000000000000G10 /* KRBattleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRBattleView.swift; sourceTree = "<group>"; };
+		KR0000000000000000G11 /* KRHeroView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KRHeroView.swift; sourceTree = "<group>"; };
+		KR0000000000000000R01 /* kingsreach_content.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = kingsreach_content.json; sourceTree = "<group>"; };
+		KR2000000000000000F001 /* KingsreachTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KingsreachTests.swift; sourceTree = "<group>"; };
 		PK0000000000000000P01 /* PKModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKModels.swift; sourceTree = "<group>"; };
 		PK0000000000000000P02 /* PKSaveState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKSaveState.swift; sourceTree = "<group>"; };
 		PK0000000000000000P03 /* PKSaveStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKSaveStore.swift; sourceTree = "<group>"; };
@@ -531,6 +575,7 @@
 			children = (
 				IS9000000000000000V01 /* Iso */,
 				GS9000000000000000V01 /* Sunstone */,
+				KR9000000000000000V01 /* Kingsreach */,
 				PK9000000000000000V01 /* Thalassa */,
 				TM9000000000000000V001 /* Tilemap */,
 				SH00000000000000000031 /* Shared */,
@@ -595,6 +640,7 @@
 			children = (
 				IS9000000000000000M01 /* Iso */,
 				GS9000000000000000M01 /* Sunstone */,
+				KR9000000000000000M01 /* Kingsreach */,
 				PK9000000000000000M01 /* Thalassa */,
 				TM9000000000000000M001 /* Tilemap */,
 				SH00000000000000000030 /* Shared */,
@@ -880,6 +926,7 @@
 				TM2000000000000000F001 /* TilemapTests.swift */,
 				PK2000000000000000F001 /* ThalassaTests.swift */,
 				GS2000000000000000F001 /* SunstoneTests.swift */,
+				KR2000000000000000F001 /* KingsreachTests.swift */,
 			);
 			path = SwiftUI2048Tests;
 			sourceTree = "<group>";
@@ -917,6 +964,7 @@
 				SR0000000000000000000009 /* salt_and_rust_content.json */,
 				PK0000000000000000R01 /* thalassa_content.json */,
 				GS0000000000000000R01 /* sunstone_content.json */,
+				KR0000000000000000R01 /* kingsreach_content.json */,
 				PK0000000000000000R02 /* Maps */,
 				SR00000000000000000022 /* Art */,
 				VO0000000000000000002 /* Voice */,
@@ -989,6 +1037,31 @@
 				GS0000000000000000G05 /* GSBattleView.swift */,
 			);
 			path = Sunstone;
+			sourceTree = "<group>";
+		};
+		KR9000000000000000M01 /* Kingsreach */ = {
+			isa = PBXGroup;
+			children = (
+				KR0000000000000000G01 /* KRModels.swift */,
+				KR0000000000000000G02 /* KRState.swift */,
+				KR0000000000000000G03 /* KRMap.swift */,
+				KR0000000000000000G04 /* KRMapGenerator.swift */,
+				KR0000000000000000G05 /* KRBattle.swift */,
+				KR0000000000000000G06 /* KRGameLogic.swift */,
+			);
+			path = Kingsreach;
+			sourceTree = "<group>";
+		};
+		KR9000000000000000V01 /* Kingsreach */ = {
+			isa = PBXGroup;
+			children = (
+				KR0000000000000000G07 /* KingsreachView.swift */,
+				KR0000000000000000G08 /* KRMapView.swift */,
+				KR0000000000000000G09 /* KRTownView.swift */,
+				KR0000000000000000G10 /* KRBattleView.swift */,
+				KR0000000000000000G11 /* KRHeroView.swift */,
+			);
+			path = Kingsreach;
 			sourceTree = "<group>";
 		};
 		IS9000000000000000M01 /* Iso */ = {
@@ -1117,12 +1190,12 @@
 				VO1A00000000000000002 /* Voice in Resources */,
 				PK1A00000000000R01 /* thalassa_content.json in Resources */,
 				GS1A00000000000R01 /* sunstone_content.json in Resources */,
+				KR1A00000000000R01 /* kingsreach_content.json in Resources */,
 				PK1A00000000000R02 /* Maps in Resources */,
 				FA633E2822A77D1D00DE6288 /* Preview Assets.xcassets in Resources */,
 				FA633E2522A77D1D00DE6288 /* Assets.xcassets in Resources */,
 				FA633E4622A800AB00DE6288 /* Screenshot.png in Resources */,
 				FA633E4822A8019D00DE6288 /* LICENSE in Resources */,
-				FA132EFA22A94D9400BD9743 /* MainMenu.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1139,6 +1212,7 @@
 				VO1B00000000000000002 /* Voice in Resources */,
 				PK1B00000000000R01 /* thalassa_content.json in Resources */,
 				GS1B00000000000R01 /* sunstone_content.json in Resources */,
+				KR1B00000000000R01 /* kingsreach_content.json in Resources */,
 				PK1B00000000000R02 /* Maps in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1152,6 +1226,7 @@
 				VO1C00000000000000002 /* Voice in Resources */,
 				PK1C00000000000R01 /* thalassa_content.json in Resources */,
 				GS1C00000000000R01 /* sunstone_content.json in Resources */,
+				KR1C00000000000R01 /* kingsreach_content.json in Resources */,
 				PK1C00000000000R02 /* Maps in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1184,6 +1259,17 @@
 				IS1A00000000000I03 /* ISOProjection.swift in Sources */,
 				IS1A00000000000I04 /* ISOWorldView.swift in Sources */,
 				GS1A00000000000G01 /* GSModels.swift in Sources */,
+				KR1A00000000000G01 /* KRModels.swift in Sources */,
+				KR1A00000000000G02 /* KRState.swift in Sources */,
+				KR1A00000000000G03 /* KRMap.swift in Sources */,
+				KR1A00000000000G04 /* KRMapGenerator.swift in Sources */,
+				KR1A00000000000G05 /* KRBattle.swift in Sources */,
+				KR1A00000000000G06 /* KRGameLogic.swift in Sources */,
+				KR1A00000000000G07 /* KingsreachView.swift in Sources */,
+				KR1A00000000000G08 /* KRMapView.swift in Sources */,
+				KR1A00000000000G09 /* KRTownView.swift in Sources */,
+				KR1A00000000000G10 /* KRBattleView.swift in Sources */,
+				KR1A00000000000G11 /* KRHeroView.swift in Sources */,
 				GS1A00000000000G02 /* GSBattle.swift in Sources */,
 				GS1A00000000000G03 /* GSGameLogic.swift in Sources */,
 				GS1A00000000000G04 /* SunstoneView.swift in Sources */,
@@ -1352,6 +1438,17 @@
 				IS1B00000000000I03 /* ISOProjection.swift in Sources */,
 				IS1B00000000000I04 /* ISOWorldView.swift in Sources */,
 				GS1B00000000000G01 /* GSModels.swift in Sources */,
+				KR1B00000000000G01 /* KRModels.swift in Sources */,
+				KR1B00000000000G02 /* KRState.swift in Sources */,
+				KR1B00000000000G03 /* KRMap.swift in Sources */,
+				KR1B00000000000G04 /* KRMapGenerator.swift in Sources */,
+				KR1B00000000000G05 /* KRBattle.swift in Sources */,
+				KR1B00000000000G06 /* KRGameLogic.swift in Sources */,
+				KR1B00000000000G07 /* KingsreachView.swift in Sources */,
+				KR1B00000000000G08 /* KRMapView.swift in Sources */,
+				KR1B00000000000G09 /* KRTownView.swift in Sources */,
+				KR1B00000000000G10 /* KRBattleView.swift in Sources */,
+				KR1B00000000000G11 /* KRHeroView.swift in Sources */,
 				GS1B00000000000G02 /* GSBattle.swift in Sources */,
 				GS1B00000000000G03 /* GSGameLogic.swift in Sources */,
 				GS1B00000000000G04 /* SunstoneView.swift in Sources */,
@@ -1404,6 +1501,12 @@
 				IS1C00000000000I03 /* ISOProjection.swift in Sources */,
 				IS1C00000000000I04 /* ISOWorldView.swift in Sources */,
 				GS1C00000000000G01 /* GSModels.swift in Sources */,
+				KR1C00000000000G01 /* KRModels.swift in Sources */,
+				KR1C00000000000G02 /* KRState.swift in Sources */,
+				KR1C00000000000G03 /* KRMap.swift in Sources */,
+				KR1C00000000000G04 /* KRMapGenerator.swift in Sources */,
+				KR1C00000000000G05 /* KRBattle.swift in Sources */,
+				KR1C00000000000G06 /* KRGameLogic.swift in Sources */,
 				GS1C00000000000G02 /* GSBattle.swift in Sources */,
 				GS1C00000000000G03 /* GSGameLogic.swift in Sources */,
 				PK1C00000000000P01 /* PKModels.swift in Sources */,
@@ -1426,6 +1529,7 @@
 				TM2000000000000000T001 /* TilemapTests.swift in Sources */,
 				PK2000000000000000T001 /* ThalassaTests.swift in Sources */,
 				GS2000000000000000T001 /* SunstoneTests.swift in Sources */,
+				KR2000000000000000T001 /* KingsreachTests.swift in Sources */,
 				TM2000000000000000T002 /* GameProtocols.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

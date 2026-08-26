@@ -87,3 +87,8 @@ iOSInjectionProject/
 # ElevenLabs voice comparison samples — dev only, regenerate with
 # `python3 Tools/voice/generate_voice.py --sample`
 build/voice_samples/
+
+# Third-party reference code read while designing Kingsreach. MAKT is GPLv3 and
+# its parsers need Heroes 3 game files nobody may redistribute — keep it out of
+# this repository. Nothing in the app links against it.
+example games/

@@ -1,0 +1,2220 @@
+{
+  "schema": 1,
+  "title": "Kingsreach",
+  "note": "Structure follows the classic Heroes shape \u2014 factions of seven tiers, four primaries, a hall and a fort chain. Every name, number and line of flavour here is original to this game.",
+  "terrain": [
+    {
+      "id": "grass",
+      "name": "Grass",
+      "cost": 100,
+      "passable": true,
+      "water": false
+    },
+    {
+      "id": "dirt",
+      "name": "Dirt",
+      "cost": 100,
+      "passable": true,
+      "water": false
+    },
+    {
+      "id": "sand",
+      "name": "Sand",
+      "cost": 150,
+      "passable": true,
+      "water": false
+    },
+    {
+      "id": "snow",
+      "name": "Snow",
+      "cost": 150,
+      "passable": true,
+      "water": false
+    },
+    {
+      "id": "swamp",
+      "name": "Swamp",
+      "cost": 175,
+      "passable": true,
+      "water": false
+    },
+    {
+      "id": "rough",
+      "name": "Rough",
+      "cost": 125,
+      "passable": true,
+      "water": false
+    },
+    {
+      "id": "lava",
+      "name": "Lava",
+      "cost": 100,
+      "passable": true,
+      "water": false
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "cost": 100,
+      "passable": false,
+      "water": true
+    },
+    {
+      "id": "rock",
+      "name": "Rock",
+      "cost": 0,
+      "passable": false,
+      "water": false
+    }
+  ],
+  "resources": [
+    {
+      "id": "gold",
+      "name": "Gold",
+      "rare": false,
+      "icon": "circle.fill"
+    },
+    {
+      "id": "timber",
+      "name": "Timber",
+      "rare": false,
+      "icon": "tree.fill"
+    },
+    {
+      "id": "ore",
+      "name": "Ore",
+      "rare": false,
+      "icon": "cube.fill"
+    },
+    {
+      "id": "quicksilver",
+      "name": "Quicksilver",
+      "rare": true,
+      "icon": "drop.fill"
+    },
+    {
+      "id": "brimstone",
+      "name": "Brimstone",
+      "rare": true,
+      "icon": "flame.fill"
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal",
+      "rare": true,
+      "icon": "diamond.fill"
+    },
+    {
+      "id": "gems",
+      "name": "Gems",
+      "rare": true,
+      "icon": "sparkles"
+    }
+  ],
+  "factions": [
+    {
+      "id": "meridian",
+      "name": "Meridian",
+      "blurb": "Sun, oath and drilled line.",
+      "accent": "gold",
+      "terrain": "grass",
+      "rare": "crystal",
+      "heroTitles": [
+        "Marshal",
+        "Lightwarden"
+      ]
+    },
+    {
+      "id": "thornwood",
+      "name": "Thornwood",
+      "blurb": "The wood decides who passes.",
+      "accent": "olive",
+      "terrain": "grass",
+      "rare": "gems",
+      "heroTitles": [
+        "Ranger",
+        "Grovekeeper"
+      ]
+    },
+    {
+      "id": "ashen",
+      "name": "Ashen",
+      "blurb": "Everything here was on fire once.",
+      "accent": "terracotta",
+      "terrain": "lava",
+      "rare": "brimstone",
+      "heroTitles": [
+        "Warlord",
+        "Pyremancer"
+      ]
+    },
+    {
+      "id": "gravemoor",
+      "name": "Gravemoor",
+      "blurb": "Nothing is spent. Everything is kept.",
+      "accent": "plum",
+      "terrain": "swamp",
+      "rare": "quicksilver",
+      "heroTitles": [
+        "Deathward",
+        "Sepulcher"
+      ]
+    }
+  ],
+  "creatures": [
+    {
+      "id": "meridian_1",
+      "name": "Levy",
+      "faction": "meridian",
+      "tier": 1,
+      "upgraded": false,
+      "attack": 4,
+      "defence": 5,
+      "damage": [
+        1,
+        3
+      ],
+      "hitPoints": 10,
+      "speed": 4,
+      "growth": 14,
+      "cost": {
+        "gold": 60
+      },
+      "traits": []
+    },
+    {
+      "id": "meridian_1u",
+      "name": "Halberdier",
+      "faction": "meridian",
+      "tier": 1,
+      "upgraded": true,
+      "attack": 5,
+      "defence": 6,
+      "damage": [
+        1,
+        4
+      ],
+      "hitPoints": 12,
+      "speed": 4,
+      "growth": 14,
+      "cost": {
+        "gold": 95
+      },
+      "traits": []
+    },
+    {
+      "id": "meridian_2",
+      "name": "Slinger",
+      "faction": "meridian",
+      "tier": 2,
+      "upgraded": false,
+      "attack": 6,
+      "defence": 4,
+      "damage": [
+        2,
+        4
+      ],
+      "hitPoints": 14,
+      "speed": 5,
+      "growth": 9,
+      "cost": {
+        "gold": 110
+      },
+      "traits": [
+        "ranged"
+      ]
+    },
+    {
+      "id": "meridian_2u",
+      "name": "Longbow",
+      "faction": "meridian",
+      "tier": 2,
+      "upgraded": true,
+      "attack": 7,
+      "defence": 5,
+      "damage": [
+        2,
+        5
+      ],
+      "hitPoints": 17,
+      "speed": 5,
+      "growth": 9,
+      "cost": {
+        "gold": 170
+      },
+      "traits": [
+        "ranged"
+      ]
+    },
+    {
+      "id": "meridian_3",
+      "name": "Courser",
+      "faction": "meridian",
+      "tier": 3,
+      "upgraded": false,
+      "attack": 8,
+      "defence": 8,
+      "damage": [
+        3,
+        6
+      ],
+      "hitPoints": 25,
+      "speed": 7,
+      "growth": 7,
+      "cost": {
+        "gold": 190
+      },
+      "traits": [
+        "charge"
+      ]
+    },
+    {
+      "id": "meridian_3u",
+      "name": "Lancer",
+      "faction": "meridian",
+      "tier": 3,
+      "upgraded": true,
+      "attack": 9,
+      "defence": 9,
+      "damage": [
+        4,
+        7
+      ],
+      "hitPoints": 30,
+      "speed": 8,
+      "growth": 7,
+      "cost": {
+        "gold": 295
+      },
+      "traits": [
+        "charge"
+      ]
+    },
+    {
+      "id": "meridian_4",
+      "name": "Warden",
+      "faction": "meridian",
+      "tier": 4,
+      "upgraded": false,
+      "attack": 10,
+      "defence": 9,
+      "damage": [
+        5,
+        9
+      ],
+      "hitPoints": 36,
+      "speed": 6,
+      "growth": 5,
+      "cost": {
+        "gold": 290
+      },
+      "traits": [
+        "shieldwall"
+      ]
+    },
+    {
+      "id": "meridian_4u",
+      "name": "Highwarden",
+      "faction": "meridian",
+      "tier": 4,
+      "upgraded": true,
+      "attack": 12,
+      "defence": 11,
+      "damage": [
+        6,
+        11
+      ],
+      "hitPoints": 42,
+      "speed": 7,
+      "growth": 5,
+      "cost": {
+        "gold": 450
+      },
+      "traits": [
+        "shieldwall"
+      ]
+    },
+    {
+      "id": "meridian_5",
+      "name": "Cleric",
+      "faction": "meridian",
+      "tier": 5,
+      "upgraded": false,
+      "attack": 12,
+      "defence": 12,
+      "damage": [
+        8,
+        12
+      ],
+      "hitPoints": 52,
+      "speed": 6,
+      "growth": 4,
+      "cost": {
+        "gold": 430
+      },
+      "traits": [
+        "ranged",
+        "blessing"
+      ]
+    },
+    {
+      "id": "meridian_5u",
+      "name": "Luminar",
+      "faction": "meridian",
+      "tier": 5,
+      "upgraded": true,
+      "attack": 14,
+      "defence": 14,
+      "damage": [
+        9,
+        14
+      ],
+      "hitPoints": 61,
+      "speed": 7,
+      "growth": 4,
+      "cost": {
+        "gold": 665
+      },
+      "traits": [
+        "ranged",
+        "blessing"
+      ]
+    },
+    {
+      "id": "meridian_6",
+      "name": "Sunhawk",
+      "faction": "meridian",
+      "tier": 6,
+      "upgraded": false,
+      "attack": 15,
+      "defence": 14,
+      "damage": [
+        12,
+        18
+      ],
+      "hitPoints": 74,
+      "speed": 9,
+      "growth": 3,
+      "cost": {
+        "gold": 720,
+        "crystal": 1
+      },
+      "traits": [
+        "flying"
+      ]
+    },
+    {
+      "id": "meridian_6u",
+      "name": "Dawnhawk",
+      "faction": "meridian",
+      "tier": 6,
+      "upgraded": true,
+      "attack": 18,
+      "defence": 17,
+      "damage": [
+        14,
+        21
+      ],
+      "hitPoints": 87,
+      "speed": 10,
+      "growth": 3,
+      "cost": {
+        "gold": 1115,
+        "crystal": 1
+      },
+      "traits": [
+        "flying"
+      ]
+    },
+    {
+      "id": "meridian_7",
+      "name": "Vanguard",
+      "faction": "meridian",
+      "tier": 7,
+      "upgraded": false,
+      "attack": 20,
+      "defence": 18,
+      "damage": [
+        20,
+        30
+      ],
+      "hitPoints": 125,
+      "speed": 8,
+      "growth": 2,
+      "cost": {
+        "gold": 1650,
+        "crystal": 2
+      },
+      "traits": [
+        "flying",
+        "doubleStrike"
+      ]
+    },
+    {
+      "id": "meridian_7u",
+      "name": "Lightbringer",
+      "faction": "meridian",
+      "tier": 7,
+      "upgraded": true,
+      "attack": 24,
+      "defence": 21,
+      "damage": [
+        24,
+        35
+      ],
+      "hitPoints": 148,
+      "speed": 9,
+      "growth": 2,
+      "cost": {
+        "gold": 2560,
+        "crystal": 2
+      },
+      "traits": [
+        "flying",
+        "doubleStrike"
+      ]
+    },
+    {
+      "id": "thornwood_1",
+      "name": "Sapling",
+      "faction": "thornwood",
+      "tier": 1,
+      "upgraded": false,
+      "attack": 4,
+      "defence": 5,
+      "damage": [
+        1,
+        3
+      ],
+      "hitPoints": 10,
+      "speed": 4,
+      "growth": 14,
+      "cost": {
+        "gold": 60
+      },
+      "traits": []
+    },
+    {
+      "id": "thornwood_1u",
+      "name": "Thornling",
+      "faction": "thornwood",
+      "tier": 1,
+      "upgraded": true,
+      "attack": 5,
+      "defence": 6,
+      "damage": [
+        1,
+        4
+      ],
+      "hitPoints": 12,
+      "speed": 4,
+      "growth": 14,
+      "cost": {
+        "gold": 95
+      },
+      "traits": []
+    },
+    {
+      "id": "thornwood_2",
+      "name": "Scout",
+      "faction": "thornwood",
+      "tier": 2,
+      "upgraded": false,
+      "attack": 6,
+      "defence": 4,
+      "damage": [
+        2,
+        4
+      ],
+      "hitPoints": 14,
+      "speed": 5,
+      "growth": 9,
+      "cost": {
+        "gold": 110
+      },
+      "traits": [
+        "ranged"
+      ]
+    },
+    {
+      "id": "thornwood_2u",
+      "name": "Pathfinder",
+      "faction": "thornwood",
+      "tier": 2,
+      "upgraded": true,
+      "attack": 7,
+      "defence": 5,
+      "damage": [
+        2,
+        5
+      ],
+      "hitPoints": 17,
+      "speed": 5,
+      "growth": 9,
+      "cost": {
+        "gold": 170
+      },
+      "traits": [
+        "ranged"
+      ]
+    },
+    {
+      "id": "thornwood_3",
+      "name": "Boarrider",
+      "faction": "thornwood",
+      "tier": 3,
+      "upgraded": false,
+      "attack": 8,
+      "defence": 8,
+      "damage": [
+        3,
+        6
+      ],
+      "hitPoints": 25,
+      "speed": 7,
+      "growth": 7,
+      "cost": {
+        "gold": 190
+      },
+      "traits": [
+        "charge"
+      ]
+    },
+    {
+      "id": "thornwood_3u",
+      "name": "Tuskrider",
+      "faction": "thornwood",
+      "tier": 3,
+      "upgraded": true,
+      "attack": 9,
+      "defence": 9,
+      "damage": [
+        4,
+        7
+      ],
+      "hitPoints": 30,
+      "speed": 8,
+      "growth": 7,
+      "cost": {
+        "gold": 295
+      },
+      "traits": [
+        "charge"
+      ]
+    },
+    {
+      "id": "thornwood_4",
+      "name": "Dryad",
+      "faction": "thornwood",
+      "tier": 4,
+      "upgraded": false,
+      "attack": 10,
+      "defence": 9,
+      "damage": [
+        5,
+        9
+      ],
+      "hitPoints": 36,
+      "speed": 6,
+      "growth": 5,
+      "cost": {
+        "gold": 290
+      },
+      "traits": [
+        "ranged",
+        "entangle"
+      ]
+    },
+    {
+      "id": "thornwood_4u",
+      "name": "Elder Dryad",
+      "faction": "thornwood",
+      "tier": 4,
+      "upgraded": true,
+      "attack": 12,
+      "defence": 11,
+      "damage": [
+        6,
+        11
+      ],
+      "hitPoints": 42,
+      "speed": 7,
+      "growth": 5,
+      "cost": {
+        "gold": 450
+      },
+      "traits": [
+        "ranged",
+        "entangle"
+      ]
+    },
+    {
+      "id": "thornwood_5",
+      "name": "Stagknight",
+      "faction": "thornwood",
+      "tier": 5,
+      "upgraded": false,
+      "attack": 12,
+      "defence": 12,
+      "damage": [
+        8,
+        12
+      ],
+      "hitPoints": 52,
+      "speed": 6,
+      "growth": 4,
+      "cost": {
+        "gold": 430
+      },
+      "traits": [
+        "charge"
+      ]
+    },
+    {
+      "id": "thornwood_5u",
+      "name": "Great Stag",
+      "faction": "thornwood",
+      "tier": 5,
+      "upgraded": true,
+      "attack": 14,
+      "defence": 14,
+      "damage": [
+        9,
+        14
+      ],
+      "hitPoints": 61,
+      "speed": 7,
+      "growth": 4,
+      "cost": {
+        "gold": 665
+      },
+      "traits": [
+        "charge"
+      ]
+    },
+    {
+      "id": "thornwood_6",
+      "name": "Treewarden",
+      "faction": "thornwood",
+      "tier": 6,
+      "upgraded": false,
+      "attack": 15,
+      "defence": 14,
+      "damage": [
+        12,
+        18
+      ],
+      "hitPoints": 74,
+      "speed": 9,
+      "growth": 3,
+      "cost": {
+        "gold": 720,
+        "gems": 1
+      },
+      "traits": [
+        "shieldwall",
+        "regrowth"
+      ]
+    },
+    {
+      "id": "thornwood_6u",
+      "name": "Heartwood",
+      "faction": "thornwood",
+      "tier": 6,
+      "upgraded": true,
+      "attack": 18,
+      "defence": 17,
+      "damage": [
+        14,
+        21
+      ],
+      "hitPoints": 87,
+      "speed": 10,
+      "growth": 3,
+      "cost": {
+        "gold": 1115,
+        "gems": 1
+      },
+      "traits": [
+        "shieldwall",
+        "regrowth"
+      ]
+    },
+    {
+      "id": "thornwood_7",
+      "name": "Wyrm",
+      "faction": "thornwood",
+      "tier": 7,
+      "upgraded": false,
+      "attack": 20,
+      "defence": 18,
+      "damage": [
+        20,
+        30
+      ],
+      "hitPoints": 125,
+      "speed": 8,
+      "growth": 2,
+      "cost": {
+        "gold": 1650,
+        "gems": 2
+      },
+      "traits": [
+        "flying",
+        "breath"
+      ]
+    },
+    {
+      "id": "thornwood_7u",
+      "name": "Elder Wyrm",
+      "faction": "thornwood",
+      "tier": 7,
+      "upgraded": true,
+      "attack": 24,
+      "defence": 21,
+      "damage": [
+        24,
+        35
+      ],
+      "hitPoints": 148,
+      "speed": 9,
+      "growth": 2,
+      "cost": {
+        "gold": 2560,
+        "gems": 2
+      },
+      "traits": [
+        "flying",
+        "breath"
+      ]
+    },
+    {
+      "id": "ashen_1",
+      "name": "Emberling",
+      "faction": "ashen",
+      "tier": 1,
+      "upgraded": false,
+      "attack": 4,
+      "defence": 5,
+      "damage": [
+        1,
+        3
+      ],
+      "hitPoints": 10,
+      "speed": 4,
+      "growth": 14,
+      "cost": {
+        "gold": 60
+      },
+      "traits": []
+    },
+    {
+      "id": "ashen_1u",
+      "name": "Cinderling",
+      "faction": "ashen",
+      "tier": 1,
+      "upgraded": true,
+      "attack": 5,
+      "defence": 6,
+      "damage": [
+        1,
+        4
+      ],
+      "hitPoints": 12,
+      "speed": 4,
+      "growth": 14,
+      "cost": {
+        "gold": 95
+      },
+      "traits": []
+    },
+    {
+      "id": "ashen_2",
+      "name": "Ashhound",
+      "faction": "ashen",
+      "tier": 2,
+      "upgraded": false,
+      "attack": 6,
+      "defence": 4,
+      "damage": [
+        2,
+        4
+      ],
+      "hitPoints": 14,
+      "speed": 5,
+      "growth": 9,
+      "cost": {
+        "gold": 110
+      },
+      "traits": [
+        "pack"
+      ]
+    },
+    {
+      "id": "ashen_2u",
+      "name": "Blazehound",
+      "faction": "ashen",
+      "tier": 2,
+      "upgraded": true,
+      "attack": 7,
+      "defence": 5,
+      "damage": [
+        2,
+        5
+      ],
+      "hitPoints": 17,
+      "speed": 5,
+      "growth": 9,
+      "cost": {
+        "gold": 170
+      },
+      "traits": [
+        "pack"
+      ]
+    },
+    {
+      "id": "ashen_3",
+      "name": "Slagbrute",
+      "faction": "ashen",
+      "tier": 3,
+      "upgraded": false,
+      "attack": 8,
+      "defence": 8,
+      "damage": [
+        3,
+        6
+      ],
+      "hitPoints": 25,
+      "speed": 7,
+      "growth": 7,
+      "cost": {
+        "gold": 190
+      },
+      "traits": []
+    },
+    {
+      "id": "ashen_3u",
+      "name": "Magmabrute",
+      "faction": "ashen",
+      "tier": 3,
+      "upgraded": true,
+      "attack": 9,
+      "defence": 9,
+      "damage": [
+        4,
+        7
+      ],
+      "hitPoints": 30,
+      "speed": 8,
+      "growth": 7,
+      "cost": {
+        "gold": 295
+      },
+      "traits": []
+    },
+    {
+      "id": "ashen_4",
+      "name": "Firecaller",
+      "faction": "ashen",
+      "tier": 4,
+      "upgraded": false,
+      "attack": 10,
+      "defence": 9,
+      "damage": [
+        5,
+        9
+      ],
+      "hitPoints": 36,
+      "speed": 6,
+      "growth": 5,
+      "cost": {
+        "gold": 290
+      },
+      "traits": [
+        "ranged",
+        "scorch"
+      ]
+    },
+    {
+      "id": "ashen_4u",
+      "name": "Pyremancer",
+      "faction": "ashen",
+      "tier": 4,
+      "upgraded": true,
+      "attack": 12,
+      "defence": 11,
+      "damage": [
+        6,
+        11
+      ],
+      "hitPoints": 42,
+      "speed": 7,
+      "growth": 5,
+      "cost": {
+        "gold": 450
+      },
+      "traits": [
+        "ranged",
+        "scorch"
+      ]
+    },
+    {
+      "id": "ashen_5",
+      "name": "Forgeborn",
+      "faction": "ashen",
+      "tier": 5,
+      "upgraded": false,
+      "attack": 12,
+      "defence": 12,
+      "damage": [
+        8,
+        12
+      ],
+      "hitPoints": 52,
+      "speed": 6,
+      "growth": 4,
+      "cost": {
+        "gold": 430
+      },
+      "traits": [
+        "shieldwall"
+      ]
+    },
+    {
+      "id": "ashen_5u",
+      "name": "Ironforged",
+      "faction": "ashen",
+      "tier": 5,
+      "upgraded": true,
+      "attack": 14,
+      "defence": 14,
+      "damage": [
+        9,
+        14
+      ],
+      "hitPoints": 61,
+      "speed": 7,
+      "growth": 4,
+      "cost": {
+        "gold": 665
+      },
+      "traits": [
+        "shieldwall"
+      ]
+    },
+    {
+      "id": "ashen_6",
+      "name": "Ashwing",
+      "faction": "ashen",
+      "tier": 6,
+      "upgraded": false,
+      "attack": 15,
+      "defence": 14,
+      "damage": [
+        12,
+        18
+      ],
+      "hitPoints": 74,
+      "speed": 9,
+      "growth": 3,
+      "cost": {
+        "gold": 720,
+        "brimstone": 1
+      },
+      "traits": [
+        "flying"
+      ]
+    },
+    {
+      "id": "ashen_6u",
+      "name": "Emberwing",
+      "faction": "ashen",
+      "tier": 6,
+      "upgraded": true,
+      "attack": 18,
+      "defence": 17,
+      "damage": [
+        14,
+        21
+      ],
+      "hitPoints": 87,
+      "speed": 10,
+      "growth": 3,
+      "cost": {
+        "gold": 1115,
+        "brimstone": 1
+      },
+      "traits": [
+        "flying"
+      ]
+    },
+    {
+      "id": "ashen_7",
+      "name": "Molten Lord",
+      "faction": "ashen",
+      "tier": 7,
+      "upgraded": false,
+      "attack": 20,
+      "defence": 18,
+      "damage": [
+        20,
+        30
+      ],
+      "hitPoints": 125,
+      "speed": 8,
+      "growth": 2,
+      "cost": {
+        "gold": 1650,
+        "brimstone": 2
+      },
+      "traits": [
+        "flying",
+        "scorch"
+      ]
+    },
+    {
+      "id": "ashen_7u",
+      "name": "Infernal Lord",
+      "faction": "ashen",
+      "tier": 7,
+      "upgraded": true,
+      "attack": 24,
+      "defence": 21,
+      "damage": [
+        24,
+        35
+      ],
+      "hitPoints": 148,
+      "speed": 9,
+      "growth": 2,
+      "cost": {
+        "gold": 2560,
+        "brimstone": 2
+      },
+      "traits": [
+        "flying",
+        "scorch"
+      ]
+    },
+    {
+      "id": "gravemoor_1",
+      "name": "Husk",
+      "faction": "gravemoor",
+      "tier": 1,
+      "upgraded": false,
+      "attack": 4,
+      "defence": 5,
+      "damage": [
+        1,
+        3
+      ],
+      "hitPoints": 10,
+      "speed": 4,
+      "growth": 14,
+      "cost": {
+        "gold": 60
+      },
+      "traits": [
+        "undead"
+      ]
+    },
+    {
+      "id": "gravemoor_1u",
+      "name": "Risen",
+      "faction": "gravemoor",
+      "tier": 1,
+      "upgraded": true,
+      "attack": 5,
+      "defence": 6,
+      "damage": [
+        1,
+        4
+      ],
+      "hitPoints": 12,
+      "speed": 4,
+      "growth": 14,
+      "cost": {
+        "gold": 95
+      },
+      "traits": [
+        "undead"
+      ]
+    },
+    {
+      "id": "gravemoor_2",
+      "name": "Boneshot",
+      "faction": "gravemoor",
+      "tier": 2,
+      "upgraded": false,
+      "attack": 6,
+      "defence": 4,
+      "damage": [
+        2,
+        4
+      ],
+      "hitPoints": 14,
+      "speed": 5,
+      "growth": 9,
+      "cost": {
+        "gold": 110
+      },
+      "traits": [
+        "ranged",
+        "undead"
+      ]
+    },
+    {
+      "id": "gravemoor_2u",
+      "name": "Gravebow",
+      "faction": "gravemoor",
+      "tier": 2,
+      "upgraded": true,
+      "attack": 7,
+      "defence": 5,
+      "damage": [
+        2,
+        5
+      ],
+      "hitPoints": 17,
+      "speed": 5,
+      "growth": 9,
+      "cost": {
+        "gold": 170
+      },
+      "traits": [
+        "ranged",
+        "undead"
+      ]
+    },
+    {
+      "id": "gravemoor_3",
+      "name": "Wight",
+      "faction": "gravemoor",
+      "tier": 3,
+      "upgraded": false,
+      "attack": 8,
+      "defence": 8,
+      "damage": [
+        3,
+        6
+      ],
+      "hitPoints": 25,
+      "speed": 7,
+      "growth": 7,
+      "cost": {
+        "gold": 190
+      },
+      "traits": [
+        "undead",
+        "drain"
+      ]
+    },
+    {
+      "id": "gravemoor_3u",
+      "name": "Barrow Wight",
+      "faction": "gravemoor",
+      "tier": 3,
+      "upgraded": true,
+      "attack": 9,
+      "defence": 9,
+      "damage": [
+        4,
+        7
+      ],
+      "hitPoints": 30,
+      "speed": 8,
+      "growth": 7,
+      "cost": {
+        "gold": 295
+      },
+      "traits": [
+        "undead",
+        "drain"
+      ]
+    },
+    {
+      "id": "gravemoor_4",
+      "name": "Palewalker",
+      "faction": "gravemoor",
+      "tier": 4,
+      "upgraded": false,
+      "attack": 10,
+      "defence": 9,
+      "damage": [
+        5,
+        9
+      ],
+      "hitPoints": 36,
+      "speed": 6,
+      "growth": 5,
+      "cost": {
+        "gold": 290
+      },
+      "traits": [
+        "undead"
+      ]
+    },
+    {
+      "id": "gravemoor_4u",
+      "name": "Grave Knight",
+      "faction": "gravemoor",
+      "tier": 4,
+      "upgraded": true,
+      "attack": 12,
+      "defence": 11,
+      "damage": [
+        6,
+        11
+      ],
+      "hitPoints": 42,
+      "speed": 7,
+      "growth": 5,
+      "cost": {
+        "gold": 450
+      },
+      "traits": [
+        "undead"
+      ]
+    },
+    {
+      "id": "gravemoor_5",
+      "name": "Shade",
+      "faction": "gravemoor",
+      "tier": 5,
+      "upgraded": false,
+      "attack": 12,
+      "defence": 12,
+      "damage": [
+        8,
+        12
+      ],
+      "hitPoints": 52,
+      "speed": 6,
+      "growth": 4,
+      "cost": {
+        "gold": 430
+      },
+      "traits": [
+        "flying",
+        "undead",
+        "noRetaliation"
+      ]
+    },
+    {
+      "id": "gravemoor_5u",
+      "name": "Nightshade",
+      "faction": "gravemoor",
+      "tier": 5,
+      "upgraded": true,
+      "attack": 14,
+      "defence": 14,
+      "damage": [
+        9,
+        14
+      ],
+      "hitPoints": 61,
+      "speed": 7,
+      "growth": 4,
+      "cost": {
+        "gold": 665
+      },
+      "traits": [
+        "flying",
+        "undead",
+        "noRetaliation"
+      ]
+    },
+    {
+      "id": "gravemoor_6",
+      "name": "Bonelord",
+      "faction": "gravemoor",
+      "tier": 6,
+      "upgraded": false,
+      "attack": 15,
+      "defence": 14,
+      "damage": [
+        12,
+        18
+      ],
+      "hitPoints": 74,
+      "speed": 9,
+      "growth": 3,
+      "cost": {
+        "gold": 720,
+        "quicksilver": 1
+      },
+      "traits": [
+        "undead",
+        "raise"
+      ]
+    },
+    {
+      "id": "gravemoor_6u",
+      "name": "Dread Lord",
+      "faction": "gravemoor",
+      "tier": 6,
+      "upgraded": true,
+      "attack": 18,
+      "defence": 17,
+      "damage": [
+        14,
+        21
+      ],
+      "hitPoints": 87,
+      "speed": 10,
+      "growth": 3,
+      "cost": {
+        "gold": 1115,
+        "quicksilver": 1
+      },
+      "traits": [
+        "undead",
+        "raise"
+      ]
+    },
+    {
+      "id": "gravemoor_7",
+      "name": "Revenant",
+      "faction": "gravemoor",
+      "tier": 7,
+      "upgraded": false,
+      "attack": 20,
+      "defence": 18,
+      "damage": [
+        20,
+        30
+      ],
+      "hitPoints": 125,
+      "speed": 8,
+      "growth": 2,
+      "cost": {
+        "gold": 1650,
+        "quicksilver": 2
+      },
+      "traits": [
+        "undead",
+        "doubleStrike",
+        "drain"
+      ]
+    },
+    {
+      "id": "gravemoor_7u",
+      "name": "Dread Revenant",
+      "faction": "gravemoor",
+      "tier": 7,
+      "upgraded": true,
+      "attack": 24,
+      "defence": 21,
+      "damage": [
+        24,
+        35
+      ],
+      "hitPoints": 148,
+      "speed": 9,
+      "growth": 2,
+      "cost": {
+        "gold": 2560,
+        "quicksilver": 2
+      },
+      "traits": [
+        "undead",
+        "doubleStrike",
+        "drain"
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "id": "hall1",
+      "name": "Village Hall",
+      "chain": "hall",
+      "step": 1,
+      "requires": [],
+      "cost": {},
+      "income": 500,
+      "icon": "house.fill",
+      "blurb": "500 gold a day. You start with it."
+    },
+    {
+      "id": "hall2",
+      "name": "Town Hall",
+      "chain": "hall",
+      "step": 2,
+      "requires": [
+        "hall1"
+      ],
+      "cost": {
+        "gold": 2500
+      },
+      "income": 1000,
+      "icon": "house.fill",
+      "blurb": "Doubles the daily purse."
+    },
+    {
+      "id": "hall3",
+      "name": "City Hall",
+      "chain": "hall",
+      "step": 3,
+      "requires": [
+        "hall2",
+        "fort2"
+      ],
+      "cost": {
+        "gold": 5000
+      },
+      "income": 2000,
+      "icon": "building.2.fill",
+      "blurb": "2000 a day, but the town must be walled first."
+    },
+    {
+      "id": "hall4",
+      "name": "Capitol",
+      "chain": "hall",
+      "step": 4,
+      "requires": [
+        "hall3",
+        "fort3"
+      ],
+      "cost": {
+        "gold": 10000
+      },
+      "income": 4000,
+      "icon": "building.columns.fill",
+      "blurb": "4000 a day. One per realm."
+    },
+    {
+      "id": "fort1",
+      "name": "Fort",
+      "chain": "fort",
+      "step": 1,
+      "requires": [],
+      "cost": {
+        "gold": 500,
+        "timber": 10,
+        "ore": 10
+      },
+      "income": 0,
+      "icon": "shield.fill",
+      "blurb": "Walls. Attackers must come through them."
+    },
+    {
+      "id": "fort2",
+      "name": "Citadel",
+      "chain": "fort",
+      "step": 2,
+      "requires": [
+        "fort1"
+      ],
+      "cost": {
+        "gold": 1500,
+        "timber": 10,
+        "ore": 10
+      },
+      "income": 0,
+      "icon": "shield.lefthalf.filled",
+      "blurb": "A tower that shoots, and half again the weekly growth."
+    },
+    {
+      "id": "fort3",
+      "name": "Castle",
+      "chain": "fort",
+      "step": 3,
+      "requires": [
+        "fort2"
+      ],
+      "cost": {
+        "gold": 5000,
+        "timber": 20,
+        "ore": 20
+      },
+      "income": 0,
+      "icon": "building.columns.fill",
+      "blurb": "Two towers, and growth doubled."
+    },
+    {
+      "id": "market",
+      "name": "Marketplace",
+      "chain": "trade",
+      "step": 1,
+      "requires": [],
+      "cost": {
+        "gold": 500,
+        "timber": 5
+      },
+      "income": 0,
+      "icon": "arrow.left.arrow.right",
+      "blurb": "Trade one resource for another at a bad rate."
+    },
+    {
+      "id": "silo",
+      "name": "Resource Silo",
+      "chain": "trade",
+      "step": 2,
+      "requires": [
+        "market"
+      ],
+      "cost": {
+        "gold": 5000,
+        "timber": 5,
+        "ore": 5
+      },
+      "income": 0,
+      "icon": "tray.full.fill",
+      "blurb": "One unit of your faction's rare resource each day."
+    },
+    {
+      "id": "tavern",
+      "name": "Tavern",
+      "chain": "civic",
+      "step": 1,
+      "requires": [],
+      "cost": {
+        "gold": 500,
+        "timber": 5
+      },
+      "income": 0,
+      "icon": "cup.and.saucer.fill",
+      "blurb": "Hire a second hero here."
+    },
+    {
+      "id": "blacksmith",
+      "name": "Blacksmith",
+      "chain": "civic",
+      "step": 2,
+      "requires": [],
+      "cost": {
+        "gold": 1000,
+        "ore": 5
+      },
+      "income": 0,
+      "icon": "hammer.fill",
+      "blurb": "+1 attack and defence to every stack the garrison sends out."
+    },
+    {
+      "id": "guild1",
+      "name": "Mage Guild 1",
+      "chain": "guild",
+      "step": 1,
+      "requires": [
+        "fort1"
+      ],
+      "cost": {
+        "gold": 1000,
+        "timber": 5,
+        "ore": 5
+      },
+      "income": 0,
+      "icon": "sparkles",
+      "spellLevel": 1,
+      "blurb": "Teaches a visiting hero spells up to level 1."
+    },
+    {
+      "id": "guild2",
+      "name": "Mage Guild 2",
+      "chain": "guild",
+      "step": 2,
+      "requires": [
+        "guild1"
+      ],
+      "cost": {
+        "gold": 2000,
+        "timber": 10,
+        "ore": 10
+      },
+      "income": 0,
+      "icon": "sparkles",
+      "spellLevel": 2,
+      "blurb": "Teaches a visiting hero spells up to level 2."
+    },
+    {
+      "id": "guild3",
+      "name": "Mage Guild 3",
+      "chain": "guild",
+      "step": 3,
+      "requires": [
+        "guild2"
+      ],
+      "cost": {
+        "gold": 3000,
+        "timber": 15,
+        "ore": 15
+      },
+      "income": 0,
+      "icon": "sparkles",
+      "spellLevel": 3,
+      "blurb": "Teaches a visiting hero spells up to level 3."
+    },
+    {
+      "id": "guild4",
+      "name": "Mage Guild 4",
+      "chain": "guild",
+      "step": 4,
+      "requires": [
+        "guild3"
+      ],
+      "cost": {
+        "gold": 4000,
+        "timber": 20,
+        "ore": 20
+      },
+      "income": 0,
+      "icon": "sparkles",
+      "spellLevel": 4,
+      "blurb": "Teaches a visiting hero spells up to level 4."
+    },
+    {
+      "id": "guild5",
+      "name": "Mage Guild 5",
+      "chain": "guild",
+      "step": 5,
+      "requires": [
+        "guild4"
+      ],
+      "cost": {
+        "gold": 5000,
+        "timber": 25,
+        "ore": 25
+      },
+      "income": 0,
+      "icon": "sparkles",
+      "spellLevel": 5,
+      "blurb": "Teaches a visiting hero spells up to level 5."
+    },
+    {
+      "id": "dwell1",
+      "name": "Dwelling 1",
+      "chain": "dwelling",
+      "step": 1,
+      "requires": [],
+      "cost": {
+        "gold": 620,
+        "timber": 2,
+        "ore": 2
+      },
+      "income": 0,
+      "icon": "tent.fill",
+      "dwellingTier": 1,
+      "upgraded": false,
+      "blurb": "Recruits its creature every week."
+    },
+    {
+      "id": "dwell1u",
+      "name": "Dwelling 1 (upgraded)",
+      "chain": "dwelling",
+      "step": 1,
+      "requires": [
+        "dwell1"
+      ],
+      "cost": {
+        "gold": 820,
+        "timber": 3,
+        "ore": 3
+      },
+      "income": 0,
+      "icon": "tent.2.fill",
+      "dwellingTier": 1,
+      "upgraded": true,
+      "blurb": "Upgrades the dwelling and everything it has already produced."
+    },
+    {
+      "id": "dwell2",
+      "name": "Dwelling 2",
+      "chain": "dwelling",
+      "step": 2,
+      "requires": [
+        "dwell1"
+      ],
+      "cost": {
+        "gold": 895,
+        "timber": 4,
+        "ore": 4
+      },
+      "income": 0,
+      "icon": "tent.fill",
+      "dwellingTier": 2,
+      "upgraded": false,
+      "blurb": "Recruits its creature every week."
+    },
+    {
+      "id": "dwell2u",
+      "name": "Dwelling 2 (upgraded)",
+      "chain": "dwelling",
+      "step": 2,
+      "requires": [
+        "dwell2"
+      ],
+      "cost": {
+        "gold": 1295,
+        "timber": 6,
+        "ore": 6
+      },
+      "income": 0,
+      "icon": "tent.2.fill",
+      "dwellingTier": 2,
+      "upgraded": true,
+      "blurb": "Upgrades the dwelling and everything it has already produced."
+    },
+    {
+      "id": "dwell3",
+      "name": "Dwelling 3",
+      "chain": "dwelling",
+      "step": 3,
+      "requires": [
+        "dwell2"
+      ],
+      "cost": {
+        "gold": 1265,
+        "timber": 6,
+        "ore": 6
+      },
+      "income": 0,
+      "icon": "tent.fill",
+      "dwellingTier": 3,
+      "upgraded": false,
+      "blurb": "Recruits its creature every week."
+    },
+    {
+      "id": "dwell3u",
+      "name": "Dwelling 3 (upgraded)",
+      "chain": "dwelling",
+      "step": 3,
+      "requires": [
+        "dwell3"
+      ],
+      "cost": {
+        "gold": 1865,
+        "timber": 9,
+        "ore": 9
+      },
+      "income": 0,
+      "icon": "tent.2.fill",
+      "dwellingTier": 3,
+      "upgraded": true,
+      "blurb": "Upgrades the dwelling and everything it has already produced."
+    },
+    {
+      "id": "dwell4",
+      "name": "Dwelling 4",
+      "chain": "dwelling",
+      "step": 4,
+      "requires": [
+        "dwell3"
+      ],
+      "cost": {
+        "gold": 1525,
+        "timber": 8,
+        "ore": 8
+      },
+      "income": 0,
+      "icon": "tent.fill",
+      "dwellingTier": 4,
+      "upgraded": false,
+      "blurb": "Recruits its creature every week."
+    },
+    {
+      "id": "dwell4u",
+      "name": "Dwelling 4 (upgraded)",
+      "chain": "dwelling",
+      "step": 4,
+      "requires": [
+        "dwell4"
+      ],
+      "cost": {
+        "gold": 2325,
+        "timber": 12,
+        "ore": 12
+      },
+      "income": 0,
+      "icon": "tent.2.fill",
+      "dwellingTier": 4,
+      "upgraded": true,
+      "blurb": "Upgrades the dwelling and everything it has already produced."
+    },
+    {
+      "id": "dwell5",
+      "name": "Dwelling 5",
+      "chain": "dwelling",
+      "step": 5,
+      "requires": [
+        "dwell4"
+      ],
+      "cost": {
+        "gold": 1860,
+        "timber": 10,
+        "ore": 10
+      },
+      "income": 0,
+      "icon": "tent.fill",
+      "dwellingTier": 5,
+      "upgraded": false,
+      "blurb": "Recruits its creature every week."
+    },
+    {
+      "id": "dwell5u",
+      "name": "Dwelling 5 (upgraded)",
+      "chain": "dwelling",
+      "step": 5,
+      "requires": [
+        "dwell5"
+      ],
+      "cost": {
+        "gold": 2860,
+        "timber": 15,
+        "ore": 15
+      },
+      "income": 0,
+      "icon": "tent.2.fill",
+      "dwellingTier": 5,
+      "upgraded": true,
+      "blurb": "Upgrades the dwelling and everything it has already produced."
+    },
+    {
+      "id": "dwell6",
+      "name": "Dwelling 6",
+      "chain": "dwelling",
+      "step": 6,
+      "requires": [
+        "dwell5"
+      ],
+      "cost": {
+        "gold": 2280,
+        "timber": 12,
+        "ore": 12
+      },
+      "income": 0,
+      "icon": "tent.fill",
+      "dwellingTier": 6,
+      "upgraded": false,
+      "blurb": "Recruits its creature every week."
+    },
+    {
+      "id": "dwell6u",
+      "name": "Dwelling 6 (upgraded)",
+      "chain": "dwelling",
+      "step": 6,
+      "requires": [
+        "dwell6"
+      ],
+      "cost": {
+        "gold": 3480,
+        "timber": 18,
+        "ore": 18
+      },
+      "income": 0,
+      "icon": "tent.2.fill",
+      "dwellingTier": 6,
+      "upgraded": true,
+      "blurb": "Upgrades the dwelling and everything it has already produced."
+    },
+    {
+      "id": "dwell7",
+      "name": "Dwelling 7",
+      "chain": "dwelling",
+      "step": 7,
+      "requires": [
+        "dwell6"
+      ],
+      "cost": {
+        "gold": 3050,
+        "timber": 14,
+        "ore": 14
+      },
+      "income": 0,
+      "icon": "tent.fill",
+      "dwellingTier": 7,
+      "upgraded": false,
+      "blurb": "Recruits its creature every week."
+    },
+    {
+      "id": "dwell7u",
+      "name": "Dwelling 7 (upgraded)",
+      "chain": "dwelling",
+      "step": 7,
+      "requires": [
+        "dwell7"
+      ],
+      "cost": {
+        "gold": 4450,
+        "timber": 21,
+        "ore": 21
+      },
+      "income": 0,
+      "icon": "tent.2.fill",
+      "dwellingTier": 7,
+      "upgraded": true,
+      "blurb": "Upgrades the dwelling and everything it has already produced."
+    }
+  ],
+  "primarySkills": [
+    {
+      "id": "attack",
+      "name": "Attack",
+      "icon": "burst.fill",
+      "blurb": "Each point adds 5% to the damage your stacks deal."
+    },
+    {
+      "id": "defence",
+      "name": "Defence",
+      "icon": "shield.fill",
+      "blurb": "Each point takes 5% off the damage they receive."
+    },
+    {
+      "id": "power",
+      "name": "Power",
+      "icon": "wand.and.stars",
+      "blurb": "How hard your spells hit."
+    },
+    {
+      "id": "knowledge",
+      "name": "Knowledge",
+      "icon": "book.fill",
+      "blurb": "Ten mana per point."
+    }
+  ],
+  "secondarySkills": [
+    {
+      "id": "logistics",
+      "name": "Logistics",
+      "blurb": "Move further each day.",
+      "icon": "figure.walk"
+    },
+    {
+      "id": "pathfinding",
+      "name": "Pathfinding",
+      "blurb": "Rough ground costs less.",
+      "icon": "map.fill"
+    },
+    {
+      "id": "scouting",
+      "name": "Scouting",
+      "blurb": "See further.",
+      "icon": "binoculars.fill"
+    },
+    {
+      "id": "archery",
+      "name": "Archery",
+      "blurb": "Ranged stacks hit harder.",
+      "icon": "scope"
+    },
+    {
+      "id": "offense",
+      "name": "Offence",
+      "blurb": "Melee stacks hit harder.",
+      "icon": "burst.fill"
+    },
+    {
+      "id": "armorer",
+      "name": "Armourer",
+      "blurb": "Your stacks take less damage.",
+      "icon": "shield.lefthalf.filled"
+    },
+    {
+      "id": "leadership",
+      "name": "Leadership",
+      "blurb": "Better morale: a stack may act twice.",
+      "icon": "flag.fill"
+    },
+    {
+      "id": "luck",
+      "name": "Luck",
+      "blurb": "Better luck: a stack may strike double.",
+      "icon": "clover.fill"
+    },
+    {
+      "id": "wisdom",
+      "name": "Wisdom",
+      "blurb": "Learn spells above level two.",
+      "icon": "brain.head.profile"
+    },
+    {
+      "id": "mysticism",
+      "name": "Mysticism",
+      "blurb": "Regain mana each day.",
+      "icon": "sparkles"
+    },
+    {
+      "id": "estates",
+      "name": "Estates",
+      "blurb": "Gold every day.",
+      "icon": "banknote.fill"
+    },
+    {
+      "id": "earthMagic",
+      "name": "Earth Magic",
+      "blurb": "Earth spells cast at greater effect.",
+      "icon": "mountain.2.fill"
+    },
+    {
+      "id": "fireMagic",
+      "name": "Fire Magic",
+      "blurb": "Fire spells cast at greater effect.",
+      "icon": "flame.fill"
+    },
+    {
+      "id": "waterMagic",
+      "name": "Water Magic",
+      "blurb": "Water spells cast at greater effect.",
+      "icon": "drop.fill"
+    },
+    {
+      "id": "airMagic",
+      "name": "Air Magic",
+      "blurb": "Air spells cast at greater effect.",
+      "icon": "wind"
+    },
+    {
+      "id": "necromancy",
+      "name": "Necromancy",
+      "blurb": "Raise a share of the slain as Husks.",
+      "icon": "moon.fill"
+    }
+  ],
+  "spells": [
+    {
+      "id": "boltOfFire",
+      "name": "Bolt of Fire",
+      "level": 1,
+      "school": "fire",
+      "cost": 6,
+      "kind": "damage",
+      "base": 10,
+      "perPower": 10,
+      "icon": "flame.fill",
+      "blurb": "A line of fire at one stack."
+    },
+    {
+      "id": "frostbind",
+      "name": "Frostbind",
+      "level": 2,
+      "school": "water",
+      "cost": 9,
+      "kind": "damage",
+      "base": 20,
+      "perPower": 10,
+      "icon": "snowflake",
+      "blurb": "Cold that slows as it burns."
+    },
+    {
+      "id": "stoneskin",
+      "name": "Stoneskin",
+      "level": 1,
+      "school": "earth",
+      "cost": 5,
+      "kind": "buffDefence",
+      "base": 3,
+      "perPower": 1,
+      "icon": "shield.fill",
+      "blurb": "Hardens one of your stacks."
+    },
+    {
+      "id": "hasten",
+      "name": "Hasten",
+      "level": 1,
+      "school": "air",
+      "cost": 6,
+      "kind": "buffSpeed",
+      "base": 2,
+      "perPower": 0,
+      "icon": "hare.fill",
+      "blurb": "One stack moves sooner and further."
+    },
+    {
+      "id": "mend",
+      "name": "Mend",
+      "level": 2,
+      "school": "water",
+      "cost": 8,
+      "kind": "heal",
+      "base": 25,
+      "perPower": 15,
+      "icon": "cross.case.fill",
+      "blurb": "Closes wounds on the top creature of a stack."
+    },
+    {
+      "id": "chainLightning",
+      "name": "Chain Lightning",
+      "level": 4,
+      "school": "air",
+      "cost": 20,
+      "kind": "damage",
+      "base": 40,
+      "perPower": 25,
+      "icon": "bolt.fill",
+      "blurb": "Jumps between stacks, weaker each jump."
+    }
+  ],
+  "mapObjects": [
+    {
+      "id": "resourcePile",
+      "name": "Resource pile",
+      "blocking": false,
+      "icon": "shippingbox.fill"
+    },
+    {
+      "id": "mine",
+      "name": "Mine",
+      "blocking": true,
+      "icon": "hammer.fill"
+    },
+    {
+      "id": "dwelling",
+      "name": "Dwelling",
+      "blocking": true,
+      "icon": "tent.fill"
+    },
+    {
+      "id": "town",
+      "name": "Town",
+      "blocking": true,
+      "icon": "building.columns.fill"
+    },
+    {
+      "id": "guard",
+      "name": "Wandering band",
+      "blocking": true,
+      "icon": "figure.stand"
+    },
+    {
+      "id": "treasure",
+      "name": "Guarded treasure",
+      "blocking": true,
+      "icon": "shippingbox.fill"
+    },
+    {
+      "id": "shrine",
+      "name": "Shrine",
+      "blocking": true,
+      "icon": "sparkles"
+    },
+    {
+      "id": "obelisk",
+      "name": "Obelisk",
+      "blocking": true,
+      "icon": "signpost.right.fill"
+    },
+    {
+      "id": "windmill",
+      "name": "Windmill",
+      "blocking": true,
+      "icon": "wind"
+    },
+    {
+      "id": "campfire",
+      "name": "Campfire",
+      "blocking": false,
+      "icon": "flame.fill"
+    },
+    {
+      "id": "scholar",
+      "name": "Scholar",
+      "blocking": true,
+      "icon": "book.fill"
+    },
+    {
+      "id": "monolith",
+      "name": "Monolith",
+      "blocking": true,
+      "icon": "arrow.triangle.swap"
+    }
+  ]
+}

@@ -64,4 +64,19 @@ extension View {
         self
         #endif
     }
+
+    /// A cover that takes the whole screen. macOS has no such presentation, so
+    /// there it falls back to a sheet — which is what a battle wants anyway in a
+    /// resizable window.
+    @ViewBuilder
+    func fullScreenCoverCompat<Cover: View>(
+        isPresented: Binding<Bool>,
+        @ViewBuilder content: @escaping () -> Cover
+    ) -> some View {
+        #if os(iOS)
+        self.fullScreenCover(isPresented: isPresented, content: content)
+        #else
+        self.sheet(isPresented: isPresented, content: content)
+        #endif
+    }
 }
