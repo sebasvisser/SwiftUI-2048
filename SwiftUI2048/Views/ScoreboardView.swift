@@ -39,6 +39,7 @@ struct ScoreboardView: View {
                     thalassaCard.compassReveal(index: 16)
                     sunstoneCard.compassReveal(index: 17)
                     kingsreachCard.compassReveal(index: 18)
+                    tesseraCard.compassReveal(index: 19)
 
                     Spacer(minLength: .Compass.xxxl)
                 }
@@ -385,6 +386,20 @@ struct ScoreboardView: View {
             stats: [
                 ("Best Realm", "\(KRGameLogic.highScore)"),
                 ("Realms Begun", "\(KRGameLogic.gamesPlayed)")
+            ]
+        )
+    }
+
+    // MARK: - Tessera Card
+
+    private var tesseraCard: some View {
+        GameScoreCard(
+            title: "Tessera",
+            icon: "square.grid.3x3.fill",
+            accentColor: Color.Compass.navyMid,
+            stats: [
+                ("Pictures Found", "\(TEGameLogic.highScore) / \(TECatalog.shared.puzzles.count)"),
+                ("Puzzles Begun", "\(TEGameLogic.gamesPlayed)")
             ]
         )
     }

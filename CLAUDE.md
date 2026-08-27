@@ -1,6 +1,6 @@
 # SwiftUI2048 ("20488")
 
-A 19-game SwiftUI arcade grown out of a 2048 demo: fifteen quick games (2048, Wordle, Flappy, TicTacToe, Data Wars, Connect 4, Reversi, Mastermind, Mancala, Morris, Quoridor, Ricochet, Labyrinth, Snake, Minesweeper) plus four big ones — Salt and Rust (text RPG), Thalassa (nautical voyage), Sunstone (Golden Sun homage), Kingsreach (turn-based strategy). iOS 26.0 / macOS 26.0; one shared SwiftUI codebase in `SwiftUI2048/` compiled by both targets. UIKit lifecycle: iOS uses `AppDelegate`+`SceneDelegate`, the mac target's shell is `SwiftUI2048-mac/`. Persistence is UserDefaults for scores; Salt and Rust saves to files via `SRSaveStore`.
+A 20-game SwiftUI arcade grown out of a 2048 demo: sixteen quick games (2048, Wordle, Flappy, TicTacToe, Data Wars, Connect 4, Reversi, Mastermind, Mancala, Morris, Quoridor, Ricochet, Labyrinth, Snake, Minesweeper, Tessera) plus four big ones — Salt and Rust (text RPG), Thalassa (nautical voyage), Sunstone (Golden Sun homage), Kingsreach (turn-based strategy). iOS 26.0 / macOS 26.0; one shared SwiftUI codebase in `SwiftUI2048/` compiled by both targets. UIKit lifecycle: iOS uses `AppDelegate`+`SceneDelegate`, the mac target's shell is `SwiftUI2048-mac/`. Persistence is UserDefaults for scores; Salt and Rust saves to files via `SRSaveStore`.
 
 ## Build & test
 
@@ -21,9 +21,9 @@ Tests: `SwiftUI2048Tests` (XCTest), attached to the "2048" scheme — covers 204
 ## Adding a game
 
 1. `Models/<Game>/` + `Views/<Game>/`. Prefer `@Observable` (+`@State`); only the four oldest games (2048, Wordle, FlappyBird, TicTacToe) still use `ObservableObject` (+`@StateObject`).
-2. Add a case to the `Game` enum in `MainTabView.swift` (title, tagline, icon, accent, destination) — the library picks it up automatically.
+2. Add a case to the `Game` enum in `MainTabView.swift` (title, tagline, icon, accent, destination) — the library picks it up automatically. Declaration order IS the order of the library grid, and the first two cases are the owner's favourites; append at the end.
 3. Add a score card in `ScoreboardView.swift`. UserDefaults keys: `[GameName]HighScore`, `[GameName]GamesPlayed`.
-4. Register every new file in project.pbxproj by hand, in BOTH targets' build phases (iOS and macOS). Reference IDs use unique two-letter prefixes — used: CL core, WL Wordle, FB Flappy, TT TicTacToe, DW DataWars, CF ConnectFour, RV Reversi, MM Mastermind, MC Mancala, NM Morris, QR Quoridor, RR Ricochet, LB Labyrinth, SH Shared, SN Snake, MW Minesweeper, SR SaltAndRust, TS Tests, TM Tilemap, PK Thalassa, GS Sunstone, KR Kingsreach, CP Compass. Pick an unused prefix.
+4. Register every new file in project.pbxproj by hand, in BOTH targets' build phases (iOS and macOS). Reference IDs use unique two-letter prefixes — used: CL core, WL Wordle, FB Flappy, TT TicTacToe, DW DataWars, CF ConnectFour, RV Reversi, MM Mastermind, MC Mancala, NM Morris, QR Quoridor, RR Ricochet, LB Labyrinth, SH Shared, SN Snake, MW Minesweeper, SR SaltAndRust, TS Tests, TM Tilemap, PK Thalassa, GS Sunstone, KR Kingsreach, TE Tessera, CP Compass. Pick an unused prefix.
 5. iOS-only view APIs go through `Views/Shared/PlatformCompat.swift` (`hidingNavigationBar()`, `minimizingTabBarOnScroll()`, `uppercaseTextEntry()`, …) so the mac target keeps compiling.
 6. Game logic that runs a Timer/CADisplayLink must expose a pause method and the view must call it in `.onDisappear` — the run loop retains the target otherwise.
 
@@ -75,6 +75,31 @@ this game's own.
   a per-terrain texture mark, because terrain costs movement and must not be
   signalled by hue alone. `KRMapView.drawTexture` is the seam a forged tileset
   would replace.
+
+## Tessera
+
+Nonograms — the numbers beside each row and column are the run lengths, and the
+picture falls out of the arithmetic. The whole game rests on one promise: every
+puzzle is reachable by deduction alone, never by guessing.
+
+- `TESolver` is what makes that true. It propagates line deductions to a
+  fixpoint and never backtracks, so if it cannot finish a puzzle, no honest
+  player can either. Used three ways: the tests assert every shipped picture is
+  fair, the generator throws away candidates that are not, and hints offer the
+  tile that became knowable *earliest* rather than a random reveal.
+- Pictures are authored as ASCII in `Tools/content/build_tessera.py`, which runs
+  the same solver in Python and refuses to write out an unfair puzzle. Edit the
+  ASCII, re-run, never hand-edit `Resources/tessera_puzzles.json`.
+- Clues are derived from the picture in Swift rather than stored beside it — two
+  copies of one fact drift apart eventually.
+- Endless mode grows blobs rather than flipping coins per tile: random noise
+  almost never makes a fair nonogram, because the clues come out as ones and
+  twos with too much slack for a line to be deducible.
+- Tiles are real Buttons, not a Canvas, so each is a VoiceOver and Voice Control
+  target; a drag gesture sits *alongside* them (`simultaneousGesture`) so a run
+  of eight tiles is one swipe and a tap is still a tap.
+- Tile size is computed from the available width, floored by a `@ScaledMetric`
+  minimum — a fixed size makes a 5x5 a postage stamp and a 15x15 untappable.
 
 ## Tilemap engine (`Models/Tilemap` + `Views/Tilemap`)
 

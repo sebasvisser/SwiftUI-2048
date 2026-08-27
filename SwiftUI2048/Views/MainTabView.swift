@@ -15,6 +15,7 @@ enum Game: String, CaseIterable, Identifiable {
     // them is the order the games were built in. Append new games at the end.
     case saltAndRust
     case minesweeper
+    case tessera
 
     case game2048
     case wordle
@@ -57,6 +58,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .thalassa:    return "Thalassa"
         case .sunstone:    return "Sunstone"
         case .kingsreach:  return "Kingsreach"
+        case .tessera:     return "Tessera"
         }
     }
 
@@ -81,6 +83,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .thalassa:    return "Tame the beasts of the archipelago"
         case .sunstone:    return "Bend the elements, open the way"
         case .kingsreach:  return "Take the realm, banner by banner"
+        case .tessera:     return "The numbers are the picture"
         }
     }
 
@@ -105,6 +108,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .thalassa:    return "tortoise.fill"
         case .sunstone:    return "sun.max.fill"
         case .kingsreach:  return "crown.fill"
+        case .tessera:     return "square.grid.3x3.fill"
         }
     }
 
@@ -129,6 +133,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .thalassa:    return Color.Compass.aegeanLight
         case .sunstone:    return Color.Compass.gold
         case .kingsreach:  return Color.Compass.plum
+        case .tessera:     return Color.Compass.navyMid
         }
     }
 
@@ -154,6 +159,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .thalassa:    ThalassaView()
         case .sunstone:    SunstoneView()
         case .kingsreach:  KingsreachView()
+        case .tessera:     TesseraView()
         }
     }
 }
@@ -202,7 +208,7 @@ struct GameLibraryView: View {
                         CompassSectionHeader(
                             eyebrow: "Arcade",
                             title: "Game Library",
-                            description: "Nineteen games, one scoreboard. Pick your next match."
+                            description: "Twenty games, one scoreboard. Pick your next match."
                         )
                         .accessibilityAddTraits(.isHeader)
 
