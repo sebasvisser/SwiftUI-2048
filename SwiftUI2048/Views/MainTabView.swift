@@ -10,6 +10,12 @@ import SwiftUI
 // MARK: - Game Catalog
 
 enum Game: String, CaseIterable, Identifiable {
+    // Declaration order IS the order of the library grid — the grid reads
+    // `Game.allCases` directly. The owner's favourites lead; everything after
+    // them is the order the games were built in. Append new games at the end.
+    case saltAndRust
+    case minesweeper
+
     case game2048
     case wordle
     case flappyBird
@@ -24,8 +30,6 @@ enum Game: String, CaseIterable, Identifiable {
     case ricochet
     case labyrinth
     case snake
-    case minesweeper
-    case saltAndRust
     case thalassa
     case sunstone
     case kingsreach
