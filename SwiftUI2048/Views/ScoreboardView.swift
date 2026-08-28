@@ -40,6 +40,7 @@ struct ScoreboardView: View {
                     sunstoneCard.compassReveal(index: 17)
                     kingsreachCard.compassReveal(index: 18)
                     tesseraCard.compassReveal(index: 19)
+                    hashiCard.compassReveal(index: 20)
 
                     Spacer(minLength: .Compass.xxxl)
                 }
@@ -400,6 +401,20 @@ struct ScoreboardView: View {
             stats: [
                 ("Pictures Found", "\(TEGameLogic.highScore) / \(TECatalog.shared.puzzles.count)"),
                 ("Puzzles Begun", "\(TEGameLogic.gamesPlayed)")
+            ]
+        )
+    }
+
+    // MARK: - Hashi Card
+
+    private var hashiCard: some View {
+        GameScoreCard(
+            title: "Hashi",
+            icon: "point.3.connected.trianglepath.dotted",
+            accentColor: Color.Compass.aegean,
+            stats: [
+                ("Puzzles Solved", "\(HWGameLogic.highScore)"),
+                ("Puzzles Begun", "\(HWGameLogic.gamesPlayed)")
             ]
         )
     }

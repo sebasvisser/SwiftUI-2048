@@ -1,6 +1,6 @@
 # SwiftUI2048 ("20488")
 
-A 20-game SwiftUI arcade grown out of a 2048 demo: sixteen quick games (2048, Wordle, Flappy, TicTacToe, Data Wars, Connect 4, Reversi, Mastermind, Mancala, Morris, Quoridor, Ricochet, Labyrinth, Snake, Minesweeper, Tessera) plus four big ones — Salt and Rust (text RPG), Thalassa (nautical voyage), Sunstone (Golden Sun homage), Kingsreach (turn-based strategy). iOS 26.0 / macOS 26.0; one shared SwiftUI codebase in `SwiftUI2048/` compiled by both targets. UIKit lifecycle: iOS uses `AppDelegate`+`SceneDelegate`, the mac target's shell is `SwiftUI2048-mac/`. Persistence is UserDefaults for scores; Salt and Rust saves to files via `SRSaveStore`.
+A 21-game SwiftUI arcade grown out of a 2048 demo: seventeen quick games (2048, Wordle, Flappy, TicTacToe, Data Wars, Connect 4, Reversi, Mastermind, Mancala, Morris, Quoridor, Ricochet, Labyrinth, Snake, Minesweeper, Tessera, Hashi) plus four big ones — Salt and Rust (text RPG), Thalassa (nautical voyage), Sunstone (Golden Sun homage), Kingsreach (turn-based strategy). iOS 26.0 / macOS 26.0; one shared SwiftUI codebase in `SwiftUI2048/` compiled by both targets. UIKit lifecycle: iOS uses `AppDelegate`+`SceneDelegate`, the mac target's shell is `SwiftUI2048-mac/`. Persistence is UserDefaults for scores; Salt and Rust saves to files via `SRSaveStore`.
 
 ## Build & test
 
@@ -23,7 +23,7 @@ Tests: `SwiftUI2048Tests` (XCTest), attached to the "2048" scheme — covers 204
 1. `Models/<Game>/` + `Views/<Game>/`. Prefer `@Observable` (+`@State`); only the four oldest games (2048, Wordle, FlappyBird, TicTacToe) still use `ObservableObject` (+`@StateObject`).
 2. Add a case to the `Game` enum in `MainTabView.swift` (title, tagline, icon, accent, destination) — the library picks it up automatically. Declaration order IS the order of the library grid, and the first two cases are the owner's favourites; append at the end.
 3. Add a score card in `ScoreboardView.swift`. UserDefaults keys: `[GameName]HighScore`, `[GameName]GamesPlayed`.
-4. Register every new file in project.pbxproj by hand, in BOTH targets' build phases (iOS and macOS). Reference IDs use unique two-letter prefixes — used: CL core, WL Wordle, FB Flappy, TT TicTacToe, DW DataWars, CF ConnectFour, RV Reversi, MM Mastermind, MC Mancala, NM Morris, QR Quoridor, RR Ricochet, LB Labyrinth, SH Shared, SN Snake, MW Minesweeper, SR SaltAndRust, TS Tests, TM Tilemap, PK Thalassa, GS Sunstone, KR Kingsreach, TE Tessera, CP Compass. Pick an unused prefix.
+4. Register every new file in project.pbxproj by hand, in BOTH targets' build phases (iOS and macOS). Reference IDs use unique two-letter prefixes — used: CL core, WL Wordle, FB Flappy, TT TicTacToe, DW DataWars, CF ConnectFour, RV Reversi, MM Mastermind, MC Mancala, NM Morris, QR Quoridor, RR Ricochet, LB Labyrinth, SH Shared, SN Snake, MW Minesweeper, SR SaltAndRust, TS Tests, TM Tilemap, PK Thalassa, GS Sunstone, KR Kingsreach, TE Tessera, HW Hashi, CP Compass. Pick an unused prefix.
 5. iOS-only view APIs go through `Views/Shared/PlatformCompat.swift` (`hidingNavigationBar()`, `minimizingTabBarOnScroll()`, `uppercaseTextEntry()`, …) so the mac target keeps compiling.
 6. Game logic that runs a Timer/CADisplayLink must expose a pause method and the view must call it in `.onDisappear` — the run loop retains the target otherwise.
 
@@ -100,6 +100,32 @@ puzzle is reachable by deduction alone, never by guessing.
   of eight tiles is one swipe and a tap is still a tap.
 - Tile size is computed from the available width, floored by a `@ScaledMetric`
   minimum — a fixed size makes a 5x5 a postage stamp and a 15x15 untappable.
+
+## Hashi
+
+Hashiwokakero. Numbered islands, joined by bridges that run straight, never
+cross, and come at most two to a pair — until every number is met and the whole
+thing is one connected piece.
+
+- **No content file.** A puzzle is a pure function of its number, so "Medium 12"
+  is the same board on every device and the picker is just 1...30. `HashiTests`
+  therefore carries all the content quality: it generates every numbered puzzle
+  and proves each one fair.
+- Puzzles are grown backwards — reach out from a placed island, lay bridges,
+  refuse any reach that would cross — so the answer is legal by construction.
+  The numbers are then read off it and the bridges rubbed out.
+- `HWSolver` is the gate. Three rules (tally, crossing, connectivity) run to a
+  standstill; when they stall it proves a bridge count impossible by fixing it
+  and deriving a contradiction, rather than guessing and backtracking. A plain
+  ring of four islands is unsolvable without that step — two bridges top and
+  bottom satisfies every tally while splitting the board, and only contradiction
+  rules it out. `testAConnectivityOnlyDeductionIsMade` pins exactly that.
+- Most grown boards are rejected, so the generator draws up to 600 times per
+  number. A draw is a fraction of a millisecond; hard boards land in ~30ms, off
+  the main thread in the picker.
+- Bridges are one Canvas, islands are real Buttons on top: lines are easier to
+  draw than to lay out, and islands are what the player aims at, so they get to
+  be controls. Two bridges are drawn as two lines, never a thicker one.
 
 ## Tilemap engine (`Models/Tilemap` + `Views/Tilemap`)
 

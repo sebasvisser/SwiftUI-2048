@@ -258,6 +258,23 @@
 		TE1A00000000000R01 /* tessera_puzzles.json in Resources */ = {isa = PBXBuildFile; fileRef = TE0000000000000000R01 /* tessera_puzzles.json */; };
 		TE1B00000000000R01 /* tessera_puzzles.json in Resources */ = {isa = PBXBuildFile; fileRef = TE0000000000000000R01 /* tessera_puzzles.json */; };
 		TE1C00000000000R01 /* tessera_puzzles.json in Resources */ = {isa = PBXBuildFile; fileRef = TE0000000000000000R01 /* tessera_puzzles.json */; };
+		HW1A00000000000G01 /* HWModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G01 /* HWModels.swift */; };
+		HW1B00000000000G01 /* HWModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G01 /* HWModels.swift */; };
+		HW1A00000000000G02 /* HWSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G02 /* HWSolver.swift */; };
+		HW1B00000000000G02 /* HWSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G02 /* HWSolver.swift */; };
+		HW1A00000000000G03 /* HWGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G03 /* HWGenerator.swift */; };
+		HW1B00000000000G03 /* HWGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G03 /* HWGenerator.swift */; };
+		HW1A00000000000G04 /* HWGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G04 /* HWGameLogic.swift */; };
+		HW1B00000000000G04 /* HWGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G04 /* HWGameLogic.swift */; };
+		HW1A00000000000G05 /* HashiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G05 /* HashiView.swift */; };
+		HW1B00000000000G05 /* HashiView.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G05 /* HashiView.swift */; };
+		HW1A00000000000G06 /* HWBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G06 /* HWBoardView.swift */; };
+		HW1B00000000000G06 /* HWBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G06 /* HWBoardView.swift */; };
+		HW1C00000000000G01 /* HWModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G01 /* HWModels.swift */; };
+		HW1C00000000000G02 /* HWSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G02 /* HWSolver.swift */; };
+		HW1C00000000000G03 /* HWGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G03 /* HWGenerator.swift */; };
+		HW1C00000000000G04 /* HWGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G04 /* HWGameLogic.swift */; };
+		HW2000000000000000T001 /* HashiTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW2000000000000000F001 /* HashiTests.swift */; };
 		TE2000000000000000T001 /* TesseraTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TE2000000000000000F001 /* TesseraTests.swift */; };
 		KR2000000000000000T001 /* KingsreachTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR2000000000000000F001 /* KingsreachTests.swift */; };
 		PK1A00000000000P01 /* PKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P01 /* PKModels.swift */; };
@@ -486,6 +503,13 @@
 		TE0000000000000000G05 /* TesseraView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TesseraView.swift; sourceTree = "<group>"; };
 		TE0000000000000000G06 /* TEBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TEBoardView.swift; sourceTree = "<group>"; };
 		TE0000000000000000R01 /* tessera_puzzles.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = tessera_puzzles.json; sourceTree = "<group>"; };
+		HW0000000000000000G01 /* HWModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HWModels.swift; sourceTree = "<group>"; };
+		HW0000000000000000G02 /* HWSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HWSolver.swift; sourceTree = "<group>"; };
+		HW0000000000000000G03 /* HWGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HWGenerator.swift; sourceTree = "<group>"; };
+		HW0000000000000000G04 /* HWGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HWGameLogic.swift; sourceTree = "<group>"; };
+		HW0000000000000000G05 /* HashiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HashiView.swift; sourceTree = "<group>"; };
+		HW0000000000000000G06 /* HWBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HWBoardView.swift; sourceTree = "<group>"; };
+		HW2000000000000000F001 /* HashiTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HashiTests.swift; sourceTree = "<group>"; };
 		TE2000000000000000F001 /* TesseraTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TesseraTests.swift; sourceTree = "<group>"; };
 		KR2000000000000000F001 /* KingsreachTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KingsreachTests.swift; sourceTree = "<group>"; };
 		PK0000000000000000P01 /* PKModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKModels.swift; sourceTree = "<group>"; };
@@ -605,6 +629,7 @@
 				GS9000000000000000V01 /* Sunstone */,
 				KR9000000000000000V01 /* Kingsreach */,
 				TE9000000000000000V01 /* Tessera */,
+				HW9000000000000000V01 /* Hashi */,
 				PK9000000000000000V01 /* Thalassa */,
 				TM9000000000000000V001 /* Tilemap */,
 				SH00000000000000000031 /* Shared */,
@@ -671,6 +696,7 @@
 				GS9000000000000000M01 /* Sunstone */,
 				KR9000000000000000M01 /* Kingsreach */,
 				TE9000000000000000M01 /* Tessera */,
+				HW9000000000000000M01 /* Hashi */,
 				PK9000000000000000M01 /* Thalassa */,
 				TM9000000000000000M001 /* Tilemap */,
 				SH00000000000000000030 /* Shared */,
@@ -958,6 +984,7 @@
 				GS2000000000000000F001 /* SunstoneTests.swift */,
 				KR2000000000000000F001 /* KingsreachTests.swift */,
 				TE2000000000000000F001 /* TesseraTests.swift */,
+				HW2000000000000000F001 /* HashiTests.swift */,
 			);
 			path = SwiftUI2048Tests;
 			sourceTree = "<group>";
@@ -1082,6 +1109,26 @@
 				KR0000000000000000G06 /* KRGameLogic.swift */,
 			);
 			path = Kingsreach;
+			sourceTree = "<group>";
+		};
+		HW9000000000000000M01 /* Hashi */ = {
+			isa = PBXGroup;
+			children = (
+				HW0000000000000000G01 /* HWModels.swift */,
+				HW0000000000000000G02 /* HWSolver.swift */,
+				HW0000000000000000G03 /* HWGenerator.swift */,
+				HW0000000000000000G04 /* HWGameLogic.swift */,
+			);
+			path = Hashi;
+			sourceTree = "<group>";
+		};
+		HW9000000000000000V01 /* Hashi */ = {
+			isa = PBXGroup;
+			children = (
+				HW0000000000000000G05 /* HashiView.swift */,
+				HW0000000000000000G06 /* HWBoardView.swift */,
+			);
+			path = Hashi;
 			sourceTree = "<group>";
 		};
 		TE9000000000000000M01 /* Tessera */ = {
@@ -1316,6 +1363,12 @@
 				GS1A00000000000G01 /* GSModels.swift in Sources */,
 				KR1A00000000000G01 /* KRModels.swift in Sources */,
 				TE1A00000000000G01 /* TEModels.swift in Sources */,
+				HW1A00000000000G01 /* HWModels.swift in Sources */,
+				HW1A00000000000G02 /* HWSolver.swift in Sources */,
+				HW1A00000000000G03 /* HWGenerator.swift in Sources */,
+				HW1A00000000000G04 /* HWGameLogic.swift in Sources */,
+				HW1A00000000000G05 /* HashiView.swift in Sources */,
+				HW1A00000000000G06 /* HWBoardView.swift in Sources */,
 				TE1A00000000000G02 /* TESolver.swift in Sources */,
 				TE1A00000000000G03 /* TEGenerator.swift in Sources */,
 				TE1A00000000000G04 /* TEGameLogic.swift in Sources */,
@@ -1501,6 +1554,12 @@
 				GS1B00000000000G01 /* GSModels.swift in Sources */,
 				KR1B00000000000G01 /* KRModels.swift in Sources */,
 				TE1B00000000000G01 /* TEModels.swift in Sources */,
+				HW1B00000000000G01 /* HWModels.swift in Sources */,
+				HW1B00000000000G02 /* HWSolver.swift in Sources */,
+				HW1B00000000000G03 /* HWGenerator.swift in Sources */,
+				HW1B00000000000G04 /* HWGameLogic.swift in Sources */,
+				HW1B00000000000G05 /* HashiView.swift in Sources */,
+				HW1B00000000000G06 /* HWBoardView.swift in Sources */,
 				TE1B00000000000G02 /* TESolver.swift in Sources */,
 				TE1B00000000000G03 /* TEGenerator.swift in Sources */,
 				TE1B00000000000G04 /* TEGameLogic.swift in Sources */,
@@ -1570,6 +1629,10 @@
 				GS1C00000000000G01 /* GSModels.swift in Sources */,
 				KR1C00000000000G01 /* KRModels.swift in Sources */,
 				TE1C00000000000G01 /* TEModels.swift in Sources */,
+				HW1C00000000000G01 /* HWModels.swift in Sources */,
+				HW1C00000000000G02 /* HWSolver.swift in Sources */,
+				HW1C00000000000G03 /* HWGenerator.swift in Sources */,
+				HW1C00000000000G04 /* HWGameLogic.swift in Sources */,
 				TE1C00000000000G02 /* TESolver.swift in Sources */,
 				TE1C00000000000G03 /* TEGenerator.swift in Sources */,
 				TE1C00000000000G04 /* TEGameLogic.swift in Sources */,
@@ -1602,6 +1665,7 @@
 				GS2000000000000000T001 /* SunstoneTests.swift in Sources */,
 				KR2000000000000000T001 /* KingsreachTests.swift in Sources */,
 				TE2000000000000000T001 /* TesseraTests.swift in Sources */,
+				HW2000000000000000T001 /* HashiTests.swift in Sources */,
 				TM2000000000000000T002 /* GameProtocols.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
