@@ -177,15 +177,14 @@ struct NLBoardView: View {
         }
     }
 
-    /// Sixteen distinguishable flows from the Compass game palette. Each also
-    /// carries its own glyph, so the colours need only be *different*, not
-    /// individually identifiable.
+    /// Twelve colours behind twenty-four glyphs, so a colour only ever repeats
+    /// against a different shape. The glyph is the primary identifier; the
+    /// colour is what makes a flow followable along its length.
     private func colour(for index: Int) -> Color {
         let palette: [Color] = [
             .Compass.coral, .Compass.aegean, .Compass.olive, .Compass.gold,
             .Compass.plum, .Compass.terracotta, .Compass.navy, .Compass.aegeanLight,
             .Compass.oliveDeep, .Compass.goldLight, .Compass.terracottaDeep, .Compass.navyMid,
-            .Compass.oliveLight, .Compass.terracottaLight, .Compass.aegeanGlow, .Compass.navyDeep,
         ]
         return palette[index % palette.count]
     }

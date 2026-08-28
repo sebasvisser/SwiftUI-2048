@@ -32,8 +32,14 @@ struct NumberlinkView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: CGFloat.Compass.xl) {
                 header
+                // A section per board size rather than per tier: a tier now
+                // holds two sizes and a couple of hundred boards, and one
+                // undifferentiated wall of cards that long is not a list you
+                // can find your place in.
                 ForEach(NLDifficulty.allCases) { difficulty in
-                    section(difficulty)
+                    ForEach(difficulty.sizes, id: \.self) { size in
+                        section(difficulty, size: size)
+                    }
                 }
             }
             .padding(CGFloat.Compass.base)
@@ -61,16 +67,26 @@ struct NumberlinkView: View {
         }
     }
 
-    private func section(_ difficulty: NLDifficulty) -> some View {
-        let puzzles = NLCatalog.shared.puzzles(difficulty)
+    private func section(_ difficulty: NLDifficulty, size: Int) -> some View {
+        let puzzles = NLCatalog.shared.puzzles(difficulty).filter { $0.size == size }
+        let done = puzzles.filter { solved.contains($0.id) }.count
         return VStack(alignment: .leading, spacing: CGFloat.Compass.sm) {
-            Label("\(difficulty.displayName) · \(difficulty.size)×\(difficulty.size)",
-                  systemImage: difficulty.icon)
-                .font(.Compass.cardTitle)
-                .foregroundStyle(Color.Compass.textPrimary)
-                .accessibilityAddTraits(.isHeader)
+            HStack {
+                Label("\(difficulty.displayName) · \(size)×\(size)",
+                      systemImage: difficulty.icon)
+                    .font(.Compass.cardTitle)
+                    .foregroundStyle(Color.Compass.textPrimary)
+                Spacer()
+                Text("\(done)/\(puzzles.count)")
+                    .font(.Compass.caption)
+                    .foregroundStyle(Color.Compass.textTertiary)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("\(difficulty.displayName), \(size) by \(size), "
+                                + "\(done) of \(puzzles.count) solved")
+            .accessibilityAddTraits(.isHeader)
 
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 76), spacing: CGFloat.Compass.sm)],
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 62), spacing: CGFloat.Compass.sm)],
                       spacing: CGFloat.Compass.sm) {
                 ForEach(Array(puzzles.enumerated()), id: \.element.id) { index, puzzle in
                     card(puzzle, number: index + 1)
@@ -92,7 +108,7 @@ struct NumberlinkView: View {
                 Text("\(number)")
                     .font(.Compass.captionStrong)
                     .foregroundStyle(Color.Compass.textPrimary)
-                Text("\(puzzle.colours) flows")
+                Text("\(puzzle.colours)")
                     .font(.Compass.label)
                     .foregroundStyle(Color.Compass.textTertiary)
             }
@@ -104,7 +120,7 @@ struct NumberlinkView: View {
             )
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("Puzzle \(number), \(puzzle.colours) flows"
+        .accessibilityLabel("Puzzle \(number), \(puzzle.size) by \(puzzle.size), \(puzzle.colours) flows"
                             + (isSolved ? ", solved" : ""))
     }
 }

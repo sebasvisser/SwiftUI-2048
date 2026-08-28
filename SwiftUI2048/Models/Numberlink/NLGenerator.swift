@@ -25,57 +25,178 @@ import Foundation
 
 enum NLGenerator {
 
-    /// Per-size tuning, arrived at by measurement rather than taste.
+    /// How dense a carve to start from. Short paths mean a crowded board, which
+    /// is both far more likely to have one answer and far quicker to prove it —
+    /// so that is where generation starts. The board is then improved by
+    /// splicing flows together; see `reduce`.
+    static let startingStopChance = 65
+
+    /// The best board this size and number can produce, within a budget.
     ///
-    /// The knob is how eagerly a walk stops. Long walks make few, snaking
-    /// colours; short ones make many. Two things move together as colours go up:
-    /// far more boards turn out to have a single answer, and the uniqueness
-    /// search gets faster by orders of magnitude, because a crowded board prunes
-    /// almost immediately. At size 9 with long walks, checking sixty candidates
-    /// took four minutes and produced nothing; with these numbers it is seconds.
-    ///
-    /// The colour range is the other half — it stops the tuning running away
-    /// into boards that are all two-cell pairs, which would be well-posed and
-    /// entirely pointless.
-    struct Recipe {
-        let size: Int
-        let stopChance: Int
-        let colours: ClosedRange<Int>
+    /// A single dense board spliced down lands in a local dead end — grinding on
+    /// it five times longer barely helps. Drawing a fresh board and splicing
+    /// that helps a great deal, so the budget is spent on restarts and the
+    /// fewest-flow result wins.
+    static func best(size: Int,
+                     index: Int,
+                     restarts: Int,
+                     spliceBudget: TimeInterval,
+                     floor: Int = 3) -> NLPuzzle? {
+        var winner: NLPuzzle?
+
+        for attempt in 0..<restarts {
+            let seed = UInt64(abs(index &* 1_000_003 &+ attempt &* 97 &+ 1))
+            let random = TMSeededRandom(seed: seed)
+            guard let carved = carve(size: size, random: random,
+                                     stopChance: startingStopChance),
+                  let dense = NLPuzzle(id: "gen", name: "gen", size: size,
+                                       solutionPaths: carved),
+                  NLSolver.isWellPosed(dense) else { continue }
+
+            let improved = reduce(dense,
+                                  random: TMSeededRandom(seed: seed &+ 7),
+                                  budget: spliceBudget,
+                                  floor: floor)
+            if winner == nil || improved.colours < winner!.colours {
+                winner = improved
+            }
+        }
+
+        guard let winner else { return nil }
+        let difficulty = NLDifficulty.forSize(size)
+        return NLPuzzle(id: "\(difficulty.rawValue)-\(size)-\(index)",
+                        name: "No. \(index)",
+                        size: size,
+                        solutionPaths: winner.solutionPaths)
     }
 
-    static func recipe(for difficulty: NLDifficulty) -> Recipe {
-        switch difficulty {
-        case .easy:   return Recipe(size: 5, stopChance: 40, colours: 4...6)
-        case .medium: return Recipe(size: 7, stopChance: 35, colours: 7...10)
-        case .hard:   return Recipe(size: 9, stopChance: 35, colours: 11...16)
+    // MARK: - Improving a board
+
+    /// Joins flows together for as long as the board still has one answer.
+    ///
+    /// Carving alone cannot make a good big board. Long snaking paths are what
+    /// gives a board few flows and real difficulty, but a randomly carved board
+    /// of long paths almost never has a single answer, so yield collapses to
+    /// nothing: at 10x10 with long paths, fifteen seconds of searching produced
+    /// none at all.
+    ///
+    /// So start where yield is high — a dense board of short paths — and improve
+    /// it. Two flows whose ends touch can be spliced into one, which covers the
+    /// same squares with one fewer colour and one longer path. Keep the splice
+    /// only if the board still has exactly one answer; otherwise put it back.
+    /// Each accepted splice is a strict improvement, and the board can be walked
+    /// down from forty flows to something worth playing.
+    ///
+    /// Uniqueness gets dearer to prove as flows disappear, so the whole thing is
+    /// bounded by a wall-clock budget rather than a count.
+    static func reduce(_ puzzle: NLPuzzle,
+                       random: TMRandomSource,
+                       budget: TimeInterval,
+                       floor: Int) -> NLPuzzle {
+        var best = puzzle
+        let deadline = Date().addingTimeInterval(budget)
+
+        while best.colours > floor, Date() < deadline {
+            var improved = false
+            for (i, j) in random.shuffled(pairs(of: best.colours)) {
+                guard Date() < deadline else { break }
+                guard let spliced = splice(best.solutionPaths, i, j) else { continue }
+                guard let candidate = NLPuzzle(id: best.id, name: best.name,
+                                               size: best.size,
+                                               solutionPaths: spliced) else { continue }
+                guard NLSolver.isWellPosed(candidate) else { continue }
+                best = candidate
+                improved = true
+                break
+            }
+            if !improved { break }
         }
+        return best
     }
 
-    /// A well-posed puzzle for this difficulty and number, or nil if this seed
-    /// will not give one. Deterministic: same number, same board, always.
-    ///
-    /// Used by `Tools/content/generate_numberlink.swift` to write the shipped
-    /// JSON; the app reads that rather than running this on a phone.
-    static func puzzle(difficulty: NLDifficulty, index: Int) -> NLPuzzle? {
-        let recipe = recipe(for: difficulty)
-        for attempt in 0..<600 {
-            let random = TMSeededRandom(seed: UInt64(index &* 10_007 &+ attempt &+ 1))
-            guard let carved = carve(size: recipe.size, random: random,
-                                     stopChance: recipe.stopChance) else { continue }
-            guard recipe.colours.contains(carved.count) else { continue }
-
-            // A board that is mostly two-cell colours is busywork.
-            let trivial = carved.filter { $0.count == 2 }.count
-            guard trivial <= max(1, carved.count / 4) else { continue }
-
-            guard let puzzle = NLPuzzle(id: "\(difficulty.rawValue)-\(index)",
-                                        name: "No. \(index)",
-                                        size: recipe.size,
-                                        solutionPaths: carved) else { continue }
-            guard NLSolver.isWellPosed(puzzle) else { continue }
-            return puzzle
+    private static func pairs(of count: Int) -> [(Int, Int)] {
+        var out: [(Int, Int)] = []
+        for i in 0..<count {
+            for j in (i + 1)..<count { out.append((i, j)) }
         }
-        return nil
+        return out
+    }
+
+    /// Two paths joined end to end, if any of their four end pairings touch.
+    private static func splice(_ paths: [[NLPoint]], _ i: Int, _ j: Int) -> [[NLPoint]]? {
+        let a = paths[i], b = paths[j]
+        var joined: [NLPoint]?
+
+        if a[a.count - 1].isAdjacent(to: b[0]) {
+            joined = a + b
+        } else if a[a.count - 1].isAdjacent(to: b[b.count - 1]) {
+            joined = a + b.reversed()
+        } else if a[0].isAdjacent(to: b[0]) {
+            joined = a.reversed() + b
+        } else if a[0].isAdjacent(to: b[b.count - 1]) {
+            joined = a.reversed() + b.reversed()
+        }
+        guard let joined else { return nil }
+
+        // A spliced flow must not touch itself at the join in a way that makes
+        // it double back — the run has to stay a simple path.
+        guard Set(joined).count == joined.count else { return nil }
+
+        var out = paths
+        out[i] = joined
+        out.remove(at: j)
+        return out
+    }
+
+    /// Splicing alone stops at a dead end: a board where no two flows can be
+    /// joined without a second answer appearing. A fresh carve escapes it but
+    /// throws away all the progress, and on a big board that progress is most of
+    /// the work.
+    ///
+    /// So instead, disturb the board and carry on. Cut one flow in two — which
+    /// can only ever *add* information, so the board still has exactly one
+    /// answer — and splice again from there. The joins are tried in a different
+    /// order each time, so the second pass can take a route the first could not,
+    /// and any arrangement that ends with fewer flows is kept.
+    ///
+    /// This is what gets a 12x12 down from the mid-twenties, where splicing
+    /// alone leaves it, into a board with paths long enough to be worth drawing.
+    static func polish(_ puzzle: NLPuzzle,
+                       random: TMRandomSource,
+                       budget: TimeInterval,
+                       floor: Int) -> NLPuzzle {
+        let deadline = Date().addingTimeInterval(budget)
+        var best = reduce(puzzle, random: random,
+                          budget: max(1, budget / 6), floor: floor)
+
+        while Date() < deadline, best.colours > floor {
+            guard let cut = split(best.solutionPaths, random: random),
+                  let disturbed = NLPuzzle(id: best.id, name: best.name,
+                                           size: best.size, solutionPaths: cut)
+            else { break }
+
+            let remaining = deadline.timeIntervalSinceNow
+            guard remaining > 0.5 else { break }
+            let candidate = reduce(disturbed, random: random,
+                                   budget: min(remaining, max(1, budget / 6)),
+                                   floor: floor)
+            if candidate.colours < best.colours { best = candidate }
+        }
+        return best
+    }
+
+    /// Cuts one flow into two, leaving at least two cells on each side.
+    private static func split(_ paths: [[NLPoint]], random: TMRandomSource) -> [[NLPoint]]? {
+        let longEnough = paths.indices.filter { paths[$0].count >= 4 }
+        guard !longEnough.isEmpty else { return nil }
+        let index = longEnough[random.int(in: 0...(longEnough.count - 1))]
+        let path = paths[index]
+        let cut = random.int(in: 2...(path.count - 2))
+
+        var out = paths
+        out[index] = Array(path[0..<cut])
+        out.append(Array(path[cut...]))
+        return out
     }
 
     // MARK: - Carving

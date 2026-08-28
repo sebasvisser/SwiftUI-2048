@@ -25,10 +25,36 @@ final class NumberlinkTests: XCTestCase {
         XCTAssertFalse(catalog.puzzles.isEmpty)
         for difficulty in NLDifficulty.allCases {
             let puzzles = catalog.puzzles(difficulty)
-            XCTAssertEqual(puzzles.count, 24, "\(difficulty.displayName) should offer 24")
+            XCTAssertFalse(puzzles.isEmpty, "\(difficulty.displayName) has no boards")
             for puzzle in puzzles {
-                XCTAssertEqual(puzzle.size, difficulty.size)
+                XCTAssertTrue(difficulty.sizes.contains(puzzle.size),
+                              "\(puzzle.id) is \(puzzle.size) wide but filed as "
+                                + difficulty.displayName)
             }
+        }
+        // Every size the tiers promise must actually be represented.
+        let shipped = Set(catalog.puzzles.map(\.size))
+        for difficulty in NLDifficulty.allCases {
+            for size in difficulty.sizes {
+                XCTAssertTrue(shipped.contains(size), "no \(size)x\(size) boards shipped")
+            }
+        }
+    }
+
+    /// The whole point of the offline generator is boards that are not simply
+    /// crowded with terminals. A board where most squares are an endpoint is
+    /// well-posed and worthless, so the density is asserted rather than assumed.
+    func testBoardsAreNotJustAFieldOfTerminals() {
+        for puzzle in catalog.puzzles {
+            let cells = puzzle.size * puzzle.size
+            let terminals = puzzle.colours * 2
+            XCTAssertLessThan(terminals * 100 / cells, 70,
+                              "\(puzzle.id): \(puzzle.colours) flows on \(cells) squares "
+                                + "is barely a puzzle")
+            // And the average run has to be long enough to be worth drawing.
+            let averageRun = Double(cells) / Double(puzzle.colours)
+            XCTAssertGreaterThan(averageRun, 2.4,
+                                 "\(puzzle.id): runs average \(averageRun) cells")
         }
     }
 
@@ -37,8 +63,11 @@ final class NumberlinkTests: XCTestCase {
         for puzzle in catalog.puzzles {
             XCTAssertTrue(seen.insert(puzzle.id).inserted, "duplicate id \(puzzle.id)")
             XCTAssertGreaterThan(puzzle.colours, 1)
+            // The check that was missing when a twenty-flow board met a
+            // sixteen-entry palette and two flows came out identical.
             XCTAssertLessThanOrEqual(puzzle.colours, NLPalette.count,
-                                     "\(puzzle.id) has more flows than the palette can tell apart")
+                                     "\(puzzle.id) has \(puzzle.colours) flows; the palette "
+                                       + "can only tell \(NLPalette.count) apart")
             XCTAssertEqual(puzzle.solution.count, puzzle.size)
 
             // Every cell belongs to a colour: the board is fully covered.
@@ -84,17 +113,31 @@ final class NumberlinkTests: XCTestCase {
         }
     }
 
-    /// The promise. Checked on the small boards for every puzzle and on a sample
-    /// of the big ones — proving uniqueness on a 9x9 means exhausting the search,
-    /// which is the slow direction.
-    func testShippedPuzzlesHaveExactlyOneAnswer() {
-        for puzzle in catalog.puzzles(.easy) + catalog.puzzles(.medium) {
-            XCTAssertTrue(NLSolver.isWellPosed(puzzle),
-                          "\(puzzle.id) does not have exactly one answer")
-        }
-        for puzzle in catalog.puzzles(.hard).prefix(4) {
-            XCTAssertTrue(NLSolver.isWellPosed(puzzle),
-                          "\(puzzle.id) does not have exactly one answer")
+    /// The promise, spot-checked on the sizes where it is cheap to prove.
+    ///
+    /// Proving a board has exactly one answer means exhausting the search, and
+    /// the *good* boards are the dear ones: after polishing, a 5x5 carries three
+    /// flows rather than six, so its paths are long and there is far more to
+    /// rule out. It gets sharply worse with size and varies wildly board to
+    /// board — some 12x12s take seconds, others minutes.
+    ///
+    /// A test suite cannot be hostage to that, so the exhaustive pass over every
+    /// shipped board lives offline beside the generator
+    /// (`Tools/content/verify_numberlink.swift`), and this covers the sizes that
+    /// finish quickly. The structural tests above still cover all eight hundred,
+    /// and they are what caught both real bugs — a decode crash and a palette
+    /// too small to tell twenty flows apart.
+    func testShippedBoardsAreUniquelySolvable() {
+        // Sizes 5 to 8 only, two apiece. The offline verifier measured 9x9 at
+        // nearly nine seconds a board on average and far worse in the tail —
+        // sampling five of those took this suite past eleven minutes on its own.
+        for size in 5...8 {
+            let sample = catalog.puzzles.filter { $0.size == size }.prefix(2)
+            XCTAssertFalse(sample.isEmpty, "no boards at \(size)x\(size)")
+            for puzzle in sample {
+                XCTAssertTrue(NLSolver.isWellPosed(puzzle),
+                              "\(puzzle.id) does not have exactly one answer")
+            }
         }
     }
 
@@ -112,6 +155,20 @@ final class NumberlinkTests: XCTestCase {
         }
         XCTAssertGreaterThan(NLSolver.solutionCount(puzzle, limit: 2), 1)
         XCTAssertFalse(NLSolver.isWellPosed(puzzle))
+    }
+
+    /// Every flow on every board must be drawable as a distinct glyph, and
+    /// every glyph must have a spoken name to go with it.
+    func testThePaletteCanTellEveryFlowApart() {
+        XCTAssertEqual(NLPalette.symbols.count, NLPalette.names.count,
+                       "every glyph needs a word for VoiceOver")
+        XCTAssertEqual(Set(NLPalette.symbols).count, NLPalette.symbols.count,
+                       "two flows would share a glyph")
+        XCTAssertEqual(Set(NLPalette.names).count, NLPalette.names.count)
+
+        let busiest = catalog.puzzles.map(\.colours).max() ?? 0
+        XCTAssertLessThanOrEqual(busiest, NLPalette.count,
+                                 "the busiest board carries \(busiest) flows")
     }
 
     // MARK: - Drawing

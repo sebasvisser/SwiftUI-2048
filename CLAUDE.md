@@ -133,48 +133,56 @@ Flow-style: join each pair of matching terminals with a path, without crossing,
 covering every square. Full coverage is not decoration — it is what collapses a
 board with countless sloppy answers down to exactly one.
 
-- **Puzzles are generated offline** by `Tools/content/generate_numberlink.swift`
-  (compile line in its header) into `Resources/numberlink_puzzles.json`. Carving
-  a board is trivial; *proving* it has one answer is a search, and a single good
-  9x9 costs dozens of rejected ones — about 100s for 24 of them. Fine at a desk,
-  unthinkable in a tap. `NLGenerator` still lives in the app because the tool
-  compiles against it.
-- The JSON stores each colour's run **in order**. Terminals were originally
-  derived from the grid as "cells with one same-coloured neighbour" — wrong, a
-  flow may legally run alongside itself, which silently broke a third of the
-  boards. Storing the route removes the ambiguity for good.
-- `NLSolver` counts answers, stopping at two. Two cuts make it tractable: the
-  head must still reach its own terminal, and every unused cell must still be
-  reachable by a flow in play — the second is only sound *because* coverage is
-  required, and it is the powerful one. It works on flat indices with reused
-  buffers; the readable `Set<NLPoint>` version made a 7x7 check take 470ms.
-- Tuning is measured, not guessed: shorter carved paths mean more flows, which
-  makes far more boards well-posed *and* makes the search vastly faster. See
-  `NLGenerator.recipe`.
-- Sixteen flows need more than colour to tell apart, so every flow carries a
-  glyph on its terminals and `NLPalette.name` gives VoiceOver a word for it.
+**814 boards ship, eight sizes 5x5 to 12x12, four tiers** (Easy 5-6, Medium 7-8,
+Hard 9-10, Expert 11-12). None of it is generated on the phone.
 
-## Sokoban
+### Making the content
 
-Push crates onto the marked squares. Only push, only one at a time, never pull.
+Three tools in `Tools/content/`, all compiling against the app's own
+`NLModels`/`NLSolver`/`NLGenerator` (compile lines in each header):
 
-- Levels are drawn as ASCII in `Tools/content/build_sokoban.py`, which solves
-  each one before shipping and records the shortest solution as
-  `minimumPushes` — that number is both the difficulty band and the target the
-  game shows. Edit the ASCII, re-run; never hand-edit the JSON.
-- The solver earns its keep. Of the first fifteen levels drawn it rejected
-  three, including one whose four crates sat in a 2x2 block and so could never
-  be separated at all. It also taught a design rule worth remembering: **a crate
-  in the row beside the border wall can never be pushed perpendicular to it**,
-  because the player would have to stand inside the wall. Levels want open
-  interiors, not corridors hugging the edge.
-- `SKLevel` is fixed geometry and `SKState` is just (player, crates). Keeping
-  them apart is what makes undo a stack of very small values — and undo is not a
-  convenience here, it is the game.
-- Three inputs: swipe, tap-a-square-to-walk (pathfinds, never pushes), and an
-  on-screen pad. The pad is not a fallback — it is the only one that works under
-  VoiceOver and Voice Control, so it stays on screen.
-- Being stuck is allowed. A wedged crate is flagged, never prevented.
+- `generate_numberlink.swift` — carve, splice, keep the best. Parallel,
+  checkpoints every 20 boards, honours a wall-clock deadline.
+- `polish_numberlink.swift` — improves boards already in the file, in place.
+  Safe to re-run; it only ever keeps an arrangement with fewer flows.
+- `verify_numberlink.swift` — **the real gate.** Proves every shipped board has
+  exactly one answer, loading the file exactly as the app does.
+
+The method, and why each step exists:
+
+1. **Carve dense.** Short paths mean a crowded board, which is both far more
+   likely to have one answer and far quicker to prove. Long-path boards carved
+   at random almost never survive: at 10x10, fifteen seconds of searching
+   produced *none at all*.
+2. **Splice.** Join two flows whose ends touch, keeping the join only while the
+   board still has one answer. This is what takes a 12x12 from 42 flows to 25.
+3. **Polish.** Splicing dead-ends where no join survives. Cutting a flow in two
+   — which only ever *adds* information, so uniqueness holds — and splicing
+   again in a different order gets past it. Improved 202 of 299 boards.
+4. **Keep the best of many restarts.** Any one board dead-ends long before it is
+   good; a fresh carve helps far more than grinding the same one.
+
+`NLGenerator.recipe` and the per-size plan in the generator are tuned by
+measurement, not taste — see the comments there.
+
+### Things that will bite
+
+- **Verification cost explodes with size**: 0.09s average at 7x7, 22.5s at
+  12x12, with wild board-to-board variance. That is why the exhaustive pass is
+  a tool and not a test. `NumberlinkTests` proves a sample of the small sizes and
+  covers *structure* on all 814; run `verify_numberlink` after any content change.
+- **The palette is a hard cap on flows.** `NLPalette.count` is 24 glyphs over 12
+  colours. It was 16, and a generated 11x11 carries twenty flows — `% 16` wrapped
+  two of them onto the same glyph *and* the same colour, which is unplayable. A
+  test now asserts it. Twenty 12x12 boards were dropped for exceeding it.
+- **The JSON stores each flow's run in order.** Terminals were once derived from
+  the grid as "cells with one same-coloured neighbour" — false, since a flow may
+  run alongside itself, and it silently broke a third of the boards.
+- **Ship it compact.** `json.dump(separators=(",",":"))`: pretty-printing this
+  many coordinate pairs cost 2.3MB of pure whitespace.
+- 12x12 averages 23.8 flows where a commercial board carries ~17. That is a
+  limit of this method, not a bug — the density matches the 10x10s, so it is
+  consistent with the set. Beating it needs a different generator.
 
 ## Tilemap engine (`Models/Tilemap` + `Views/Tilemap`)
 

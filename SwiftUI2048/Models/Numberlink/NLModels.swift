@@ -35,8 +35,8 @@ struct NLPoint: Hashable, Codable, Sendable {
 
 // MARK: - Difficulty
 
-enum NLDifficulty: String, CaseIterable, Hashable, Sendable, Identifiable {
-    case easy, medium, hard
+enum NLDifficulty: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case easy, medium, hard, expert
 
     var id: String { rawValue }
 
@@ -45,6 +45,7 @@ enum NLDifficulty: String, CaseIterable, Hashable, Sendable, Identifiable {
         case .easy:   return "Easy"
         case .medium: return "Medium"
         case .hard:   return "Hard"
+        case .expert: return "Expert"
         }
     }
 
@@ -53,15 +54,23 @@ enum NLDifficulty: String, CaseIterable, Hashable, Sendable, Identifiable {
         case .easy:   return "circle"
         case .medium: return "circle.lefthalf.filled"
         case .hard:   return "circle.fill"
+        case .expert: return "circle.hexagongrid.fill"
         }
     }
 
-    var size: Int {
+    /// Two board sizes to a tier, so a tier is a run of boards that grow rather
+    /// than a single size repeated.
+    var sizes: [Int] {
         switch self {
-        case .easy:   return 5
-        case .medium: return 7
-        case .hard:   return 9
+        case .easy:   return [5, 6]
+        case .medium: return [7, 8]
+        case .hard:   return [9, 10]
+        case .expert: return [11, 12]
         }
+    }
+
+    static func forSize(_ size: Int) -> NLDifficulty {
+        allCases.first { $0.sizes.contains(size) } ?? .expert
     }
 }
 
@@ -253,7 +262,6 @@ struct NLPuzzleFile: Codable, Sendable {
         let id: String
         let name: String
         let difficulty: String
-        let seed: Int
         let size: Int
         /// One entry per colour: the cells of its run, in order, as [x, y].
         let paths: [[[Int]]]
@@ -307,30 +315,41 @@ final class NLCatalog: @unchecked Sendable {
 
 // MARK: - Telling the colours apart
 
-/// Each flow gets a colour *and* a glyph. Sixteen flows on one board is well
-/// past the point where hue alone can carry it — and it would exclude anyone who
-/// cannot separate two of them.
+/// Each flow gets a colour *and* a glyph, and the pair has to be unique.
+///
+/// This started at sixteen and was caught by a validation pass, not by a test: a
+/// generated 11x11 carries twenty flows, and `symbol(colour)` wrapped round with
+/// `% 16`, so flows 0 and 16 came out identically drawn *and* identically
+/// coloured. Two indistinguishable flows is not a hard puzzle, it is a broken
+/// one. Twenty-four glyphs now, over twelve colours, so a colour repeats only
+/// against a different shape — and `NLPalette.count` is asserted against every
+/// shipped board.
 enum NLPalette {
-    static let count = 16
 
-    static func symbol(_ colour: Int) -> String {
-        let symbols = [
-            "circle.fill", "square.fill", "triangle.fill", "diamond.fill",
-            "star.fill", "heart.fill", "hexagon.fill", "seal.fill",
-            "drop.fill", "leaf.fill", "flame.fill", "moon.fill",
-            "sun.max.fill", "bolt.fill", "cloud.fill", "shield.fill",
-        ]
-        return symbols[colour % symbols.count]
-    }
+    static let symbols = [
+        "circle.fill", "square.fill", "triangle.fill", "diamond.fill",
+        "star.fill", "heart.fill", "hexagon.fill", "seal.fill",
+        "drop.fill", "leaf.fill", "flame.fill", "moon.fill",
+        "sun.max.fill", "bolt.fill", "cloud.fill", "shield.fill",
+        "pentagon.fill", "octagon.fill", "capsule.fill", "rhombus.fill",
+        "snowflake", "sparkle", "key.fill", "crown.fill",
+    ]
+
+    static let names = [
+        "circle", "square", "triangle", "diamond",
+        "star", "heart", "hexagon", "seal",
+        "drop", "leaf", "flame", "moon",
+        "sun", "bolt", "cloud", "shield",
+        "pentagon", "octagon", "capsule", "rhombus",
+        "snowflake", "sparkle", "key", "crown",
+    ]
+
+    /// The most flows a board may carry and still have every one of them
+    /// tellable from every other.
+    static var count: Int { symbols.count }
+
+    static func symbol(_ colour: Int) -> String { symbols[colour % symbols.count] }
 
     /// A spoken name, for VoiceOver — "the star flow" beats "flow 5".
-    static func name(_ colour: Int) -> String {
-        let names = [
-            "circle", "square", "triangle", "diamond",
-            "star", "heart", "hexagon", "seal",
-            "drop", "leaf", "flame", "moon",
-            "sun", "bolt", "cloud", "shield",
-        ]
-        return names[colour % names.count]
-    }
+    static func name(_ colour: Int) -> String { names[colour % names.count] }
 }
