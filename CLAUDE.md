@@ -1,6 +1,6 @@
 # SwiftUI2048 ("20488")
 
-A 22-game SwiftUI arcade grown out of a 2048 demo: eighteen quick games (2048, Wordle, Flappy, TicTacToe, Data Wars, Connect 4, Reversi, Mastermind, Mancala, Morris, Quoridor, Ricochet, Labyrinth, Snake, Minesweeper, Tessera, Hashi, Numberlink) plus four big ones — Salt and Rust (text RPG), Thalassa (nautical voyage), Sunstone (Golden Sun homage), Kingsreach (turn-based strategy). iOS 26.0 / macOS 26.0; one shared SwiftUI codebase in `SwiftUI2048/` compiled by both targets. UIKit lifecycle: iOS uses `AppDelegate`+`SceneDelegate`, the mac target's shell is `SwiftUI2048-mac/`. Persistence is UserDefaults for scores; Salt and Rust saves to files via `SRSaveStore`.
+A 23-game SwiftUI arcade grown out of a 2048 demo: nineteen quick games (2048, Wordle, Flappy, TicTacToe, Data Wars, Connect 4, Reversi, Mastermind, Mancala, Morris, Quoridor, Ricochet, Labyrinth, Snake, Minesweeper, Tessera, Hashi, Numberlink, Sokoban) plus four big ones — Salt and Rust (text RPG), Thalassa (nautical voyage), Sunstone (Golden Sun homage), Kingsreach (turn-based strategy). iOS 26.0 / macOS 26.0; one shared SwiftUI codebase in `SwiftUI2048/` compiled by both targets. UIKit lifecycle: iOS uses `AppDelegate`+`SceneDelegate`, the mac target's shell is `SwiftUI2048-mac/`. Persistence is UserDefaults for scores; Salt and Rust saves to files via `SRSaveStore`.
 
 ## Build & test
 
@@ -23,7 +23,7 @@ Tests: `SwiftUI2048Tests` (XCTest), attached to the "2048" scheme — covers 204
 1. `Models/<Game>/` + `Views/<Game>/`. Prefer `@Observable` (+`@State`); only the four oldest games (2048, Wordle, FlappyBird, TicTacToe) still use `ObservableObject` (+`@StateObject`).
 2. Add a case to the `Game` enum in `MainTabView.swift` (title, tagline, icon, accent, destination) — the library picks it up automatically. Declaration order IS the order of the library grid, and the first two cases are the owner's favourites; append at the end.
 3. Add a score card in `ScoreboardView.swift`. UserDefaults keys: `[GameName]HighScore`, `[GameName]GamesPlayed`.
-4. Register every new file in project.pbxproj by hand, in BOTH targets' build phases (iOS and macOS). Reference IDs use unique two-letter prefixes — used: CL core, WL Wordle, FB Flappy, TT TicTacToe, DW DataWars, CF ConnectFour, RV Reversi, MM Mastermind, MC Mancala, NM Morris, QR Quoridor, RR Ricochet, LB Labyrinth, SH Shared, SN Snake, MW Minesweeper, SR SaltAndRust, TS Tests, TM Tilemap, PK Thalassa, GS Sunstone, KR Kingsreach, TE Tessera, HW Hashi, NL Numberlink, CP Compass. Pick an unused prefix.
+4. Register every new file in project.pbxproj by hand, in BOTH targets' build phases (iOS and macOS). Reference IDs use unique two-letter prefixes — used: CL core, WL Wordle, FB Flappy, TT TicTacToe, DW DataWars, CF ConnectFour, RV Reversi, MM Mastermind, MC Mancala, NM Morris, QR Quoridor, RR Ricochet, LB Labyrinth, SH Shared, SN Snake, MW Minesweeper, SR SaltAndRust, TS Tests, TM Tilemap, PK Thalassa, GS Sunstone, KR Kingsreach, TE Tessera, HW Hashi, NL Numberlink, SK Sokoban, CP Compass. Pick an unused prefix.
 5. iOS-only view APIs go through `Views/Shared/PlatformCompat.swift` (`hidingNavigationBar()`, `minimizingTabBarOnScroll()`, `uppercaseTextEntry()`, …) so the mac target keeps compiling.
 6. Game logic that runs a Timer/CADisplayLink must expose a pause method and the view must call it in `.onDisappear` — the run loop retains the target otherwise.
 
@@ -153,6 +153,28 @@ board with countless sloppy answers down to exactly one.
   `NLGenerator.recipe`.
 - Sixteen flows need more than colour to tell apart, so every flow carries a
   glyph on its terminals and `NLPalette.name` gives VoiceOver a word for it.
+
+## Sokoban
+
+Push crates onto the marked squares. Only push, only one at a time, never pull.
+
+- Levels are drawn as ASCII in `Tools/content/build_sokoban.py`, which solves
+  each one before shipping and records the shortest solution as
+  `minimumPushes` — that number is both the difficulty band and the target the
+  game shows. Edit the ASCII, re-run; never hand-edit the JSON.
+- The solver earns its keep. Of the first fifteen levels drawn it rejected
+  three, including one whose four crates sat in a 2x2 block and so could never
+  be separated at all. It also taught a design rule worth remembering: **a crate
+  in the row beside the border wall can never be pushed perpendicular to it**,
+  because the player would have to stand inside the wall. Levels want open
+  interiors, not corridors hugging the edge.
+- `SKLevel` is fixed geometry and `SKState` is just (player, crates). Keeping
+  them apart is what makes undo a stack of very small values — and undo is not a
+  convenience here, it is the game.
+- Three inputs: swipe, tap-a-square-to-walk (pathfinds, never pushes), and an
+  on-screen pad. The pad is not a fallback — it is the only one that works under
+  VoiceOver and Voice Control, so it stays on screen.
+- Being stuck is allowed. A wedged crate is flagged, never prevented.
 
 ## Tilemap engine (`Models/Tilemap` + `Views/Tilemap`)
 

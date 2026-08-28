@@ -42,6 +42,7 @@ struct ScoreboardView: View {
                     tesseraCard.compassReveal(index: 19)
                     hashiCard.compassReveal(index: 20)
                     numberlinkCard.compassReveal(index: 21)
+                    sokobanCard.compassReveal(index: 22)
 
                     Spacer(minLength: .Compass.xxxl)
                 }
@@ -430,6 +431,20 @@ struct ScoreboardView: View {
             stats: [
                 ("Boards Solved", "\(NLGameLogic.highScore) / \(NLCatalog.shared.puzzles.count)"),
                 ("Boards Begun", "\(NLGameLogic.gamesPlayed)")
+            ]
+        )
+    }
+
+    // MARK: - Sokoban Card
+
+    private var sokobanCard: some View {
+        GameScoreCard(
+            title: "Sokoban",
+            icon: "shippingbox.fill",
+            accentColor: Color.Compass.terracotta,
+            stats: [
+                ("Levels Cleared", "\(SKGameLogic.highScore) / \(SKCatalog.shared.levels.count)"),
+                ("Levels Begun", "\(SKGameLogic.gamesPlayed)")
             ]
         )
     }

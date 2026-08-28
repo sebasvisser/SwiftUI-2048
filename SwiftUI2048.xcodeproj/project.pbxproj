@@ -295,6 +295,20 @@
 		NL1B00000000000R01 /* numberlink_puzzles.json in Resources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000R01 /* numberlink_puzzles.json */; };
 		NL1C00000000000R01 /* numberlink_puzzles.json in Resources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000R01 /* numberlink_puzzles.json */; };
 		NL2000000000000000T001 /* NumberlinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL2000000000000000F001 /* NumberlinkTests.swift */; };
+		SK1A00000000000G01 /* SKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000G01 /* SKModels.swift */; };
+		SK1B00000000000G01 /* SKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000G01 /* SKModels.swift */; };
+		SK1A00000000000G02 /* SKGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000G02 /* SKGameLogic.swift */; };
+		SK1B00000000000G02 /* SKGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000G02 /* SKGameLogic.swift */; };
+		SK1A00000000000G03 /* SokobanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000G03 /* SokobanView.swift */; };
+		SK1B00000000000G03 /* SokobanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000G03 /* SokobanView.swift */; };
+		SK1A00000000000G04 /* SKBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000G04 /* SKBoardView.swift */; };
+		SK1B00000000000G04 /* SKBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000G04 /* SKBoardView.swift */; };
+		SK1C00000000000G01 /* SKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000G01 /* SKModels.swift */; };
+		SK1C00000000000G02 /* SKGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000G02 /* SKGameLogic.swift */; };
+		SK1A00000000000R01 /* sokoban_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000R01 /* sokoban_levels.json */; };
+		SK1B00000000000R01 /* sokoban_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000R01 /* sokoban_levels.json */; };
+		SK1C00000000000R01 /* sokoban_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000R01 /* sokoban_levels.json */; };
+		SK2000000000000000T001 /* SokobanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SK2000000000000000F001 /* SokobanTests.swift */; };
 		TE2000000000000000T001 /* TesseraTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TE2000000000000000F001 /* TesseraTests.swift */; };
 		KR2000000000000000T001 /* KingsreachTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR2000000000000000F001 /* KingsreachTests.swift */; };
 		PK1A00000000000P01 /* PKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P01 /* PKModels.swift */; };
@@ -538,6 +552,12 @@
 		NL0000000000000000G06 /* NLBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NLBoardView.swift; sourceTree = "<group>"; };
 		NL0000000000000000R01 /* numberlink_puzzles.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = numberlink_puzzles.json; sourceTree = "<group>"; };
 		NL2000000000000000F001 /* NumberlinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberlinkTests.swift; sourceTree = "<group>"; };
+		SK0000000000000000G01 /* SKModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKModels.swift; sourceTree = "<group>"; };
+		SK0000000000000000G02 /* SKGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKGameLogic.swift; sourceTree = "<group>"; };
+		SK0000000000000000G03 /* SokobanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SokobanView.swift; sourceTree = "<group>"; };
+		SK0000000000000000G04 /* SKBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKBoardView.swift; sourceTree = "<group>"; };
+		SK0000000000000000R01 /* sokoban_levels.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sokoban_levels.json; sourceTree = "<group>"; };
+		SK2000000000000000F001 /* SokobanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SokobanTests.swift; sourceTree = "<group>"; };
 		TE2000000000000000F001 /* TesseraTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TesseraTests.swift; sourceTree = "<group>"; };
 		KR2000000000000000F001 /* KingsreachTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KingsreachTests.swift; sourceTree = "<group>"; };
 		PK0000000000000000P01 /* PKModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKModels.swift; sourceTree = "<group>"; };
@@ -659,6 +679,7 @@
 				TE9000000000000000V01 /* Tessera */,
 				HW9000000000000000V01 /* Hashi */,
 				NL9000000000000000V01 /* Numberlink */,
+				SK9000000000000000V01 /* Sokoban */,
 				PK9000000000000000V01 /* Thalassa */,
 				TM9000000000000000V001 /* Tilemap */,
 				SH00000000000000000031 /* Shared */,
@@ -727,6 +748,7 @@
 				TE9000000000000000M01 /* Tessera */,
 				HW9000000000000000M01 /* Hashi */,
 				NL9000000000000000M01 /* Numberlink */,
+				SK9000000000000000M01 /* Sokoban */,
 				PK9000000000000000M01 /* Thalassa */,
 				TM9000000000000000M001 /* Tilemap */,
 				SH00000000000000000030 /* Shared */,
@@ -1016,6 +1038,7 @@
 				TE2000000000000000F001 /* TesseraTests.swift */,
 				HW2000000000000000F001 /* HashiTests.swift */,
 				NL2000000000000000F001 /* NumberlinkTests.swift */,
+				SK2000000000000000F001 /* SokobanTests.swift */,
 			);
 			path = SwiftUI2048Tests;
 			sourceTree = "<group>";
@@ -1056,6 +1079,7 @@
 				KR0000000000000000R01 /* kingsreach_content.json */,
 				TE0000000000000000R01 /* tessera_puzzles.json */,
 				NL0000000000000000R01 /* numberlink_puzzles.json */,
+				SK0000000000000000R01 /* sokoban_levels.json */,
 				PK0000000000000000R02 /* Maps */,
 				SR00000000000000000022 /* Art */,
 				VO0000000000000000002 /* Voice */,
@@ -1141,6 +1165,24 @@
 				KR0000000000000000G06 /* KRGameLogic.swift */,
 			);
 			path = Kingsreach;
+			sourceTree = "<group>";
+		};
+		SK9000000000000000M01 /* Sokoban */ = {
+			isa = PBXGroup;
+			children = (
+				SK0000000000000000G01 /* SKModels.swift */,
+				SK0000000000000000G02 /* SKGameLogic.swift */,
+			);
+			path = Sokoban;
+			sourceTree = "<group>";
+		};
+		SK9000000000000000V01 /* Sokoban */ = {
+			isa = PBXGroup;
+			children = (
+				SK0000000000000000G03 /* SokobanView.swift */,
+				SK0000000000000000G04 /* SKBoardView.swift */,
+			);
+			path = Sokoban;
 			sourceTree = "<group>";
 		};
 		NL9000000000000000M01 /* Numberlink */ = {
@@ -1344,6 +1386,7 @@
 				KR1A00000000000R01 /* kingsreach_content.json in Resources */,
 				TE1A00000000000R01 /* tessera_puzzles.json in Resources */,
 				NL1A00000000000R01 /* numberlink_puzzles.json in Resources */,
+				SK1A00000000000R01 /* sokoban_levels.json in Resources */,
 				PK1A00000000000R02 /* Maps in Resources */,
 				FA633E2822A77D1D00DE6288 /* Preview Assets.xcassets in Resources */,
 				FA633E2522A77D1D00DE6288 /* Assets.xcassets in Resources */,
@@ -1368,6 +1411,7 @@
 				KR1B00000000000R01 /* kingsreach_content.json in Resources */,
 				TE1B00000000000R01 /* tessera_puzzles.json in Resources */,
 				NL1B00000000000R01 /* numberlink_puzzles.json in Resources */,
+				SK1B00000000000R01 /* sokoban_levels.json in Resources */,
 				PK1B00000000000R02 /* Maps in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1384,6 +1428,7 @@
 				KR1C00000000000R01 /* kingsreach_content.json in Resources */,
 				TE1C00000000000R01 /* tessera_puzzles.json in Resources */,
 				NL1C00000000000R01 /* numberlink_puzzles.json in Resources */,
+				SK1C00000000000R01 /* sokoban_levels.json in Resources */,
 				PK1C00000000000R02 /* Maps in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1420,6 +1465,10 @@
 				TE1A00000000000G01 /* TEModels.swift in Sources */,
 				HW1A00000000000G01 /* HWModels.swift in Sources */,
 				NL1A00000000000G01 /* NLModels.swift in Sources */,
+				SK1A00000000000G01 /* SKModels.swift in Sources */,
+				SK1A00000000000G02 /* SKGameLogic.swift in Sources */,
+				SK1A00000000000G03 /* SokobanView.swift in Sources */,
+				SK1A00000000000G04 /* SKBoardView.swift in Sources */,
 				NL1A00000000000G02 /* NLSolver.swift in Sources */,
 				NL1A00000000000G03 /* NLGenerator.swift in Sources */,
 				NL1A00000000000G04 /* NLGameLogic.swift in Sources */,
@@ -1617,6 +1666,10 @@
 				TE1B00000000000G01 /* TEModels.swift in Sources */,
 				HW1B00000000000G01 /* HWModels.swift in Sources */,
 				NL1B00000000000G01 /* NLModels.swift in Sources */,
+				SK1B00000000000G01 /* SKModels.swift in Sources */,
+				SK1B00000000000G02 /* SKGameLogic.swift in Sources */,
+				SK1B00000000000G03 /* SokobanView.swift in Sources */,
+				SK1B00000000000G04 /* SKBoardView.swift in Sources */,
 				NL1B00000000000G02 /* NLSolver.swift in Sources */,
 				NL1B00000000000G03 /* NLGenerator.swift in Sources */,
 				NL1B00000000000G04 /* NLGameLogic.swift in Sources */,
@@ -1698,6 +1751,8 @@
 				TE1C00000000000G01 /* TEModels.swift in Sources */,
 				HW1C00000000000G01 /* HWModels.swift in Sources */,
 				NL1C00000000000G01 /* NLModels.swift in Sources */,
+				SK1C00000000000G01 /* SKModels.swift in Sources */,
+				SK1C00000000000G02 /* SKGameLogic.swift in Sources */,
 				NL1C00000000000G02 /* NLSolver.swift in Sources */,
 				NL1C00000000000G03 /* NLGenerator.swift in Sources */,
 				NL1C00000000000G04 /* NLGameLogic.swift in Sources */,
@@ -1738,6 +1793,7 @@
 				TE2000000000000000T001 /* TesseraTests.swift in Sources */,
 				HW2000000000000000T001 /* HashiTests.swift in Sources */,
 				NL2000000000000000T001 /* NumberlinkTests.swift in Sources */,
+				SK2000000000000000T001 /* SokobanTests.swift in Sources */,
 				TM2000000000000000T002 /* GameProtocols.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

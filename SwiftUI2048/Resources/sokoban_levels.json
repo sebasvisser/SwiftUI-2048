@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "note": "Levels are drawn as ASCII in Tools/content/build_sokoban.py and solved there before shipping \u2014 every level here is finishable, and minimumPushes is the shortest solution the solver found. Original levels; the classic sets are copyrighted.",
+  "levels": [
+    {
+      "id": "first-push",
+      "name": "First Push",
+      "width": 7,
+      "height": 5,
+      "crates": 1,
+      "minimumPushes": 1,
+      "difficulty": "easy",
+      "rows": [
+        "#######",
+        "#     #",
+        "# @$. #",
+        "#     #",
+        "#######"
+      ]
+    },
+    {
+      "id": "two-of-them",
+      "name": "Two of Them",
+      "width": 8,
+      "height": 6,
+      "crates": 2,
+      "minimumPushes": 4,
+      "difficulty": "easy",
+      "rows": [
+        "########",
+        "#      #",
+        "# @$ . #",
+        "#  $ . #",
+        "#      #",
+        "########"
+      ]
+    },
+    {
+      "id": "corner",
+      "name": "Corner",
+      "width": 7,
+      "height": 6,
+      "crates": 2,
+      "minimumPushes": 3,
+      "difficulty": "easy",
+      "rows": [
+        "#######",
+        "#  .  #",
+        "#  $  #",
+        "# $@. #",
+        "#     #",
+        "#######"
+      ]
+    },
+    {
+      "id": "the-hall",
+      "name": "The Hall",
+      "width": 9,
+      "height": 7,
+      "crates": 3,
+      "minimumPushes": 12,
+      "difficulty": "medium",
+      "rows": [
+        "#########",
+        "#       #",
+        "# $$$   #",
+        "# @     #",
+        "#   ... #",
+        "#       #",
+        "#########"
+      ]
+    },
+    {
+      "id": "pillars",
+      "name": "Pillars",
+      "width": 9,
+      "height": 6,
+      "crates": 3,
+      "minimumPushes": 8,
+      "difficulty": "easy",
+      "rows": [
+        "#########",
+        "#  ...  #",
+        "# # # # #",
+        "#  $$$  #",
+        "#   @   #",
+        "#########"
+      ]
+    },
+    {
+      "id": "the-turn",
+      "name": "The Turn",
+      "width": 8,
+      "height": 8,
+      "crates": 2,
+      "minimumPushes": 7,
+      "difficulty": "easy",
+      "rows": [
+        "########",
+        "#      #",
+        "# #### #",
+        "# $  . #",
+        "# @  . #",
+        "# $    #",
+        "#      #",
+        "########"
+      ]
+    },
+    {
+      "id": "narrow",
+      "name": "Narrow",
+      "width": 10,
+      "height": 7,
+      "crates": 3,
+      "minimumPushes": 11,
+      "difficulty": "medium",
+      "rows": [
+        "##########",
+        "#        #",
+        "# $ $ $  #",
+        "### ## ###",
+        "#  . . . #",
+        "#    @   #",
+        "##########"
+      ]
+    },
+    {
+      "id": "the-well",
+      "name": "The Well",
+      "width": 9,
+      "height": 9,
+      "crates": 2,
+      "minimumPushes": 16,
+      "difficulty": "medium",
+      "rows": [
+        "#########",
+        "#   #   #",
+        "# $ # . #",
+        "#   #   #",
+        "## ### ##",
+        "#   @   #",
+        "# $   . #",
+        "#       #",
+        "#########"
+      ]
+    },
+    {
+      "id": "crossing",
+      "name": "Crossing",
+      "width": 9,
+      "height": 7,
+      "crates": 4,
+      "minimumPushes": 4,
+      "difficulty": "easy",
+      "rows": [
+        "#########",
+        "#   .   #",
+        "#   $   #",
+        "# .$@$. #",
+        "#   $   #",
+        "#   .   #",
+        "#########"
+      ]
+    },
+    {
+      "id": "the-nook",
+      "name": "The Nook",
+      "width": 10,
+      "height": 9,
+      "crates": 4,
+      "minimumPushes": 18,
+      "difficulty": "medium",
+      "rows": [
+        "##########",
+        "#        #",
+        "#  #  #  #",
+        "# $$  $$ #",
+        "#  #  #  #",
+        "#        #",
+        "# .... @ #",
+        "#        #",
+        "##########"
+      ]
+    },
+    {
+      "id": "four-corners",
+      "name": "Four Corners",
+      "width": 10,
+      "height": 9,
+      "crates": 4,
+      "minimumPushes": 8,
+      "difficulty": "easy",
+      "rows": [
+        "##########",
+        "#        #",
+        "# .    . #",
+        "#  $  $  #",
+        "#   @    #",
+        "#  $  $  #",
+        "# .    . #",
+        "#        #",
+        "##########"
+      ]
+    },
+    {
+      "id": "the-yard",
+      "name": "The Yard",
+      "width": 10,
+      "height": 9,
+      "crates": 4,
+      "minimumPushes": 6,
+      "difficulty": "easy",
+      "rows": [
+        "##########",
+        "#        #",
+        "#  ####  #",
+        "# $    $ #",
+        "# . @  . #",
+        "# $    $ #",
+        "#  ####  #",
+        "# .    . #",
+        "##########"
+      ]
+    },
+    {
+      "id": "the-island",
+      "name": "The Island",
+      "width": 10,
+      "height": 9,
+      "crates": 4,
+      "minimumPushes": 4,
+      "difficulty": "easy",
+      "rows": [
+        "##########",
+        "#        #",
+        "#  $  $  #",
+        "#  .##.  #",
+        "#   ##   #",
+        "#  .##.  #",
+        "#  $  $  #",
+        "#   @    #",
+        "##########"
+      ]
+    },
+    {
+      "id": "the-drift",
+      "name": "The Drift",
+      "width": 11,
+      "height": 10,
+      "crates": 4,
+      "minimumPushes": 8,
+      "difficulty": "easy",
+      "rows": [
+        "###########",
+        "#         #",
+        "#  $   $  #",
+        "#    #    #",
+        "# .  #  . #",
+        "#    #    #",
+        "#  $ @ $  #",
+        "#  .   .  #",
+        "#         #",
+        "###########"
+      ]
+    },
+    {
+      "id": "the-shuffle",
+      "name": "The Shuffle",
+      "width": 10,
+      "height": 9,
+      "crates": 4,
+      "minimumPushes": 26,
+      "difficulty": "hard",
+      "rows": [
+        "##########",
+        "#        #",
+        "# $$$$   #",
+        "#        #",
+        "#  ####  #",
+        "#        #",
+        "# ....   #",
+        "#   @    #",
+        "##########"
+      ]
+    },
+    {
+      "id": "the-comb",
+      "name": "The Comb",
+      "width": 11,
+      "height": 8,
+      "crates": 4,
+      "minimumPushes": 16,
+      "difficulty": "medium",
+      "rows": [
+        "###########",
+        "#         #",
+        "# # # # # #",
+        "# $ $ $ $ #",
+        "#         #",
+        "# . . . . #",
+        "#    @    #",
+        "###########"
+      ]
+    }
+  ]
+}
