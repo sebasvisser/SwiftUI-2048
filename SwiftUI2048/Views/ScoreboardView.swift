@@ -41,6 +41,7 @@ struct ScoreboardView: View {
                     kingsreachCard.compassReveal(index: 18)
                     tesseraCard.compassReveal(index: 19)
                     hashiCard.compassReveal(index: 20)
+                    numberlinkCard.compassReveal(index: 21)
 
                     Spacer(minLength: .Compass.xxxl)
                 }
@@ -415,6 +416,20 @@ struct ScoreboardView: View {
             stats: [
                 ("Puzzles Solved", "\(HWGameLogic.highScore)"),
                 ("Puzzles Begun", "\(HWGameLogic.gamesPlayed)")
+            ]
+        )
+    }
+
+    // MARK: - Numberlink Card
+
+    private var numberlinkCard: some View {
+        GameScoreCard(
+            title: "Numberlink",
+            icon: "point.topleft.down.to.point.bottomright.curvepath.fill",
+            accentColor: Color.Compass.coral,
+            stats: [
+                ("Boards Solved", "\(NLGameLogic.highScore) / \(NLCatalog.shared.puzzles.count)"),
+                ("Boards Begun", "\(NLGameLogic.gamesPlayed)")
             ]
         )
     }

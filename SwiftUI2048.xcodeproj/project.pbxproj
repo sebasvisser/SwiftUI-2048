@@ -275,6 +275,26 @@
 		HW1C00000000000G03 /* HWGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G03 /* HWGenerator.swift */; };
 		HW1C00000000000G04 /* HWGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW0000000000000000G04 /* HWGameLogic.swift */; };
 		HW2000000000000000T001 /* HashiTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = HW2000000000000000F001 /* HashiTests.swift */; };
+		NL1A00000000000G01 /* NLModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G01 /* NLModels.swift */; };
+		NL1B00000000000G01 /* NLModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G01 /* NLModels.swift */; };
+		NL1A00000000000G02 /* NLSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G02 /* NLSolver.swift */; };
+		NL1B00000000000G02 /* NLSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G02 /* NLSolver.swift */; };
+		NL1A00000000000G03 /* NLGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G03 /* NLGenerator.swift */; };
+		NL1B00000000000G03 /* NLGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G03 /* NLGenerator.swift */; };
+		NL1A00000000000G04 /* NLGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G04 /* NLGameLogic.swift */; };
+		NL1B00000000000G04 /* NLGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G04 /* NLGameLogic.swift */; };
+		NL1A00000000000G05 /* NumberlinkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G05 /* NumberlinkView.swift */; };
+		NL1B00000000000G05 /* NumberlinkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G05 /* NumberlinkView.swift */; };
+		NL1A00000000000G06 /* NLBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G06 /* NLBoardView.swift */; };
+		NL1B00000000000G06 /* NLBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G06 /* NLBoardView.swift */; };
+		NL1C00000000000G01 /* NLModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G01 /* NLModels.swift */; };
+		NL1C00000000000G02 /* NLSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G02 /* NLSolver.swift */; };
+		NL1C00000000000G03 /* NLGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G03 /* NLGenerator.swift */; };
+		NL1C00000000000G04 /* NLGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000G04 /* NLGameLogic.swift */; };
+		NL1A00000000000R01 /* numberlink_puzzles.json in Resources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000R01 /* numberlink_puzzles.json */; };
+		NL1B00000000000R01 /* numberlink_puzzles.json in Resources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000R01 /* numberlink_puzzles.json */; };
+		NL1C00000000000R01 /* numberlink_puzzles.json in Resources */ = {isa = PBXBuildFile; fileRef = NL0000000000000000R01 /* numberlink_puzzles.json */; };
+		NL2000000000000000T001 /* NumberlinkTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = NL2000000000000000F001 /* NumberlinkTests.swift */; };
 		TE2000000000000000T001 /* TesseraTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TE2000000000000000F001 /* TesseraTests.swift */; };
 		KR2000000000000000T001 /* KingsreachTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR2000000000000000F001 /* KingsreachTests.swift */; };
 		PK1A00000000000P01 /* PKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P01 /* PKModels.swift */; };
@@ -510,6 +530,14 @@
 		HW0000000000000000G05 /* HashiView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HashiView.swift; sourceTree = "<group>"; };
 		HW0000000000000000G06 /* HWBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HWBoardView.swift; sourceTree = "<group>"; };
 		HW2000000000000000F001 /* HashiTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HashiTests.swift; sourceTree = "<group>"; };
+		NL0000000000000000G01 /* NLModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NLModels.swift; sourceTree = "<group>"; };
+		NL0000000000000000G02 /* NLSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NLSolver.swift; sourceTree = "<group>"; };
+		NL0000000000000000G03 /* NLGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NLGenerator.swift; sourceTree = "<group>"; };
+		NL0000000000000000G04 /* NLGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NLGameLogic.swift; sourceTree = "<group>"; };
+		NL0000000000000000G05 /* NumberlinkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberlinkView.swift; sourceTree = "<group>"; };
+		NL0000000000000000G06 /* NLBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NLBoardView.swift; sourceTree = "<group>"; };
+		NL0000000000000000R01 /* numberlink_puzzles.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = numberlink_puzzles.json; sourceTree = "<group>"; };
+		NL2000000000000000F001 /* NumberlinkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NumberlinkTests.swift; sourceTree = "<group>"; };
 		TE2000000000000000F001 /* TesseraTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TesseraTests.swift; sourceTree = "<group>"; };
 		KR2000000000000000F001 /* KingsreachTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KingsreachTests.swift; sourceTree = "<group>"; };
 		PK0000000000000000P01 /* PKModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKModels.swift; sourceTree = "<group>"; };
@@ -630,6 +658,7 @@
 				KR9000000000000000V01 /* Kingsreach */,
 				TE9000000000000000V01 /* Tessera */,
 				HW9000000000000000V01 /* Hashi */,
+				NL9000000000000000V01 /* Numberlink */,
 				PK9000000000000000V01 /* Thalassa */,
 				TM9000000000000000V001 /* Tilemap */,
 				SH00000000000000000031 /* Shared */,
@@ -697,6 +726,7 @@
 				KR9000000000000000M01 /* Kingsreach */,
 				TE9000000000000000M01 /* Tessera */,
 				HW9000000000000000M01 /* Hashi */,
+				NL9000000000000000M01 /* Numberlink */,
 				PK9000000000000000M01 /* Thalassa */,
 				TM9000000000000000M001 /* Tilemap */,
 				SH00000000000000000030 /* Shared */,
@@ -985,6 +1015,7 @@
 				KR2000000000000000F001 /* KingsreachTests.swift */,
 				TE2000000000000000F001 /* TesseraTests.swift */,
 				HW2000000000000000F001 /* HashiTests.swift */,
+				NL2000000000000000F001 /* NumberlinkTests.swift */,
 			);
 			path = SwiftUI2048Tests;
 			sourceTree = "<group>";
@@ -1024,6 +1055,7 @@
 				GS0000000000000000R01 /* sunstone_content.json */,
 				KR0000000000000000R01 /* kingsreach_content.json */,
 				TE0000000000000000R01 /* tessera_puzzles.json */,
+				NL0000000000000000R01 /* numberlink_puzzles.json */,
 				PK0000000000000000R02 /* Maps */,
 				SR00000000000000000022 /* Art */,
 				VO0000000000000000002 /* Voice */,
@@ -1109,6 +1141,26 @@
 				KR0000000000000000G06 /* KRGameLogic.swift */,
 			);
 			path = Kingsreach;
+			sourceTree = "<group>";
+		};
+		NL9000000000000000M01 /* Numberlink */ = {
+			isa = PBXGroup;
+			children = (
+				NL0000000000000000G01 /* NLModels.swift */,
+				NL0000000000000000G02 /* NLSolver.swift */,
+				NL0000000000000000G03 /* NLGenerator.swift */,
+				NL0000000000000000G04 /* NLGameLogic.swift */,
+			);
+			path = Numberlink;
+			sourceTree = "<group>";
+		};
+		NL9000000000000000V01 /* Numberlink */ = {
+			isa = PBXGroup;
+			children = (
+				NL0000000000000000G05 /* NumberlinkView.swift */,
+				NL0000000000000000G06 /* NLBoardView.swift */,
+			);
+			path = Numberlink;
 			sourceTree = "<group>";
 		};
 		HW9000000000000000M01 /* Hashi */ = {
@@ -1291,6 +1343,7 @@
 				GS1A00000000000R01 /* sunstone_content.json in Resources */,
 				KR1A00000000000R01 /* kingsreach_content.json in Resources */,
 				TE1A00000000000R01 /* tessera_puzzles.json in Resources */,
+				NL1A00000000000R01 /* numberlink_puzzles.json in Resources */,
 				PK1A00000000000R02 /* Maps in Resources */,
 				FA633E2822A77D1D00DE6288 /* Preview Assets.xcassets in Resources */,
 				FA633E2522A77D1D00DE6288 /* Assets.xcassets in Resources */,
@@ -1314,6 +1367,7 @@
 				GS1B00000000000R01 /* sunstone_content.json in Resources */,
 				KR1B00000000000R01 /* kingsreach_content.json in Resources */,
 				TE1B00000000000R01 /* tessera_puzzles.json in Resources */,
+				NL1B00000000000R01 /* numberlink_puzzles.json in Resources */,
 				PK1B00000000000R02 /* Maps in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1329,6 +1383,7 @@
 				GS1C00000000000R01 /* sunstone_content.json in Resources */,
 				KR1C00000000000R01 /* kingsreach_content.json in Resources */,
 				TE1C00000000000R01 /* tessera_puzzles.json in Resources */,
+				NL1C00000000000R01 /* numberlink_puzzles.json in Resources */,
 				PK1C00000000000R02 /* Maps in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1364,6 +1419,12 @@
 				KR1A00000000000G01 /* KRModels.swift in Sources */,
 				TE1A00000000000G01 /* TEModels.swift in Sources */,
 				HW1A00000000000G01 /* HWModels.swift in Sources */,
+				NL1A00000000000G01 /* NLModels.swift in Sources */,
+				NL1A00000000000G02 /* NLSolver.swift in Sources */,
+				NL1A00000000000G03 /* NLGenerator.swift in Sources */,
+				NL1A00000000000G04 /* NLGameLogic.swift in Sources */,
+				NL1A00000000000G05 /* NumberlinkView.swift in Sources */,
+				NL1A00000000000G06 /* NLBoardView.swift in Sources */,
 				HW1A00000000000G02 /* HWSolver.swift in Sources */,
 				HW1A00000000000G03 /* HWGenerator.swift in Sources */,
 				HW1A00000000000G04 /* HWGameLogic.swift in Sources */,
@@ -1555,6 +1616,12 @@
 				KR1B00000000000G01 /* KRModels.swift in Sources */,
 				TE1B00000000000G01 /* TEModels.swift in Sources */,
 				HW1B00000000000G01 /* HWModels.swift in Sources */,
+				NL1B00000000000G01 /* NLModels.swift in Sources */,
+				NL1B00000000000G02 /* NLSolver.swift in Sources */,
+				NL1B00000000000G03 /* NLGenerator.swift in Sources */,
+				NL1B00000000000G04 /* NLGameLogic.swift in Sources */,
+				NL1B00000000000G05 /* NumberlinkView.swift in Sources */,
+				NL1B00000000000G06 /* NLBoardView.swift in Sources */,
 				HW1B00000000000G02 /* HWSolver.swift in Sources */,
 				HW1B00000000000G03 /* HWGenerator.swift in Sources */,
 				HW1B00000000000G04 /* HWGameLogic.swift in Sources */,
@@ -1630,6 +1697,10 @@
 				KR1C00000000000G01 /* KRModels.swift in Sources */,
 				TE1C00000000000G01 /* TEModels.swift in Sources */,
 				HW1C00000000000G01 /* HWModels.swift in Sources */,
+				NL1C00000000000G01 /* NLModels.swift in Sources */,
+				NL1C00000000000G02 /* NLSolver.swift in Sources */,
+				NL1C00000000000G03 /* NLGenerator.swift in Sources */,
+				NL1C00000000000G04 /* NLGameLogic.swift in Sources */,
 				HW1C00000000000G02 /* HWSolver.swift in Sources */,
 				HW1C00000000000G03 /* HWGenerator.swift in Sources */,
 				HW1C00000000000G04 /* HWGameLogic.swift in Sources */,
@@ -1666,6 +1737,7 @@
 				KR2000000000000000T001 /* KingsreachTests.swift in Sources */,
 				TE2000000000000000T001 /* TesseraTests.swift in Sources */,
 				HW2000000000000000T001 /* HashiTests.swift in Sources */,
+				NL2000000000000000T001 /* NumberlinkTests.swift in Sources */,
 				TM2000000000000000T002 /* GameProtocols.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

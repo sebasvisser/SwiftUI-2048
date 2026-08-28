@@ -1,6 +1,6 @@
 # SwiftUI2048 ("20488")
 
-A 21-game SwiftUI arcade grown out of a 2048 demo: seventeen quick games (2048, Wordle, Flappy, TicTacToe, Data Wars, Connect 4, Reversi, Mastermind, Mancala, Morris, Quoridor, Ricochet, Labyrinth, Snake, Minesweeper, Tessera, Hashi) plus four big ones — Salt and Rust (text RPG), Thalassa (nautical voyage), Sunstone (Golden Sun homage), Kingsreach (turn-based strategy). iOS 26.0 / macOS 26.0; one shared SwiftUI codebase in `SwiftUI2048/` compiled by both targets. UIKit lifecycle: iOS uses `AppDelegate`+`SceneDelegate`, the mac target's shell is `SwiftUI2048-mac/`. Persistence is UserDefaults for scores; Salt and Rust saves to files via `SRSaveStore`.
+A 22-game SwiftUI arcade grown out of a 2048 demo: eighteen quick games (2048, Wordle, Flappy, TicTacToe, Data Wars, Connect 4, Reversi, Mastermind, Mancala, Morris, Quoridor, Ricochet, Labyrinth, Snake, Minesweeper, Tessera, Hashi, Numberlink) plus four big ones — Salt and Rust (text RPG), Thalassa (nautical voyage), Sunstone (Golden Sun homage), Kingsreach (turn-based strategy). iOS 26.0 / macOS 26.0; one shared SwiftUI codebase in `SwiftUI2048/` compiled by both targets. UIKit lifecycle: iOS uses `AppDelegate`+`SceneDelegate`, the mac target's shell is `SwiftUI2048-mac/`. Persistence is UserDefaults for scores; Salt and Rust saves to files via `SRSaveStore`.
 
 ## Build & test
 
@@ -23,7 +23,7 @@ Tests: `SwiftUI2048Tests` (XCTest), attached to the "2048" scheme — covers 204
 1. `Models/<Game>/` + `Views/<Game>/`. Prefer `@Observable` (+`@State`); only the four oldest games (2048, Wordle, FlappyBird, TicTacToe) still use `ObservableObject` (+`@StateObject`).
 2. Add a case to the `Game` enum in `MainTabView.swift` (title, tagline, icon, accent, destination) — the library picks it up automatically. Declaration order IS the order of the library grid, and the first two cases are the owner's favourites; append at the end.
 3. Add a score card in `ScoreboardView.swift`. UserDefaults keys: `[GameName]HighScore`, `[GameName]GamesPlayed`.
-4. Register every new file in project.pbxproj by hand, in BOTH targets' build phases (iOS and macOS). Reference IDs use unique two-letter prefixes — used: CL core, WL Wordle, FB Flappy, TT TicTacToe, DW DataWars, CF ConnectFour, RV Reversi, MM Mastermind, MC Mancala, NM Morris, QR Quoridor, RR Ricochet, LB Labyrinth, SH Shared, SN Snake, MW Minesweeper, SR SaltAndRust, TS Tests, TM Tilemap, PK Thalassa, GS Sunstone, KR Kingsreach, TE Tessera, HW Hashi, CP Compass. Pick an unused prefix.
+4. Register every new file in project.pbxproj by hand, in BOTH targets' build phases (iOS and macOS). Reference IDs use unique two-letter prefixes — used: CL core, WL Wordle, FB Flappy, TT TicTacToe, DW DataWars, CF ConnectFour, RV Reversi, MM Mastermind, MC Mancala, NM Morris, QR Quoridor, RR Ricochet, LB Labyrinth, SH Shared, SN Snake, MW Minesweeper, SR SaltAndRust, TS Tests, TM Tilemap, PK Thalassa, GS Sunstone, KR Kingsreach, TE Tessera, HW Hashi, NL Numberlink, CP Compass. Pick an unused prefix.
 5. iOS-only view APIs go through `Views/Shared/PlatformCompat.swift` (`hidingNavigationBar()`, `minimizingTabBarOnScroll()`, `uppercaseTextEntry()`, …) so the mac target keeps compiling.
 6. Game logic that runs a Timer/CADisplayLink must expose a pause method and the view must call it in `.onDisappear` — the run loop retains the target otherwise.
 
@@ -126,6 +126,33 @@ thing is one connected piece.
 - Bridges are one Canvas, islands are real Buttons on top: lines are easier to
   draw than to lay out, and islands are what the player aims at, so they get to
   be controls. Two bridges are drawn as two lines, never a thicker one.
+
+## Numberlink
+
+Flow-style: join each pair of matching terminals with a path, without crossing,
+covering every square. Full coverage is not decoration — it is what collapses a
+board with countless sloppy answers down to exactly one.
+
+- **Puzzles are generated offline** by `Tools/content/generate_numberlink.swift`
+  (compile line in its header) into `Resources/numberlink_puzzles.json`. Carving
+  a board is trivial; *proving* it has one answer is a search, and a single good
+  9x9 costs dozens of rejected ones — about 100s for 24 of them. Fine at a desk,
+  unthinkable in a tap. `NLGenerator` still lives in the app because the tool
+  compiles against it.
+- The JSON stores each colour's run **in order**. Terminals were originally
+  derived from the grid as "cells with one same-coloured neighbour" — wrong, a
+  flow may legally run alongside itself, which silently broke a third of the
+  boards. Storing the route removes the ambiguity for good.
+- `NLSolver` counts answers, stopping at two. Two cuts make it tractable: the
+  head must still reach its own terminal, and every unused cell must still be
+  reachable by a flow in play — the second is only sound *because* coverage is
+  required, and it is the powerful one. It works on flat indices with reused
+  buffers; the readable `Set<NLPoint>` version made a 7x7 check take 470ms.
+- Tuning is measured, not guessed: shorter carved paths mean more flows, which
+  makes far more boards well-posed *and* makes the search vastly faster. See
+  `NLGenerator.recipe`.
+- Sixteen flows need more than colour to tell apart, so every flow carries a
+  glyph on its terminals and `NLPalette.name` gives VoiceOver a word for it.
 
 ## Tilemap engine (`Models/Tilemap` + `Views/Tilemap`)
 

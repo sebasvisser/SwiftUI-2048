@@ -1,0 +1,261 @@
+//
+//  NLBoardView.swift
+//  SwiftUI2048
+//
+//  Numberlink — the board.
+//
+//  Drawn as one Canvas, because the thing being drawn is a continuous ribbon
+//  through the grid rather than a set of independent cells — the corners have to
+//  join up, and that is far easier to draw than to lay out. A single drag
+//  gesture over the whole grid does the input.
+//
+//  A canvas is opaque to VoiceOver, so an invisible grid of buttons sits on top
+//  purely for assistive access: each announces its square and what runs through
+//  it, and activating one draws toward it a step at a time.
+//
+
+import SwiftUI
+
+struct NLBoardView: View {
+
+    @Bindable var game: NLGameLogic
+    let onExit: () -> Void
+
+    @ScaledMetric(relativeTo: .caption) private var minimumCell: CGFloat = 28
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var puzzle: NLPuzzle { game.puzzle }
+
+    var body: some View {
+        VStack(spacing: CGFloat.Compass.md) {
+            headerBar
+
+            GeometryReader { geometry in
+                let cell = cellSide(fitting: geometry.size)
+                board(cell)
+                    .frame(width: cell * CGFloat(puzzle.size),
+                           height: cell * CGFloat(puzzle.size))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+
+            footer
+        }
+        .padding(CGFloat.Compass.base)
+        .hidingTabBar()
+        .overlay { if game.isSolved { solvedOverlay } }
+    }
+
+    private func cellSide(fitting size: CGSize) -> CGFloat {
+        let ideal = min(size.width, size.height) / CGFloat(puzzle.size)
+        return max(ideal, minimumCell)
+    }
+
+    // MARK: - Header
+
+    private var headerBar: some View {
+        HStack {
+            Button(action: onExit) {
+                Label("Puzzles", systemImage: "chevron.left")
+                    .font(.Compass.captionStrong)
+                    .foregroundStyle(Color.Compass.textLink)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Back to the puzzle list")
+
+            Spacer()
+
+            Text("\(game.joinedCount) / \(puzzle.colours) joined")
+                .font(.Compass.captionStrong)
+                .foregroundStyle(Color.Compass.textSecondary)
+                .accessibilityAddTraits(.updatesFrequently)
+
+            Text("· \(game.filledCount * 100 / game.cellCount)%")
+                .font(.Compass.caption)
+                .foregroundStyle(Color.Compass.textTertiary)
+                .accessibilityLabel("\(game.filledCount * 100 / game.cellCount) percent covered")
+        }
+    }
+
+    // MARK: - Board
+
+    private func board(_ cell: CGFloat) -> some View {
+        ZStack(alignment: .topLeading) {
+            Canvas { context, _ in draw(in: &context, cell: cell) }
+                .allowsHitTesting(false)
+
+            // Invisible, but real controls — the canvas cannot be read aloud.
+            VStack(spacing: 0) {
+                ForEach(0..<puzzle.size, id: \.self) { y in
+                    HStack(spacing: 0) {
+                        ForEach(0..<puzzle.size, id: \.self) { x in
+                            accessibilityCell(NLPoint(x: x, y: y), cell: cell)
+                        }
+                    }
+                }
+            }
+        }
+        .contentShape(Rectangle())
+        .gesture(
+            DragGesture(minimumDistance: 0)
+                .onChanged { value in
+                    let point = NLPoint(x: Int(value.location.x / cell),
+                                        y: Int(value.location.y / cell))
+                    guard puzzle.contains(point) else { return }
+                    if game.drawing == nil {
+                        game.beginDrag(at: point)
+                    } else {
+                        game.dragged(to: point)
+                    }
+                }
+                .onEnded { _ in game.endDrag() }
+        )
+    }
+
+    private func accessibilityCell(_ point: NLPoint, cell: CGFloat) -> some View {
+        let colour = game.owner(of: point)
+        let terminal = puzzle.terminal(at: point)
+        return Color.clear
+            .frame(width: cell, height: cell)
+            .contentShape(Rectangle())
+            .accessibilityElement()
+            .accessibilityLabel("Row \(point.y + 1), column \(point.x + 1)")
+            .accessibilityValue(
+                terminal.map { "\(NLPalette.name($0)) terminal" }
+                    ?? (colour >= 0 ? "\(NLPalette.name(colour)) flow" : "Empty"))
+            .accessibilityHint("Double tap to draw the flow here")
+            .accessibilityAction {
+                if game.drawing == nil { game.beginDrag(at: point) }
+                else { game.dragged(to: point) }
+            }
+    }
+
+    private func draw(in context: inout GraphicsContext, cell: CGFloat) {
+        func centre(_ point: NLPoint) -> CGPoint {
+            CGPoint(x: (CGFloat(point.x) + 0.5) * cell, y: (CGFloat(point.y) + 0.5) * cell)
+        }
+
+        // The grid itself.
+        for index in 0...puzzle.size {
+            let offset = CGFloat(index) * cell
+            let span = CGFloat(puzzle.size) * cell
+            context.stroke(Path { $0.move(to: CGPoint(x: offset, y: 0))
+                                  $0.addLine(to: CGPoint(x: offset, y: span)) },
+                           with: .color(Color.Compass.borderSubtle), lineWidth: 1)
+            context.stroke(Path { $0.move(to: CGPoint(x: 0, y: offset))
+                                  $0.addLine(to: CGPoint(x: span, y: offset)) },
+                           with: .color(Color.Compass.borderSubtle), lineWidth: 1)
+        }
+
+        // The ribbons, drawn as one rounded stroke per flow so corners join.
+        for index in 0..<puzzle.colours {
+            let path = game.board.path(index)
+            guard path.count >= 2 else { continue }
+            var line = Path()
+            line.move(to: centre(path[0]))
+            for point in path.dropFirst() { line.addLine(to: centre(point)) }
+            context.stroke(line,
+                           with: .color(colour(for: index)),
+                           style: StrokeStyle(lineWidth: cell * 0.42,
+                                              lineCap: .round, lineJoin: .round))
+        }
+
+        // Terminals on top: a filled disc carrying the flow's own glyph.
+        for index in 0..<puzzle.colours {
+            for terminal in [puzzle.terminals[index].a, puzzle.terminals[index].b] {
+                let middle = centre(terminal)
+                let diameter = cell * 0.68
+                let box = CGRect(x: middle.x - diameter / 2, y: middle.y - diameter / 2,
+                                 width: diameter, height: diameter)
+                context.fill(Path(ellipseIn: box), with: .color(colour(for: index)))
+
+                var glyph = context.resolve(Image(systemName: NLPalette.symbol(index)))
+                glyph.shading = .color(.white)
+                let side = diameter * 0.52
+                context.draw(glyph, in: CGRect(x: middle.x - side / 2, y: middle.y - side / 2,
+                                               width: side, height: side))
+            }
+        }
+    }
+
+    /// Sixteen distinguishable flows from the Compass game palette. Each also
+    /// carries its own glyph, so the colours need only be *different*, not
+    /// individually identifiable.
+    private func colour(for index: Int) -> Color {
+        let palette: [Color] = [
+            .Compass.coral, .Compass.aegean, .Compass.olive, .Compass.gold,
+            .Compass.plum, .Compass.terracotta, .Compass.navy, .Compass.aegeanLight,
+            .Compass.oliveDeep, .Compass.goldLight, .Compass.terracottaDeep, .Compass.navyMid,
+            .Compass.oliveLight, .Compass.terracottaLight, .Compass.aegeanGlow, .Compass.navyDeep,
+        ]
+        return palette[index % palette.count]
+    }
+
+    // MARK: - Footer
+
+    private var footer: some View {
+        VStack(spacing: CGFloat.Compass.sm) {
+            Label("Drag from one shape to its twin. Fill every square.",
+                  systemImage: "hand.draw")
+                .font(.Compass.caption)
+                .foregroundStyle(Color.Compass.textTertiary)
+
+            HStack(spacing: CGFloat.Compass.sm) {
+                action("Hint", icon: "lightbulb.fill") { game.hint() }
+                action("Clear", icon: "arrow.counterclockwise") { game.clearAll() }
+            }
+        }
+    }
+
+    private func action(_ title: String, icon: String,
+                        perform: @escaping () -> Void) -> some View {
+        Button(action: perform) {
+            Label(title, systemImage: icon)
+                .font(.Compass.captionStrong)
+                .foregroundStyle(Color.Compass.textPrimary)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, CGFloat.Compass.sm)
+                .background(
+                    RoundedRectangle(cornerRadius: CGFloat.CompassRadius.sm)
+                        .fill(Color.Compass.interactiveSecondary.opacity(0.25))
+                )
+        }
+        .buttonStyle(.plain)
+        .disabled(game.isSolved)
+        .accessibilityLabel(title)
+    }
+
+    // MARK: - Solved
+
+    private var solvedOverlay: some View {
+        ZStack {
+            Color.Compass.navyDeep.opacity(0.85).ignoresSafeArea()
+            VStack(spacing: CGFloat.Compass.base) {
+                Image(systemName: "point.topleft.down.to.point.bottomright.curvepath.fill")
+                    .font(.system(size: 46))
+                    .foregroundStyle(Color.Compass.gold)
+                Text("Every square filled")
+                    .font(.Compass.heroTitle)
+                    .foregroundStyle(.white)
+                    .accessibilityAddTraits(.isHeader)
+                Text(game.hintsUsed == 0
+                     ? "Solved without a single hint."
+                     : "Solved with \(game.hintsUsed) hint\(game.hintsUsed == 1 ? "" : "s").")
+                    .font(.Compass.body)
+                    .foregroundStyle(Color.Compass.skyPale)
+                Button(action: onExit) {
+                    Text("Puzzles")
+                        .font(.Compass.cardTitle)
+                        .foregroundStyle(Color.Compass.textOnGold)
+                        .padding(.horizontal, CGFloat.Compass.xxl)
+                        .padding(.vertical, CGFloat.Compass.md)
+                        .background(Capsule().fill(Color.Compass.gold))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Back to the puzzle list")
+            }
+            .padding(CGFloat.Compass.xxl)
+        }
+        .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96)))
+        .animation(reduceMotion ? nil : .Compass.standard, value: game.isSolved)
+    }
+}
