@@ -135,44 +135,66 @@ struct NLBoardView: View {
         func centre(_ point: NLPoint) -> CGPoint {
             CGPoint(x: (CGFloat(point.x) + 0.5) * cell, y: (CGFloat(point.y) + 0.5) * cell)
         }
+        let span = CGFloat(puzzle.size) * cell
+        let board = CGRect(x: 0, y: 0, width: span, height: span)
 
-        // The grid itself.
+        // A board of its own rather than bare page. Without it the grid had
+        // nothing to sit against and the whole thing read as a faint suggestion.
+        context.fill(Path(roundedRect: board, cornerRadius: cell * 0.12),
+                     with: .color(Color.Compass.surfaceElevated))
+
+        // The grid. This was `borderSubtle` at a hair's width, which is a fine
+        // choice for separating rows of text and a poor one for a grid you have
+        // to count squares along.
         for index in 0...puzzle.size {
             let offset = CGFloat(index) * cell
-            let span = CGFloat(puzzle.size) * cell
             context.stroke(Path { $0.move(to: CGPoint(x: offset, y: 0))
                                   $0.addLine(to: CGPoint(x: offset, y: span)) },
-                           with: .color(Color.Compass.borderSubtle), lineWidth: 1)
+                           with: .color(Color.Compass.borderDefault), lineWidth: 1)
             context.stroke(Path { $0.move(to: CGPoint(x: 0, y: offset))
                                   $0.addLine(to: CGPoint(x: span, y: offset)) },
-                           with: .color(Color.Compass.borderSubtle), lineWidth: 1)
+                           with: .color(Color.Compass.borderDefault), lineWidth: 1)
         }
+        context.stroke(Path(roundedRect: board, cornerRadius: cell * 0.12),
+                       with: .color(Color.Compass.borderStrong), lineWidth: 1.5)
 
-        // The ribbons, drawn as one rounded stroke per flow so corners join.
+        // The ribbons. Each is drawn twice: a dark casing, then the colour
+        // inside it. Three of the twelve flow colours are pale — a light gold on
+        // a near-white page is about 1.4:1, which is why this game came back as
+        // hard to read — and an outline gives every flow a defined edge whatever
+        // its fill.
         for index in 0..<puzzle.colours {
             let path = game.board.path(index)
             guard path.count >= 2 else { continue }
             var line = Path()
             line.move(to: centre(path[0]))
             for point in path.dropFirst() { line.addLine(to: centre(point)) }
-            context.stroke(line,
-                           with: .color(colour(for: index)),
-                           style: StrokeStyle(lineWidth: cell * 0.42,
+
+            let width = cell * 0.44
+            context.stroke(line, with: .color(Color.Compass.navyDeep.opacity(0.55)),
+                           style: StrokeStyle(lineWidth: width + max(2, cell * 0.07),
+                                              lineCap: .round, lineJoin: .round))
+            context.stroke(line, with: .color(colour(for: index)),
+                           style: StrokeStyle(lineWidth: width,
                                               lineCap: .round, lineJoin: .round))
         }
 
-        // Terminals on top: a filled disc carrying the flow's own glyph.
+        // Terminals: a filled disc, ringed for the same reason, carrying the
+        // flow's glyph in whichever ink actually shows against that fill.
         for index in 0..<puzzle.colours {
             for terminal in [puzzle.terminals[index].a, puzzle.terminals[index].b] {
                 let middle = centre(terminal)
-                let diameter = cell * 0.68
+                let diameter = cell * 0.70
                 let box = CGRect(x: middle.x - diameter / 2, y: middle.y - diameter / 2,
                                  width: diameter, height: diameter)
                 context.fill(Path(ellipseIn: box), with: .color(colour(for: index)))
+                context.stroke(Path(ellipseIn: box),
+                               with: .color(Color.Compass.navyDeep.opacity(0.65)),
+                               lineWidth: max(1.5, cell * 0.05))
 
                 var glyph = context.resolve(Image(systemName: NLPalette.symbol(index)))
-                glyph.shading = .color(.white)
-                let side = diameter * 0.52
+                glyph.shading = .color(ink(for: index))
+                let side = diameter * 0.5
                 context.draw(glyph, in: CGRect(x: middle.x - side / 2, y: middle.y - side / 2,
                                                width: side, height: side))
             }
@@ -182,13 +204,28 @@ struct NLBoardView: View {
     /// Twelve colours behind twenty-four glyphs, so a colour only ever repeats
     /// against a different shape. The glyph is the primary identifier; the
     /// colour is what makes a flow followable along its length.
+    ///
+    /// Three of them are pale by design — the palette needs the hue range — so
+    /// they are marked, and everything drawn on or around them adapts rather
+    /// than assuming white on a dark fill.
+    private static let flowColours: [(fill: Color, isPale: Bool)] = [
+        (.Compass.coral, false),          (.Compass.aegean, false),
+        (.Compass.olive, false),          (.Compass.gold, true),
+        (.Compass.plum, false),           (.Compass.terracotta, false),
+        (.Compass.navy, false),           (.Compass.aegeanLight, true),
+        (.Compass.oliveDeep, false),      (.Compass.goldLight, true),
+        (.Compass.terracottaDeep, false), (.Compass.navyMid, false),
+    ]
+
     private func colour(for index: Int) -> Color {
-        let palette: [Color] = [
-            .Compass.coral, .Compass.aegean, .Compass.olive, .Compass.gold,
-            .Compass.plum, .Compass.terracotta, .Compass.navy, .Compass.aegeanLight,
-            .Compass.oliveDeep, .Compass.goldLight, .Compass.terracottaDeep, .Compass.navyMid,
-        ]
-        return palette[index % palette.count]
+        Self.flowColours[index % Self.flowColours.count].fill
+    }
+
+    /// The glyph colour for a terminal. White on a light gold disc is unreadable;
+    /// the dark ink is what makes those three flows legible at all.
+    private func ink(for index: Int) -> Color {
+        Self.flowColours[index % Self.flowColours.count].isPale
+            ? Color.Compass.navyDeep : .white
     }
 
     // MARK: - Footer
