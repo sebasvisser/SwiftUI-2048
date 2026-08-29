@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "note": "Shoal levels are goals and a move budget, not fixed boards \u2014 the fish are drawn fresh each game. Authored in Tools/content/build_shoal.py, which checks each level is reachable in the moves given and not reachable by accident.",
+  "levels": [
+    {
+      "id": "first-catch",
+      "name": "First Catch",
+      "blurb": "Drag through touching fish of a kind.",
+      "width": 6,
+      "height": 6,
+      "kinds": 4,
+      "moves": 12,
+      "goals": {
+        "0": 40
+      }
+    },
+    {
+      "id": "two-kinds",
+      "name": "Two Kinds",
+      "blurb": "Two shoals to bring in, and moves for both.",
+      "width": 6,
+      "height": 6,
+      "kinds": 4,
+      "moves": 16,
+      "goals": {
+        "0": 30,
+        "1": 30
+      }
+    },
+    {
+      "id": "the-ring",
+      "name": "The Ring",
+      "blurb": "Bring a chain back onto itself and take the lot.",
+      "width": 6,
+      "height": 6,
+      "kinds": 4,
+      "moves": 16,
+      "goals": {
+        "2": 40
+      }
+    },
+    {
+      "id": "shallows",
+      "name": "Shallows",
+      "blurb": "Four kinds, close water, rings everywhere.",
+      "width": 6,
+      "height": 6,
+      "kinds": 4,
+      "moves": 20,
+      "goals": {
+        "0": 30,
+        "2": 30
+      }
+    },
+    {
+      "id": "open-water",
+      "name": "Open Water",
+      "blurb": "Five kinds. Rings are rarer out here.",
+      "width": 6,
+      "height": 6,
+      "kinds": 5,
+      "moves": 24,
+      "goals": {
+        "1": 30,
+        "3": 30
+      }
+    },
+    {
+      "id": "three-shoals",
+      "name": "Three Shoals",
+      "blurb": "Three at once, and no move to waste.",
+      "width": 7,
+      "height": 7,
+      "kinds": 5,
+      "moves": 26,
+      "goals": {
+        "0": 28,
+        "1": 28,
+        "2": 28
+      }
+    },
+    {
+      "id": "deep-blue",
+      "name": "Deep Blue",
+      "blurb": "Six kinds. Every chain is shorter than you want.",
+      "width": 7,
+      "height": 7,
+      "kinds": 6,
+      "moves": 28,
+      "goals": {
+        "1": 35,
+        "5": 35
+      }
+    },
+    {
+      "id": "the-narrows",
+      "name": "The Narrows",
+      "blurb": "Few moves. Rings are the only way through.",
+      "width": 6,
+      "height": 6,
+      "kinds": 4,
+      "moves": 12,
+      "goals": {
+        "0": 35,
+        "2": 35
+      }
+    },
+    {
+      "id": "gold-run",
+      "name": "Gold Run",
+      "blurb": "One kind, deep water, and a long count.",
+      "width": 7,
+      "height": 7,
+      "kinds": 5,
+      "moves": 22,
+      "goals": {
+        "3": 55
+      }
+    },
+    {
+      "id": "the-whole-sea",
+      "name": "The Whole Sea",
+      "blurb": "All six kinds and all of them wanted.",
+      "width": 8,
+      "height": 8,
+      "kinds": 6,
+      "moves": 34,
+      "goals": {
+        "0": 25,
+        "1": 25,
+        "2": 25,
+        "3": 25,
+        "4": 25,
+        "5": 25
+      }
+    }
+  ]
+}

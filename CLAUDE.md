@@ -1,6 +1,6 @@
 # SwiftUI2048 ("20488")
 
-A 23-game SwiftUI arcade grown out of a 2048 demo: nineteen quick games (2048, Wordle, Flappy, TicTacToe, Data Wars, Connect 4, Reversi, Mastermind, Mancala, Morris, Quoridor, Ricochet, Labyrinth, Snake, Minesweeper, Tessera, Hashi, Numberlink, Sokoban) plus four big ones — Salt and Rust (text RPG), Thalassa (nautical voyage), Sunstone (Golden Sun homage), Kingsreach (turn-based strategy). iOS 26.0 / macOS 26.0; one shared SwiftUI codebase in `SwiftUI2048/` compiled by both targets. UIKit lifecycle: iOS uses `AppDelegate`+`SceneDelegate`, the mac target's shell is `SwiftUI2048-mac/`. Persistence is UserDefaults for scores; Salt and Rust saves to files via `SRSaveStore`.
+A 24-game SwiftUI arcade grown out of a 2048 demo: twenty quick games (2048, Wordle, Flappy, TicTacToe, Data Wars, Connect 4, Reversi, Mastermind, Mancala, Morris, Quoridor, Ricochet, Labyrinth, Snake, Minesweeper, Tessera, Hashi, Numberlink, Sokoban, Shoal) plus four big ones — Salt and Rust (text RPG), Thalassa (nautical voyage), Sunstone (Golden Sun homage), Kingsreach (turn-based strategy). iOS 26.0 / macOS 26.0; one shared SwiftUI codebase in `SwiftUI2048/` compiled by both targets. UIKit lifecycle: iOS uses `AppDelegate`+`SceneDelegate`, the mac target's shell is `SwiftUI2048-mac/`. Persistence is UserDefaults for scores; Salt and Rust saves to files via `SRSaveStore`.
 
 ## Build & test
 
@@ -23,7 +23,7 @@ Tests: `SwiftUI2048Tests` (XCTest), attached to the "2048" scheme — covers 204
 1. `Models/<Game>/` + `Views/<Game>/`. Prefer `@Observable` (+`@State`); only the four oldest games (2048, Wordle, FlappyBird, TicTacToe) still use `ObservableObject` (+`@StateObject`).
 2. Add a case to the `Game` enum in `MainTabView.swift` (title, tagline, icon, accent, destination) — the library picks it up automatically. Declaration order IS the order of the library grid, and the first two cases are the owner's favourites; append at the end.
 3. Add a score card in `ScoreboardView.swift`. UserDefaults keys: `[GameName]HighScore`, `[GameName]GamesPlayed`.
-4. Register every new file in project.pbxproj by hand, in BOTH targets' build phases (iOS and macOS). Reference IDs use unique two-letter prefixes — used: CL core, WL Wordle, FB Flappy, TT TicTacToe, DW DataWars, CF ConnectFour, RV Reversi, MM Mastermind, MC Mancala, NM Morris, QR Quoridor, RR Ricochet, LB Labyrinth, SH Shared, SN Snake, MW Minesweeper, SR SaltAndRust, TS Tests, TM Tilemap, PK Thalassa, GS Sunstone, KR Kingsreach, TE Tessera, HW Hashi, NL Numberlink, SK Sokoban, CP Compass. Pick an unused prefix.
+4. Register every new file in project.pbxproj by hand, in BOTH targets' build phases (iOS and macOS). Reference IDs use unique two-letter prefixes — used: CL core, WL Wordle, FB Flappy, TT TicTacToe, DW DataWars, CF ConnectFour, RV Reversi, MM Mastermind, MC Mancala, NM Morris, QR Quoridor, RR Ricochet, LB Labyrinth, SH Shared, SN Snake, MW Minesweeper, SR SaltAndRust, TS Tests, TM Tilemap, PK Thalassa, GS Sunstone, KR Kingsreach, TE Tessera, HW Hashi, NL Numberlink, SK Sokoban, SL Shoal, CP Compass. Pick an unused prefix.
 5. iOS-only view APIs go through `Views/Shared/PlatformCompat.swift` (`hidingNavigationBar()`, `minimizingTabBarOnScroll()`, `uppercaseTextEntry()`, …) so the mac target keeps compiling.
 6. Game logic that runs a Timer/CADisplayLink must expose a pause method and the view must call it in `.onDisappear` — the run loop retains the target otherwise.
 
@@ -184,10 +184,41 @@ measurement, not taste — see the comments there.
   limit of this method, not a bug — the density matches the 10x10s, so it is
   consistent with the set. Beating it needs a different generator.
 
-## Finishing a puzzle (all four puzzle games)
+## Shoal
+
+Drag through touching fish of one kind to take them. Bring the chain back round
+onto itself and you take **every** fish of that kind on the board.
+
+That one rule is the game. The obvious move — the long greedy chain — is usually
+wrong, because it spends the very fish you needed to close a ring with. Almost
+every interesting decision comes from that tension, and `SLChain.isRing` is the
+line of code the whole thing hangs on.
+
+The mechanic is the one from Two Dots, which is Playdots' app; a game rule is not
+copyrightable but a name and an art style are, so the name, the fish, the shapes
+and the levels here are this game's own.
+
+- **No fixed boards.** Fish are drawn fresh, so a level is its goals and a move
+  budget, not a puzzle with an answer. Nothing to solve at authoring time —
+  which is why this is the one puzzle game here with no solver.
+- `Tools/content/build_shoal.py` still checks each level two ways: that the goals
+  are reachable in the moves given, and that they are *not* reachable by idle
+  play. It caught two levels that would have solved themselves.
+- A move is one drag, whatever it took. A chain of eight and a ring of four cost
+  the same, which is what makes the ring worth hunting.
+- Six kinds is past what colour alone can carry, so each kind is a **shape**
+  as well as a colour, and `SLKind.spoken` gives VoiceOver "green triangle"
+  rather than "green".
+- While a ring is being drawn every fish of that kind lights up, so the board
+  shows what the ring would take before the finger lifts. That preview is the
+  game teaching its own best move.
+- New fish come from an injected `TMRandomSource`, so a seeded test sees the same
+  board every time and can assert exactly what a move did.
+
+## Finishing a puzzle (all five puzzle games)
 
 `Views/Shared/PuzzleSolvedOverlay.swift` is the completion screen for Tessera,
-Hashi, Numberlink and Sokoban. It is one view rather than four that resemble each
+Hashi, Numberlink, Sokoban and Shoal. It is one view rather than four that resemble each
 other, because they had already drifted: two offered a way onward and two did
 not, and of those two, one generated a random puzzle and the other replayed the
 level just finished.

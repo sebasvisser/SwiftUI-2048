@@ -311,6 +311,20 @@
 		SK1B00000000000R01 /* sokoban_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000R01 /* sokoban_levels.json */; };
 		SK1C00000000000R01 /* sokoban_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SK0000000000000000R01 /* sokoban_levels.json */; };
 		SK2000000000000000T001 /* SokobanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SK2000000000000000F001 /* SokobanTests.swift */; };
+		SL1A00000000000G01 /* SLModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000G01 /* SLModels.swift */; };
+		SL1B00000000000G01 /* SLModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000G01 /* SLModels.swift */; };
+		SL1A00000000000G02 /* SLGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000G02 /* SLGameLogic.swift */; };
+		SL1B00000000000G02 /* SLGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000G02 /* SLGameLogic.swift */; };
+		SL1A00000000000G03 /* ShoalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000G03 /* ShoalView.swift */; };
+		SL1B00000000000G03 /* ShoalView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000G03 /* ShoalView.swift */; };
+		SL1A00000000000G04 /* SLBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000G04 /* SLBoardView.swift */; };
+		SL1B00000000000G04 /* SLBoardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000G04 /* SLBoardView.swift */; };
+		SL1C00000000000G01 /* SLModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000G01 /* SLModels.swift */; };
+		SL1C00000000000G02 /* SLGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000G02 /* SLGameLogic.swift */; };
+		SL1A00000000000R01 /* shoal_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000R01 /* shoal_levels.json */; };
+		SL1B00000000000R01 /* shoal_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000R01 /* shoal_levels.json */; };
+		SL1C00000000000R01 /* shoal_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000R01 /* shoal_levels.json */; };
+		SL2000000000000000T001 /* ShoalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL2000000000000000F001 /* ShoalTests.swift */; };
 		TE2000000000000000T001 /* TesseraTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TE2000000000000000F001 /* TesseraTests.swift */; };
 		KR2000000000000000T001 /* KingsreachTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR2000000000000000F001 /* KingsreachTests.swift */; };
 		PK1A00000000000P01 /* PKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P01 /* PKModels.swift */; };
@@ -561,6 +575,12 @@
 		SK0000000000000000G04 /* SKBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SKBoardView.swift; sourceTree = "<group>"; };
 		SK0000000000000000R01 /* sokoban_levels.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = sokoban_levels.json; sourceTree = "<group>"; };
 		SK2000000000000000F001 /* SokobanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SokobanTests.swift; sourceTree = "<group>"; };
+		SL0000000000000000G01 /* SLModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SLModels.swift; sourceTree = "<group>"; };
+		SL0000000000000000G02 /* SLGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SLGameLogic.swift; sourceTree = "<group>"; };
+		SL0000000000000000G03 /* ShoalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoalView.swift; sourceTree = "<group>"; };
+		SL0000000000000000G04 /* SLBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SLBoardView.swift; sourceTree = "<group>"; };
+		SL0000000000000000R01 /* shoal_levels.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = shoal_levels.json; sourceTree = "<group>"; };
+		SL2000000000000000F001 /* ShoalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoalTests.swift; sourceTree = "<group>"; };
 		TE2000000000000000F001 /* TesseraTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TesseraTests.swift; sourceTree = "<group>"; };
 		KR2000000000000000F001 /* KingsreachTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KingsreachTests.swift; sourceTree = "<group>"; };
 		PK0000000000000000P01 /* PKModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKModels.swift; sourceTree = "<group>"; };
@@ -683,6 +703,7 @@
 				HW9000000000000000V01 /* Hashi */,
 				NL9000000000000000V01 /* Numberlink */,
 				SK9000000000000000V01 /* Sokoban */,
+				SL9000000000000000V01 /* Shoal */,
 				PK9000000000000000V01 /* Thalassa */,
 				TM9000000000000000V001 /* Tilemap */,
 				SH00000000000000000031 /* Shared */,
@@ -752,6 +773,7 @@
 				HW9000000000000000M01 /* Hashi */,
 				NL9000000000000000M01 /* Numberlink */,
 				SK9000000000000000M01 /* Sokoban */,
+				SL9000000000000000M01 /* Shoal */,
 				PK9000000000000000M01 /* Thalassa */,
 				TM9000000000000000M001 /* Tilemap */,
 				SH00000000000000000030 /* Shared */,
@@ -1043,6 +1065,7 @@
 				HW2000000000000000F001 /* HashiTests.swift */,
 				NL2000000000000000F001 /* NumberlinkTests.swift */,
 				SK2000000000000000F001 /* SokobanTests.swift */,
+				SL2000000000000000F001 /* ShoalTests.swift */,
 			);
 			path = SwiftUI2048Tests;
 			sourceTree = "<group>";
@@ -1084,6 +1107,7 @@
 				TE0000000000000000R01 /* tessera_puzzles.json */,
 				NL0000000000000000R01 /* numberlink_puzzles.json */,
 				SK0000000000000000R01 /* sokoban_levels.json */,
+				SL0000000000000000R01 /* shoal_levels.json */,
 				PK0000000000000000R02 /* Maps */,
 				SR00000000000000000022 /* Art */,
 				VO0000000000000000002 /* Voice */,
@@ -1169,6 +1193,24 @@
 				KR0000000000000000G06 /* KRGameLogic.swift */,
 			);
 			path = Kingsreach;
+			sourceTree = "<group>";
+		};
+		SL9000000000000000M01 /* Shoal */ = {
+			isa = PBXGroup;
+			children = (
+				SL0000000000000000G01 /* SLModels.swift */,
+				SL0000000000000000G02 /* SLGameLogic.swift */,
+			);
+			path = Shoal;
+			sourceTree = "<group>";
+		};
+		SL9000000000000000V01 /* Shoal */ = {
+			isa = PBXGroup;
+			children = (
+				SL0000000000000000G03 /* ShoalView.swift */,
+				SL0000000000000000G04 /* SLBoardView.swift */,
+			);
+			path = Shoal;
 			sourceTree = "<group>";
 		};
 		SK9000000000000000M01 /* Sokoban */ = {
@@ -1391,6 +1433,7 @@
 				TE1A00000000000R01 /* tessera_puzzles.json in Resources */,
 				NL1A00000000000R01 /* numberlink_puzzles.json in Resources */,
 				SK1A00000000000R01 /* sokoban_levels.json in Resources */,
+				SL1A00000000000R01 /* shoal_levels.json in Resources */,
 				PK1A00000000000R02 /* Maps in Resources */,
 				FA633E2822A77D1D00DE6288 /* Preview Assets.xcassets in Resources */,
 				FA633E2522A77D1D00DE6288 /* Assets.xcassets in Resources */,
@@ -1416,6 +1459,7 @@
 				TE1B00000000000R01 /* tessera_puzzles.json in Resources */,
 				NL1B00000000000R01 /* numberlink_puzzles.json in Resources */,
 				SK1B00000000000R01 /* sokoban_levels.json in Resources */,
+				SL1B00000000000R01 /* shoal_levels.json in Resources */,
 				PK1B00000000000R02 /* Maps in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1433,6 +1477,7 @@
 				TE1C00000000000R01 /* tessera_puzzles.json in Resources */,
 				NL1C00000000000R01 /* numberlink_puzzles.json in Resources */,
 				SK1C00000000000R01 /* sokoban_levels.json in Resources */,
+				SL1C00000000000R01 /* shoal_levels.json in Resources */,
 				PK1C00000000000R02 /* Maps in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1470,6 +1515,10 @@
 				HW1A00000000000G01 /* HWModels.swift in Sources */,
 				NL1A00000000000G01 /* NLModels.swift in Sources */,
 				SK1A00000000000G01 /* SKModels.swift in Sources */,
+				SL1A00000000000G01 /* SLModels.swift in Sources */,
+				SL1A00000000000G02 /* SLGameLogic.swift in Sources */,
+				SL1A00000000000G03 /* ShoalView.swift in Sources */,
+				SL1A00000000000G04 /* SLBoardView.swift in Sources */,
 				SK1A00000000000G02 /* SKGameLogic.swift in Sources */,
 				SK1A00000000000G03 /* SokobanView.swift in Sources */,
 				SK1A00000000000G04 /* SKBoardView.swift in Sources */,
@@ -1673,6 +1722,10 @@
 				HW1B00000000000G01 /* HWModels.swift in Sources */,
 				NL1B00000000000G01 /* NLModels.swift in Sources */,
 				SK1B00000000000G01 /* SKModels.swift in Sources */,
+				SL1B00000000000G01 /* SLModels.swift in Sources */,
+				SL1B00000000000G02 /* SLGameLogic.swift in Sources */,
+				SL1B00000000000G03 /* ShoalView.swift in Sources */,
+				SL1B00000000000G04 /* SLBoardView.swift in Sources */,
 				SK1B00000000000G02 /* SKGameLogic.swift in Sources */,
 				SK1B00000000000G03 /* SokobanView.swift in Sources */,
 				SK1B00000000000G04 /* SKBoardView.swift in Sources */,
@@ -1758,6 +1811,8 @@
 				HW1C00000000000G01 /* HWModels.swift in Sources */,
 				NL1C00000000000G01 /* NLModels.swift in Sources */,
 				SK1C00000000000G01 /* SKModels.swift in Sources */,
+				SL1C00000000000G01 /* SLModels.swift in Sources */,
+				SL1C00000000000G02 /* SLGameLogic.swift in Sources */,
 				SK1C00000000000G02 /* SKGameLogic.swift in Sources */,
 				NL1C00000000000G02 /* NLSolver.swift in Sources */,
 				NL1C00000000000G03 /* NLGenerator.swift in Sources */,
@@ -1800,6 +1855,7 @@
 				HW2000000000000000T001 /* HashiTests.swift in Sources */,
 				NL2000000000000000T001 /* NumberlinkTests.swift in Sources */,
 				SK2000000000000000T001 /* SokobanTests.swift in Sources */,
+				SL2000000000000000T001 /* ShoalTests.swift in Sources */,
 				TM2000000000000000T002 /* GameProtocols.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

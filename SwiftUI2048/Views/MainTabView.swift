@@ -19,6 +19,7 @@ enum Game: String, CaseIterable, Identifiable {
     case hashi
     case numberlink
     case sokoban
+    case shoal
 
     case game2048
     case wordle
@@ -65,6 +66,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .hashi:       return "Hashi"
         case .numberlink:  return "Numberlink"
         case .sokoban:     return "Sokoban"
+        case .shoal:       return "Shoal"
         }
     }
 
@@ -93,6 +95,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .hashi:       return "Join every island"
         case .numberlink:  return "Join every pair"
         case .sokoban:     return "Push, never pull"
+        case .shoal:       return "Ring the shoal, take it all"
         }
     }
 
@@ -121,6 +124,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .hashi:       return "point.3.connected.trianglepath.dotted"
         case .numberlink:  return "point.topleft.down.to.point.bottomright.curvepath.fill"
         case .sokoban:     return "shippingbox.fill"
+        case .shoal:       return "fish.fill"
         }
     }
 
@@ -149,6 +153,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .hashi:       return Color.Compass.aegean
         case .numberlink:  return Color.Compass.coral
         case .sokoban:     return Color.Compass.terracotta
+        case .shoal:       return Color.Compass.aegeanLight
         }
     }
 
@@ -178,6 +183,7 @@ enum Game: String, CaseIterable, Identifiable {
         case .hashi:       HashiView()
         case .numberlink:  NumberlinkView()
         case .sokoban:     SokobanView()
+        case .shoal:       ShoalView()
         }
     }
 }
@@ -226,7 +232,7 @@ struct GameLibraryView: View {
                         CompassSectionHeader(
                             eyebrow: "Arcade",
                             title: "Game Library",
-                            description: "Twenty-three games, one scoreboard. Pick your next match."
+                            description: "Twenty-four games, one scoreboard. Pick your next match."
                         )
                         .accessibilityAddTraits(.isHeader)
 
