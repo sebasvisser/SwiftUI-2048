@@ -163,29 +163,29 @@ struct NLBoardView: View {
         context.stroke(Path(roundedRect: board, cornerRadius: cell * 0.12),
                        with: .color(Color.Compass.textSecondary), lineWidth: 2)
 
-        // The ribbons. Each is drawn twice: a dark casing, then the colour
-        // inside it. Three of the twelve flow colours are pale — a light gold on
-        // a near-white page is about 1.4:1, which is why this game came back as
-        // hard to read — and an outline gives every flow a defined edge whatever
-        // its fill.
+        // The ribbons, drawn as one rounded stroke per flow so corners join.
+        //
+        // These were briefly given a dark casing as well, on the theory that the
+        // three pale flow colours needed an edge. They did not — the board was
+        // hard to read because of the grid above, not the flows — and outlining
+        // every ribbon only made a busy board busier.
         for index in 0..<puzzle.colours {
             let path = game.board.path(index)
             guard path.count >= 2 else { continue }
             var line = Path()
             line.move(to: centre(path[0]))
             for point in path.dropFirst() { line.addLine(to: centre(point)) }
-
-            let width = cell * 0.44
-            context.stroke(line, with: .color(Color.Compass.navyDeep.opacity(0.55)),
-                           style: StrokeStyle(lineWidth: width + max(2, cell * 0.07),
-                                              lineCap: .round, lineJoin: .round))
             context.stroke(line, with: .color(colour(for: index)),
-                           style: StrokeStyle(lineWidth: width,
+                           style: StrokeStyle(lineWidth: cell * 0.44,
                                               lineCap: .round, lineJoin: .round))
         }
 
-        // Terminals: a filled disc, ringed for the same reason, carrying the
-        // flow's glyph in whichever ink actually shows against that fill.
+        // Terminals: a filled disc carrying the flow's glyph.
+        //
+        // No ring round it — that was part of the same over-correction. The one
+        // thing kept from it is `ink`: a white glyph on a pale gold disc cannot
+        // be read at any size, and that is a fault in the disc itself rather
+        // than anything to do with the board behind it.
         for index in 0..<puzzle.colours {
             for terminal in [puzzle.terminals[index].a, puzzle.terminals[index].b] {
                 let middle = centre(terminal)
@@ -193,9 +193,6 @@ struct NLBoardView: View {
                 let box = CGRect(x: middle.x - diameter / 2, y: middle.y - diameter / 2,
                                  width: diameter, height: diameter)
                 context.fill(Path(ellipseIn: box), with: .color(colour(for: index)))
-                context.stroke(Path(ellipseIn: box),
-                               with: .color(Color.Compass.navyDeep.opacity(0.65)),
-                               lineWidth: max(1.5, cell * 0.05))
 
                 var glyph = context.resolve(Image(systemName: NLPalette.symbol(index)))
                 glyph.shading = .color(ink(for: index))
