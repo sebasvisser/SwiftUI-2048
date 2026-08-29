@@ -143,20 +143,25 @@ struct NLBoardView: View {
         context.fill(Path(roundedRect: board, cornerRadius: cell * 0.12),
                      with: .color(Color.Compass.surfaceElevated))
 
-        // The grid. This was `borderSubtle` at a hair's width, which is a fine
-        // choice for separating rows of text and a poor one for a grid you have
-        // to count squares along.
+        // The grid. This began as `borderSubtle` (#EEF1F4) and my first attempt
+        // at fixing it moved to `borderDefault` (#E2E6EA) — a change of almost
+        // nothing, since both sit around 1.1:1 against the board and neither is
+        // really visible. Even `borderStrong` only reaches about 1.5:1.
+        //
+        // A grid you count squares along is a UI component, so it wants 3:1.
+        // `textTertiary` is the lightest Compass token that gets there, and it
+        // is adaptive, so the line holds up in dark mode too.
         for index in 0...puzzle.size {
             let offset = CGFloat(index) * cell
             context.stroke(Path { $0.move(to: CGPoint(x: offset, y: 0))
                                   $0.addLine(to: CGPoint(x: offset, y: span)) },
-                           with: .color(Color.Compass.borderDefault), lineWidth: 1)
+                           with: .color(Color.Compass.textTertiary), lineWidth: 1)
             context.stroke(Path { $0.move(to: CGPoint(x: 0, y: offset))
                                   $0.addLine(to: CGPoint(x: span, y: offset)) },
-                           with: .color(Color.Compass.borderDefault), lineWidth: 1)
+                           with: .color(Color.Compass.textTertiary), lineWidth: 1)
         }
         context.stroke(Path(roundedRect: board, cornerRadius: cell * 0.12),
-                       with: .color(Color.Compass.borderStrong), lineWidth: 1.5)
+                       with: .color(Color.Compass.textSecondary), lineWidth: 2)
 
         // The ribbons. Each is drawn twice: a dark casing, then the colour
         // inside it. Three of the twelve flow colours are pale — a light gold on

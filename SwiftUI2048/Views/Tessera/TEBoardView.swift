@@ -206,8 +206,12 @@ struct TEBoardView: View {
             ZStack {
                 Rectangle()
                     .fill(fillColour(state))
+                // Same reasoning as Numberlink's grid: `borderSubtle` is about
+                // 1.05:1 against the tile and cannot be seen. Counting a run of
+                // seven tiles is most of this game, so the lines have to be
+                // there — `textTertiary` reaches roughly 3:1 and adapts.
                 Rectangle()
-                    .stroke(Color.Compass.borderSubtle, lineWidth: 0.5)
+                    .stroke(Color.Compass.textTertiary.opacity(0.55), lineWidth: 0.75)
                 if state == .marked {
                     Image(systemName: "xmark")
                         .font(.system(size: cell * 0.4, weight: .semibold))
