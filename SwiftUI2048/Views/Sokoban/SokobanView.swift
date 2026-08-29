@@ -18,7 +18,7 @@ struct SokobanView: View {
                 SKBoardView(game: game, onExit: {
                     solved = SKGameLogic.solvedIDs
                     self.game = nil
-                })
+                }, onNext: next(after: game))
             } else {
                 picker
             }
@@ -26,6 +26,20 @@ struct SokobanView: View {
         .background(Color.Compass.surfacePrimary)
         .navigationTitle("Sokoban")
         .inlineNavigationTitle()
+    }
+
+    /// The next level in the same difficulty. Sokoban levels are a progression
+    /// rather than a pile, so carrying straight on is nearly always the wanted
+    /// move once a warehouse is cleared.
+    private func next(after game: SKGameLogic) -> (() -> Void)? {
+        let siblings = SKCatalog.shared.levels(game.level.difficulty)
+        guard let index = siblings.firstIndex(where: { $0.id == game.level.id }),
+              index + 1 < siblings.count else { return nil }
+        let following = siblings[index + 1]
+        return {
+            solved = SKGameLogic.solvedIDs
+            game.load(following)
+        }
     }
 
     private var picker: some View {

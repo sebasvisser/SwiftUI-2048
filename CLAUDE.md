@@ -184,6 +184,24 @@ measurement, not taste — see the comments there.
   limit of this method, not a bug — the density matches the 10x10s, so it is
   consistent with the set. Beating it needs a different generator.
 
+## Finishing a puzzle (all four puzzle games)
+
+`Views/Shared/PuzzleSolvedOverlay.swift` is the completion screen for Tessera,
+Hashi, Numberlink and Sokoban. It is one view rather than four that resemble each
+other, because they had already drifted: two offered a way onward and two did
+not, and of those two, one generated a random puzzle and the other replayed the
+level just finished.
+
+- Two unequal actions: a small quiet button back to the list, and a large gold
+  **Next**. Carrying on is what a player almost always wants, so it dominates.
+- `onNext` is optional. At the end of a set it is nil, the button disappears, and
+  the list button takes over the prominent role rather than leaving a gap.
+- "Next" always means *the following card in the section the player picked from*
+  — same difficulty, and for Numberlink the same board size too. Tessera's
+  endless mode is the one exception: there is always another, so it generates one.
+- The picker owns the list, so the picker supplies `onNext`; the board view never
+  works out what follows it.
+
 ## Tilemap engine (`Models/Tilemap` + `Views/Tilemap`)
 
 Used by Sunstone; reuse it for any future game you walk around in.

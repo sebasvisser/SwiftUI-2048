@@ -18,7 +18,7 @@ struct NumberlinkView: View {
                 NLBoardView(game: game, onExit: {
                     solved = NLGameLogic.solvedIDs
                     self.game = nil
-                })
+                }, onNext: next(after: game))
             } else {
                 picker
             }
@@ -26,6 +26,19 @@ struct NumberlinkView: View {
         .background(Color.Compass.surfacePrimary)
         .navigationTitle("Numberlink")
         .inlineNavigationTitle()
+    }
+
+    /// The following board of the same size — which is exactly the next card in
+    /// the section the player picked from, so "next" means what it looks like.
+    private func next(after game: NLGameLogic) -> (() -> Void)? {
+        let siblings = NLCatalog.shared.puzzles.filter { $0.size == game.puzzle.size }
+        guard let index = siblings.firstIndex(where: { $0.id == game.puzzle.id }),
+              index + 1 < siblings.count else { return nil }
+        let following = siblings[index + 1]
+        return {
+            solved = NLGameLogic.solvedIDs
+            game.load(following)
+        }
     }
 
     private var picker: some View {

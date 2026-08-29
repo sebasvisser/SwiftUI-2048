@@ -24,6 +24,8 @@ struct TEBoardView: View {
 
     @Bindable var game: TEGameLogic
     let onExit: () -> Void
+    /// Nil at the end of a set; the button hides itself then.
+    var onNext: (() -> Void)?
 
     /// The smallest a tile may get before the board scrolls instead. Scaled, so
     /// it grows with the user's text size.
@@ -338,55 +340,23 @@ struct TEBoardView: View {
     // MARK: - Solved
 
     private var solvedOverlay: some View {
-        ZStack {
-            Color.Compass.navyDeep.opacity(0.85).ignoresSafeArea()
-            VStack(spacing: CGFloat.Compass.base) {
-                TEPictureThumbnail(puzzle: puzzle)
-                    .frame(width: 160, height: 160)
-                    .padding(CGFloat.Compass.md)
-                    .background(
-                        RoundedRectangle(cornerRadius: CGFloat.CompassRadius.md)
-                            .fill(Color.Compass.surfaceElevated)
-                    )
-
-                Text(puzzle.name)
-                    .font(.Compass.heroTitle)
-                    .foregroundStyle(.white)
-                    .accessibilityAddTraits(.isHeader)
-
-                Text(game.hintsUsed == 0
-                     ? "Solved without a single hint."
-                     : "Solved with \(game.hintsUsed) hint\(game.hintsUsed == 1 ? "" : "s").")
-                    .font(.Compass.body)
-                    .foregroundStyle(Color.Compass.skyPale)
-
-                HStack(spacing: CGFloat.Compass.md) {
-                    Button(action: onExit) {
-                        Text("Puzzles")
-                            .font(.Compass.cardSubtitle)
-                            .foregroundStyle(Color.Compass.textPrimary)
-                            .padding(.horizontal, CGFloat.Compass.xl)
-                            .padding(.vertical, CGFloat.Compass.md)
-                            .background(Capsule().fill(Color.Compass.surfaceElevated))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Back to the puzzle list")
-
-                    Button { game.loadEndless() } label: {
-                        Text("Another")
-                            .font(.Compass.cardSubtitle)
-                            .foregroundStyle(Color.Compass.textOnGold)
-                            .padding(.horizontal, CGFloat.Compass.xl)
-                            .padding(.vertical, CGFloat.Compass.md)
-                            .background(Capsule().fill(Color.Compass.gold))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Generate another puzzle this size")
-                }
-            }
-            .padding(CGFloat.Compass.xxl)
+        PuzzleSolvedOverlay(
+            title: puzzle.name,
+            detail: game.hintsUsed == 0
+                ? "Solved without a single hint."
+                : "Solved with \(game.hintsUsed) hint\(game.hintsUsed == 1 ? "" : "s").",
+            onOverview: onExit,
+            onNext: onNext
+        ) {
+            // The picture is the reward, so it is the emblem here.
+            TEPictureThumbnail(puzzle: puzzle)
+                .frame(width: 160, height: 160)
+                .padding(CGFloat.Compass.md)
+                .background(
+                    RoundedRectangle(cornerRadius: CGFloat.CompassRadius.md)
+                        .fill(Color.Compass.surfaceElevated)
+                )
         }
-        .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96)))
         .animation(reduceMotion ? nil : .Compass.standard, value: game.isSolved)
     }
 }

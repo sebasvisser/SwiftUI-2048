@@ -20,6 +20,8 @@ struct SKBoardView: View {
 
     @Bindable var game: SKGameLogic
     let onExit: () -> Void
+    /// Nil at the end of a set; the button hides itself then.
+    var onNext: (() -> Void)?
 
     @ScaledMetric(relativeTo: .caption) private var minimumCell: CGFloat = 26
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -272,49 +274,17 @@ struct SKBoardView: View {
 
     private var solvedOverlay: some View {
         let matched = game.pushes <= level.minimumPushes
-        return ZStack {
-            Color.Compass.navyDeep.opacity(0.85).ignoresSafeArea()
-            VStack(spacing: CGFloat.Compass.base) {
-                Image(systemName: "shippingbox.fill")
-                    .font(.system(size: 46))
-                    .foregroundStyle(Color.Compass.gold)
-                Text("Every crate home")
-                    .font(.Compass.heroTitle)
-                    .foregroundStyle(.white)
-                    .accessibilityAddTraits(.isHeader)
-                Text(matched
-                     ? "\(game.pushes) pushes — the shortest there is."
-                     : "\(game.pushes) pushes. It can be done in \(level.minimumPushes).")
-                    .font(.Compass.body)
-                    .foregroundStyle(Color.Compass.skyPale)
-                    .multilineTextAlignment(.center)
-                HStack(spacing: CGFloat.Compass.md) {
-                    Button(action: onExit) {
-                        Text("Levels")
-                            .font(.Compass.cardSubtitle)
-                            .foregroundStyle(Color.Compass.textPrimary)
-                            .padding(.horizontal, CGFloat.Compass.xl)
-                            .padding(.vertical, CGFloat.Compass.md)
-                            .background(Capsule().fill(Color.Compass.surfaceElevated))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Back to the level list")
-
-                    Button { game.restart() } label: {
-                        Text("Again")
-                            .font(.Compass.cardSubtitle)
-                            .foregroundStyle(Color.Compass.textOnGold)
-                            .padding(.horizontal, CGFloat.Compass.xl)
-                            .padding(.vertical, CGFloat.Compass.md)
-                            .background(Capsule().fill(Color.Compass.gold))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel("Play this level again")
-                }
-            }
-            .padding(CGFloat.Compass.xxl)
+        return PuzzleSolvedOverlay(
+            title: "Every crate home",
+            detail: matched
+                ? "\(game.pushes) pushes — the shortest there is."
+                : "\(game.pushes) pushes. It can be done in \(level.minimumPushes).",
+            overviewTitle: "Levels",
+            onOverview: onExit,
+            onNext: onNext
+        ) {
+            PuzzleSolvedGlyph(systemName: "shippingbox.fill")
         }
-        .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96)))
         .animation(reduceMotion ? nil : .Compass.standard, value: game.isSolved)
     }
 }

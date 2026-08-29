@@ -16,6 +16,15 @@ struct HashiView: View {
     @State private var game: HWGameLogic?
     @State private var solved = HWGameLogic.solvedIDs
     @State private var building = false
+    /// Which numbered puzzle is on screen. Hashi has no list to look a board up
+    /// in — every one is generated from its number — so the number is what has
+    /// to be remembered for "next" to mean anything.
+    @State private var playing: Playing?
+
+    private struct Playing {
+        let difficulty: HWDifficulty
+        let index: Int
+    }
 
     /// How many numbered puzzles each size offers.
     private static let perDifficulty = 30
@@ -25,8 +34,9 @@ struct HashiView: View {
             if let game {
                 HWBoardView(game: game, onExit: {
                     solved = HWGameLogic.solvedIDs
+                    playing = nil
                     self.game = nil
-                })
+                }, onNext: next())
             } else {
                 picker
             }
@@ -34,6 +44,34 @@ struct HashiView: View {
         .background(Color.Compass.surfacePrimary)
         .navigationTitle("Hashi")
         .inlineNavigationTitle()
+    }
+
+    /// Generates a numbered puzzle and puts it on screen. Generation is
+    /// milliseconds for an easy board but tens of them for a hard one, so it
+    /// happens off the main thread either way.
+    private func start(_ difficulty: HWDifficulty, index: Int) {
+        guard !building, index >= 1, index <= Self.perDifficulty else { return }
+        building = true
+        Task.detached(priority: .userInitiated) {
+            let puzzle = HWGenerator.puzzle(difficulty: difficulty, index: index)
+            await MainActor.run {
+                building = false
+                guard let puzzle else { return }
+                solved = HWGameLogic.solvedIDs
+                playing = Playing(difficulty: difficulty, index: index)
+                if let existing = game {
+                    existing.load(puzzle)
+                } else {
+                    game = HWGameLogic(puzzle: puzzle)
+                }
+            }
+        }
+    }
+
+    /// The next number at the same difficulty, or nothing at the end of the set.
+    private func next() -> (() -> Void)? {
+        guard let playing, playing.index < Self.perDifficulty else { return nil }
+        return { start(playing.difficulty, index: playing.index + 1) }
     }
 
     private var picker: some View {
@@ -90,18 +128,7 @@ struct HashiView: View {
         let id = "\(difficulty.rawValue)-\(index)"
         let isSolved = solved.contains(id)
         return Button {
-            guard !building else { return }
-            building = true
-            // Generation is milliseconds, but a hard board is the slow end of
-            // that, so it happens off the main thread.
-            Task.detached(priority: .userInitiated) {
-                let puzzle = HWGenerator.puzzle(difficulty: difficulty, index: index)
-                await MainActor.run {
-                    building = false
-                    guard let puzzle else { return }
-                    game = HWGameLogic(puzzle: puzzle)
-                }
-            }
+            start(difficulty, index: index)
         } label: {
             VStack(spacing: 2) {
                 Image(systemName: isSolved ? "checkmark.circle.fill" : "circle.dotted")

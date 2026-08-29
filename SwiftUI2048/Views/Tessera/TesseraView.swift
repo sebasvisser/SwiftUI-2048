@@ -23,7 +23,7 @@ struct TesseraView: View {
                 TEBoardView(game: game, onExit: {
                     solved = TEGameLogic.solvedIDs
                     self.game = nil
-                })
+                }, onNext: next(after: game))
             } else {
                 picker
             }
@@ -31,6 +31,27 @@ struct TesseraView: View {
         .background(Color.Compass.surfacePrimary)
         .navigationTitle("Tessera")
         .inlineNavigationTitle()
+    }
+
+    /// What "Next" does here. Within an authored set it is the following
+    /// picture at the same difficulty; in endless mode there is always another,
+    /// so it generates one. At the end of a set there is no next, and the button
+    /// takes itself away.
+    private func next(after game: TEGameLogic) -> (() -> Void)? {
+        if game.puzzle.id.hasPrefix("endless-") {
+            return {
+                solved = TEGameLogic.solvedIDs
+                game.loadEndless()
+            }
+        }
+        let siblings = TECatalog.shared.puzzles(game.puzzle.difficulty)
+        guard let index = siblings.firstIndex(where: { $0.id == game.puzzle.id }),
+              index + 1 < siblings.count else { return nil }
+        let following = siblings[index + 1]
+        return {
+            solved = TEGameLogic.solvedIDs
+            game.load(following)
+        }
     }
 
     // MARK: - Picker

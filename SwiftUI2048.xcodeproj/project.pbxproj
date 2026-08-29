@@ -134,6 +134,8 @@
 		SH00000000000000000022 /* GameStatistics.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000012 /* GameStatistics.swift */; };
 		SH00000000000000000023 /* StandardGameComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000013 /* StandardGameComponents.swift */; };
 		SH00000000000000000004 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000014 /* Haptics.swift */; };
+		SH00000000000000000006 /* PuzzleSolvedOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000016 /* PuzzleSolvedOverlay.swift */; };
+		SH00000000000000000026 /* PuzzleSolvedOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000016 /* PuzzleSolvedOverlay.swift */; };
 		SH00000000000000000024 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000014 /* Haptics.swift */; };
 		SH00000000000000000005 /* PlatformCompat.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000015 /* PlatformCompat.swift */; };
 		SH00000000000000000025 /* PlatformCompat.swift in Sources */ = {isa = PBXBuildFile; fileRef = SH00000000000000000015 /* PlatformCompat.swift */; };
@@ -484,6 +486,7 @@
 		SH00000000000000000013 /* StandardGameComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandardGameComponents.swift; sourceTree = "<group>"; };
 		SH00000000000000000014 /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
 		SH00000000000000000015 /* PlatformCompat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlatformCompat.swift; sourceTree = "<group>"; };
+		SH00000000000000000016 /* PuzzleSolvedOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleSolvedOverlay.swift; sourceTree = "<group>"; };
 		TS0000000000000000000002 /* SwiftUI2048Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SwiftUI2048Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		TS0000000000000000000003 /* GameLogicTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameLogicTests.swift; sourceTree = "<group>"; };
 		TS0000000000000000000004 /* BlockMatrixTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlockMatrixTests.swift; sourceTree = "<group>"; };
@@ -997,6 +1000,7 @@
 				SH00000000000000000013 /* StandardGameComponents.swift */,
 				SH00000000000000000014 /* Haptics.swift */,
 				SH00000000000000000015 /* PlatformCompat.swift */,
+				SH00000000000000000016 /* PuzzleSolvedOverlay.swift */,
 			);
 			path = Shared;
 			sourceTree = "<group>";
@@ -1574,6 +1578,7 @@
 				SH00000000000000000002 /* GameStatistics.swift in Sources */,
 				SH00000000000000000003 /* StandardGameComponents.swift in Sources */,
 				SH00000000000000000004 /* Haptics.swift in Sources */,
+				SH00000000000000000006 /* PuzzleSolvedOverlay.swift in Sources */,
 				SH00000000000000000005 /* PlatformCompat.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1641,6 +1646,7 @@
 				SH00000000000000000022 /* GameStatistics.swift in Sources */,
 				SH00000000000000000023 /* StandardGameComponents.swift in Sources */,
 				SH00000000000000000024 /* Haptics.swift in Sources */,
+				SH00000000000000000026 /* PuzzleSolvedOverlay.swift in Sources */,
 				SH00000000000000000025 /* PlatformCompat.swift in Sources */,
 				SR30000000000000000001 /* SRModels.swift in Sources */,
 				SR30000000000000000002 /* SRSaveState.swift in Sources */,

@@ -19,6 +19,8 @@ struct HWBoardView: View {
 
     @Bindable var game: HWGameLogic
     let onExit: () -> Void
+    /// Nil at the end of a set; the button hides itself then.
+    var onNext: (() -> Void)?
 
     @ScaledMetric(relativeTo: .caption) private var minimumCell: CGFloat = 30
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -223,35 +225,16 @@ struct HWBoardView: View {
     // MARK: - Solved
 
     private var solvedOverlay: some View {
-        ZStack {
-            Color.Compass.navyDeep.opacity(0.85).ignoresSafeArea()
-            VStack(spacing: CGFloat.Compass.base) {
-                Image(systemName: "point.3.connected.trianglepath.dotted")
-                    .font(.system(size: 48))
-                    .foregroundStyle(Color.Compass.gold)
-                Text("All joined")
-                    .font(.Compass.heroTitle)
-                    .foregroundStyle(.white)
-                    .accessibilityAddTraits(.isHeader)
-                Text(game.hintsUsed == 0
-                     ? "Solved without a single hint."
-                     : "Solved with \(game.hintsUsed) hint\(game.hintsUsed == 1 ? "" : "s").")
-                    .font(.Compass.body)
-                    .foregroundStyle(Color.Compass.skyPale)
-                Button(action: onExit) {
-                    Text("Puzzles")
-                        .font(.Compass.cardTitle)
-                        .foregroundStyle(Color.Compass.textOnGold)
-                        .padding(.horizontal, CGFloat.Compass.xxl)
-                        .padding(.vertical, CGFloat.Compass.md)
-                        .background(Capsule().fill(Color.Compass.gold))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Back to the puzzle list")
-            }
-            .padding(CGFloat.Compass.xxl)
+        PuzzleSolvedOverlay(
+            title: "All joined",
+            detail: game.hintsUsed == 0
+                ? "Solved without a single hint."
+                : "Solved with \(game.hintsUsed) hint\(game.hintsUsed == 1 ? "" : "s").",
+            onOverview: onExit,
+            onNext: onNext
+        ) {
+            PuzzleSolvedGlyph(systemName: "point.3.connected.trianglepath.dotted")
         }
-        .transition(reduceMotion ? .opacity : .opacity.combined(with: .scale(scale: 0.96)))
         .animation(reduceMotion ? nil : .Compass.standard, value: game.isSolved)
     }
 }
