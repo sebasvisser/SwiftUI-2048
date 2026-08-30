@@ -21,7 +21,7 @@ Tests: `SwiftUI2048Tests` (XCTest), attached to the "2048" scheme — covers 204
 ## Adding a game
 
 1. `Models/<Game>/` + `Views/<Game>/`. Prefer `@Observable` (+`@State`); only the four oldest games (2048, Wordle, FlappyBird, TicTacToe) still use `ObservableObject` (+`@StateObject`).
-2. Add a case to the `Game` enum in `MainTabView.swift` (title, tagline, icon, accent, destination) — the library picks it up automatically. Declaration order IS the order of the library grid, and the first two cases are the owner's favourites; append at the end.
+2. Add a case to the `Game` enum in `MainTabView.swift` (title, tagline, icon, accent, destination) — the library picks it up automatically. Declaration order IS the order of the library grid: the owner's two favourites first, then the newer puzzle games, then the rest in the order they were built. Put a new game where it deserves to be read, not automatically at the end.
 3. Add a score card in `ScoreboardView.swift`. UserDefaults keys: `[GameName]HighScore`, `[GameName]GamesPlayed`.
 4. Register every new file in project.pbxproj by hand, in BOTH targets' build phases (iOS and macOS). Reference IDs use unique two-letter prefixes — used: CL core, WL Wordle, FB Flappy, TT TicTacToe, DW DataWars, CF ConnectFour, RV Reversi, MM Mastermind, MC Mancala, NM Morris, QR Quoridor, RR Ricochet, LB Labyrinth, SH Shared, SN Snake, MW Minesweeper, SR SaltAndRust, TS Tests, TM Tilemap, PK Thalassa, GS Sunstone, KR Kingsreach, TE Tessera, HW Hashi, NL Numberlink, SK Sokoban, SL Shoal, CP Compass. Pick an unused prefix.
 5. iOS-only view APIs go through `Views/Shared/PlatformCompat.swift` (`hidingNavigationBar()`, `minimizingTabBarOnScroll()`, `uppercaseTextEntry()`, …) so the mac target keeps compiling.
@@ -283,6 +283,17 @@ Reviewed against App Store guidelines and fixed; the state of play:
   games with it. They return `.empty` and assert in debug instead. This nearly
   shipped: removing one field from a generator stopped a file decoding, and no
   test caught it, because tests run against whatever file is present.
+
+### Decisions taken, so they are not re-litigated
+
+- **English only, deliberately** (2026-08-31). The ten-language rule is waived
+  for this app until it has shipped once: 320 `Text()` literals and 84
+  accessibility labels is a project, not a tidy-up, and there is more to learn
+  from what people actually play than from translating all of it up front.
+  Nothing about it blocks review — the App Store accepts single-language apps.
+- **Deployment target stays iOS 26.0** (2026-08-31), knowingly. It excludes
+  almost every device in use; the newest APIs are worth more here than reach.
+  Do not "helpfully" lower it.
 
 ## Gotchas
 
