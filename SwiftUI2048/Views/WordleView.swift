@@ -96,7 +96,7 @@ struct WordleView: View {
             Spacer()
 
             // Title
-            Text("Wordle")
+            Text("Quintet")
                 .font(.Compass.heroTitle)
                 .foregroundStyle(Color.Compass.textPrimary)
                 .compassShadow(.lg)

@@ -24,7 +24,7 @@ struct SokobanView: View {
             }
         }
         .background(Color.Compass.surfacePrimary)
-        .navigationTitle("Sokoban")
+        .navigationTitle("Warehouse")
         .inlineNavigationTitle()
     }
 

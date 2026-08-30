@@ -71,7 +71,7 @@ struct QuoridorView: View {
 
             // Title
             VStack(spacing: CGFloat.Compass.xxs) {
-                Text("Quoridor")
+                Text("Passage")
                     .font(.Compass.sectionTitle)
                     .foregroundStyle(Color.Compass.textPrimary)
                     .compassShadow(.lg)

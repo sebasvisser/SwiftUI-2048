@@ -82,7 +82,7 @@ struct FlappyBirdView: View {
             Spacer()
 
             // Title
-            Text("Flappy")
+            Text("Glide")
                 .font(.Compass.heroTitle)
                 .foregroundStyle(Color.Compass.textPrimary)
                 .compassShadow(.lg)

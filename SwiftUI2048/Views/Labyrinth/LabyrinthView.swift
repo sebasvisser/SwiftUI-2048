@@ -72,7 +72,7 @@ struct LabyrinthView: View {
 
             // Title
             VStack(spacing: CGFloat.Compass.xxs) {
-                Text("Labyrinth")
+                Text("Shiftmaze")
                     .font(.Compass.sectionTitle)
                     .foregroundStyle(Color.Compass.textPrimary)
                     .compassShadow(.lg)

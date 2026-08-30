@@ -253,6 +253,11 @@ struct NLBoard: Sendable {
 
 // MARK: - Content
 
+extension NLPuzzleFile {
+    /// What the app falls back to when the content file cannot be read.
+    static let empty = NLPuzzleFile(schema: 0, note: "", puzzles: [])
+}
+
 struct NLPuzzleFile: Codable, Sendable {
     let schema: Int
     let note: String
@@ -281,17 +286,29 @@ final class NLCatalog: @unchecked Sendable {
 
     private final class BundleToken {}
 
+    /// Loads the shipped content, or returns an empty set if it cannot.
+    ///
+    /// This used to `fatalError`, which meant a missing or unreadable resource
+    /// took the whole app down on launch — and it very nearly shipped that way:
+    /// removing one field from the generator made this file stop decoding, and
+    /// no test caught it because tests run against whatever file is present.
+    ///
+    /// A game with no content is a disappointment. A game that crashes the app
+    /// is a rejection, and it takes the other twenty-three down with it.
     private static func load() -> NLPuzzleFile {
         let candidates = [Bundle.main, Bundle(for: BundleToken.self)]
         guard let url = candidates.compactMap({
             $0.url(forResource: "numberlink_puzzles", withExtension: "json")
         }).first, let data = try? Data(contentsOf: url) else {
-            fatalError("numberlink_puzzles.json is missing from the bundle")
+            assertionFailure("numberlink_puzzles.json is missing from the bundle")
+            return .empty
         }
         do {
             return try JSONDecoder().decode(NLPuzzleFile.self, from: data)
         } catch {
-            fatalError("numberlink_puzzles.json failed to decode: \(error)")
+            // Loud in development, survivable in the wild.
+            assertionFailure("numberlink_puzzles.json failed to decode: \(error)")
+            return .empty
         }
     }
 

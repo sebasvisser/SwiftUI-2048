@@ -88,7 +88,7 @@ struct ScoreboardView: View {
         let winRate = stats.gamesPlayed > 0 ? Int((Double(stats.gamesWon) / Double(stats.gamesPlayed)) * 100) : 0
 
         return GameScoreCard(
-            title: "Wordle",
+            title: "Quintet",
             icon: "character.textbox",
             accentColor: Color.Compass.olive,
             stats: [
@@ -106,7 +106,7 @@ struct ScoreboardView: View {
         let highScore = UserDefaults.standard.integer(forKey: "FlappyBirdHighScore")
 
         return GameScoreCard(
-            title: "Flappy",
+            title: "Glide",
             icon: "bird.fill",
             accentColor: Color.Compass.interactivePrimary,
             stats: [
@@ -184,7 +184,7 @@ struct ScoreboardView: View {
         let winRate = gamesPlayed > 0 ? Int((Double(playerWins) / Double(gamesPlayed)) * 100) : 0
 
         return GameScoreCard(
-            title: "Connect 4",
+            title: "Drop Four",
             icon: "circle.grid.3x3.fill",
             accentColor: Color.Compass.interactiveSecondary,
             stats: [
@@ -206,7 +206,7 @@ struct ScoreboardView: View {
         let winRate = gamesPlayed > 0 ? Int((Double(gamesWon) / Double(gamesPlayed)) * 100) : 0
 
         return GameScoreCard(
-            title: "Mastermind",
+            title: "Codebreaker",
             icon: "lock.fill",
             accentColor: Color.Compass.coral,
             stats: [
@@ -269,7 +269,7 @@ struct ScoreboardView: View {
         let winRate = gamesPlayed > 0 ? Int((Double(playerWins) / Double(gamesPlayed)) * 100) : 0
 
         return GameScoreCard(
-            title: "Quoridor",
+            title: "Passage",
             icon: "rectangle.split.3x3",
             accentColor: Color.Compass.terracotta,
             stats: [
@@ -288,7 +288,7 @@ struct ScoreboardView: View {
         let bestScore = UserDefaults.standard.integer(forKey: "RicochetRobotsBestScore")
 
         return GameScoreCard(
-            title: "Ricochet",
+            title: "Deflect",
             icon: "arrow.up.left.and.down.right.and.arrow.up.right.and.down.left",
             accentColor: Color.Compass.coral,
             stats: [
@@ -307,7 +307,7 @@ struct ScoreboardView: View {
         let winRate = gamesPlayed > 0 ? Int((Double(playerWins) / Double(gamesPlayed)) * 100) : 0
 
         return GameScoreCard(
-            title: "Labyrinth",
+            title: "Shiftmaze",
             icon: "square.grid.3x3.topleft.filled",
             accentColor: Color.Compass.interactivePrimary,
             stats: [
@@ -412,7 +412,7 @@ struct ScoreboardView: View {
 
     private var hashiCard: some View {
         GameScoreCard(
-            title: "Hashi",
+            title: "Bridges",
             icon: "point.3.connected.trianglepath.dotted",
             accentColor: Color.Compass.aegean,
             stats: [
@@ -426,7 +426,7 @@ struct ScoreboardView: View {
 
     private var numberlinkCard: some View {
         GameScoreCard(
-            title: "Numberlink",
+            title: "Wires",
             icon: "point.topleft.down.to.point.bottomright.curvepath.fill",
             accentColor: Color.Compass.coral,
             stats: [
@@ -440,7 +440,7 @@ struct ScoreboardView: View {
 
     private var sokobanCard: some View {
         GameScoreCard(
-            title: "Sokoban",
+            title: "Warehouse",
             icon: "shippingbox.fill",
             accentColor: Color.Compass.terracotta,
             stats: [

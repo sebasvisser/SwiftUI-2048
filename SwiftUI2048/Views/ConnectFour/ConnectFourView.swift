@@ -60,7 +60,7 @@ struct ConnectFourView: View {
             Spacer()
 
             // Title
-            Text("Connect 4")
+            Text("Drop Four")
                 .font(.Compass.sectionTitle)
                 .foregroundStyle(Color.Compass.textPrimary)
                 .compassShadow(.md)

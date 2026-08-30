@@ -42,7 +42,7 @@ struct HashiView: View {
             }
         }
         .background(Color.Compass.surfacePrimary)
-        .navigationTitle("Hashi")
+        .navigationTitle("Bridges")
         .inlineNavigationTitle()
     }
 

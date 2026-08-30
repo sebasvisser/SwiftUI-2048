@@ -64,7 +64,7 @@ struct RicochetRobotsView: View {
 
             // Title
             VStack(spacing: CGFloat.Compass.xxs) {
-                Text("Ricochet")
+                Text("Deflect")
                     .font(.Compass.sectionTitle)
                     .foregroundStyle(Color.Compass.textPrimary)
                     .compassShadow(.lg)

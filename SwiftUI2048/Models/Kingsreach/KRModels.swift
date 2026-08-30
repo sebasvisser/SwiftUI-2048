@@ -255,6 +255,16 @@ struct KRMapObjectInfo: Codable, Hashable, Sendable, Identifiable {
 
 // MARK: - The content file
 
+extension KRContent {
+    /// What the app falls back to when the content file cannot be read. Every
+    /// lookup then returns nil and Kingsreach shows no factions, rather than
+    /// the whole app failing to launch.
+    static let empty = KRContent(schema: 0, title: "", note: "", terrain: [],
+                                 resources: [], factions: [], creatures: [],
+                                 buildings: [], primarySkills: [],
+                                 secondarySkills: [], spells: [], mapObjects: [])
+}
+
 /// One decoded copy of `kingsreach_content.json`, loaded once.
 struct KRContent: Codable, Sendable {
     let schema: Int
@@ -306,19 +316,29 @@ final class KRCatalog: @unchecked Sendable {
     /// Marker, purely so the test bundle can be found by class.
     private final class BundleToken {}
 
+    /// Loads the shipped content, or returns an empty set if it cannot.
+    ///
+    /// This used to `fatalError`, which meant a missing or unreadable resource
+    /// took the whole app down on launch — and it very nearly shipped that way:
+    /// removing one field from the generator made this file stop decoding, and
+    /// no test caught it because tests run against whatever file is present.
+    ///
+    /// A game with no content is a disappointment. A game that crashes the app
+    /// is a rejection, and it takes the other twenty-three down with it.
     private static func load() -> KRContent {
-        // The app finds it in the main bundle; the test target finds it in its
-        // own. Trying both keeps one loader for both.
         let candidates = [Bundle.main, Bundle(for: BundleToken.self)]
         guard let url = candidates.compactMap({
             $0.url(forResource: "kingsreach_content", withExtension: "json")
         }).first, let data = try? Data(contentsOf: url) else {
-            fatalError("kingsreach_content.json is missing from the bundle")
+            assertionFailure("kingsreach_content.json is missing from the bundle")
+            return .empty
         }
         do {
             return try JSONDecoder().decode(KRContent.self, from: data)
         } catch {
-            fatalError("kingsreach_content.json failed to decode: \(error)")
+            // Loud in development, survivable in the wild.
+            assertionFailure("kingsreach_content.json failed to decode: \(error)")
+            return .empty
         }
     }
 

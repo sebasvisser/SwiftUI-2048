@@ -252,6 +252,38 @@ python3 Tools/test_art_postprocess.py              # postprocess test suite
 
 Lessons that each cost a regeneration: a reference image beats the words next to it (chain like with like — an interior anchored on an exterior comes back an exterior); the palette line silently eats magenta unless the prompt exempts the background; the API refuses prompts containing a character's proper name; pixel tiles quantise to `--palette tileset` (Compass is a UI palette with no brown in it); every tile prompt carries the mosaic rule (a model asked for pixel art at 1K draws 1024px detail that becomes noise at 32px).
 
+## Shipping to the App Store
+
+Reviewed against App Store guidelines and fixed; the state of play:
+
+- **Names are the risk, not the mechanics.** Game rules are not copyrightable,
+  names are. Ten games were renamed off trademarks: Wordle→Quintet (NYT has
+  DMCA'd clones and Apple has pulled them), Flappy→Glide, Connect 4→Drop Four,
+  Mastermind→Codebreaker (both Hasbro), Quoridor→Passage (Gigamic),
+  Ricochet→Deflect, Labyrinth→Shiftmaze (Ravensburger), Sokoban→Warehouse
+  (Thinking Rabbit), Hashi→Bridges, Numberlink→Wires (Nikoli puzzle names).
+  Only the display strings changed — enum cases, types and file names are as
+  they were. Kept: Reversi (Othello is the mark), Mancala, Morris, Snake,
+  TicTacToe, Minesweeper (generic descriptive), 2048 (MIT, untrademarked).
+- **The app is `Pastimes`,** not "2048". Naming an anthology after one of its
+  entries is Guideline 2.3.1.
+- `PrivacyInfo.xcprivacy` is required and present. The app collects nothing and
+  has no networking at all; the only declaration is `UserDefaults` under reason
+  `CA92.1`. If you ever add an API on Apple's required-reason list, it goes here.
+- `UIRequiredDeviceCapabilities` is `arm64`. It said `armv7` — 32-bit, dead
+  since the iPhone 5 — inherited from the demo this repo grew out of.
+- **App icons must have no alpha.** All fifteen did; they are flattened onto
+  white now. `sips --setProperty hasAlpha no` does *not* work — it reports
+  success and changes nothing. Composite properly (Pillow, or any real image
+  tool) and verify with `sips -g hasAlpha`.
+- **Portrait only.** Every game is laid out for a portrait phone, so declaring
+  landscape only invited a reviewer to rotate and find a broken screen.
+- **Content loaders must not `fatalError`.** All five catalogues did, which made
+  a missing or unreadable JSON a launch crash that took the other twenty-three
+  games with it. They return `.empty` and assert in debug instead. This nearly
+  shipped: removing one field from a generator stopped a file decoding, and no
+  test caught it, because tests run against whatever file is present.
+
 ## Gotchas
 
 - `Models/Iso` + `Views/Iso` (isometric renderer) and `Tools/maps/thalassa/*.map` are unreferenced leftovers of Thalassa's first version; only Sunstone has compiled maps in `Resources/Maps/`.

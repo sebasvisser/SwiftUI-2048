@@ -322,6 +322,7 @@
 		SL1C00000000000G01 /* SLModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000G01 /* SLModels.swift */; };
 		SL1C00000000000G02 /* SLGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000G02 /* SLGameLogic.swift */; };
 		SL1A00000000000R01 /* shoal_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000R01 /* shoal_levels.json */; };
+		PV1A00000000000R01 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = PV0000000000000000R01 /* PrivacyInfo.xcprivacy */; };
 		SL1B00000000000R01 /* shoal_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000R01 /* shoal_levels.json */; };
 		SL1C00000000000R01 /* shoal_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000R01 /* shoal_levels.json */; };
 		SL2000000000000000T001 /* ShoalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL2000000000000000F001 /* ShoalTests.swift */; };
@@ -421,7 +422,6 @@
 
 /* Begin PBXFileReference section */
 		FA132EF822A90EFD00BD9743 /* SwiftUI2048.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SwiftUI2048.entitlements; sourceTree = "<group>"; };
-		FA132EF922A94D9400BD9743 /* MainMenu.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = MainMenu.xib; sourceTree = "<group>"; };
 		FA132EFC22A95F9100BD9743 /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.15.sdk/System/Library/Frameworks/AppKit.framework; sourceTree = DEVELOPER_DIR; };
 		CP00000000000000000011 /* CompassDesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassDesignTokens.swift; sourceTree = "<group>"; };
 		FA633E1B22A77D1C00DE6288 /* 2048.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = 2048.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -580,6 +580,7 @@
 		SL0000000000000000G03 /* ShoalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoalView.swift; sourceTree = "<group>"; };
 		SL0000000000000000G04 /* SLBoardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SLBoardView.swift; sourceTree = "<group>"; };
 		SL0000000000000000R01 /* shoal_levels.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = shoal_levels.json; sourceTree = "<group>"; };
+		PV0000000000000000R01 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		SL2000000000000000F001 /* ShoalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoalTests.swift; sourceTree = "<group>"; };
 		TE2000000000000000F001 /* TesseraTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TesseraTests.swift; sourceTree = "<group>"; };
 		KR2000000000000000F001 /* KingsreachTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KingsreachTests.swift; sourceTree = "<group>"; };
@@ -678,7 +679,7 @@
 				SD00000000000000000011 /* SceneDelegate.swift */,
 				FA633E2422A77D1D00DE6288 /* Assets.xcassets */,
 				FA633E2922A77D1D00DE6288 /* LaunchScreen.storyboard */,
-				FA132EF922A94D9400BD9743 /* MainMenu.xib */,
+				PV0000000000000000R01 /* PrivacyInfo.xcprivacy */,
 				FA633E2C22A77D1D00DE6288 /* Info.plist */,
 				FA633E2622A77D1D00DE6288 /* Preview Content */,
 			);
@@ -1434,6 +1435,7 @@
 				NL1A00000000000R01 /* numberlink_puzzles.json in Resources */,
 				SK1A00000000000R01 /* sokoban_levels.json in Resources */,
 				SL1A00000000000R01 /* shoal_levels.json in Resources */,
+				PV1A00000000000R01 /* PrivacyInfo.xcprivacy in Resources */,
 				PK1A00000000000R02 /* Maps in Resources */,
 				FA633E2822A77D1D00DE6288 /* Preview Assets.xcassets in Resources */,
 				FA633E2522A77D1D00DE6288 /* Assets.xcassets in Resources */,
@@ -2017,7 +2019,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTS_UIKITFORMAC = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,6";
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -2042,7 +2044,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTS_UIKITFORMAC = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2,6";
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -2061,7 +2063,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.cyandev.SwiftUI2048-mac";
+				PRODUCT_BUNDLE_IDENTIFIER = "xyz.sebas.Pastimes-mac";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
@@ -2083,7 +2085,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "com.cyandev.SwiftUI2048-mac";
+				PRODUCT_BUNDLE_IDENTIFIER = "xyz.sebas.Pastimes-mac";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = macosx;
 				SWIFT_VERSION = 5.0;
@@ -2096,7 +2098,7 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cyandev.SwiftUI2048Tests;
+				PRODUCT_BUNDLE_IDENTIFIER = xyz.sebas.PastimesTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -2109,7 +2111,7 @@
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				GENERATE_INFOPLIST_FILE = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = com.cyandev.SwiftUI2048Tests;
+				PRODUCT_BUNDLE_IDENTIFIER = xyz.sebas.PastimesTests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";

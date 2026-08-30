@@ -24,7 +24,7 @@ struct NumberlinkView: View {
             }
         }
         .background(Color.Compass.surfacePrimary)
-        .navigationTitle("Numberlink")
+        .navigationTitle("Wires")
         .inlineNavigationTitle()
     }
 

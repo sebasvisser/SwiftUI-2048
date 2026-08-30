@@ -80,7 +80,7 @@ struct MastermindView: View {
 
             // Title
             VStack(spacing: .Compass.xxs) {
-                Text("Mastermind")
+                Text("Codebreaker")
                     .font(.Compass.sectionTitle)
                     .foregroundStyle(Color.Compass.textPrimary)
                     .compassShadow(.lg)
