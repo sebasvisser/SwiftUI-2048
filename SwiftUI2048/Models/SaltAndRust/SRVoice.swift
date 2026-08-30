@@ -21,10 +21,17 @@ import Observation
 @Observable
 final class SRVoice {
 
-    /// Off by default is the wrong choice for a feature you want noticed, and
-    /// on by default is the wrong choice for a phone in a quiet room. The
-    /// audio session is `ambient`, so the hardware mute switch decides — which
-    /// is what a player expects from a game whose voice is not load-bearing.
+    /// On by default, and audible when it is on.
+    ///
+    /// This used to run the session as `ambient`, on the reasoning that the
+    /// hardware mute switch should decide. That reasoning was wrong in practice:
+    /// most phones live on silent, so the voice was inaudible for most players
+    /// while every part of the machinery reported success. A feature nobody can
+    /// hear is not a considerate default, it is a broken one.
+    ///
+    /// It is `playback` now, which the silent switch does not touch — the same
+    /// category an audiobook uses, and appropriate because the player has opted
+    /// in through a visible control they can opt straight back out of.
     var isEnabled: Bool {
         didSet {
             UserDefaults.standard.set(isEnabled, forKey: SRVoice.enabledKey)
@@ -74,9 +81,12 @@ final class SRVoice {
 
         do {
             #if canImport(UIKit)
-            // `ambient` lets the mute switch win and does not stop the player's
-            // own music. Voice here is flavour, not content.
-            try AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default)
+            // `playback` so the silent switch does not swallow it, `spokenAudio`
+            // because that is what this is, and `duckOthers` so whatever the
+            // player had on drops under her rather than fighting her.
+            try AVAudioSession.sharedInstance().setCategory(.playback,
+                                                            mode: .spokenAudio,
+                                                            options: [.duckOthers])
             try AVAudioSession.sharedInstance().setActive(true)
             #endif
 
@@ -107,6 +117,11 @@ final class SRVoice {
         delegate = nil
         isSpeaking = false
         speakingClip = nil
+        #if canImport(UIKit)
+        // Hand the session back so anything we ducked comes straight up again.
+        try? AVAudioSession.sharedInstance().setActive(false,
+                                                       options: [.notifyOthersOnDeactivation])
+        #endif
     }
 }
 

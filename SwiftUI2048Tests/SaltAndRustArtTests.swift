@@ -8,6 +8,7 @@
 //  notices.
 //
 
+import AVFoundation
 import XCTest
 import SwiftUI
 
@@ -265,16 +266,53 @@ final class SaltAndRustVoiceTests: XCTestCase {
         XCTAssertFalse(SRVoice.hasClip(dialogue: "nonsense", line: "nonsense"))
     }
 
+    /// The voice must be on for someone who has never touched the setting, and
+    /// must stay off for someone who has.
+    ///
+    /// The previous version of this test asserted neither. It set `isEnabled`
+    /// to true before checking it was true, and then left it false — and since
+    /// the setter persists to `UserDefaults.standard`, it silenced the voice for
+    /// every later run in that domain. A test that quietly turns off the feature
+    /// it is testing is worse than no test.
     @MainActor
-    func testTheVoiceStartsEnabledAndCanBeSilenced() {
-        let voice = SRVoice()
-        voice.isEnabled = true
-        XCTAssertTrue(voice.isEnabled)
+    func testTheVoiceIsOnUntilSomebodyTurnsItOff() {
+        let key = "SaltAndRustVoiceEnabled"
+        let defaults = UserDefaults.standard
+        let original = defaults.object(forKey: key)
+        defer {
+            // Leave the domain exactly as it was found.
+            if let original { defaults.set(original, forKey: key) }
+            else { defaults.removeObject(forKey: key) }
+        }
 
+        defaults.removeObject(forKey: key)
+        XCTAssertTrue(SRVoice().isEnabled, "a fresh install should speak")
+
+        let voice = SRVoice()
         voice.isEnabled = false
         XCTAssertFalse(voice.isSpeaking, "turning it off must stop anything playing")
         // Speaking while disabled must be inert rather than queued up for later.
         voice.speak(dialogue: "d_mira", line: "start")
         XCTAssertFalse(voice.isSpeaking)
+
+        XCTAssertFalse(SRVoice().isEnabled, "and the choice must survive a relaunch")
+    }
+
+    /// Every recording must actually open and contain audio. A clip that is
+    /// present but empty looks identical to a working one from the outside.
+    @MainActor
+    func testEveryRecordingOpensAndHasAudioInIt() throws {
+        let clips = ["start", "wreck", "debt", "grateful", "paid", "charge_ask", "gave"]
+        for line in clips {
+            guard let url = SRArtCatalog.bundle.url(forResource: "d_mira_\(line)",
+                                                    withExtension: "mp3",
+                                                    subdirectory: "Voice/mira") else {
+                XCTFail("d_mira_\(line).mp3 is not in the bundle")
+                continue
+            }
+            let player = try AVAudioPlayer(contentsOf: url)
+            XCTAssertGreaterThan(player.duration, 1,
+                                 "d_mira_\(line).mp3 is present but has no speech in it")
+        }
     }
 }
