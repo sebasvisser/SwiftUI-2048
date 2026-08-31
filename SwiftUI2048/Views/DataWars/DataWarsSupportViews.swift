@@ -194,6 +194,55 @@ struct ServiceSheetContent: View {
     }
 }
 
+/// A money slider that cannot be handed an empty range.
+///
+/// `Slider` does not tolerate one: SwiftUI's `Normalizing.init(min:max:stride:)`
+/// trips an assertion when the bounds are equal, and a bare
+/// `0...Double(min(cash, debt))` becomes exactly that the moment either figure
+/// reaches zero. Paying a debt off — or, far sooner, spending the last of the
+/// cash paying it — crashed the game on the next redraw of the sheet, with the
+/// trap inside SwiftUI rather than anywhere in this file.
+///
+/// So the range is only built when there is a range to build. With nothing to
+/// move, the slider gives way to a line saying why.
+struct MoneyAmountSlider: View {
+    let label: String
+    /// The largest amount that can be chosen. Zero means there is nothing here
+    /// to choose from, and no slider is drawn.
+    let limit: Int
+    let emptyMessage: String
+    @Binding var amount: Int
+
+    var body: some View {
+        VStack(spacing: .Compass.sm) {
+            if limit > 0 {
+                Text("\(label): $\(amount)")
+                    .font(.Compass.captionStrong.monospacedDigit())
+                    .foregroundStyle(Color.Compass.textPrimary)
+
+                Slider(value: Binding(
+                    get: { Double(min(amount, limit)) },
+                    set: { amount = min(limit, max(0, Int($0))) }
+                ), in: 0...Double(limit), step: Double(min(100, limit)))
+                .tint(Color.Compass.interactivePrimary)
+                .accessibilityLabel(label)
+                .accessibilityValue("$\(amount)")
+            } else {
+                Text(emptyMessage)
+                    .font(.Compass.captionStrong)
+                    .foregroundStyle(Color.Compass.textSecondary)
+                    .multilineTextAlignment(.center)
+            }
+        }
+        // The ceiling drops as money is spent; an amount above it would be
+        // refused by the game and leave the slider showing a figure it can no
+        // longer offer.
+        .onChange(of: limit) { _, newLimit in
+            amount = min(amount, max(0, newLimit))
+        }
+    }
+}
+
 struct BankServiceView: View {
     @Bindable var game: DataWarsGameLogic
     @Binding var amount: Int
@@ -225,18 +274,11 @@ struct BankServiceView: View {
                 .foregroundStyle(Color.Compass.interactivePrimary.opacity(0.8))
 
             // Amount slider
-            VStack(spacing: .Compass.sm) {
-                Text("Amount: $\(amount)")
-                    .font(.Compass.captionStrong.monospacedDigit())
-                    .foregroundStyle(Color.Compass.textPrimary)
-
-                Slider(value: Binding(
-                    get: { Double(amount) },
-                    set: { amount = Int($0) }
-                ), in: 0...Double(max(game.cash, game.bank)), step: 100)
-                .tint(Color.Compass.interactivePrimary)
-            }
-            .padding(.horizontal, .Compass.xl)
+            MoneyAmountSlider(label: "Amount",
+                              limit: max(game.cash, game.bank),
+                              emptyMessage: "No cash in hand, and nothing banked.",
+                              amount: $amount)
+                .padding(.horizontal, .Compass.xl)
 
             // Action buttons
             HStack(spacing: .Compass.base) {
@@ -357,18 +399,13 @@ struct PayDebtServiceView: View {
             }
 
             // Amount slider
-            VStack(spacing: .Compass.sm) {
-                Text("Pay: $\(amount)")
-                    .font(.Compass.captionStrong.monospacedDigit())
-                    .foregroundStyle(Color.Compass.textPrimary)
-
-                Slider(value: Binding(
-                    get: { Double(amount) },
-                    set: { amount = Int($0) }
-                ), in: 0...Double(min(game.cash, game.debt)), step: 100)
-                .tint(Color.Compass.interactivePrimary)
-            }
-            .padding(.horizontal, .Compass.xl)
+            MoneyAmountSlider(label: "Pay",
+                              limit: min(game.cash, game.debt),
+                              emptyMessage: game.debt <= 0
+                                  ? "You owe nothing."
+                                  : "No cash to pay with.",
+                              amount: $amount)
+                .padding(.horizontal, .Compass.xl)
 
             // Pay buttons
             HStack(spacing: .Compass.base) {

@@ -257,6 +257,37 @@ final class DataWarsTests: XCTestCase {
         assertSaved("withdrawing")
     }
 
+    /// The route to the crash, pinned.
+    ///
+    /// `PayDebtServiceView` drew its slider over `0...min(cash, debt)`, and
+    /// SwiftUI asserts rather than tolerating an empty range — the trap sits in
+    /// `Normalizing.init(min:max:stride:)`, so nothing in this project appeared
+    /// in the crash beyond the line that built the slider.
+    ///
+    /// It takes two moves from the opening position. The debt is far larger
+    /// than the cash, so paying what you can afford spends the lot, and the
+    /// sheet is still open when the bounds collapse to `0...0`.
+    ///
+    /// The view no longer asks for a range it cannot have, but the state is
+    /// ordinary and stays reachable, so it is worth a test of its own.
+    func testPayingEverythingYouHaveLeavesNothingToPayWith() {
+        let game = DataWarsGameLogic(store: store)
+        game.newGame()
+        XCTAssertLessThan(game.cash, game.debt,
+                          "the opening position is meant to be underwater")
+
+        travel(game, to: .government)
+        let everything = min(game.cash, game.debt)
+        if everything > 0 {
+            XCTAssertTrue(game.payDebt(amount: everything))
+        }
+
+        XCTAssertEqual(game.cash, 0, "every dollar went on the debt")
+        XCTAssertGreaterThan(game.debt, 0, "and there is still debt outstanding")
+        XCTAssertEqual(min(game.cash, game.debt), 0,
+                       "which is the slider's lower and upper bound both")
+    }
+
     // MARK: - The store
 
     func testAnAbsentOrUnreadableSaveIsSimplyNoSave() {
