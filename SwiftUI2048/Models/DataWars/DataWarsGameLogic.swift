@@ -31,16 +31,16 @@ final class DataWarsGameLogic {
     // MARK: - Game State
 
     private(set) var gameState: DataWarsGameState = .menu
-    private(set) var day: Int = 1
-    private(set) var cash: Int = 2000       // startingCash
-    private(set) var debt: Int = 5500       // startingDebt
-    private(set) var bank: Int = 0
-    private(set) var health: Int = 100      // startingHealth
-    private(set) var storageCapacity: Int = 100  // startingStorage
-    private(set) var encryptionLevel: Int = 0
-    private(set) var currentLocation: Location = .startup
-    private(set) var inventory: [DataAsset: Int] = [:]
-    private(set) var currentPrices: [DataAsset: Int] = [:]
+    private(set) var day: Int = 1 { didSet { persistRun() } }
+    private(set) var cash: Int = DataWarsGameLogic.startingCash { didSet { persistRun() } }
+    private(set) var debt: Int = DataWarsGameLogic.startingDebt { didSet { persistRun() } }
+    private(set) var bank: Int = 0 { didSet { persistRun() } }
+    private(set) var health: Int = DataWarsGameLogic.startingHealth { didSet { persistRun() } }
+    private(set) var storageCapacity: Int = DataWarsGameLogic.startingStorage { didSet { persistRun() } }
+    private(set) var encryptionLevel: Int = 0 { didSet { persistRun() } }
+    private(set) var currentLocation: Location = .startup { didSet { persistRun() } }
+    private(set) var inventory: [DataAsset: Int] = [:] { didSet { persistRun() } }
+    private(set) var currentPrices: [DataAsset: Int] = [:] { didSet { persistRun() } }
     private(set) var lastAuditorOutcome: AuditorOutcome? = nil
 
     // MARK: - Computed Properties
@@ -80,9 +80,75 @@ final class DataWarsGameLogic {
         UserDefaults.standard.integer(forKey: "DataWarsGamesPlayed")
     }
 
+    // MARK: - Saving
+
+    private let store: DataWarsSaveStore
+    /// True while a saved run is being poured back in, so the property
+    /// observers do not write what they have just read.
+    private var isRestoring = false
+
+    /// Whether there is a run to go back to.
+    ///
+    /// Stored rather than computed from the store. As a computed property it
+    /// read the disk on every pass of the menu body, and — reading nothing
+    /// observable — `@Observable` could not see it change, so the Continue
+    /// button appeared and vanished only when some other property happened to
+    /// redraw the view.
+    private(set) var hasSavedRun: Bool
+
+    /// Writes the run after any change to it.
+    ///
+    /// Called from a `didSet` on each field rather than at the end of each
+    /// action. There are thirteen methods that move money, stock or days, and a
+    /// save that has to be remembered in thirteen places is a save that will be
+    /// forgotten in one of them.
+    private func persistRun() {
+        guard !isRestoring, !isGameOver else { return }
+        hasSavedRun = true
+        store.write(DataWarsSave(day: day, cash: cash, debt: debt, bank: bank,
+                                 health: health, storageCapacity: storageCapacity,
+                                 encryptionLevel: encryptionLevel,
+                                 currentLocation: currentLocation,
+                                 inventory: inventory, currentPrices: currentPrices))
+    }
+
+    /// Picks a run back up where it was left. Returns false when there is none.
+    ///
+    /// A run resumes on the day it stopped with the board clear: a market event
+    /// or an auditor that was on screen is not restored, because re-presenting
+    /// a modal somebody has already read is worse than quietly skipping it.
+    @discardableResult
+    func resumeSavedRun() -> Bool {
+        guard let save = store.load() else { return false }
+        isRestoring = true
+        day = save.day
+        cash = save.cash
+        debt = save.debt
+        bank = save.bank
+        health = save.health
+        storageCapacity = save.storageCapacity
+        encryptionLevel = save.encryptionLevel
+        currentLocation = save.currentLocation
+        inventory = save.inventory
+        currentPrices = save.currentPrices
+        lastAuditorOutcome = nil
+        isRestoring = false
+        gameState = .playing
+        return true
+    }
+
+    /// Throws the saved run away — after it ends, or when one is abandoned.
+    func discardSavedRun() {
+        hasSavedRun = false
+        store.clear()
+    }
+
     // MARK: - Initialization
 
-    init() {}
+    init(store: DataWarsSaveStore = DataWarsSaveStore()) {
+        self.store = store
+        self.hasSavedRun = store.hasSave
+    }
 
     // MARK: - Game Flow
 
@@ -122,6 +188,14 @@ final class DataWarsGameLogic {
     private var pendingDestination: Location? = nil
 
     private func completeTravel(to location: Location) {
+        // Arriving somewhere ends whatever interrupted the journey.
+        //
+        // Without this line an auditor who was paid off, outrun or beaten left
+        // `gameState` on `.encounter`, because only the market-event branch
+        // below ever assigned it — so every escape on a trip that raised no
+        // headline dropped the player back in front of the same auditor, with
+        // no way out of the loop.
+        gameState = .playing
         currentLocation = location
         day += 1
         accrueInterest()
@@ -286,8 +360,11 @@ final class DataWarsGameLogic {
 
     // MARK: - Auditor Encounters
 
+    /// Answers an auditor. The result is left on screen for the player to
+    /// read; `dismissAuditorOutcome()` is what moves the game on from it.
     func handleAuditorAction(_ action: AuditorAction) {
         guard case .encounter(let encounter) = gameState else { return }
+        guard lastAuditorOutcome == nil else { return }
 
         switch action {
         case .comply:
@@ -313,7 +390,6 @@ final class DataWarsGameLogic {
             inventory = mutableInventory
 
             lastAuditorOutcome = .complied(cashLost: cashLost, assetsLost: assetsLost)
-            continueAfterEncounter()
 
         case .run:
             let success = Double.random(in: 0...1) < encounter.runSuccessChance(encryptionLevel: encryptionLevel)
@@ -324,7 +400,6 @@ final class DataWarsGameLogic {
                 if let randomLocation = otherLocations.randomElement() {
                     pendingDestination = randomLocation
                 }
-                continueAfterEncounter()
             } else {
                 let damage = encounter.runFailureDamage
                 health -= damage
@@ -344,7 +419,6 @@ final class DataWarsGameLogic {
                 let bounty = encounter.fightBounty
                 cash += bounty
                 lastAuditorOutcome = .fightWon(bounty: bounty)
-                continueAfterEncounter()
             } else {
                 let damage = encounter.fightFailureDamage
                 health -= damage
@@ -356,6 +430,22 @@ final class DataWarsGameLogic {
                     gameState = .encounter(encounter)
                 }
             }
+        }
+    }
+
+    /// Closes the outcome an auditor left behind.
+    ///
+    /// Getting away — paid off, outrun, or beaten — resumes the journey that
+    /// was interrupted. Being caught out does not: the outcome clears and the
+    /// same auditor is still standing there, waiting for another answer.
+    func dismissAuditorOutcome() {
+        guard case .encounter = gameState, let outcome = lastAuditorOutcome else { return }
+        lastAuditorOutcome = nil
+        switch outcome {
+        case .complied, .ranSuccess, .fightWon:
+            continueAfterEncounter()
+        case .ranFailed, .fightLost:
+            break
         }
     }
 
@@ -419,6 +509,9 @@ final class DataWarsGameLogic {
         updateHighScore(finalScore)
         incrementGamesPlayed()
         gameState = .gameOver(won: won, finalScore: finalScore)
+        // Nothing left to resume; leaving the file would offer to reopen a
+        // run that is already over.
+        discardSavedRun()
     }
 
     private func updateHighScore(_ score: Int) {

@@ -61,6 +61,11 @@
 		DW00000000000000000003 /* DataWarsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000013 /* DataWarsView.swift */; };
 		DW00000000000000000004 /* DataWarsMarketView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000014 /* DataWarsMarketView.swift */; };
 		DW00000000000000000005 /* DataWarsSupportViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000015 /* DataWarsSupportViews.swift */; };
+		DW00000000000000000006 /* DataWarsSaveStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000016 /* DataWarsSaveStore.swift */; };
+		DW00000000000000000026 /* DataWarsSaveStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000016 /* DataWarsSaveStore.swift */; };
+		DW00000000000000000046 /* DataWarsSaveStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000016 /* DataWarsSaveStore.swift */; };
+		DW00000000000000000041 /* DataWarsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000011 /* DataWarsModels.swift */; };
+		DW00000000000000000042 /* DataWarsGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000012 /* DataWarsGameLogic.swift */; };
 		DW00000000000000000021 /* DataWarsModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000011 /* DataWarsModels.swift */; };
 		DW00000000000000000022 /* DataWarsGameLogic.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000012 /* DataWarsGameLogic.swift */; };
 		DW00000000000000000023 /* DataWarsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW00000000000000000013 /* DataWarsView.swift */; };
@@ -326,6 +331,7 @@
 		SL1B00000000000R01 /* shoal_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000R01 /* shoal_levels.json */; };
 		SL1C00000000000R01 /* shoal_levels.json in Resources */ = {isa = PBXBuildFile; fileRef = SL0000000000000000R01 /* shoal_levels.json */; };
 		SL2000000000000000T001 /* ShoalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = SL2000000000000000F001 /* ShoalTests.swift */; };
+		DW2000000000000000T001 /* DataWarsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DW2000000000000000F001 /* DataWarsTests.swift */; };
 		TE2000000000000000T001 /* TesseraTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = TE2000000000000000F001 /* TesseraTests.swift */; };
 		KR2000000000000000T001 /* KingsreachTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = KR2000000000000000F001 /* KingsreachTests.swift */; };
 		PK1A00000000000P01 /* PKModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = PK0000000000000000P01 /* PKModels.swift */; };
@@ -475,6 +481,7 @@
 		DW00000000000000000013 /* DataWarsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsView.swift; sourceTree = "<group>"; };
 		DW00000000000000000014 /* DataWarsMarketView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsMarketView.swift; sourceTree = "<group>"; };
 		DW00000000000000000015 /* DataWarsSupportViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsSupportViews.swift; sourceTree = "<group>"; };
+		DW00000000000000000016 /* DataWarsSaveStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsSaveStore.swift; sourceTree = "<group>"; };
 		CF00000000000000000011 /* ConnectFourGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectFourGameLogic.swift; sourceTree = "<group>"; };
 		CF00000000000000000012 /* ConnectFourView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectFourView.swift; sourceTree = "<group>"; };
 		RV00000000000000000011 /* ReversiGameLogic.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReversiGameLogic.swift; sourceTree = "<group>"; };
@@ -582,6 +589,7 @@
 		SL0000000000000000R01 /* shoal_levels.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = shoal_levels.json; sourceTree = "<group>"; };
 		PV0000000000000000R01 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		SL2000000000000000F001 /* ShoalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoalTests.swift; sourceTree = "<group>"; };
+		DW2000000000000000F001 /* DataWarsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataWarsTests.swift; sourceTree = "<group>"; };
 		TE2000000000000000F001 /* TesseraTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TesseraTests.swift; sourceTree = "<group>"; };
 		KR2000000000000000F001 /* KingsreachTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KingsreachTests.swift; sourceTree = "<group>"; };
 		PK0000000000000000P01 /* PKModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PKModels.swift; sourceTree = "<group>"; };
@@ -833,6 +841,7 @@
 			children = (
 				DW00000000000000000011 /* DataWarsModels.swift */,
 				DW00000000000000000012 /* DataWarsGameLogic.swift */,
+				DW00000000000000000016 /* DataWarsSaveStore.swift */,
 			);
 			path = DataWars;
 			sourceTree = "<group>";
@@ -1067,6 +1076,7 @@
 				NL2000000000000000F001 /* NumberlinkTests.swift */,
 				SK2000000000000000F001 /* SokobanTests.swift */,
 				SL2000000000000000F001 /* ShoalTests.swift */,
+				DW2000000000000000F001 /* DataWarsTests.swift */,
 			);
 			path = SwiftUI2048Tests;
 			sourceTree = "<group>";
@@ -1602,6 +1612,7 @@
 				TT00000000000000000002 /* TicTacToeView.swift in Sources */,
 				DW00000000000000000001 /* DataWarsModels.swift in Sources */,
 				DW00000000000000000002 /* DataWarsGameLogic.swift in Sources */,
+				DW00000000000000000006 /* DataWarsSaveStore.swift in Sources */,
 				DW00000000000000000003 /* DataWarsView.swift in Sources */,
 				DW00000000000000000004 /* DataWarsMarketView.swift in Sources */,
 				DW00000000000000000005 /* DataWarsSupportViews.swift in Sources */,
@@ -1670,6 +1681,7 @@
 				TT00000000000000000004 /* TicTacToeView.swift in Sources */,
 				DW00000000000000000021 /* DataWarsModels.swift in Sources */,
 				DW00000000000000000022 /* DataWarsGameLogic.swift in Sources */,
+				DW00000000000000000026 /* DataWarsSaveStore.swift in Sources */,
 				DW00000000000000000023 /* DataWarsView.swift in Sources */,
 				DW00000000000000000024 /* DataWarsMarketView.swift in Sources */,
 				DW00000000000000000025 /* DataWarsSupportViews.swift in Sources */,
@@ -1814,6 +1826,9 @@
 				NL1C00000000000G01 /* NLModels.swift in Sources */,
 				SK1C00000000000G01 /* SKModels.swift in Sources */,
 				SL1C00000000000G01 /* SLModels.swift in Sources */,
+				DW00000000000000000041 /* DataWarsModels.swift in Sources */,
+				DW00000000000000000042 /* DataWarsGameLogic.swift in Sources */,
+				DW00000000000000000046 /* DataWarsSaveStore.swift in Sources */,
 				SL1C00000000000G02 /* SLGameLogic.swift in Sources */,
 				SK1C00000000000G02 /* SKGameLogic.swift in Sources */,
 				NL1C00000000000G02 /* NLSolver.swift in Sources */,
@@ -1858,6 +1873,7 @@
 				NL2000000000000000T001 /* NumberlinkTests.swift in Sources */,
 				SK2000000000000000T001 /* SokobanTests.swift in Sources */,
 				SL2000000000000000T001 /* ShoalTests.swift in Sources */,
+				DW2000000000000000T001 /* DataWarsTests.swift in Sources */,
 				TM2000000000000000T002 /* GameProtocols.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

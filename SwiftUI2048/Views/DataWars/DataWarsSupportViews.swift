@@ -719,22 +719,19 @@ struct DataWarsEventOverlay: View {
 struct DataWarsEncounterOverlay: View {
     let encounter: AuditorEncounter
     @Bindable var game: DataWarsGameLogic
-    @State private var showingOutcome = false
 
     var body: some View {
         ZStack {
             Color.black.opacity(0.85)
                 .edgesIgnoringSafeArea(.all)
 
-            if showingOutcome, let outcome = game.lastAuditorOutcome {
+            // Whether the outcome is up is the game's business, not a flag held
+            // out here. Held out here, dismissing it only hid the view, and the
+            // encounter it was hiding came straight back.
+            if let outcome = game.lastAuditorOutcome {
                 outcomeView(outcome)
             } else {
                 encounterView
-            }
-        }
-        .onChange(of: game.lastAuditorOutcome) { _, newOutcome in
-            if newOutcome != nil {
-                showingOutcome = true
             }
         }
     }
@@ -820,7 +817,7 @@ struct DataWarsEncounterOverlay: View {
                 .multilineTextAlignment(.center)
 
             Button(action: {
-                showingOutcome = false
+                game.dismissAuditorOutcome()
             }) {
                 Text("Continue")
                     .font(.Compass.body)

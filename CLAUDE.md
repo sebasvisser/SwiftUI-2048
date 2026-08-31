@@ -16,6 +16,7 @@ Tests: `SwiftUI2048Tests` (XCTest), attached to the "2048" scheme — covers 204
 
 - Two tabs only (Games library grid + Scores) — never add per-game tabs. `Views/MainTabView.swift` holds the `Game` enum; the grid pushes games via `.navigationDestination(for: Game.self)`.
 - 2048's `GameLogic` is an app-wide `environmentObject` injected in `SceneDelegate`, so its stats update live in the scoreboard. Every other game exposes stats as `static var` reads of UserDefaults.
+- Scores are UserDefaults; a **run in progress** is a file. Data Wars keeps one in Application Support via `DataWarsSaveStore`, written from a `didSet` on each field of the run rather than at the end of each action — there are thirteen methods that move money, stock or days, and a save remembered in thirteen places is a save forgotten in one. Salt and Rust does the same through `SRSaveStore`. Any game with a session longer than a sitting needs this: the view's `@State` dies when you walk back to the library.
 - Compass tokens live in `SwiftUI2048/CompassDesignTokens.swift` (`Color.Compass.*`, `Font.Compass.*`, `CGFloat.Compass.*` / `.CompassRadius.*`, `.compassShadow()`, `Animation.Compass.*`).
 
 ## Adding a game

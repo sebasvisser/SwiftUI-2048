@@ -9,6 +9,8 @@ import SwiftUI
 
 struct DataWarsView: View {
     @State private var game = DataWarsGameLogic()
+    /// Guards the one button on this screen that destroys a run.
+    @State private var isConfirmingStartOver = false
 
     var body: some View {
         ZStack {
@@ -79,23 +81,68 @@ struct DataWarsView: View {
 
             Spacer()
 
+            // A run left part-way through is offered back first, and is the
+            // prominent choice — somebody who put thirty days into a game and
+            // came back is here to continue it, not to throw it away.
+            if game.hasSavedRun {
+                Button(action: {
+                    withAnimation(.Compass.standard) {
+                        game.resumeSavedRun()
+                    }
+                }) {
+                    HStack(spacing: .Compass.sm) {
+                        Image(systemName: "arrow.uturn.forward")
+                            .font(.Compass.cardTitle)
+                        Text("Continue")
+                            .font(.Compass.body)
+                    }
+                    .foregroundStyle(Color.Compass.textPrimary)
+                    .padding(.horizontal, .Compass.xxxl)
+                    .padding(.vertical, .Compass.base)
+                }
+                .buttonStyle(.glass)
+                .accessibilityLabel("Continue the run in progress")
+            }
+
             // New Game Button
             Button(action: {
-                withAnimation(.Compass.standard) {
-                    game.newGame()
+                // Starting fresh throws away a run somebody may be many days
+                // into, so it asks first. With nothing saved there is nothing
+                // to lose and the game begins straight away.
+                if game.hasSavedRun {
+                    isConfirmingStartOver = true
+                } else {
+                    withAnimation(.Compass.standard) { game.newGame() }
                 }
             }) {
                 HStack(spacing: .Compass.sm) {
                     Image(systemName: "play.fill")
                         .font(.Compass.cardTitle)
-                    Text("New Game")
+                    Text(game.hasSavedRun ? "Start Over" : "New Game")
                         .font(.Compass.body)
                 }
-                .foregroundStyle(Color.Compass.textPrimary)
+                .foregroundStyle(game.hasSavedRun ? Color.Compass.textSecondary
+                                                  : Color.Compass.textPrimary)
                 .padding(.horizontal, .Compass.xxxl)
                 .padding(.vertical, .Compass.base)
             }
             .buttonStyle(.glass)
+            .accessibilityLabel(game.hasSavedRun
+                                ? "Start over, abandoning the run in progress"
+                                : "New game")
+            .confirmationDialog("Start over?",
+                                isPresented: $isConfirmingStartOver,
+                                titleVisibility: .visible) {
+                Button("Start Over", role: .destructive) {
+                    withAnimation(.Compass.standard) {
+                        game.discardSavedRun()
+                        game.newGame()
+                    }
+                }
+                Button("Keep Playing", role: .cancel) { }
+            } message: {
+                Text("This ends the run in progress. It cannot be recovered.")
+            }
 
             Spacer()
 
