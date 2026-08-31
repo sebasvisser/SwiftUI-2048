@@ -92,3 +92,6 @@ build/voice_samples/
 # its parsers need Heroes 3 game files nobody may redistribute — keep it out of
 # this repository. Nothing in the app links against it.
 example games/
+
+# App Store screenshots, regenerated from the simulator on demand
+build/appstore/
